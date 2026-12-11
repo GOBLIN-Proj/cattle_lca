@@ -2157,34 +2157,82 @@ class ClimateChangeTotals:
             + self.grazing_class.PRP_N2O_indirect(animal)
         ) * mole_weight
 
-    def Total_N2O_Spreading(self, animal):
+    def Total_N2O_Spreading_direct(self, animal):
         """
-        Calculates the total N2O emissions related to the spreading of manure for a given animal collection.
+        Calculates the direct N2O emissions from manure spread on land, for a given animal collection.
+
+        For each cattle cohort: N to spreading x EF1 (DailySpread.SPREAD_N2O_direct, kg N2O-N per head per year)
+        x population. The sum is converted from N2O-N to N2O (44/28). Direct N2O from manure applied to soils
+        is NID 2026 Eq 11.1 (F_ON x EF1); the N basis is the N left after housing and storage losses.
 
         Parameters:
             animal (AnimalCategory): The animal collection for which emissions are being calculated.
 
         Returns:
-            float: Total N2O emissions from manure spreading for the specified animal collection.
+            float: Direct N2O emissions from manure spreading for the collection, kg N2O per year.
         """
         mole_weight = 44 / 28
 
-        Spreading = 0
+        direct = 0
 
         for key in animal.__dict__.keys():
             if (
                 key in self.data_manager_class.get_cohort_keys()
                 and animal.__getattribute__(key).pop != 0
             ):
-                Spreading += (
+                direct += (
                     self.spread_class.SPREAD_N2O_direct(animal.__getattribute__(key))
-                    + self.spread_class.SPREAD_N2O_indirect(
-                        animal.__getattribute__(key)
-                    )
                     * animal.__getattribute__(key).pop
                 )
 
-        return Spreading * mole_weight
+        return direct * mole_weight
+
+    def Total_N2O_Spreading_indirect(self, animal):
+        """
+        Calculates the indirect N2O emissions from manure spread on land, for a given animal collection.
+
+        For each cattle cohort: (NH3-N lost at spreading x EF4 + N leached x EF5)
+        (DailySpread.SPREAD_N2O_indirect, kg N2O-N per head per year) x population. The sum is converted from
+        N2O-N to N2O (44/28). Indirect N2O is NID 2026 Eq 11.9 (atmospheric deposition) and Eq 11.10
+        (leaching and run-off).
+
+        Parameters:
+            animal (AnimalCategory): The animal collection for which emissions are being calculated.
+
+        Returns:
+            float: Indirect N2O emissions from manure spreading for the collection, kg N2O per year.
+        """
+        mole_weight = 44 / 28
+
+        indirect = 0
+
+        for key in animal.__dict__.keys():
+            if (
+                key in self.data_manager_class.get_cohort_keys()
+                and animal.__getattribute__(key).pop != 0
+            ):
+                indirect += (
+                    self.spread_class.SPREAD_N2O_indirect(animal.__getattribute__(key))
+                    * animal.__getattribute__(key).pop
+                )
+
+        return indirect * mole_weight
+
+    def Total_N2O_Spreading(self, animal):
+        """
+        Calculates the total N2O emissions related to the spreading of manure for a given animal collection.
+
+        The sum of Total_N2O_Spreading_direct and Total_N2O_Spreading_indirect: both parts are counted for every
+        animal in each cohort. Before 0.4.0 the direct part was added once per cohort rather than once per head
+        (see CHANGELOG, 0.4.0).
+
+        Parameters:
+            animal (AnimalCategory): The animal collection for which emissions are being calculated.
+
+        Returns:
+            float: Total N2O emissions from manure spreading for the specified animal collection, kg N2O per year.
+        """
+        return self.Total_N2O_Spreading_direct(animal) + self.Total_N2O_Spreading_indirect(animal)
 
     def Total_storage_N2O(self, animal):
         """

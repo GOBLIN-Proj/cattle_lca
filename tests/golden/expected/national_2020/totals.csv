@@ -6,7 +6,9 @@ farm_id,class,method,value
 2020,ClimateChangeTotals,N2O_fertiliser_indirect,78712.76293532143
 2020,ClimateChangeTotals,N2O_total_PRP_N2O_direct,3913232.1013499727
 2020,ClimateChangeTotals,N2O_total_PRP_N2O_indirect,649240.7804512451
-2020,ClimateChangeTotals,Total_N2O_Spreading,793726.9994961064
+2020,ClimateChangeTotals,Total_N2O_Spreading,3311869.2051989995
+2020,ClimateChangeTotals,Total_N2O_Spreading_direct,2518148.726580748
+2020,ClimateChangeTotals,Total_N2O_Spreading_indirect,793720.4786182519
 2020,ClimateChangeTotals,Total_storage_N2O,2635024.842431777
 2020,ClimateChangeTotals,co2_from_concentrate_production,1561165358.1598995
 2020,ClimateChangeTotals,upstream_and_inputs_and_fuel_co2,84753740.987188

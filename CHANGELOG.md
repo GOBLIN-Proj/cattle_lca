@@ -11,6 +11,8 @@
   - the eutrophication and air-quality totals.
 
   Methane and upstream outputs do not change.
+- **Spreading N2O rises** (`ClimateChangeTotals.Total_N2O_Spreading`, which goblin_lite and geo_goblin_py write to `manure_applied_N`). The direct part is now counted for every animal, not once per cohort (below): national 2020 herd 0.79 → 3.31 kt N2O. No code change is needed downstream; the method keeps its name, argument and units.
+- **New methods** `ClimateChangeTotals.Total_N2O_Spreading_direct` and `Total_N2O_Spreading_indirect`, whose sum is `Total_N2O_Spreading`. A consumer can use them to report the indirect part as indirect.
 - **New optional input column `milk_protein`** (% of milk) on the animal DataFrame. It is used for the N in milk. When the column is missing or a value is blank, the database default applies (3.55%, Ireland 2020).
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
 - **Removed:**
@@ -18,6 +20,50 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Spreading N2O counted for the whole herd (changes results).**
+  - **What happens physically.** Slurry and dung from the house are stored and then spread on the land. Once spread, part of the N leaves as N2O straight from the soil (direct). More N2O comes later from the NH3 that volatilises and lands elsewhere, and from the N that leaches (indirect). Every animal's manure contributes to both.
+  - **Before (0.3.1 and earlier in 0.4.0).** `Total_N2O_Spreading` added, for each cohort, `direct + indirect × population`. Python multiplies before it adds, so the direct N2O of one animal per cohort was added to the indirect N2O of the whole herd. The bracket had been like this since the method was written (2023-05).
+  - **Now.** `Total_N2O_Spreading = Total_N2O_Spreading_direct + Total_N2O_Spreading_indirect`, each summed over cohorts of the per-head value × population × 44/28:
+    - direct per head = N to spreading × EF1 (`DailySpread.SPREAD_N2O_direct`);
+    - indirect per head = NH3-N lost at spreading × EF4 + N leached × EF5, with N leached = N to spreading × 0.1 (`DailySpread.SPREAD_N2O_indirect`).
+
+    The per-head methods are unchanged.
+  - **Origin and inventory.**
+    - The Farm LCA workbook works on whole categories and adds direct (`BA4 = AX4 × REFS!B32`) and indirect (`BD4`) on the same basis (`BM4`).
+    - NID 2026 does the same: direct = F_ON × EF1 (Eq 11.1, p. 181), indirect by Eq 11.9 and 11.10 (pp. 184-185), each on the national manure N.
+    - The N basis matches the NID: N applied is counted after housing and storage losses and before NH3 lost at spreading, and leaching is taken on that same N.
+  - **The factors (unchanged here):**
+
+    | factor | value | what it does | source |
+    |---|---|---|---|
+    | EF1 | 0.01 kg N2O-N/kg N | share of spread N emitted directly as N2O | IPCC 2006, via Farm LCA REFS!B32. NID 2026 / CRT 2026 use about 0.006 (3.D.1.b.i IEF 0.00592), decision D9 |
+    | EF4 | 0.01 kg N2O-N/kg NH3-N | share of volatilised N re-emitted as N2O where it lands | IPCC 2006, via REFS!B37. NID 2026 Table 5.7 / Eq 11.9 use 0.014, decision D8 |
+    | FracLEACH | 0.1 | share of spread N that leaches | NID 2026 Table 5.7 |
+    | EF5 | 0.011 kg N2O-N/kg N leached | N2O from leached N | NID 2026 Eq 11.10; CRT 2026 3.D.2.b |
+  - **Worked case: dairy cows**, 2020 national herd, 1,511,850 head:
+    - N to spreading: 34.46 kg N/head/yr.
+    - Direct: 34.46 × 0.01 = 0.345 kg N2O-N/head. Before, the whole dairy herd got 0.54 kg N2O; now 0.345 × 1,511,850 × 44/28 = **818.6 t N2O**.
+    - Indirect: 7.07 kg NH3-N × 0.01 + 3.45 kg N leached × 0.011 = 0.109 kg N2O-N/head, × population × 44/28 = 258.0 t N2O (counted correctly before as well).
+  - **Effect on the national 2020 herd** (6.83 M head):
+
+    | | before | after | inventory (CRT 2026, 2020) |
+    |---|---|---|---|
+    | N to spreading, cattle, kt N | 160.25 | 160.25 | 176.26 all livestock (3.D.1.b.i); about 152 for cattle* |
+    | direct spreading N2O, kt N2O | 0.0000065 | 2.518 | 1.641 all livestock; about 1.42 for cattle* |
+    | indirect spreading N2O, kt N2O | 0.794 | 0.794 | about 0.82 for cattle* (atmospheric 0.56 + leaching 0.26) |
+    | `Total_N2O_Spreading`, kt N2O | **0.794** | **3.312** | about 2.24 for cattle* |
+    | cattle N2O (storage, spreading, pasture), kt N2O | 7.99 | 10.51 | |
+    | cattle CO2e, Mt (AR5: CH4 28, N2O 265) | 16.00 | 16.67 (+0.67) | total agriculture 20.88 |
+
+    \* The CRT does not split manure applied to soils by animal. The cattle figures scale the all-livestock values by cattle's share of housed manure N (191.0 of 221.3 kt N, Table3.B(b)).
+
+    Most of what is left of the gap is the two factors: with EF1 0.0059 and EF4 0.014, spreading N2O would be 2.49 kt. Nothing else changes: no CH4, NH3 or N excretion output moves.
+  - **Downstream** (measured, no consumer change needed):
+    - The fix reaches goblin_lite and geo_goblin_py only when they move their `^0.3.1` pin to 0.4.0.
+    - On the DECC December 2023 goblin_lite run (25 national scenarios for 2050), agriculture CO2e rises by 0.55-0.79 Mt per scenario (2020 baseline +3.7%), measured with the 0.3.1 code that made the run.
+    - Scenario N2O reductions move by up to 1.8 points, and CO2e reductions by up to 0.16 points. No scenario changes rank.
+    - goblin_lite files the whole of `Total_N2O_Spreading` (indirect part included) under `soil_organic_N_direct`; the new direct and indirect methods allow it to split them.
+  - Decision record: the review dossier C1 (owner, 2026-12-11). This commit.
 - **N excretion by the NID mass balance (changes results).**
   - **What happens physically.** An animal eats N in grass and concentrate. Some of it leaves in milk or is built into new body tissue (retained); the rest is excreted in dung and urine. Excreted N is the starting point for every N2O, NH3 and leaching output.
   - **Before (0.3.1).** N excreted = concentrate N × (1 − r) + grass N × (1 − 0.02):
@@ -90,13 +136,15 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **`ClimateChangeTotals.Total_N2O_Spreading_direct(animal)` and `Total_N2O_Spreading_indirect(animal)`** (kg N2O/yr): direct and indirect N2O from manure spreading, summed over the herd. `Total_N2O_Spreading` is their sum.
+- **Spreading N2O test** (`tests/spreading_n2o_test.py`): herd totals equal the per-head values × population × 44/28, built independently of the methods under test. It also covers a dairy-cow case with the factors written out, checks that doubling the population doubles every total, and checks that sheep cohorts in a mixed collection are skipped.
 - **Golden outputs test** (`tests/golden_outputs_test.py`, `tests/golden/`): every public method on two input sets, the package example and the national 2020 herd, compared exactly. The expected files change only in a commit that is meant to change results.
 - **Database build test** (`tests/database_build_test.py`): rebuilds are identical, the committed file equals a fresh build, and every column and row has a source.
 - **N excretion test** (`tests/n_excretion_test.py`): the NID method with its numbers written out, the milk protein input and its default, and the database factors with their sources.
 
 ### Known issues (found in the review, not yet changed)
 - `Animal_Features` reads the DxB male calves' weight gain from the female column (0.53 kg/day in place of 0.54). This affects their growth energy, intake and N retention.
-- Spreading N2O multiplies the indirect part by the population but not the direct part (`ClimateChangeTotals.Total_N2O_Spreading`). Measured on the national 2020 herd: 0.92 kt N2O reported, against 3.84 kt with the direct part multiplied too.
+- EF1 (0.01) and EF4 (0.01) are the IPCC 2006 values taken over from the Farm LCA workbook; NID 2026 uses about 0.006 for manure applied (CRT IEF 0.00592) and 0.014. Under review (D9, D8).
 - Grazing volatile solids scale only the concentrate part by the share of time outdoors. Fixing this lowers manure CH4 by 8.7% (national 2020).
 - Database values that differ from the Farm LCA workbook:
   - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);
