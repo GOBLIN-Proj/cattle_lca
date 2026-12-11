@@ -18,6 +18,7 @@ Key Features:
 
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 import copy
+import math
 
 class Energy:
     """
@@ -327,6 +328,90 @@ class Energy:
 
         return (((NEM + NEA + NEL + NEP) / REM) + (NEG / REG)) / (DMD / 100.0)
 
+    def _milk_protein_percent(self, animal):
+        """
+        Milk protein content (% of milk) for an animal: its milk_protein input, or the database default
+        (milk_protein_percent) when the input is missing or blank.
+        """
+        value = getattr(animal, "milk_protein", None)
+        try:
+            if value is not None and not math.isnan(float(value)):
+                return float(value)
+        except (TypeError, ValueError):
+            pass
+        return self.data_manager_class.get_milk_protein_percent()
+
+    def n_intake_per_year(self, animal):
+        """
+        Calculates annual N intake per head (kg N/head/year), NID 2026 Annex 3.3.E, Eq 10.32:
+        GE x 365 / (GE per kg DM) x CP% / 100 / 6.25, for the concentrate and grass parts of the diet.
+
+        Parameters:
+        ----------
+        animal : Animal object
+            The animal (cohort) for which N intake is calculated.
+
+        Returns:
+        -------
+        float
+            N intake, kg N per head per year.
+        """
+        dm = self.data_manager_class
+        ge_per_kg_dm = dm.get_nex_gross_energy_per_kg_dm()
+        protein_to_n = dm.get_nex_protein_to_n()
+        CP = dm.get_concentrate_crude_protein(animal.con_type)
+        FCP = dm.get_grass_crude_protein(animal.forage)
+        GEC = self.gross_energy_from_concentrate(animal)
+        GEG = self.gross_energy_from_grass(animal)
+        return ((GEC * 365) / ge_per_kg_dm) * ((CP / 100) / protein_to_n) + (
+            (GEG * 365) / ge_per_kg_dm
+        ) * ((FCP / 100) / protein_to_n)
+
+    def n_retention_per_year(self, animal):
+        """
+        Calculates annual N retained per head (kg N/head/year) in milk and weight gain, NID 2026 Annex 3.3.E, Eq 10.33:
+        365 x [milk kg x milk protein% / 100 / 6.38 + WG x (268 - 7.03 x NEg / WG) / 1000 / 6.25].
+        Milk kg = daily milk (l) x milk density. The weight-gain term applies only when the cohort gains weight.
+
+        Parameters:
+        ----------
+        animal : Animal object
+            The animal (cohort) for which N retention is calculated.
+
+        Returns:
+        -------
+        float
+            N retained, kg N per head per year.
+        """
+        dm = self.data_manager_class
+        milk_kg = animal.daily_milk * dm.get_milk_density()
+        n_milk = milk_kg * (self._milk_protein_percent(animal) / 100) / dm.get_nex_milk_protein_to_n()
+        gain = dm.get_cohort_parameter(animal.cohort, "weight_gain")()
+        n_gain = 0.0
+        if gain > 0:
+            a, b = dm.get_nex_gain_protein_coefficients()
+            NEG = self.net_energy_for_weight_gain(animal)
+            n_gain = gain * (a - (b * NEG / gain)) / 1000 / dm.get_nex_protein_to_n()
+        return (n_milk + n_gain) * 365
+
+    def n_excretion_per_year(self, animal):
+        """
+        Calculates annual N excretion per head (kg N/head/year), NID 2026 Annex 3.3.E, Eq 10.31:
+        N intake - N retained.
+
+        Parameters:
+        ----------
+        animal : Animal object
+            The animal (cohort) for which N excretion is calculated.
+
+        Returns:
+        -------
+        float
+            N excreted, kg N per head per year.
+        """
+        return self.n_intake_per_year(animal) - self.n_retention_per_year(animal)
+
+
 
 class GrassFeed:
     """
@@ -592,8 +677,8 @@ class GrazingStage:
 
     def net_excretion_GRAZING(self, animal):
         """
-        Calculates the net nitrogen excretion (kg/day) per kg to pasture. This is a measure of the nitrogen
-        that is excreted by grazing animals and can impact soil and water quality.
+        Calculates the N excreted to pasture (kg N/head/year): annual N excretion (Energy.n_excretion_per_year,
+        NID 2026 Annex 3.3.E, Eq 10.31-10.33) x the share of time outdoors.
 
         Parameters:
         ----------
@@ -605,21 +690,7 @@ class GrazingStage:
         float
             The net nitrogen excretion rate to pasture.
         """
-        CP = self.data_manager_class.get_concentrate_crude_protein(
-            animal.con_type
-        )  # crude protein percentage (N contained in crude protein), apparently, 16% is the average N content; https://www.feedipedia.org/node/8329
-        FCP = self.data_manager_class.get_grass_crude_protein(animal.forage)
-        GEC = self.energy_class.gross_energy_from_concentrate(animal)
-        GEG = self.energy_class.gross_energy_from_grass(animal)
-        OUT = self.percent_outdoors(animal)
-
-
-        N_retention_fraction = self.data_manager_class.get_cohort_parameter(animal.cohort, "N_retention")()
-
-        return (
-            (((GEC * 365) / 18.45) * ((CP / 100) / 6.25) * (1 - N_retention_fraction))
-            + ((((GEG * 365) / 18.45) * (FCP / 100.0) / 6.25) * (1 - 0.02))
-        ) * OUT
+        return self.energy_class.n_excretion_per_year(animal) * self.percent_outdoors(animal)
 
     def ch4_emissions_for_grazing(self, animal):
         """
@@ -841,8 +912,8 @@ class HousingStage:
 
     def net_excretion_HOUSED(self, animal):
         """
-        Calculates the amount of nitrogen excreted per year by animals while they are housed, factoring in
-        the protein content of their diet and the time they spend indoors.
+        Calculates the N excreted while housed (kg N/head/year): annual N excretion (Energy.n_excretion_per_year,
+        NID 2026 Annex 3.3.E, Eq 10.31-10.33) x the share of time indoors.
 
         Parameters:
         ----------
@@ -854,20 +925,7 @@ class HousingStage:
         float
             The annual amount of nitrogen excreted by housed animals.
         """
-        CP = self.data_manager_class.get_concentrate_crude_protein(
-            animal.con_type
-        )  # crude protein percentage (N contained in crude protein), apparently, 16% is the average N content; https://www.feedipedia.org/node/8329
-        FCP = self.data_manager_class.get_grass_crude_protein(animal.forage)
-        GEC = self.energy_class.gross_energy_from_concentrate(animal)
-        GEG = self.energy_class.gross_energy_from_grass(animal)
-        IN = self.percent_indoors(animal)
-
-        N_retention_fraction = self.data_manager_class.get_cohort_parameter(animal.cohort, "N_retention")()
-
-        return (
-            ((((GEC * 365) / 18.45) * ((CP / 100) / 6.25)) * (1 - N_retention_fraction))
-            + ((((GEG * 365) / 18.45) * ((FCP / 100) / 6.25)) * (1 - 0.02))
-        ) * IN
+        return self.energy_class.n_excretion_per_year(animal) * self.percent_indoors(animal)
     
 
     def total_ammonia_nitrogen_nh4_HOUSED(self, animal):

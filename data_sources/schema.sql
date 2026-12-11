@@ -48,7 +48,12 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox"	INTEGER,
 	"Frac_P_Leach"	INTEGER,
 	"ef_urea_co2"	INTEGER,
-	"ef_lime_co2"	INTEGER
+	"ef_lime_co2"	INTEGER,
+	"ef_nex_gross_energy_per_kg_dm"	REAL,
+	"ef_nex_protein_to_n"	REAL,
+	"ef_nex_milk_protein_to_n"	REAL,
+	"ef_nex_gain_protein_intercept"	REAL,
+	"ef_nex_gain_protein_neg_slope"	REAL
 );
 
 CREATE TABLE "animal_features_database" (
@@ -78,27 +83,7 @@ CREATE TABLE "animal_features_database" (
 	"BxB_heifers_more_2_yr_weight_gain"	REAL,
 	"BxB_steers_more_2_yr_weight_gain"	REAL,
 	"bulls_weight_gain"	REAL,
-	"dairy_cows_n_retention"	REAL,
-	"suckler_cows_n_retention"	REAL,
-	"DxD_calves_f_n_retention"	REAL,
-	"DxD_calves_m_n_retention"	REAL,
-	"DxB_calves_f_n_retention"	REAL,
-	"DxB_calves_m_n_retention"	REAL,
-	"BxB_calves_f_n_retention"	REAL,
-	"BxB_calves_m_n_retention"	REAL,
-	"DxD_heifers_less_2_yr_n_retention"	REAL,
-	"DxD_steers_less_2_yr_n_retention"	REAL,
-	"DxB_heifers_less_2_yr_n_retention"	REAL,
-	"DxB_steers_less_2_yr_n_retention"	REAL,
-	"BxB_heifers_less_2_yr_n_retention"	REAL,
-	"BxB_steers_less_2_yr_n_retention"	REAL,
-	"DxD_heifers_more_2_yr_n_retention"	REAL,
-	"DxD_steers_more_2_yr_n_retention"	REAL,
-	"DxB_heifers_more_2_yr_n_retention"	REAL,
-	"DxB_steers_more_2_yr_n_retention"	REAL,
-	"BxB_heifers_more_2_yr_n_retention"	REAL,
-	"BxB_steers_more_2_yr_n_retention"	REAL,
-	"bulls_n_retention"	REAL
+	"milk_protein_percent"	REAL
 );
 
 CREATE TABLE "grass_database" (

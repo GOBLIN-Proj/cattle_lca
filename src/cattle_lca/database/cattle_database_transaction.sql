@@ -26,40 +26,20 @@ CREATE TABLE "animal_features_database" (
 	"BxB_heifers_more_2_yr_weight_gain"	REAL,
 	"BxB_steers_more_2_yr_weight_gain"	REAL,
 	"bulls_weight_gain"	REAL,
-	"dairy_cows_n_retention"	REAL,
-	"suckler_cows_n_retention"	REAL,
-	"DxD_calves_f_n_retention"	REAL,
-	"DxD_calves_m_n_retention"	REAL,
-	"DxB_calves_f_n_retention"	REAL,
-	"DxB_calves_m_n_retention"	REAL,
-	"BxB_calves_f_n_retention"	REAL,
-	"BxB_calves_m_n_retention"	REAL,
-	"DxD_heifers_less_2_yr_n_retention"	REAL,
-	"DxD_steers_less_2_yr_n_retention"	REAL,
-	"DxB_heifers_less_2_yr_n_retention"	REAL,
-	"DxB_steers_less_2_yr_n_retention"	REAL,
-	"BxB_heifers_less_2_yr_n_retention"	REAL,
-	"BxB_steers_less_2_yr_n_retention"	REAL,
-	"DxD_heifers_more_2_yr_n_retention"	REAL,
-	"DxD_steers_more_2_yr_n_retention"	REAL,
-	"DxB_heifers_more_2_yr_n_retention"	REAL,
-	"DxB_steers_more_2_yr_n_retention"	REAL,
-	"BxB_heifers_more_2_yr_n_retention"	REAL,
-	"BxB_steers_more_2_yr_n_retention"	REAL,
-	"bulls_n_retention"	REAL
+	"milk_protein_percent"	REAL
 );
-INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.71,0.56,0.53,0.54,0.85,0.87,0.65,0.81,0.56,0.83,0.68,0.84,0.09,0.22,0.06,0.2,0.07,0.26,0.0,0.02,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07);
+INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.71,0.56,0.53,0.54,0.85,0.87,0.65,0.81,0.56,0.83,0.68,0.84,0.09,0.22,0.06,0.2,0.07,0.26,0.0,3.55199807135969081e+00);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','1');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','b9496afa48b314e7fa43697141c53ef356748193c25500a9c44fa374e82a4ed6');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','c9d3ed278f3c7451c3ba07e9c7fefc7efa9976ecbe17142e13c38db86275a9db');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','5faf4a2ea7202eee5141559ccfdd63af8a54b5ac7e2cf438c29e8958bd0c9f90');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','27d667187ebc89faba3e4f101792fecd2bb165a4e4c4d735b6189cd2e1d78ce9');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','f88bea6b27139367abd55e652a3300e4cc63ef53c1a476017b1fa64f6ba26f7b');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','9fd19a37338dc2bd1fd26026e9e09f2ab713f53d09e23296396c8408df464511');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','1b92effc8b9ed681fc5dbb65f8e268030ce4c719e18af73d4a9a21d30746a037');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','08bccec14ecf1b444d28e723675469dd899ddae360946f1965608695bcd207b4');
 INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','3482f3c5c848d8bca676ca99a0c2df7f44b574d4cffbe8eb696fb3631ae0a10f');
 CREATE TABLE "column_metadata" (
     "table_name" TEXT, "column_name" TEXT, "unit" TEXT, "description" TEXT, "status" TEXT,
@@ -111,6 +91,11 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_a
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','Frac_P_Leach','kg P (kg P)-1','fraction of P lost by leaching','workbook','farm_lca_workbook','no source note in the workbook','REFS!B47','Also applied to N fertiliser (report Q7)');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_co2','t C (t urea)-1','EF, urea CO2 (Eq 11.13)','ipcc','ipcc2006_v4_ch11','Eq 11.13 (to check)','none','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_lime_co2','t C (t limestone)-1','EF, limestone CO2 (Eq 11.12)','ipcc','ipcc2006_v4_ch11','Eq 11.12 (to check)','none','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gross_energy_per_kg_dm','MJ (kg DM)-1','N intake: gross energy per kg dietary dry matter (Eq 10.32)','inventory','nid2026','Annex 3.3.E, Eq 10.32, printed p. 365','none (workbook uses 18.45)','NID cites O''Mara (2006); the IPCC 2006 default is 18.45');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_protein_to_n','kg protein (kg N)-1','dietary protein to N, also tissue protein to N in the weight-gain term (Eq 10.32, 10.33)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','Milking_cows!Q4 (6.25)','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_milk_protein_to_n','kg protein (kg N)-1','milk protein to milk N (Eq 10.33)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gain_protein_intercept','g protein (kg gain)-1','N retained in weight gain: 268 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gain_protein_neg_slope','g protein (MJ NEg)-1','N retained in weight gain: 7.03 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
 INSERT INTO "column_metadata" VALUES('animal_features_database','ef_country','','country key','key','','','','');
 INSERT INTO "column_metadata" VALUES('animal_features_database','birth_weight','kg','birth weight','not_traced','none','','none','');
 INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_bulls','kg','mature weight, bulls','not_traced','none','','none','');
@@ -137,27 +122,7 @@ INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_more
 INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, BxB_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
 INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, BxB_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
 INSERT INTO "column_metadata" VALUES('animal_features_database','bulls_weight_gain','kg day-1','liveweight gain, bulls','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','dairy_cows_n_retention','fraction of N intake','N retention, dairy_cows','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','suckler_cows_n_retention','fraction of N intake','N retention, suckler_cows','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_f_n_retention','fraction of N intake','N retention, DxD_calves_f','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_m_n_retention','fraction of N intake','N retention, DxD_calves_m','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_f_n_retention','fraction of N intake','N retention, DxB_calves_f','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_m_n_retention','fraction of N intake','N retention, DxB_calves_m','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_f_n_retention','fraction of N intake','N retention, BxB_calves_f','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_m_n_retention','fraction of N intake','N retention, BxB_calves_m','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_less_2_yr_n_retention','fraction of N intake','N retention, DxD_heifers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_less_2_yr_n_retention','fraction of N intake','N retention, DxD_steers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_less_2_yr_n_retention','fraction of N intake','N retention, DxB_heifers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_less_2_yr_n_retention','fraction of N intake','N retention, DxB_steers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_less_2_yr_n_retention','fraction of N intake','N retention, BxB_heifers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_less_2_yr_n_retention','fraction of N intake','N retention, BxB_steers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_more_2_yr_n_retention','fraction of N intake','N retention, DxD_heifers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_more_2_yr_n_retention','fraction of N intake','N retention, DxD_steers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_more_2_yr_n_retention','fraction of N intake','N retention, DxB_heifers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_more_2_yr_n_retention','fraction of N intake','N retention, DxB_steers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_more_2_yr_n_retention','fraction of N intake','N retention, BxB_heifers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_more_2_yr_n_retention','fraction of N intake','N retention, BxB_steers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','bulls_n_retention','fraction of N intake','N retention, bulls','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','milk_protein_percent','% of milk','milk protein content, default when the input has no milk_protein value (Eq 10.33)','inventory','nir2024_annex33','Table 3.3.J(ii) "Protein Content (%)", 2020 (sheet "3.3.J Energy metabolism", row 15)','none','Published as a fraction (0.03551998071359691); stored x 100. NID 2026 cites the CSO for milk protein (p. 366)');
 INSERT INTO "column_metadata" VALUES('grass_database','grass_genus','','grass type key','key','','','','');
 INSERT INTO "column_metadata" VALUES('grass_database','forage_dry_matter_digestibility','% of DM','forage dry matter digestibility','row','','see row_sources','REFS!X-Y','');
 INSERT INTO "column_metadata" VALUES('grass_database','crude_protein','% of DM','forage crude protein','row','','see row_sources','REFS!AA-AB','');
@@ -243,9 +208,14 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox"	INTEGER,
 	"Frac_P_Leach"	INTEGER,
 	"ef_urea_co2"	INTEGER,
-	"ef_lime_co2"	INTEGER
+	"ef_lime_co2"	INTEGER,
+	"ef_nex_gross_energy_per_kg_dm"	REAL,
+	"ef_nex_protein_to_n"	REAL,
+	"ef_nex_milk_protein_to_n"	REAL,
+	"ef_nex_gain_protein_intercept"	REAL,
+	"ef_nex_gain_protein_neg_slope"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.01,0.01,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.01,0.01,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -382,6 +352,7 @@ INSERT INTO "sources" VALUES('ipcc2006_v4_ch11','IPCC (2006) 2006 IPCC Guideline
 INSERT INTO "sources" VALUES('ipcc2019_v4_ch11','IPCC (2019) 2019 Refinement to the 2006 IPCC Guidelines, Vol. 4, Ch. 11','2019','https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html','no','Table number to check against the PDF');
 INSERT INTO "sources" VALUES('crt2026','Ireland, Common Reporting Tables (CRT) 2026 submission, V1.0','IRL-CRT-2026-V1.0, 2020 workbook','','no','Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo)');
 INSERT INTO "sources" VALUES('nid2026','EPA (2026) Ireland''s National Inventory Document 2026','2026','','no','Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo); cited as printed page');
+INSERT INTO "sources" VALUES('nir2024_annex33','EPA (2024) Ireland''s National Inventory Report 2024, Annex 3.3 (workbook "Annex 3.3 Ireland NIR 2024.xlsx")','2024','','no','Copy in .goblin-context/data/inventory/NIR/NIR_2024/ (not in this repo)');
 INSERT INTO "sources" VALUES('nir2019','EPA (2019) Ireland''s National Inventory Report 2019','2019','','no','Cited only through the Farm LCA workbook note "2019 NIR"; table and page not yet traced');
 INSERT INTO "sources" VALUES('nir2021','EPA (2021) Ireland''s National Inventory Report 2021','2021','','no','Cited only through the Farm LCA workbook note "2021 NIR"; table and page not yet traced');
 INSERT INTO "sources" VALUES('uk_nh3_inventory','UK ammonia emissions inventory ("UK NIR NH3" in the Farm LCA workbook)','edition not yet traced','','no','Cited only through the Farm LCA workbook; edition, table and page not yet traced');

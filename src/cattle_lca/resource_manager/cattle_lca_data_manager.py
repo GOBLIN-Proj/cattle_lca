@@ -48,7 +48,6 @@ class LCADataManager:
             "dairy_cows": {
                 "gender": "female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_dairy_cows_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -63,7 +62,6 @@ class LCADataManager:
             "suckler_cows": {
                 "gender": "female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,  
-                "N_retention": self.loader_class.animal_features.get_suckler_cows_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -78,7 +76,6 @@ class LCADataManager:
             "bulls": {
                 "gender": "male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_bulls,
-                "N_retention": self.loader_class.animal_features.get_bulls_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -95,7 +92,6 @@ class LCADataManager:
             "DxD_calves_m": {
                 "gender": "male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-                "N_retention": self.loader_class.animal_features.get_DxD_calves_m_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -110,7 +106,6 @@ class LCADataManager:
             "DxD_calves_f": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-                "N_retention": self.loader_class.animal_features.get_DxD_calves_f_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -125,7 +120,6 @@ class LCADataManager:
             "DxB_calves_m": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-                "N_retention": self.loader_class.animal_features.get_DxB_calves_m_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -140,7 +134,6 @@ class LCADataManager:
             "DxB_calves_f": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-                "N_retention": self.loader_class.animal_features.get_DxB_calves_f_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -155,7 +148,6 @@ class LCADataManager:
             "BxB_calves_m": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-                "N_retention": self.loader_class.animal_features.get_BxB_calves_m_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -170,7 +162,6 @@ class LCADataManager:
             "BxB_calves_f": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-                "N_retention": self.loader_class.animal_features.get_BxB_calves_f_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -185,7 +176,6 @@ class LCADataManager:
             "DxD_heifers_less_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_DxD_heifers_less_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -200,7 +190,6 @@ class LCADataManager:
             "DxD_steers_less_2_yr": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_DxD_steers_less_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -215,7 +204,6 @@ class LCADataManager:
             "DxB_heifers_less_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_DxB_heifers_less_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -230,7 +218,6 @@ class LCADataManager:
             "DxB_steers_less_2_yr": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_DxB_steers_less_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -246,7 +233,6 @@ class LCADataManager:
             "BxB_heifers_less_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_BxB_heifers_less_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -261,7 +247,6 @@ class LCADataManager:
             "BxB_steers_less_2_yr": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_BxB_steers_less_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -276,7 +261,6 @@ class LCADataManager:
             "DxD_heifers_more_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_DxD_heifers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -291,7 +275,6 @@ class LCADataManager:
             "DxD_steers_more_2_yr": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_DxD_steers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -306,7 +289,6 @@ class LCADataManager:
             "DxB_heifers_more_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_DxB_heifers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -321,7 +303,6 @@ class LCADataManager:
             "DxB_steers_more_2_yr": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_DxB_steers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -336,7 +317,6 @@ class LCADataManager:
             "BxB_heifers_more_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_BxB_heifers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -351,7 +331,6 @@ class LCADataManager:
             "BxB_steers_more_2_yr": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_BxB_steers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -366,7 +345,6 @@ class LCADataManager:
             "DxD_heifers_more_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_DxD_heifers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -381,7 +359,6 @@ class LCADataManager:
             "DxD_steers_more_2_yr": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_DxD_steers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -396,7 +373,6 @@ class LCADataManager:
             "DxB_heifers_more_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_DxB_heifers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -412,7 +388,6 @@ class LCADataManager:
             "DxB_steers_more_2_yr": {
                 "gender":"male",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_DxB_steers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -427,7 +402,6 @@ class LCADataManager:
             "BxB_heifers_more_2_yr": {
                 "gender":"female",
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-                "N_retention": self.loader_class.animal_features.get_BxB_heifers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -442,7 +416,6 @@ class LCADataManager:
             "BxB_steers_more_2_yr": {
                 "gender":"male",   
                 "methane_conversion_factor": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-                "N_retention": self.loader_class.animal_features.get_BxB_steers_more_2_yr_n_retention,
                 "total_ammonia_nitrogen": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "direct_n2o_emissions_factors": self.loader_class.emissions_factors.get_ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "atmospheric_deposition": self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
@@ -555,6 +528,53 @@ class LCADataManager:
         """
         return self.milk_density
     
+
+    def get_milk_protein_percent(self):
+        """
+        Retrieves the default milk protein content, used when an animal has no milk_protein input.
+
+        Returns:
+            float: Milk protein content (% of milk); NIR 2024 Annex 3.3 Table 3.3.J(ii), 2020.
+        """
+        return self.loader_class.animal_features.get_milk_protein_percent()
+
+    def get_nex_gross_energy_per_kg_dm(self):
+        """
+        Retrieves the gross energy per kg dietary dry matter used for N intake (NID 2026 Annex 3.3.E, Eq 10.32).
+
+        Returns:
+            float: MJ per kg dry matter.
+        """
+        return self.loader_class.emissions_factors.get_ef_nex_gross_energy_per_kg_dm()
+
+    def get_nex_protein_to_n(self):
+        """
+        Retrieves the conversion from protein to N (NID 2026 Annex 3.3.E, Eq 10.32 and 10.33).
+
+        Returns:
+            float: kg protein per kg N.
+        """
+        return self.loader_class.emissions_factors.get_ef_nex_protein_to_n()
+
+    def get_nex_milk_protein_to_n(self):
+        """
+        Retrieves the conversion from milk protein to milk N (NID 2026 Annex 3.3.E, Eq 10.33).
+
+        Returns:
+            float: kg protein per kg N.
+        """
+        return self.loader_class.emissions_factors.get_ef_nex_milk_protein_to_n()
+
+    def get_nex_gain_protein_coefficients(self):
+        """
+        Retrieves the constants a and b of the weight-gain protein term (a - b x NEg/WG), in g protein per kg gain
+        (NID 2026 Annex 3.3.E, Eq 10.33; NRC 1996 Eq 3-8).
+
+        Returns:
+            tuple: (a, b).
+        """
+        ef = self.loader_class.emissions_factors
+        return ef.get_ef_nex_gain_protein_intercept(), ef.get_ef_nex_gain_protein_neg_slope()
 
     def get_fat(self):
         """

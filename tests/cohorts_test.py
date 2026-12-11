@@ -110,30 +110,6 @@ class TestDataStructureIntegrity(unittest.TestCase):
             "BxB_steers_more_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
         }
 
-        self.N_retention = {
-            "dairy_cows": self.loader_class.animal_features.get_dairy_cows_n_retention,
-            "suckler_cows": self.loader_class.animal_features.get_suckler_cows_n_retention,
-            "bulls": self.loader_class.animal_features.get_bulls_n_retention,
-            "DxD_calves_m": self.loader_class.animal_features.get_DxD_calves_m_n_retention,
-            "DxD_calves_f": self.loader_class.animal_features.get_DxD_calves_f_n_retention,
-            "DxB_calves_m": self.loader_class.animal_features.get_DxB_calves_m_n_retention,
-            "DxB_calves_f": self.loader_class.animal_features.get_DxB_calves_f_n_retention,
-            "BxB_calves_m": self.loader_class.animal_features.get_BxB_calves_m_n_retention,
-            "BxB_calves_f": self.loader_class.animal_features.get_BxB_calves_f_n_retention,
-            "DxD_heifers_less_2_yr": self.loader_class.animal_features.get_DxD_heifers_less_2_yr_n_retention,
-            "DxD_steers_less_2_yr": self.loader_class.animal_features.get_DxD_steers_less_2_yr_n_retention,
-            "DxB_heifers_less_2_yr": self.loader_class.animal_features.get_DxB_heifers_less_2_yr_n_retention,
-            "DxB_steers_less_2_yr": self.loader_class.animal_features.get_DxB_steers_less_2_yr_n_retention,
-            "BxB_heifers_less_2_yr": self.loader_class.animal_features.get_BxB_heifers_less_2_yr_n_retention,
-            "BxB_steers_less_2_yr": self.loader_class.animal_features.get_BxB_steers_less_2_yr_n_retention,
-            "DxD_heifers_more_2_yr": self.loader_class.animal_features.get_DxD_heifers_more_2_yr_n_retention,
-            "DxD_steers_more_2_yr": self.loader_class.animal_features.get_DxD_steers_more_2_yr_n_retention,
-            "DxB_heifers_more_2_yr": self.loader_class.animal_features.get_DxB_heifers_more_2_yr_n_retention,
-            "DxB_steers_more_2_yr": self.loader_class.animal_features.get_DxB_steers_more_2_yr_n_retention,
-            "BxB_heifers_more_2_yr": self.loader_class.animal_features.get_BxB_heifers_more_2_yr_n_retention,
-            "BxB_steers_more_2_yr": self.loader_class.animal_features.get_BxB_steers_more_2_yr_n_retention,
-        }
-
         self.total_ammonia_nitrogen = {
             "dairy_cows": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
             "suckler_cows": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
@@ -283,40 +259,6 @@ class TestDataStructureIntegrity(unittest.TestCase):
                 
                 # Now assert the actual value matches the expected value from the old structure
                 self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'growth' for {cohort}")
-
-    def test_cohort_N_retention_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.N_retention.items():
-            with self.subTest(cohort=cohort, attribute='N_retention'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.test_data, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('N_retention', self.test_data[cohort], f"'N_retention' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['N_retention']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'N_retention' for {cohort}")
-
-    def test_cohort_N_retention_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.N_retention.items():
-            with self.subTest(cohort=cohort, attribute='N_retention'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.test_data, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('N_retention', self.test_data[cohort], f"'N_retention' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['N_retention']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'N_retention' for {cohort}")
 
     def test_cohort_total_ammonia_nitrogen_data_integrity(self):
         # Loop through each cohort in the old coefficient data structure

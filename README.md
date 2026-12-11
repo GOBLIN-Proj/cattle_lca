@@ -226,5 +226,10 @@ if __name__ == "__main__":
     main()
 
 ```
+
+**N excretion** follows the national inventory method (NID 2026 Annex 3.3.E, Eq 10.31-10.33): N intake from gross energy and crude protein, minus the N retained in milk and liveweight gain, for each cohort. The animal data can carry an optional `milk_protein` column (% of milk); where it is missing or blank, the database default is used (3.55%, NIR 2024 Annex 3.3 Table 3.3.J(ii), 2020).
+
+**Database:** `src/cattle_lca/database/cattle_database_<version>.db` is built by `tools/build_database.py` from `data_sources/`, and records a source for every value (see `data_sources/README.md`).
+
 ## License
 This project is licensed under the terms of the MIT license.

@@ -71,6 +71,8 @@ class AnimalCategory(DynamicData):
     Default Attributes (and their default values):
         pop (int): Population count of the animals in this category (default: 0).
         daily_milk (float): Average daily milk production per animal, in litres (default: 0.0).
+        milk_protein (float, optional): Milk protein content, % of milk. Not set by default: when missing or blank,
+            the database default (milk_protein_percent) is used for N retention.
         weight (float): Average weight per animal, in kilograms (default: 0.0).
         forage (str): Type of forage consumed by the animals (default: 'average').
         grazing (str): Type of grazing condition (default: 'pasture').
@@ -155,7 +157,7 @@ class Animal_Features(object):
     """
     A class that encapsulates various features and statistical data related to different categories of farm animals.
     This class is designed to store and provide access to a wide array of information concerning animal characteristics,
-    such as weight gain, nitrogen retention, and mature weight for different animal categories like dairy cows,
+    such as weight gain, mature weight, milk protein for different animal categories like dairy cows,
     suckler cows, bulls, and various calf types.
 
     Attributes:
@@ -232,51 +234,7 @@ class Animal_Features(object):
                 "BxB_steers_more_2_yr_weight_gain"
             )
             bulls_weight_gain = row.get("bulls_weight_gain")
-            dairy_cows_n_retention = row.get("dairy_cows_n_retention")
-            suckler_cows_n_retention = row.get("suckler_cows_n_retention")
-            DxD_calves_f_n_retention = row.get("DxD_calves_f_n_retention")
-            DxD_calves_m_n_retention = row.get("DxD_calves_m_n_retention")
-            DxB_calves_f_n_retention = row.get("DxB_calves_f_n_retention")
-            DxB_calves_m_n_retention = row.get("DxB_calves_f_n_retention")
-            BxB_calves_m_n_retention = row.get("BxB_calves_m_n_retention")
-            BxB_calves_f_n_retention = row.get("BxB_calves_f_n_retention")
-            DxD_heifers_less_2_yr_n_retention = row.get(
-                "DxD_heifers_less_2_yr_n_retention"
-            )
-            DxD_steers_less_2_yr_n_retention = row.get(
-                "DxD_steers_less_2_yr_n_retention"
-            )
-            DxB_heifers_less_2_yr_n_retention = row.get(
-                "DxB_heifers_less_2_yr_n_retention"
-            )
-            DxB_steers_less_2_yr_n_retention = row.get(
-                "DxB_steers_less_2_yr_n_retention"
-            )
-            BxB_heifers_less_2_yr_n_retention = row.get(
-                "BxB_heifers_less_2_yr_n_retention"
-            )
-            BxB_steers_less_2_yr_n_retention = row.get(
-                "BxB_steers_less_2_yr_n_retention"
-            )
-            DxD_heifers_more_2_yr_n_retention = row.get(
-                "DxD_heifers_more_2_yr_n_retention"
-            )
-            DxD_steers_more_2_yr_n_retention = row.get(
-                "DxD_steers_more_2_yr_n_retention"
-            )
-            DxB_heifers_more_2_yr_n_retention = row.get(
-                "DxB_heifers_more_2_yr_n_retention"
-            )
-            DxB_steers_more_2_yr_n_retention = row.get(
-                "DxB_steers_more_2_yr_n_retention"
-            )
-            BxB_heifers_more_2_yr_n_retention = row.get(
-                "BxB_heifers_more_2_yr_n_retention"
-            )
-            BxB_steers_more_2_yr_n_retention = row.get(
-                "BxB_steers_more_2_yr_n_retention"
-            )
-            bulls_n_retention = row.get("bulls_n_retention")
+            milk_protein_percent = row.get("milk_protein_percent")
 
             self.animal_features = {
                 "birth_weight": birth_weight,
@@ -304,27 +262,7 @@ class Animal_Features(object):
                 "BxB_heifers_more_2_yr_weight_gain": BxB_heifers_more_2_yr_weight_gain,
                 "BxB_steers_more_2_yr_weight_gain": BxB_steers_more_2_yr_weight_gain,
                 "bulls_weight_gain": bulls_weight_gain,
-                "dairy_cows_n_retention": dairy_cows_n_retention,
-                "suckler_cows_n_retention": suckler_cows_n_retention,
-                "DxD_calves_f_n_retention": DxD_calves_f_n_retention,
-                "DxD_calves_m_n_retention": DxD_calves_m_n_retention,
-                "DxB_calves_f_n_retention": DxB_calves_f_n_retention,
-                "DxB_calves_m_n_retention": DxB_calves_m_n_retention,
-                "BxB_calves_m_n_retention": BxB_calves_m_n_retention,
-                "BxB_calves_f_n_retention": BxB_calves_f_n_retention,
-                "DxD_heifers_less_2_yr_n_retention": DxD_heifers_less_2_yr_n_retention,
-                "DxD_steers_less_2_yr_n_retention": DxD_steers_less_2_yr_n_retention,
-                "DxB_heifers_less_2_yr_n_retention": DxB_heifers_less_2_yr_n_retention,
-                "DxB_steers_less_2_yr_n_retention": DxB_steers_less_2_yr_n_retention,
-                "BxB_heifers_less_2_yr_n_retention": BxB_heifers_less_2_yr_n_retention,
-                "BxB_steers_less_2_yr_n_retention": BxB_steers_less_2_yr_n_retention,
-                "DxD_heifers_more_2_yr_n_retention": DxD_heifers_more_2_yr_n_retention,
-                "DxD_steers_more_2_yr_n_retention": DxD_steers_more_2_yr_n_retention,
-                "DxB_heifers_more_2_yr_n_retention": DxB_heifers_more_2_yr_n_retention,
-                "DxB_steers_more_2_yr_n_retention": DxB_steers_more_2_yr_n_retention,
-                "BxB_heifers_more_2_yr_n_retention": BxB_heifers_more_2_yr_n_retention,
-                "BxB_steers_more_2_yr_n_retention": BxB_steers_more_2_yr_n_retention,
-                "bulls_n_retention": bulls_n_retention,
+                "milk_protein_percent": milk_protein_percent,
             }
 
     def get_birth_weight(self):
@@ -552,194 +490,14 @@ class Animal_Features(object):
         """
         return self.animal_features.get("bulls_weight_gain")
 
-    def get_dairy_cows_n_retention(self):
+    def get_milk_protein_percent(self):
         """
-        Get the nitrogen retention of dairy cows.
+        Get the default milk protein content, used when an animal has no milk_protein input.
 
         Returns:
-            float: The nitrogen retention of dairy cows.
+            float: Milk protein content (% of milk).
         """
-        return self.animal_features.get("dairy_cows_n_retention")
-
-    def get_suckler_cows_n_retention(self):
-        """
-        Get the nitrogen retention of suckler cows.
-
-        Returns:
-            float: The nitrogen retention of suckler cows.
-        """
-        return self.animal_features.get("suckler_cows_n_retention")
-
-    def get_DxD_calves_m_n_retention(self):
-        """
-        Get the nitrogen retention of DxD male calves
-
-        Returns:
-            float: The nitrogen retention of male dairy calves.
-        """
-        return self.animal_features.get("DxD_calves_m_n_retention")
-
-    def get_DxD_calves_f_n_retention(self):
-        """
-        Get the nitrogen retention of DxD female calves.
-
-        Returns:
-            float: The nitrogen retention female dairy calves.
-        """
-        return self.animal_features.get("DxD_calves_f_n_retention")
-
-    def get_DxB_calves_m_n_retention(self):
-        """
-        Get the nitrogen retention of DxB male calves.
-
-        Returns:
-            float: The nitrogen retention dairy-beef male calves.
-        """
-        return self.animal_features.get("DxB_calves_m_n_retention")
-
-    def get_DxB_calves_f_n_retention(self):
-        """
-        Get the nitrogen retention of DxB female calves.
-
-        Returns:
-            float: The nitrogen retention dairy-beef female calves.
-        """
-        return self.animal_features.get("DxB_calves_f_n_retention")
-
-    def get_BxB_calves_m_n_retention(self):
-        """ 
-        Get the nitrogen retention of BxB male calves.
-
-        Returns:
-            float: The nitrogen retention suckler beef male calves.
-        """
-        return self.animal_features.get("BxB_calves_m_n_retention")
-
-    def get_BxB_calves_f_n_retention(self):
-        """
-        Get the nitrogen retention of BxB female calves.
-
-        Returns:
-            float: The nitrogen retention of suckler beef female calves.
-        """
-        return self.animal_features.get("BxB_calves_f_n_retention")
-
-    def get_DxD_heifers_less_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of DxD heifers less than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of dairy heifers less than 2 years old.
-        """
-        return self.animal_features.get("DxD_heifers_less_2_yr_n_retention")
-
-    def get_DxD_steers_less_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of DxD steers less than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of dairy steers less than 2 years old.
-        """
-        return self.animal_features.get("DxD_steers_less_2_yr_n_retention")
-
-    def get_DxB_heifers_less_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of DxB heifers less than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of dairy-beef heifers less than 2 years old.
-        """
-        return self.animal_features.get("DxB_heifers_less_2_yr_n_retention")
-
-    def get_DxB_steers_less_2_yr_n_retention(self):#
-        """
-        Get the nitrogen retention of DxB steers less than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of dairy-beef steers less than 2 years old.
-        """
-        return self.animal_features.get("DxB_steers_less_2_yr_n_retention")
-
-    def get_BxB_heifers_less_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of BxB heifers less than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of suckler beef heifers less than 2 years old.
-        """
-        return self.animal_features.get("BxB_heifers_less_2_yr_n_retention")
-
-    def get_BxB_steers_less_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of BxB steers less than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of suckler beef steers less than 2 years old.
-        """
-        return self.animal_features.get("BxB_steers_less_2_yr_n_retention")
-
-    def get_DxD_heifers_more_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of DxD heifers more than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of dairy heifers more than 2 years old.
-        """
-        return self.animal_features.get("DxD_heifers_more_2_yr_n_retention")
-
-    def get_DxD_steers_more_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of DxD steers more than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of dairy steers more than 2 years old.
-        """
-        return self.animal_features.get("DxD_steers_more_2_yr_n_retention")
-
-    def get_DxB_heifers_more_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of DxB heifers more than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of dairy-beef heifers more than 2 years old.
-        """
-        return self.animal_features.get("DxB_heifers_more_2_yr_n_retention")
-
-    def get_DxB_steers_more_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of DxB steers more than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of dairy-beef steers more than 2 years old.
-        """
-        return self.animal_features.get("DxB_steers_more_2_yr_n_retention")
-
-    def get_BxB_heifers_more_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of BxB heifers more than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of suckler beef heifers more than 2 years old.
-        """
-        return self.animal_features.get("BxB_heifers_more_2_yr_n_retention")
-
-    def get_BxB_steers_more_2_yr_n_retention(self):
-        """
-        Get the nitrogen retention of BxB steers more than 2 years old.
-
-        Returns:
-            float: The nitrogen retention of suckler beef steers more than 2 years old.
-        """
-        return self.animal_features.get("BxB_steers_more_2_yr_n_retention")
-
-    def get_bulls_n_retention(self):
-        """
-        Get the nitrogen retention of bulls.
-
-        Returns:
-            float: The nitrogen retention of bulls.
-        """
-        return self.animal_features.get("bulls_n_retention")
+        return self.animal_features.get("milk_protein_percent")
 
     def get_data(self):
         """
@@ -884,6 +642,11 @@ class Emissions_Factors(object):
             Frac_P_Leach = row.get("Frac_P_Leach")
             ef_urea_co2 = row.get("ef_urea_co2")
             ef_lime_co2 = row.get("ef_lime_co2")
+            ef_nex_gross_energy_per_kg_dm = row.get("ef_nex_gross_energy_per_kg_dm")
+            ef_nex_protein_to_n = row.get("ef_nex_protein_to_n")
+            ef_nex_milk_protein_to_n = row.get("ef_nex_milk_protein_to_n")
+            ef_nex_gain_protein_intercept = row.get("ef_nex_gain_protein_intercept")
+            ef_nex_gain_protein_neg_slope = row.get("ef_nex_gain_protein_neg_slope")
 
             self.emissions_factors = {
                 "ef_net_energy_for_maintenance_non_lactating_cow": ef_net_energy_for_maintenance_non_lactating_cow,
@@ -931,6 +694,11 @@ class Emissions_Factors(object):
                 "ef_Frac_P_Leach": Frac_P_Leach,
                 "ef_urea_co2":ef_urea_co2,
                 "ef_lime_co2":ef_lime_co2,
+                "ef_nex_gross_energy_per_kg_dm": ef_nex_gross_energy_per_kg_dm,
+                "ef_nex_protein_to_n": ef_nex_protein_to_n,
+                "ef_nex_milk_protein_to_n": ef_nex_milk_protein_to_n,
+                "ef_nex_gain_protein_intercept": ef_nex_gain_protein_intercept,
+                "ef_nex_gain_protein_neg_slope": ef_nex_gain_protein_neg_slope,
             }
 
     def get_ef_net_energy_for_maintenance_non_lactating_cow(self):
@@ -1349,6 +1117,51 @@ class Emissions_Factors(object):
             float: The co2 emissions factor for lime.
         """
         return self.emissions_factors.get("ef_lime_co2")
+
+    def get_ef_nex_gross_energy_per_kg_dm(self):
+        """
+        Gross energy per kg dietary dry matter used for N intake (MJ/kg DM; NID Eq 10.32).
+
+        Returns:
+            float: The factor.
+        """
+        return self.emissions_factors.get("ef_nex_gross_energy_per_kg_dm")
+
+    def get_ef_nex_protein_to_n(self):
+        """
+        Conversion from protein to N (kg protein/kg N; NID Eq 10.32, 10.33).
+
+        Returns:
+            float: The factor.
+        """
+        return self.emissions_factors.get("ef_nex_protein_to_n")
+
+    def get_ef_nex_milk_protein_to_n(self):
+        """
+        Conversion from milk protein to milk N (kg protein/kg N; NID Eq 10.33).
+
+        Returns:
+            float: The factor.
+        """
+        return self.emissions_factors.get("ef_nex_milk_protein_to_n")
+
+    def get_ef_nex_gain_protein_intercept(self):
+        """
+        Constant 268 in the weight-gain protein term (268 - 7.03 NEg/WG) (NID Eq 10.33).
+
+        Returns:
+            float: The factor.
+        """
+        return self.emissions_factors.get("ef_nex_gain_protein_intercept")
+
+    def get_ef_nex_gain_protein_neg_slope(self):
+        """
+        Coefficient 7.03 in the weight-gain protein term (268 - 7.03 NEg/WG) (NID Eq 10.33).
+
+        Returns:
+            float: The factor.
+        """
+        return self.emissions_factors.get("ef_nex_gain_protein_neg_slope")
 
     def get_data(self):
         """
