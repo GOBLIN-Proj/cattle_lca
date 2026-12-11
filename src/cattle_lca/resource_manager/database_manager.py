@@ -7,7 +7,7 @@ from the SQL database for use in lifecycle assessment calculations.
 """
 import sqlalchemy as sqa
 import pandas as pd
-from cattle_lca.database import get_local_dir
+from cattle_lca.database import get_local_dir, DATABASE_FILE
 import os
 
 
@@ -47,7 +47,7 @@ class DataManager:
             sqa.engine.Engine: SQLAlchemy engine instance for connecting to the database.
         """
         database_path = os.path.abspath(
-            os.path.join(self.database_dir, "cattle_database.db")
+            os.path.join(self.database_dir, DATABASE_FILE)
         )
         engine_url = f"sqlite:///{database_path}"
 

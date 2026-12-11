@@ -1,0 +1,29 @@
+# data_sources
+
+The source files for the bundled database, `src/cattle_lca/database/cattle_database_<version>.db`. Never edit the database by hand. Change a file here and rebuild:
+
+```bash
+.venv/bin/python tools/build_database.py
+```
+
+The build also regenerates `src/cattle_lca/database/cattle_database_transaction.sql` and `tests/data/*_database.csv`. `tests/database_build_test.py` checks that the committed database equals a fresh build and that every value has provenance.
+
+| file | what it holds |
+|---|---|
+| `schema.sql` | the five data tables the code reads, as defined in cattle_lca 0.3.1 (column types kept, so values read back identically) |
+| `country_values.csv` | `emissions_factors_database` and `animal_features_database`, long format: table, ef_country, column, value. Ireland only |
+| `grass.csv`, `concentrate.csv`, `upstream.csv` | `grass_database`, `concentrate_database`, `upstream_database`, one row per type |
+| `column_metadata.csv` | for every column: unit, description, status, source id, reference, the Farm LCA workbook cell, note |
+| `row_sources.csv` | for every row of the three per-type tables: status, source id, reference, workbook cell, note |
+| `sources.csv` | the documents behind the source ids |
+
+Status:
+- `inventory`: NID or CRT;
+- `ipcc`: the IPCC Guidelines;
+- `literature`;
+- `workbook`: taken from the Farm LCA workbook, primary source not yet traced (the workbook is an origin, not a source);
+- `not_traced`: no source or origin found yet (source id `none`);
+- `key`: an identifier;
+- `row`: the source is given per row in `row_sources.csv`.
+
+Values were exported unchanged from `cattle_database.db` (cattle_lca 0.3.1, git 7522e34), without the `costa rica` rows. IPCC table and equation numbers marked "(to check)" have not yet been checked against the Guidelines.

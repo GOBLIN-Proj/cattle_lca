@@ -1,0 +1,112 @@
+table,column,unit,description,status,source_id,reference,workbook_cell,note
+emissions_factors_database,ef_country,,country key,key,,,,
+emissions_factors_database,ef_net_energy_for_maintenance_non_lactating_cow,MJ day-1 kg-0.75,"Cfi, net energy for maintenance coefficient (Eq 10.3)",ipcc,ipcc2006_v4_ch10,Table 10.4 (to check),REFS!F8,
+emissions_factors_database,ef_net_energy_for_maintenance_lactating_cow,MJ day-1 kg-0.75,"Cfi, net energy for maintenance coefficient (Eq 10.3)",ipcc,ipcc2006_v4_ch10,Table 10.4 (to check),REFS!F9,
+emissions_factors_database,ef_net_energy_for_maintenance_bulls,MJ day-1 kg-0.75,"Cfi, net energy for maintenance coefficient (Eq 10.3)",ipcc,ipcc2006_v4_ch10,Table 10.4 (to check),REFS!F10,
+emissions_factors_database,ef_feeding_situation_pasture,dimensionless,"Ca, activity coefficient, pasture (Eq 10.4)",ipcc,ipcc2006_v4_ch10,Table 10.5 (to check),REFS!F11,
+emissions_factors_database,ef_feeding_situation_large_area,dimensionless,"Ca, activity coefficient, large grazing area (Eq 10.4)",ipcc,ipcc2006_v4_ch10,Table 10.5 (to check),REFS!F12,
+emissions_factors_database,ef_feeding_situation_stall,dimensionless,"Ca, activity coefficient, stall (0) (Eq 10.4)",ipcc,ipcc2006_v4_ch10,Table 10.5 (to check),,
+emissions_factors_database,ef_net_energy_for_growth_females,dimensionless,"C, growth coefficient, females (Eq 10.6)",ipcc,ipcc2006_v4_ch10,Eq 10.6 (to check),REFS!F13,
+emissions_factors_database,ef_net_energy_for_growth_castrates,dimensionless,"C, growth coefficient, castrates (Eq 10.6)",ipcc,ipcc2006_v4_ch10,Eq 10.6 (to check),REFS!F14,
+emissions_factors_database,ef_net_energy_for_growth_bulls,dimensionless,"C, growth coefficient, bulls (Eq 10.6)",ipcc,ipcc2006_v4_ch10,Eq 10.6 (to check),REFS!F15,"DB 1.0; workbook and IPCC 1.2 (finding F1, D-DB dossier); kept unchanged"
+emissions_factors_database,ef_net_energy_for_pregnancy,dimensionless,Cpregnancy (Eq 10.13),ipcc,ipcc2006_v4_ch10,Table 10.7 (to check),REFS!F16,
+emissions_factors_database,ef_methane_conversion_factor_dairy_cow,fraction of GE,"Ym, methane conversion factor",ipcc,ipcc2006_v4_ch10,Table 10.12 (to check),REFS!S2-S5 (Temperate),NID 2026 uses 6.3% (p. 168); report D2
+emissions_factors_database,ef_methane_conversion_factor_steer,fraction of GE,"Ym, methane conversion factor",ipcc,ipcc2006_v4_ch10,Table 10.12 (to check),REFS!S2-S5 (Temperate),NID 2026 uses 6.3% (p. 168); report D2
+emissions_factors_database,ef_methane_conversion_factor_calves,fraction of GE,"Ym, methane conversion factor",ipcc,ipcc2006_v4_ch10,Table 10.12 (to check),REFS!S2-S5 (Temperate),NID 2026 uses 6.3% (p. 168); report D2
+emissions_factors_database,ef_methane_conversion_factor_bulls,fraction of GE,"Ym, methane conversion factor",ipcc,ipcc2006_v4_ch10,Table 10.12 (to check),REFS!S2-S5 (Temperate),NID 2026 uses 6.3% (p. 168); report D2
+emissions_factors_database,ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,kg NH3-N (kg TAN)-1,NH3 loss from TAN in urine and dung deposited at pasture,workbook,uk_nh3_inventory,edition not traced,REFS!B44,
+emissions_factors_database,ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,kg N2O-N (kg N)-1,"EF3 PRP, cattle (0.02 x 0.44)",workbook,nir2021,page not traced,REFS!B34,"Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default; NID 2026 IEF 0.0079 (report D9)"
+emissions_factors_database,ef_direct_n2o_emissions_soils,kg N2O-N (kg N)-1,"EF1, direct N2O from N applied (manure spreading)",ipcc,ipcc2006_v4_ch11,Table 11.1 (to check),REFS!B32,
+emissions_factors_database,ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,kg N2O-N (kg NH3-N + NOx-N volatilised)-1,EF4,ipcc,ipcc2006_v4_ch11,Table 11.3 (to check),REFS!B37,CRT 2026 3.D.2.a uses 0.014 (report D8)
+emissions_factors_database,ef_indirect_n2o_from_leaching_and_runoff,kg N2O-N (kg N leached)-1,EF5,inventory,crt2026,"Table3.D, 3.D.2.b IEF 0.011 (2020); IPCC 2019 Refinement Table 11.3","REFS!B39 (0.0075, IPCC 2006)",Departs from the workbook; matches the inventory and the 2019 Refinement
+emissions_factors_database,ef_TAN_house_liquid,kg NH3-N (kg TAN)-1,"NH3 loss from TAN in housing, liquid manure",workbook,farm_lca_workbook,no source note in the workbook,REFS!F24,
+emissions_factors_database,ef_TAN_house_solid,kg NH3-N (kg TAN)-1,"NH3 loss from TAN in housing, solid manure",workbook,farm_lca_workbook,no source note in the workbook,REFS!F25,
+emissions_factors_database,ef_TAN_storage_tank,kg NH3-N (kg TAN)-1,NH3 loss from TAN in tank storage,workbook,farm_lca_workbook,no source note in the workbook,REFS!F26,The code uses it only for 'biodigester'; tank storage uses ef_TAN_house_liquid (report C6)
+emissions_factors_database,ef_TAN_storage_solid,kg NH3-N (kg TAN)-1,NH3 loss from TAN in solid storage,workbook,farm_lca_workbook,no source note in the workbook,REFS!F27,
+emissions_factors_database,ef_mcf_liquid_tank,fraction,"MCF, liquid tank without crust, 10 C",ipcc,ipcc2006_v4_ch10,Table 10.17 (to check),"REFS!AU2 (temperature 10 C, REFS!AO2)",NID 2026 uses 21% (p. 176); report D5
+emissions_factors_database,ef_mcf_solid_storage,fraction,"MCF, solid storage",workbook,farm_lca_workbook,IPCC 2006 Table 10.17 row to check,REFS!AT2 0.1 (REFS!F21 holds 0.04),
+emissions_factors_database,ef_mcf_anaerobic_digestion,fraction,"MCF, anaerobic digestion",not_traced,none,,none (REFS!F22 holds 0),
+emissions_factors_database,ef_n2o_direct_storage_tank_liquid,kg N2O-N (kg N)-1,"EF3, direct N2O from manure storage, tank liquid",ipcc,ipcc2006_v4_ch10,Table 10.21 (to check),REFS!F23,"NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8"
+emissions_factors_database,ef_n2o_direct_storage_tank_solid,kg N2O-N (kg N)-1,"EF3, direct N2O from manure storage, tank solid",ipcc,ipcc2006_v4_ch10,Table 10.21 (to check),,"NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8"
+emissions_factors_database,ef_n2o_direct_storage_solid,kg N2O-N (kg N)-1,"EF3, direct N2O from manure storage, solid",ipcc,ipcc2006_v4_ch10,Table 10.21 (to check),REFS!F23,"NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8"
+emissions_factors_database,ef_n2o_direct_storage_tank_anaerobic_digestion,kg N2O-N (kg N)-1,"EF3, direct N2O from manure storage, tank anaerobic digestion",ipcc,ipcc2006_v4_ch10,Table 10.21 (to check),,"NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8"
+emissions_factors_database,ef_daily_spreading_none,kg NH3-N (kg TAN)-1,"NH3 loss, no spreading (0)",workbook,farm_lca_workbook,,REFS!B59,
+emissions_factors_database,ef_nh3_daily_spreading_manure,kg NH3-N (kg TAN)-1,"NH3 loss, solid manure spreading",workbook,uk_nh3_inventory,edition not traced,"REFS!B63 (0.683), REFS!B45",DB 0.68; workbook 0.683 (finding F2); kept unchanged
+emissions_factors_database,ef_nh3_daily_spreading_broadcast,kg NH3-N (kg TAN)-1,"NH3 loss, slurry broadcast",workbook,uk_nh3_inventory,edition not traced,"REFS!B57 (0.324), REFS!B43",DB 0.342; workbook 0.324; trailing hose and injection are 0.324 x 0.7 and x 0.3 (report Q10); kept unchanged
+emissions_factors_database,ef_nh3_daily_spreading_injection,kg NH3-N (kg TAN)-1,"NH3 loss, slurry injection (broadcast x 0.3)",workbook,uk_nh3_inventory,edition not traced,REFS!B58 = B57 x 0.3,
+emissions_factors_database,ef_nh3_daily_spreading_trailing_hose,kg NH3-N (kg TAN)-1,"NH3 loss, trailing hose (broadcast x 0.7)",workbook,uk_nh3_inventory,edition not traced,REFS!B60 = B57 x 0.7,
+emissions_factors_database,ef_urea,kg N2O-N (kg N)-1,"EF1, urea",workbook,nir2019,page not traced,REFS!B30,
+emissions_factors_database,ef_urea_and_nbpt,kg N2O-N (kg N)-1,"EF1, urea + NBPT",workbook,nir2019,page not traced,REFS!B31,
+emissions_factors_database,ef_fracGASF_urea_fertilisers_to_nh3_and_nox,kg (NH3-N + NOx-N) (kg N)-1,"FracGASF, urea",workbook,uk_nh3_inventory,edition not traced,REFS!B40,Report Q6
+emissions_factors_database,ef_fracGASF_urea_and_nbpt_to_nh3_and_nox,kg (NH3-N + NOx-N) (kg N)-1,"FracGASF, urea + NBPT (urea x 0.215)",literature,forrestal2016,0.45 x 0.215,REFS!B41,
+emissions_factors_database,ef_frac_leach_runoff,kg N (kg N)-1,FracLEACH-(H),inventory,crt2026,"Table3.D, FracLEACH 0.1 (2020)",REFS!B46,
+emissions_factors_database,ef_ammonium_nitrate,kg N2O-N (kg N)-1,"EF1, CAN / AN",workbook,nir2019,page not traced,REFS!B29,CRT 2026 3.D.1.a IEF 0.0121 (2020)
+emissions_factors_database,ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox,kg (NH3-N + NOx-N) (kg N)-1,"FracGASF, ammonium fertilisers",workbook,uk_nh3_inventory,edition not traced,REFS!B42,
+emissions_factors_database,Frac_P_Leach,kg P (kg P)-1,fraction of P lost by leaching,workbook,farm_lca_workbook,no source note in the workbook,REFS!B47,Also applied to N fertiliser (report Q7)
+emissions_factors_database,ef_urea_co2,t C (t urea)-1,"EF, urea CO2 (Eq 11.13)",ipcc,ipcc2006_v4_ch11,Eq 11.13 (to check),none,
+emissions_factors_database,ef_lime_co2,t C (t limestone)-1,"EF, limestone CO2 (Eq 11.12)",ipcc,ipcc2006_v4_ch11,Eq 11.12 (to check),none,
+animal_features_database,ef_country,,country key,key,,,,
+animal_features_database,birth_weight,kg,birth weight,not_traced,none,,none,
+animal_features_database,mature_weight_bulls,kg,"mature weight, bulls",not_traced,none,,none,
+animal_features_database,mature_weight_dairy_cows,kg,"mature weight, dairy cows",not_traced,none,,none,"NID 2026: dairy cow 535 kg (DAFM, p. 168)"
+animal_features_database,mature_weight_suckler_cows,kg,"mature weight, suckler cows",not_traced,none,,none,
+animal_features_database,dairy_cows_weight_gain,kg day-1,"liveweight gain, dairy_cows",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,suckler_cows_weight_gain,kg day-1,"liveweight gain, suckler_cows",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxD_calves_f_weight_gain,kg day-1,"liveweight gain, DxD_calves_f",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxD_calves_m_weight_gain,kg day-1,"liveweight gain, DxD_calves_m",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxB_calves_f_weight_gain,kg day-1,"liveweight gain, DxB_calves_f",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxB_calves_m_weight_gain,kg day-1,"liveweight gain, DxB_calves_m",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,BxB_calves_f_weight_gain,kg day-1,"liveweight gain, BxB_calves_f",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,BxB_calves_m_weight_gain,kg day-1,"liveweight gain, BxB_calves_m",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxD_heifers_less_2_yr_weight_gain,kg day-1,"liveweight gain, DxD_heifers_less_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxD_steers_less_2_yr_weight_gain,kg day-1,"liveweight gain, DxD_steers_less_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxB_heifers_less_2_yr_weight_gain,kg day-1,"liveweight gain, DxB_heifers_less_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxB_steers_less_2_yr_weight_gain,kg day-1,"liveweight gain, DxB_steers_less_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,BxB_heifers_less_2_yr_weight_gain,kg day-1,"liveweight gain, BxB_heifers_less_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,BxB_steers_less_2_yr_weight_gain,kg day-1,"liveweight gain, BxB_steers_less_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxD_heifers_more_2_yr_weight_gain,kg day-1,"liveweight gain, DxD_heifers_more_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxD_steers_more_2_yr_weight_gain,kg day-1,"liveweight gain, DxD_steers_more_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxB_heifers_more_2_yr_weight_gain,kg day-1,"liveweight gain, DxB_heifers_more_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,DxB_steers_more_2_yr_weight_gain,kg day-1,"liveweight gain, DxB_steers_more_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,BxB_heifers_more_2_yr_weight_gain,kg day-1,"liveweight gain, BxB_heifers_more_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,BxB_steers_more_2_yr_weight_gain,kg day-1,"liveweight gain, BxB_steers_more_2_yr",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,bulls_weight_gain,kg day-1,"liveweight gain, bulls",not_traced,none,,none (Animals!W is a drop-down list),Report Q5
+animal_features_database,dairy_cows_n_retention,fraction of N intake,"N retention, dairy_cows",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,suckler_cows_n_retention,fraction of N intake,"N retention, suckler_cows",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxD_calves_f_n_retention,fraction of N intake,"N retention, DxD_calves_f",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxD_calves_m_n_retention,fraction of N intake,"N retention, DxD_calves_m",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxB_calves_f_n_retention,fraction of N intake,"N retention, DxB_calves_f",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxB_calves_m_n_retention,fraction of N intake,"N retention, DxB_calves_m",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,BxB_calves_f_n_retention,fraction of N intake,"N retention, BxB_calves_f",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,BxB_calves_m_n_retention,fraction of N intake,"N retention, BxB_calves_m",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxD_heifers_less_2_yr_n_retention,fraction of N intake,"N retention, DxD_heifers_less_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxD_steers_less_2_yr_n_retention,fraction of N intake,"N retention, DxD_steers_less_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxB_heifers_less_2_yr_n_retention,fraction of N intake,"N retention, DxB_heifers_less_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxB_steers_less_2_yr_n_retention,fraction of N intake,"N retention, DxB_steers_less_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,BxB_heifers_less_2_yr_n_retention,fraction of N intake,"N retention, BxB_heifers_less_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,BxB_steers_less_2_yr_n_retention,fraction of N intake,"N retention, BxB_steers_less_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxD_heifers_more_2_yr_n_retention,fraction of N intake,"N retention, DxD_heifers_more_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxD_steers_more_2_yr_n_retention,fraction of N intake,"N retention, DxD_steers_more_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxB_heifers_more_2_yr_n_retention,fraction of N intake,"N retention, DxB_heifers_more_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,DxB_steers_more_2_yr_n_retention,fraction of N intake,"N retention, DxB_steers_more_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,BxB_heifers_more_2_yr_n_retention,fraction of N intake,"N retention, BxB_heifers_more_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,BxB_steers_more_2_yr_n_retention,fraction of N intake,"N retention, BxB_steers_more_2_yr",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+animal_features_database,bulls_n_retention,fraction of N intake,"N retention, bulls",workbook,farm_lca_workbook,"IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07","Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)",Dairy 0.02 differs from the workbook's 0.2; applied to concentrate N only. To be removed (D-Nex)
+grass_database,grass_genus,,grass type key,key,,,,
+grass_database,forage_dry_matter_digestibility,% of DM,forage dry matter digestibility,row,,see row_sources,REFS!X-Y,
+grass_database,crude_protein,% of DM,forage crude protein,row,,see row_sources,REFS!AA-AB,
+grass_database,gross_energy,MJ (kg DM)-1,forage gross energy,row,,see row_sources,,
+concentrate_database,con_type,,feed type key,key,,,,
+concentrate_database,con_dry_matter_digestibility,%,dry matter digestibility; also used as the DM content in Energy.gross_energy_from_concentrate,row,,see row_sources,,Report Q11
+concentrate_database,con_digestible_energy,% of GE,digestible energy,row,,see row_sources,,
+concentrate_database,con_crude_protein,% of DM,crude protein,row,,see row_sources,,
+concentrate_database,gross_energy_mje_dry_matter,MJ (kg DM)-1,gross energy,row,,see row_sources,,
+concentrate_database,con_co2_e,kg CO2e kg-1,upstream emissions of the feed,row,,see row_sources,,
+concentrate_database,con_po4_e,kg PO4e kg-1,upstream eutrophication of the feed,row,,see row_sources,,
+upstream_database,upstream_type,,upstream input key,key,,,,
+upstream_database,upstream_fu,,functional unit,row,,see row_sources,REFS!K,
+upstream_database,upstream_kg_co2e,kg CO2e per FU,climate change,row,,see row_sources,REFS!L,
+upstream_database,upstream_kg_po4e,kg PO4e per FU,eutrophication,row,,see row_sources,REFS!M,
+upstream_database,upstream_kg_so2e,kg SO2e per FU,acidification,row,,see row_sources,REFS!N,
+upstream_database,upstream_mje,MJ per FU,primary energy,row,,see row_sources,REFS!O,
+upstream_database,upstream_kg_sbe,kg Sb eq per FU,abiotic resource depletion,row,,see row_sources,REFS!P,

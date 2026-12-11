@@ -1,0 +1,87 @@
+table,row,key,status,source_id,reference,workbook_cell,note
+grass_database,1,Andropogon,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,2,Avena,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,3,Axonopus,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,4,Brachiaria,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,5,Chloris,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,6,Cratyla,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,7,Cynodon,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,8,Dichanthium,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,9,Festuca,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,10,Glyricidia,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,11,Hermarthria,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,12,Hyparrhenia,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,13,Ischaemum,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,14,Leucaena,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,15,Lolium,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,16,Lotus,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,17,Melinis,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,18,Morus,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,19,Panicum,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,20,Paspalum,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,21,Pennisetum,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,22,Phalaris,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,23,Secale,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,24,Setaria,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,25,Sorghum,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,26,Stylosanthes,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,27,Tiothonia,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,28,Trifolium,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,29,Trifolium_repens,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,30,Urochoa,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,31,Vicia,workbook,farm_lca_workbook,primary source not traced,"REFS!X-AB, native pasture list",Tropical genus (Latin America option); kept as a type
+grass_database,32,irish_grass,not_traced,none,,none,"No Irish grass row in the workbook; NID 2026 text: grazed grass DMD 80%, silage 70% (report D7)"
+concentrate_database,1,concentrate,workbook,ahdb_beef_ration,"DE 85 (REFS!C49), CP 13.8 (REFS!C50); GE 18.45 is the IPCC default energy density; con_po4_e = REFS!M20","REFS!C49, C50, M20","DMD 90 has no workbook origin (the workbook uses 0.85 as the DM fraction, Q11); con_co2_e 0.577 vs REFS!L20 0.56 (finding F3)"
+concentrate_database,2,Soybean,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,3,Maize,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,4,Polinaza,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,5,Yuca,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,6,Molasses,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,7,Hay,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,8,Citrocom,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,9,Pineapple,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,10,Silage,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,11,Semolina,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+concentrate_database,12,Banana,not_traced,none,,none,Feed type from the Latin America version; kept as a type
+upstream_database,1,ammonium_nitrate_fertiliser,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,2,urea_fert,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,3,triple_superphosphate,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,4,potassium_chloride,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,5,lime,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,6,agrochemicals,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,7,ww_seed,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,8,sb_seed,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,9,osr_seed,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,10,maize_seed,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,11,grass_seed,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,12,diesel_indirect,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,13,electricity_consumed,workbook,ecoinvent39,RER market average,REFS!J16:P16,DB values differ from the workbook (0.01028 vs 0.3548 kg CO2e/kWh; finding F4); DB values not traced
+upstream_database,14,transport_tractor_trailer,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,15,marginal_electricity,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,16,concentrate_feed,workbook,farm_lca_workbook,primary source not traced,REFS!J20:P20,kg CO2e 0.577 vs workbook 0.56 (finding F3); other values match
+upstream_database,17,concentrate_feed_iluc,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,18,sbmedirect,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,19,sbme_iluc,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,20,transport_more_than_16t_ch_av,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,21,transport_16_to_32 t_euro_iv,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,22,transport_more_than32t_truck_euro_5,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,23,liquid_tanker_transport_28t,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,24,ocean_transport,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,25,mw_collection_ch,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,26,landfill_waste,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,27,oil_heat_100kw_condensing,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,28,oil_heat_10_kw_condensing,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,29,natual_gas_heat_more_than_100kw_condensing_modulating,workbook,farm_lca_workbook,primary source not traced,REFS!J42:P43,"Duplicate name (finding F5): this row is the workbook's ""< 100 kW"" (REFS!J42)"
+upstream_database,30,natual_gas_heat_more_than_100kw_condensing_modulating,workbook,farm_lca_workbook,primary source not traced,REFS!J42:P43,"Duplicate name (finding F5): this row is the workbook's ""> 100 kW"" (REFS!J43)"
+upstream_database,31,coal_electricity,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,32,miscanthus_combustion_direct,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,33,biodiesel_trans_and_process,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,34,ww_bioethanol_trans_and_process,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,35,sb_bioethanol_trans_and_process,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,36,diesel_direct,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,37,petrol_indirect_and_direct,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,38,palm_oil_direct,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,39,palm_oil_iluc,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,40,maize,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,41,maize_iluc_factor,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,42,pig_slurry_per_kg_n_excreted,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced

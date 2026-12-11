@@ -1,20 +1,5 @@
 BEGIN TRANSACTION;
-CREATE TABLE IF NOT EXISTS "grass_database" (
-	"grass_genus"	REAL,
-	"forage_dry_matter_digestibility"	REAL,
-	"crude_protein"	REAL,
-	"gross_energy"	REAL
-);
-CREATE TABLE IF NOT EXISTS "upstream_database" (
-	"upstream_type"	TEXT,
-	"upstream_fu"	TEXT,
-	"upstream_kg_co2e"	REAL,
-	"upstream_kg_po4e"	REAL,
-	"upstream_kg_so2e"	REAL,
-	"upstream_mje"	REAL,
-	"upstream_kg_sbe"	REAL
-);
-CREATE TABLE IF NOT EXISTS "animal_features_database" (
+CREATE TABLE "animal_features_database" (
 	"ef_country"	TEXT,
 	"birth_weight"	REAL,
 	"mature_weight_bulls"	REAL,
@@ -63,53 +48,135 @@ CREATE TABLE IF NOT EXISTS "animal_features_database" (
 	"BxB_steers_more_2_yr_n_retention"	REAL,
 	"bulls_n_retention"	REAL
 );
-CREATE TABLE IF NOT EXISTS "emissions_factors_database" (
-	"ef_country"	TEXT,
-	"ef_net_energy_for_maintenance_non_lactating_cow"	REAL,
-	"ef_net_energy_for_maintenance_lactating_cow"	REAL,
-	"ef_net_energy_for_maintenance_bulls"	REAL,
-	"ef_feeding_situation_pasture"	REAL,
-	"ef_feeding_situation_large_area"	REAL,
-	"ef_feeding_situation_stall"	REAL,
-	"ef_net_energy_for_growth_females"	REAL,
-	"ef_net_energy_for_growth_castrates"	REAL,
-	"ef_net_energy_for_growth_bulls"	REAL,
-	"ef_net_energy_for_pregnancy"	REAL,
-	"ef_methane_conversion_factor_dairy_cow"	REAL,
-	"ef_methane_conversion_factor_steer"	REAL,
-	"ef_methane_conversion_factor_calves"	REAL,
-	"ef_methane_conversion_factor_bulls"	REAL,
-	"ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"	REAL,
-	"ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"	REAL,
-	"ef_direct_n2o_emissions_soils"	REAL,
-	"ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"	REAL,
-	"ef_indirect_n2o_from_leaching_and_runoff"	REAL,
-	"ef_TAN_house_liquid"	REAL,
-	"ef_TAN_house_solid"	REAL,
-	"ef_TAN_storage_tank"	REAL,
-	"ef_TAN_storage_solid"	REAL,
-	"ef_mcf_liquid_tank"	REAL,
-	"ef_mcf_solid_storage"	REAL,
-	"ef_mcf_anaerobic_digestion"	REAL,
-	"ef_n2o_direct_storage_tank_liquid"	REAL,
-	"ef_n2o_direct_storage_tank_solid"	REAL,
-	"ef_n2o_direct_storage_solid"	REAL,
-	"ef_n2o_direct_storage_tank_anaerobic_digestion"	REAL,
-	"ef_daily_spreading_none"	REAL,
-	"ef_nh3_daily_spreading_manure"	REAL,
-	"ef_nh3_daily_spreading_broadcast"	REAL,
-	"ef_nh3_daily_spreading_injection"	REAL,
-	"ef_nh3_daily_spreading_trailing_hose"	REAL,
-	"ef_urea"	REAL,
-	"ef_urea_and_nbpt"	REAL,
-	"ef_fracGASF_urea_fertilisers_to_nh3_and_nox"	REAL,
-	"ef_fracGASF_urea_and_nbpt_to_nh3_and_nox"	REAL,
-	"ef_frac_leach_runoff"	REAL,
-	"ef_ammonium_nitrate"	REAL,
-	"ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox"	REAL,
-	"Frac_P_Leach"	REAL
+INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.71,0.56,0.53,0.54,0.85,0.87,0.65,0.81,0.56,0.83,0.68,0.84,0.09,0.22,0.06,0.2,0.07,0.26,0.0,0.02,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07);
+CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
+INSERT INTO "build_info" VALUES('package_version','0.4.0');
+INSERT INTO "build_info" VALUES('schema_version','1');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','b9496afa48b314e7fa43697141c53ef356748193c25500a9c44fa374e82a4ed6');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','c9d3ed278f3c7451c3ba07e9c7fefc7efa9976ecbe17142e13c38db86275a9db');
+INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
+INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
+INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','f88bea6b27139367abd55e652a3300e4cc63ef53c1a476017b1fa64f6ba26f7b');
+INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','1b92effc8b9ed681fc5dbb65f8e268030ce4c719e18af73d4a9a21d30746a037');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','3482f3c5c848d8bca676ca99a0c2df7f44b574d4cffbe8eb696fb3631ae0a10f');
+CREATE TABLE "column_metadata" (
+    "table_name" TEXT, "column_name" TEXT, "unit" TEXT, "description" TEXT, "status" TEXT,
+    "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT
 );
-CREATE TABLE IF NOT EXISTS "concentrate_database" (
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_country','','country key','key','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_non_lactating_cow','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F8','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_lactating_cow','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F9','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_bulls','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F10','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_pasture','dimensionless','Ca, activity coefficient, pasture (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','REFS!F11','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_large_area','dimensionless','Ca, activity coefficient, large grazing area (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','REFS!F12','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_stall','dimensionless','Ca, activity coefficient, stall (0) (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_females','dimensionless','C, growth coefficient, females (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F13','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_castrates','dimensionless','C, growth coefficient, castrates (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F14','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_bulls','dimensionless','C, growth coefficient, bulls (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F15','DB 1.0; workbook and IPCC 1.2 (finding F1, D-DB dossier); kept unchanged');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_pregnancy','dimensionless','Cpregnancy (Eq 10.13)','ipcc','ipcc2006_v4_ch10','Table 10.7 (to check)','REFS!F16','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_dairy_cow','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_steer','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_calves','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_bulls','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition','kg NH3-N (kg TAN)-1','NH3 loss from TAN in urine and dung deposited at pasture','workbook','uk_nh3_inventory','edition not traced','REFS!B44','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o','kg N2O-N (kg N)-1','EF3 PRP, cattle (0.02 x 0.44)','workbook','nir2021','page not traced','REFS!B34','Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default; NID 2026 IEF 0.0079 (report D9)');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_direct_n2o_emissions_soils','kg N2O-N (kg N)-1','EF1, direct N2O from N applied (manure spreading)','ipcc','ipcc2006_v4_ch11','Table 11.1 (to check)','REFS!B32','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_atmospheric_deposition_to_soils_and_water','kg N2O-N (kg NH3-N + NOx-N volatilised)-1','EF4','ipcc','ipcc2006_v4_ch11','Table 11.3 (to check)','REFS!B37','CRT 2026 3.D.2.a uses 0.014 (report D8)');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_from_leaching_and_runoff','kg N2O-N (kg N leached)-1','EF5','inventory','crt2026','Table3.D, 3.D.2.b IEF 0.011 (2020); IPCC 2019 Refinement Table 11.3','REFS!B39 (0.0075, IPCC 2006)','Departs from the workbook; matches the inventory and the 2019 Refinement');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_liquid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, liquid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F24','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, solid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F25','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_tank','kg NH3-N (kg TAN)-1','NH3 loss from TAN in tank storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F26','The code uses it only for ''biodigester''; tank storage uses ef_TAN_house_liquid (report C6)');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in solid storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F27','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, liquid tank without crust, 10 C','ipcc','ipcc2006_v4_ch10','Table 10.17 (to check)','REFS!AU2 (temperature 10 C, REFS!AO2)','NID 2026 uses 21% (p. 176); report D5');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_storage','fraction','MCF, solid storage','workbook','farm_lca_workbook','IPCC 2006 Table 10.17 row to check','REFS!AT2 0.1 (REFS!F21 holds 0.04)','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_anaerobic_digestion','fraction','MCF, anaerobic digestion','not_traced','none','','none (REFS!F22 holds 0)','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_liquid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank liquid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_solid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank solid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_solid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, solid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_anaerobic_digestion','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank anaerobic digestion','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_daily_spreading_none','kg NH3-N (kg TAN)-1','NH3 loss, no spreading (0)','workbook','farm_lca_workbook','','REFS!B59','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_manure','kg NH3-N (kg TAN)-1','NH3 loss, solid manure spreading','workbook','uk_nh3_inventory','edition not traced','REFS!B63 (0.683), REFS!B45','DB 0.68; workbook 0.683 (finding F2); kept unchanged');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_broadcast','kg NH3-N (kg TAN)-1','NH3 loss, slurry broadcast','workbook','uk_nh3_inventory','edition not traced','REFS!B57 (0.324), REFS!B43','DB 0.342; workbook 0.324; trailing hose and injection are 0.324 x 0.7 and x 0.3 (report Q10); kept unchanged');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_injection','kg NH3-N (kg TAN)-1','NH3 loss, slurry injection (broadcast x 0.3)','workbook','uk_nh3_inventory','edition not traced','REFS!B58 = B57 x 0.3','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_trailing_hose','kg NH3-N (kg TAN)-1','NH3 loss, trailing hose (broadcast x 0.7)','workbook','uk_nh3_inventory','edition not traced','REFS!B60 = B57 x 0.7','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea','kg N2O-N (kg N)-1','EF1, urea','workbook','nir2019','page not traced','REFS!B30','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_and_nbpt','kg N2O-N (kg N)-1','EF1, urea + NBPT','workbook','nir2019','page not traced','REFS!B31','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea','workbook','uk_nh3_inventory','edition not traced','REFS!B40','Report Q6');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_and_nbpt_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea + NBPT (urea x 0.215)','literature','forrestal2016','0.45 x 0.215','REFS!B41','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_frac_leach_runoff','kg N (kg N)-1','FracLEACH-(H)','inventory','crt2026','Table3.D, FracLEACH 0.1 (2020)','REFS!B46','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_ammonium_nitrate','kg N2O-N (kg N)-1','EF1, CAN / AN','workbook','nir2019','page not traced','REFS!B29','CRT 2026 3.D.1.a IEF 0.0121 (2020)');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, ammonium fertilisers','workbook','uk_nh3_inventory','edition not traced','REFS!B42','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','Frac_P_Leach','kg P (kg P)-1','fraction of P lost by leaching','workbook','farm_lca_workbook','no source note in the workbook','REFS!B47','Also applied to N fertiliser (report Q7)');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_co2','t C (t urea)-1','EF, urea CO2 (Eq 11.13)','ipcc','ipcc2006_v4_ch11','Eq 11.13 (to check)','none','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_lime_co2','t C (t limestone)-1','EF, limestone CO2 (Eq 11.12)','ipcc','ipcc2006_v4_ch11','Eq 11.12 (to check)','none','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','ef_country','','country key','key','','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','birth_weight','kg','birth weight','not_traced','none','','none','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_bulls','kg','mature weight, bulls','not_traced','none','','none','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_dairy_cows','kg','mature weight, dairy cows','not_traced','none','','none','NID 2026: dairy cow 535 kg (DAFM, p. 168)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_suckler_cows','kg','mature weight, suckler cows','not_traced','none','','none','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','dairy_cows_weight_gain','kg day-1','liveweight gain, dairy_cows','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','suckler_cows_weight_gain','kg day-1','liveweight gain, suckler_cows','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_f_weight_gain','kg day-1','liveweight gain, DxD_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_m_weight_gain','kg day-1','liveweight gain, DxD_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_f_weight_gain','kg day-1','liveweight gain, DxB_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_m_weight_gain','kg day-1','liveweight gain, DxB_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_f_weight_gain','kg day-1','liveweight gain, BxB_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_m_weight_gain','kg day-1','liveweight gain, BxB_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxD_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxD_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxB_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxB_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, BxB_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, BxB_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxD_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxD_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxB_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxB_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, BxB_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, BxB_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','bulls_weight_gain','kg day-1','liveweight gain, bulls','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
+INSERT INTO "column_metadata" VALUES('animal_features_database','dairy_cows_n_retention','fraction of N intake','N retention, dairy_cows','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','suckler_cows_n_retention','fraction of N intake','N retention, suckler_cows','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_f_n_retention','fraction of N intake','N retention, DxD_calves_f','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_m_n_retention','fraction of N intake','N retention, DxD_calves_m','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_f_n_retention','fraction of N intake','N retention, DxB_calves_f','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_m_n_retention','fraction of N intake','N retention, DxB_calves_m','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_f_n_retention','fraction of N intake','N retention, BxB_calves_f','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_m_n_retention','fraction of N intake','N retention, BxB_calves_m','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_less_2_yr_n_retention','fraction of N intake','N retention, DxD_heifers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_less_2_yr_n_retention','fraction of N intake','N retention, DxD_steers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_less_2_yr_n_retention','fraction of N intake','N retention, DxB_heifers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_less_2_yr_n_retention','fraction of N intake','N retention, DxB_steers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_less_2_yr_n_retention','fraction of N intake','N retention, BxB_heifers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_less_2_yr_n_retention','fraction of N intake','N retention, BxB_steers_less_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_more_2_yr_n_retention','fraction of N intake','N retention, DxD_heifers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_more_2_yr_n_retention','fraction of N intake','N retention, DxD_steers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_more_2_yr_n_retention','fraction of N intake','N retention, DxB_heifers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_more_2_yr_n_retention','fraction of N intake','N retention, DxB_steers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_more_2_yr_n_retention','fraction of N intake','N retention, BxB_heifers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_more_2_yr_n_retention','fraction of N intake','N retention, BxB_steers_more_2_yr','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('animal_features_database','bulls_n_retention','fraction of N intake','N retention, bulls','workbook','farm_lca_workbook','IPCC 2006 Table 10.20 defaults: dairy 0.20, other cattle 0.07','Milking_cows!Q4 (0.2), other cohort sheets !Q4 (0.07)','Dairy 0.02 differs from the workbook''s 0.2; applied to concentrate N only. To be removed (D-Nex)');
+INSERT INTO "column_metadata" VALUES('grass_database','grass_genus','','grass type key','key','','','','');
+INSERT INTO "column_metadata" VALUES('grass_database','forage_dry_matter_digestibility','% of DM','forage dry matter digestibility','row','','see row_sources','REFS!X-Y','');
+INSERT INTO "column_metadata" VALUES('grass_database','crude_protein','% of DM','forage crude protein','row','','see row_sources','REFS!AA-AB','');
+INSERT INTO "column_metadata" VALUES('grass_database','gross_energy','MJ (kg DM)-1','forage gross energy','row','','see row_sources','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_type','','feed type key','key','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_dry_matter_digestibility','%','dry matter digestibility; also used as the DM content in Energy.gross_energy_from_concentrate','row','','see row_sources','','Report Q11');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_digestible_energy','% of GE','digestible energy','row','','see row_sources','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_crude_protein','% of DM','crude protein','row','','see row_sources','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','gross_energy_mje_dry_matter','MJ (kg DM)-1','gross energy','row','','see row_sources','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_co2_e','kg CO2e kg-1','upstream emissions of the feed','row','','see row_sources','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_po4_e','kg PO4e kg-1','upstream eutrophication of the feed','row','','see row_sources','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_type','','upstream input key','key','','','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_fu','','functional unit','row','','see row_sources','REFS!K','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_co2e','kg CO2e per FU','climate change','row','','see row_sources','REFS!L','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_po4e','kg PO4e per FU','eutrophication','row','','see row_sources','REFS!M','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_so2e','kg SO2e per FU','acidification','row','','see row_sources','REFS!N','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_mje','MJ per FU','primary energy','row','','see row_sources','REFS!O','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_sbe','kg Sb eq per FU','abiotic resource depletion','row','','see row_sources','REFS!P','');
+CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
 	"con_digestible_energy"	REAL,
@@ -118,94 +185,260 @@ CREATE TABLE IF NOT EXISTS "concentrate_database" (
 	"con_co2_e"	REAL,
 	"con_po4_e"	REAL
 );
-INSERT INTO "grass_database" VALUES ('Andropogon',60.71,9.13,NULL);
-INSERT INTO "grass_database" VALUES ('Avena',NULL,16.65,NULL);
-INSERT INTO "grass_database" VALUES ('Axonopus',66.64,8.9,18.1);
-INSERT INTO "grass_database" VALUES ('Brachiaria',65.5,10.17,17.6);
-INSERT INTO "grass_database" VALUES ('Chloris',NULL,9.9,18.3);
-INSERT INTO "grass_database" VALUES ('Cratyla',51.34,NULL,NULL);
-INSERT INTO "grass_database" VALUES ('Cynodon',67.36,12.97,18.0);
-INSERT INTO "grass_database" VALUES ('Dichanthium',60.44,9.8,17.9);
-INSERT INTO "grass_database" VALUES ('Festuca',61.69,21.9,NULL);
-INSERT INTO "grass_database" VALUES ('Glyricidia',64.04,NULL,NULL);
-INSERT INTO "grass_database" VALUES ('Hermarthria',65.6,8.24,NULL);
-INSERT INTO "grass_database" VALUES ('Hyparrhenia',NULL,7.05,18.9);
-INSERT INTO "grass_database" VALUES ('Ischaemum',65.86,9.45,NULL);
-INSERT INTO "grass_database" VALUES ('Leucaena',59.56,NULL,19.0);
-INSERT INTO "grass_database" VALUES ('Lolium',NULL,16.56,NULL);
-INSERT INTO "grass_database" VALUES ('Lotus',NULL,20.9,18.9);
-INSERT INTO "grass_database" VALUES ('Melinis',NULL,7.25,18.4);
-INSERT INTO "grass_database" VALUES ('Morus',63.51,NULL,18.2);
-INSERT INTO "grass_database" VALUES ('Panicum',62.84,8.83,18.1);
-INSERT INTO "grass_database" VALUES ('Paspalum',NULL,10.4,17.6);
-INSERT INTO "grass_database" VALUES ('Pennisetum',65.94,11.3,17.4);
-INSERT INTO "grass_database" VALUES ('Phalaris',57.99,17.06,17.9);
-INSERT INTO "grass_database" VALUES ('Secale',NULL,16.5,17.8);
-INSERT INTO "grass_database" VALUES ('Setaria',67.99,13.62,17.8);
-INSERT INTO "grass_database" VALUES ('Sorghum',61.23,12.36,18.1);
-INSERT INTO "grass_database" VALUES ('Stylosanthes',55.71,NULL,18.9);
-INSERT INTO "grass_database" VALUES ('Tiothonia',79.45,22.78,NULL);
-INSERT INTO "grass_database" VALUES ('Trifolium',NULL,20.58,17.6);
-INSERT INTO "grass_database" VALUES ('Trifolium_repens',77.3,NULL,18.3);
-INSERT INTO "grass_database" VALUES ('Urochoa',NULL,8.48,NULL);
-INSERT INTO "grass_database" VALUES ('Vicia',NULL,23.27,18.5);
-INSERT INTO "grass_database" VALUES ('irish_grass',70.0,18.5,18.5);
-INSERT INTO "upstream_database" VALUES ('ammonium_nitrate_fertiliser','kg n',6.1,0.00678,0.0241,55.71725572,0.0268);
-INSERT INTO "upstream_database" VALUES ('urea_fert','kg n',3.43,0.00387,0.025,57.5,1.81e-05);
-INSERT INTO "upstream_database" VALUES ('triple_superphosphate','kg p2o5',2.02,0.0453,0.037,28.27442827,0.0136);
-INSERT INTO "upstream_database" VALUES ('potassium_chloride','kg k2o',0.495,0.000766,0.00172,8.316008316,0.004);
-INSERT INTO "upstream_database" VALUES ('lime','kg caco3',0.204,0.0004,0.000683,3.305613306,0.00159);
-INSERT INTO "upstream_database" VALUES ('agrochemicals','kg a_i',10.1,0.0325,0.0971,174.4282744,0.0839);
-INSERT INTO "upstream_database" VALUES ('ww_seed','kg',0.574,0.00634,0.00388,3.40956341,0.00164);
-INSERT INTO "upstream_database" VALUES ('sb_seed','kg',0.407,0.00696,0.00349,2.827442827,0.00136);
-INSERT INTO "upstream_database" VALUES ('osr_seed','kg',1.73,0.0127,0.018,11.26819127,0.00542);
-INSERT INTO "upstream_database" VALUES ('maize_seed','kg',1.92,0.0179,0.00796,13.16008316,0.00633);
-INSERT INTO "upstream_database" VALUES ('grass_seed','kg',1.9,0.00507,0.0102,16.00831601,0.0077);
-INSERT INTO "upstream_database" VALUES ('diesel_indirect','kg',0.6937,0.00089,0.00619,51.559,0.0248);
-INSERT INTO "upstream_database" VALUES ('electricity_consumed','kwh_consumed',0.01028,3.96e-05,4.35e-05,0.0,1.29e-06);
-INSERT INTO "upstream_database" VALUES ('transport_tractor_trailer','kg_or_tkm',0.161,0.000248,0.0011,2.141372141,0.00103);
-INSERT INTO "upstream_database" VALUES ('marginal_electricity','kwh_generated',0.41976,6.402e-05,0.0002255,7.318087318,0.00352);
-INSERT INTO "upstream_database" VALUES ('concentrate_feed','kg',0.577,0.00708,0.0041,3.035343035,0.00146);
-INSERT INTO "upstream_database" VALUES ('concentrate_feed_iluc','kg',0.71,0.000566,0.0,0.0,0.0);
-INSERT INTO "upstream_database" VALUES ('sbmedirect','kg',0.249336641,0.003934465,0.001770274,6.824616269,0.003282656);
-INSERT INTO "upstream_database" VALUES ('sbme_iluc','kg',11.02618662,0.003536943,0.0,0.0,0.0);
-INSERT INTO "upstream_database" VALUES ('transport_more_than_16t_ch_av','tkm',0.106,0.00139,0.00596,1.384615385,0.000666);
-INSERT INTO "upstream_database" VALUES ('transport_16_to_32 t_euro_iv','tkm',0.134,0.000107,0.00049,1.752598753,0.000843);
-INSERT INTO "upstream_database" VALUES ('transport_more_than32t_truck_euro_5','tkm',0.0813,6.69e-05,0.000304,1.064449064,0.000512);
-INSERT INTO "upstream_database" VALUES ('liquid_tanker_transport_28t','tkm',0.0962,0.0009,0.00165,0.708939709,0.000341);
-INSERT INTO "upstream_database" VALUES ('ocean_transport','tkm',0.00244,7.61e-06,8.05e-05,0.030977131,1.49e-05);
-INSERT INTO "upstream_database" VALUES ('mw_collection_ch','tkm',1.26,0.0012,0.00552,16.46569647,0.00792);
-INSERT INTO "upstream_database" VALUES ('landfill_waste','kg',0.517172562,0.000144623,0.000419128,-1.563107642,-0.000751855);
-INSERT INTO "upstream_database" VALUES ('oil_heat_100kw_condensing','kwhth',0.33732,9.612e-05,0.0007308,4.505613306,0.0021672);
-INSERT INTO "upstream_database" VALUES ('oil_heat_10_kw_condensing','kwhth',0.3402,0.00010764,0.0007488,4.550519751,0.0021888);
-INSERT INTO "upstream_database" VALUES ('natual_gas_heat_more_than_100kw_condensing_modulating','kwhth',0.25668,0.00045,0.0022212,4.408316008,0.0021204);
-INSERT INTO "upstream_database" VALUES ('natual_gas_heat_more_than_100kw_condensing_modulating','kwhth',0.23976,2.88e-05,0.00017712,4.221205821,0.0020304);
-INSERT INTO "upstream_database" VALUES ('coal_electricity','mj fuel',0.108,0.000105,0.00016,1.783783784,0.000858);
-INSERT INTO "upstream_database" VALUES ('miscanthus_combustion_direct','kwhth',NULL,5.6e-05,0.0003024,0.0,0.0);
-INSERT INTO "upstream_database" VALUES ('biodiesel_trans_and_process','t seeds',192.7341117,0.179159731,0.459807925,3198.926049,1.53868343);
-INSERT INTO "upstream_database" VALUES ('ww_bioethanol_trans_and_process','t ww grain',242.3483185,0.195088925,0.537325631,4055.041042,1.950474741);
-INSERT INTO "upstream_database" VALUES ('sb_bioethanol_trans_and_process','t sb grain',0.0,0.0,0.0,0.0,0.0);
-INSERT INTO "upstream_database" VALUES ('diesel_direct','kg',3.0468,0.0,0.0,0.0,0.0);
-INSERT INTO "upstream_database" VALUES ('petrol_indirect_and_direct','kg',3.886,0.000958,0.00695,52.80665281,0.0254);
-INSERT INTO "upstream_database" VALUES ('palm_oil_direct','kg',2.33,0.0057,0.0084,0.005966736,2.87e-06);
-INSERT INTO "upstream_database" VALUES ('palm_oil_iluc','kg',5.330349632,0.002100208,NULL,NULL,NULL);
-INSERT INTO "upstream_database" VALUES ('maize','kg dm',0.168353489,0.001481882,0.003792413,0.319186411,0.000153529);
-INSERT INTO "upstream_database" VALUES ('maize_iluc_factor','kg dm',1.860524153,0.000733064,NULL,0.0,0.0);
-INSERT INTO "upstream_database" VALUES ('pig_slurry_per_kg_n_excreted','kg nex',9.601107714,0.0273275,0.124925714,0.0,0.0);
-INSERT INTO "animal_features_database" VALUES ('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.71,0.56,0.53,0.54,0.85,0.87,0.65,0.81,0.56,0.83,0.68,0.84,0.09,0.22,0.06,0.2,0.07,0.26,0.0,0.02,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07);
-INSERT INTO "animal_features_database" VALUES ('costa rica',40.0,773.0,538.0,600.0,0.0,0.0,0.19,0.65,0.19,0.65,0.19,0.65,0.19,0.65,0.19,0.65,0.19,0.65,0.19,0.65,0.19,0.65,0.19,0.65,0.0,0.02,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07);
-INSERT INTO "emissions_factors_database" VALUES ('ireland',0.322,0.386,0.37,0.17,0.36,0.0,0.8,1.0,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.01,0.01,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0.0,0.005,0.0,0.0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03);
-INSERT INTO "emissions_factors_database" VALUES ('costa rica',0.322,0.386,0.37,0.17,0.36,0.0,0.8,1.0,1.2,0.1,0.074,0.061,0.061,0.061,0.06,0.02,0.01,0.01,0.011,0.277,0.168,0.1,0.35,0.26,0.04,0.0,0.0,0.0,0.005,0.0,0.0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.01,0.02,0.03);
-INSERT INTO "concentrate_database" VALUES ('concentrate',90.0,85.0,13.8,18.45,0.577,0.00708);
-INSERT INTO "concentrate_database" VALUES ('Soybean',88.1,92.8,53.5,19.7,4.547587674,0.000402464988069694);
-INSERT INTO "concentrate_database" VALUES ('Maize',86.3,86.1,9.4,18.7,0.168353489,0.00148188152565454);
-INSERT INTO "concentrate_database" VALUES ('Polinaza',78.0,68.8,24.2,11.6,0.136722899,0.000973090381494048);
-INSERT INTO "concentrate_database" VALUES ('Yuca',22.5,62.6,24.9,19.9,0.26143796,0.00165);
-INSERT INTO "concentrate_database" VALUES ('Molasses',60.0,76.6,4.1,15.152356,0.745511946,0.0);
-INSERT INTO "concentrate_database" VALUES ('Hay',90.0,54.6,5.4,17.6,0.492180134,0.0071469177063879);
-INSERT INTO "concentrate_database" VALUES ('Citrocom',89.7,72.0,11.65,16.729724,9.5708e-07,3.27324946179183e-11);
-INSERT INTO "concentrate_database" VALUES ('Pineapple',20.6,72.0,9.1,18.2,0.205691382,4.93185478839864e-05);
-INSERT INTO "concentrate_database" VALUES ('Silage',28.2,68.6,7.2,19.0,0.08868702,0.00202045892980944);
-INSERT INTO "concentrate_database" VALUES ('Semolina',89.85,68.5,14.8,20.936736,1.505706349,0.000366533939851299);
-INSERT INTO "concentrate_database" VALUES ('Banana',21.9,78.0,5.2,17.1,0.0,0.0);
+INSERT INTO "concentrate_database" VALUES('concentrate',90.0,85.0,13.8,18.45,0.577,0.00708);
+INSERT INTO "concentrate_database" VALUES('Soybean',88.1,92.8,53.5,19.7,4.547587674,0.000402464988069694);
+INSERT INTO "concentrate_database" VALUES('Maize',86.3,86.1,9.4,18.7,0.168353489,0.00148188152565454);
+INSERT INTO "concentrate_database" VALUES('Polinaza',78.0,68.8,24.2,11.6,0.136722899,0.000973090381494048);
+INSERT INTO "concentrate_database" VALUES('Yuca',22.5,62.6,24.9,19.9,0.26143796,0.00165);
+INSERT INTO "concentrate_database" VALUES('Molasses',60.0,76.6,4.1,15.152356,0.745511946,0.0);
+INSERT INTO "concentrate_database" VALUES('Hay',90.0,54.6,5.4,17.6,0.492180134,0.0071469177063879);
+INSERT INTO "concentrate_database" VALUES('Citrocom',89.7,72.0,11.65,16.729724,9.5708e-07,3.27324946179182945e-11);
+INSERT INTO "concentrate_database" VALUES('Pineapple',20.6,72.0,9.1,18.2,0.205691382,4.93185478839864e-05);
+INSERT INTO "concentrate_database" VALUES('Silage',28.2,68.6,7.2,19.0,0.08868702,0.00202045892980944);
+INSERT INTO "concentrate_database" VALUES('Semolina',89.85,68.5,14.8,20.936736,1.505706349,0.000366533939851299);
+INSERT INTO "concentrate_database" VALUES('Banana',21.9,78.0,5.2,17.1,0.0,0.0);
+CREATE TABLE "emissions_factors_database" (
+	"ef_country"	TEXT,
+	"ef_net_energy_for_maintenance_non_lactating_cow"	INTEGER,
+	"ef_net_energy_for_maintenance_lactating_cow"	INTEGER,
+	"ef_net_energy_for_maintenance_bulls"	INTEGER,
+	"ef_feeding_situation_pasture"	INTEGER,
+	"ef_feeding_situation_large_area"	INTEGER,
+	"ef_feeding_situation_stall"	INTEGER,
+	"ef_net_energy_for_growth_females"	INTEGER,
+	"ef_net_energy_for_growth_castrates"	INTEGER,
+	"ef_net_energy_for_growth_bulls"	REAL,
+	"ef_net_energy_for_pregnancy"	INTEGER,
+	"ef_methane_conversion_factor_dairy_cow"	INTEGER,
+	"ef_methane_conversion_factor_steer"	INTEGER,
+	"ef_methane_conversion_factor_calves"	INTEGER,
+	"ef_methane_conversion_factor_bulls"	INTEGER,
+	"ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"	INTEGER,
+	"ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"	INTEGER,
+	"ef_direct_n2o_emissions_soils"	INTEGER,
+	"ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"	INTEGER,
+	"ef_indirect_n2o_from_leaching_and_runoff"	INTEGER,
+	"ef_TAN_house_liquid"	INTEGER,
+	"ef_TAN_house_solid"	INTEGER,
+	"ef_TAN_storage_tank"	INTEGER,
+	"ef_TAN_storage_solid"	INTEGER,
+	"ef_mcf_liquid_tank"	INTEGER,
+	"ef_mcf_solid_storage"	INTEGER,
+	"ef_mcf_anaerobic_digestion"	INTEGER,
+	"ef_n2o_direct_storage_tank_liquid"	INTEGER,
+	"ef_n2o_direct_storage_tank_solid"	INTEGER,
+	"ef_n2o_direct_storage_solid"	INTEGER,
+	"ef_n2o_direct_storage_tank_anaerobic_digestion"	INTEGER,
+	"ef_daily_spreading_none"	INTEGER,
+	"ef_nh3_daily_spreading_manure"	INTEGER,
+	"ef_nh3_daily_spreading_broadcast"	INTEGER,
+	"ef_nh3_daily_spreading_injection"	INTEGER,
+	"ef_nh3_daily_spreading_trailing_hose"	INTEGER,
+	"ef_urea"	INTEGER,
+	"ef_urea_and_nbpt"	INTEGER,
+	"ef_fracGASF_urea_fertilisers_to_nh3_and_nox"	INTEGER,
+	"ef_fracGASF_urea_and_nbpt_to_nh3_and_nox"	INTEGER,
+	"ef_frac_leach_runoff"	INTEGER,
+	"ef_ammonium_nitrate"	INTEGER,
+	"ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox"	INTEGER,
+	"Frac_P_Leach"	INTEGER,
+	"ef_urea_co2"	INTEGER,
+	"ef_lime_co2"	INTEGER
+);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.01,0.01,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12);
+CREATE TABLE "grass_database" (
+	"grass_genus"	TEXT,
+	"forage_dry_matter_digestibility"	REAL,
+	"crude_protein"	REAL,
+	"gross_energy"	REAL
+);
+INSERT INTO "grass_database" VALUES('Andropogon',60.71,9.13,NULL);
+INSERT INTO "grass_database" VALUES('Avena',NULL,16.65,NULL);
+INSERT INTO "grass_database" VALUES('Axonopus',66.64,8.9,18.1);
+INSERT INTO "grass_database" VALUES('Brachiaria',65.5,10.17,17.6);
+INSERT INTO "grass_database" VALUES('Chloris',NULL,9.9,18.3);
+INSERT INTO "grass_database" VALUES('Cratyla',51.34,NULL,NULL);
+INSERT INTO "grass_database" VALUES('Cynodon',67.36,12.97,18.0);
+INSERT INTO "grass_database" VALUES('Dichanthium',60.44,9.8,17.9);
+INSERT INTO "grass_database" VALUES('Festuca',61.69,21.9,NULL);
+INSERT INTO "grass_database" VALUES('Glyricidia',64.04,NULL,NULL);
+INSERT INTO "grass_database" VALUES('Hermarthria',65.6,8.24,NULL);
+INSERT INTO "grass_database" VALUES('Hyparrhenia',NULL,7.05,18.9);
+INSERT INTO "grass_database" VALUES('Ischaemum',65.86,9.45,NULL);
+INSERT INTO "grass_database" VALUES('Leucaena',59.56,NULL,19.0);
+INSERT INTO "grass_database" VALUES('Lolium',NULL,16.56,NULL);
+INSERT INTO "grass_database" VALUES('Lotus',NULL,20.9,18.9);
+INSERT INTO "grass_database" VALUES('Melinis',NULL,7.25,18.4);
+INSERT INTO "grass_database" VALUES('Morus',63.51,NULL,18.2);
+INSERT INTO "grass_database" VALUES('Panicum',62.84,8.83,18.1);
+INSERT INTO "grass_database" VALUES('Paspalum',NULL,10.4,17.6);
+INSERT INTO "grass_database" VALUES('Pennisetum',65.94,11.3,17.4);
+INSERT INTO "grass_database" VALUES('Phalaris',57.99,17.06,17.9);
+INSERT INTO "grass_database" VALUES('Secale',NULL,16.5,17.8);
+INSERT INTO "grass_database" VALUES('Setaria',67.99,13.62,17.8);
+INSERT INTO "grass_database" VALUES('Sorghum',61.23,12.36,18.1);
+INSERT INTO "grass_database" VALUES('Stylosanthes',55.71,NULL,18.9);
+INSERT INTO "grass_database" VALUES('Tiothonia',79.45,22.78,NULL);
+INSERT INTO "grass_database" VALUES('Trifolium',NULL,20.58,17.6);
+INSERT INTO "grass_database" VALUES('Trifolium_repens',77.3,NULL,18.3);
+INSERT INTO "grass_database" VALUES('Urochoa',NULL,8.48,NULL);
+INSERT INTO "grass_database" VALUES('Vicia',NULL,23.27,18.5);
+INSERT INTO "grass_database" VALUES('irish_grass',70.0,18.5,18.5);
+CREATE TABLE "row_sources" (
+    "table_name" TEXT, "row_number" INTEGER, "row_key" TEXT, "status" TEXT,
+    "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT
+);
+INSERT INTO "row_sources" VALUES('grass_database',1,'Andropogon','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',2,'Avena','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',3,'Axonopus','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',4,'Brachiaria','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',5,'Chloris','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',6,'Cratyla','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',7,'Cynodon','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',8,'Dichanthium','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',9,'Festuca','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',10,'Glyricidia','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',11,'Hermarthria','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',12,'Hyparrhenia','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',13,'Ischaemum','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',14,'Leucaena','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',15,'Lolium','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',16,'Lotus','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',17,'Melinis','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',18,'Morus','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',19,'Panicum','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',20,'Paspalum','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',21,'Pennisetum','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',22,'Phalaris','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',23,'Secale','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',24,'Setaria','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',25,'Sorghum','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',26,'Stylosanthes','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',27,'Tiothonia','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',28,'Trifolium','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',29,'Trifolium_repens','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',30,'Urochoa','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',31,'Vicia','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
+INSERT INTO "row_sources" VALUES('grass_database',32,'irish_grass','not_traced','none','','none','No Irish grass row in the workbook; NID 2026 text: grazed grass DMD 80%, silage 70% (report D7)');
+INSERT INTO "row_sources" VALUES('concentrate_database',1,'concentrate','workbook','ahdb_beef_ration','DE 85 (REFS!C49), CP 13.8 (REFS!C50); GE 18.45 is the IPCC default energy density; con_po4_e = REFS!M20','REFS!C49, C50, M20','DMD 90 has no workbook origin (the workbook uses 0.85 as the DM fraction, Q11); con_co2_e 0.577 vs REFS!L20 0.56 (finding F3)');
+INSERT INTO "row_sources" VALUES('concentrate_database',2,'Soybean','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',3,'Maize','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',4,'Polinaza','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',5,'Yuca','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',6,'Molasses','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',7,'Hay','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',8,'Citrocom','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',9,'Pineapple','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',10,'Silage','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',11,'Semolina','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('concentrate_database',12,'Banana','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
+INSERT INTO "row_sources" VALUES('upstream_database',1,'ammonium_nitrate_fertiliser','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',2,'urea_fert','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',3,'triple_superphosphate','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',4,'potassium_chloride','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',5,'lime','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',6,'agrochemicals','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',7,'ww_seed','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',8,'sb_seed','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',9,'osr_seed','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',10,'maize_seed','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',11,'grass_seed','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',12,'diesel_indirect','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',13,'electricity_consumed','workbook','ecoinvent39','RER market average','REFS!J16:P16','DB values differ from the workbook (0.01028 vs 0.3548 kg CO2e/kWh; finding F4); DB values not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',14,'transport_tractor_trailer','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',15,'marginal_electricity','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',16,'concentrate_feed','workbook','farm_lca_workbook','primary source not traced','REFS!J20:P20','kg CO2e 0.577 vs workbook 0.56 (finding F3); other values match');
+INSERT INTO "row_sources" VALUES('upstream_database',17,'concentrate_feed_iluc','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',18,'sbmedirect','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',19,'sbme_iluc','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',20,'transport_more_than_16t_ch_av','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',21,'transport_16_to_32 t_euro_iv','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',22,'transport_more_than32t_truck_euro_5','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',23,'liquid_tanker_transport_28t','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',24,'ocean_transport','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',25,'mw_collection_ch','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',26,'landfill_waste','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',27,'oil_heat_100kw_condensing','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',28,'oil_heat_10_kw_condensing','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',29,'natual_gas_heat_more_than_100kw_condensing_modulating','workbook','farm_lca_workbook','primary source not traced','REFS!J42:P43','Duplicate name (finding F5): this row is the workbook''s "< 100 kW" (REFS!J42)');
+INSERT INTO "row_sources" VALUES('upstream_database',30,'natual_gas_heat_more_than_100kw_condensing_modulating','workbook','farm_lca_workbook','primary source not traced','REFS!J42:P43','Duplicate name (finding F5): this row is the workbook''s "> 100 kW" (REFS!J43)');
+INSERT INTO "row_sources" VALUES('upstream_database',31,'coal_electricity','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',32,'miscanthus_combustion_direct','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',33,'biodiesel_trans_and_process','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',34,'ww_bioethanol_trans_and_process','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',35,'sb_bioethanol_trans_and_process','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',36,'diesel_direct','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',37,'petrol_indirect_and_direct','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',38,'palm_oil_direct','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',39,'palm_oil_iluc','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',40,'maize','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',41,'maize_iluc_factor','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',42,'pig_slurry_per_kg_n_excreted','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+CREATE TABLE "sources" (
+    "source_id" TEXT, "citation" TEXT, "edition" TEXT, "url" TEXT, "url_checked" TEXT, "note" TEXT
+);
+INSERT INTO "sources" VALUES('ipcc2006_v4_ch10','IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 4, Ch. 10: Emissions from livestock and manure management','2006','https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html','no','Table and equation numbers cited from the Farm LCA workbook REFS sheet and memory; to check against the PDF');
+INSERT INTO "sources" VALUES('ipcc2006_v4_ch11','IPCC (2006) 2006 IPCC Guidelines, Vol. 4, Ch. 11: N2O emissions from managed soils, and CO2 emissions from lime and urea application','2006','https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html','no','Table and equation numbers to check against the PDF');
+INSERT INTO "sources" VALUES('ipcc2019_v4_ch11','IPCC (2019) 2019 Refinement to the 2006 IPCC Guidelines, Vol. 4, Ch. 11','2019','https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html','no','Table number to check against the PDF');
+INSERT INTO "sources" VALUES('crt2026','Ireland, Common Reporting Tables (CRT) 2026 submission, V1.0','IRL-CRT-2026-V1.0, 2020 workbook','','no','Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo)');
+INSERT INTO "sources" VALUES('nid2026','EPA (2026) Ireland''s National Inventory Document 2026','2026','','no','Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo); cited as printed page');
+INSERT INTO "sources" VALUES('nir2019','EPA (2019) Ireland''s National Inventory Report 2019','2019','','no','Cited only through the Farm LCA workbook note "2019 NIR"; table and page not yet traced');
+INSERT INTO "sources" VALUES('nir2021','EPA (2021) Ireland''s National Inventory Report 2021','2021','','no','Cited only through the Farm LCA workbook note "2021 NIR"; table and page not yet traced');
+INSERT INTO "sources" VALUES('uk_nh3_inventory','UK ammonia emissions inventory ("UK NIR NH3" in the Farm LCA workbook)','edition not yet traced','','no','Cited only through the Farm LCA workbook; edition, table and page not yet traced');
+INSERT INTO "sources" VALUES('forrestal2016','Forrestal, P.J. et al. (2016) Ammonia emissions from urea, stabilised urea and calcium ammonium nitrate: insights into loss abatement in temperate grassland. Soil Use and Management 32 (S1), 92-100','2016','https://t-stor.teagasc.ie/bitstream/handle/11019/1036/','no','Workbook REFS!E41: urea + NBPT FracGASF = 0.45 x 0.215');
+INSERT INTO "sources" VALUES('ahdb_beef_ration','AHDB Beef Ration Calculator, 12% protein compound ("12% protein comp, AHDB Beef Ration Calc" in the Farm LCA workbook)','version not yet traced','','no','Cited only through the Farm LCA workbook');
+INSERT INTO "sources" VALUES('ecoinvent39','ecoinvent v3.9 (electricity, RER market average, per the Farm LCA workbook REFS!J16)','3.9','','no','Only the electricity row names it; edition of the other upstream rows not yet traced');
+INSERT INTO "sources" VALUES('farm_lca_workbook','Farm LCA workbook, Farm_LCA_2024.01.17_EXAMPLE_UNMASKED.xlsx, sheet REFS (the ancestor of cattle_lca)','2024-01-17','','no','An origin, not a source: values marked status ''workbook'' still need their primary source traced (RULES.md, 2026-12-10). Not in this repo');
+INSERT INTO "sources" VALUES('none','No source or origin found yet','','','','status not_traced');
+CREATE TABLE "upstream_database" (
+	"upstream_type"	TEXT,
+	"upstream_fu"	TEXT,
+	"upstream_kg_co2e"	REAL,
+	"upstream_kg_po4e"	REAL,
+	"upstream_kg_so2e"	REAL,
+	"upstream_mje"	REAL,
+	"upstream_kg_sbe"	REAL
+);
+INSERT INTO "upstream_database" VALUES('ammonium_nitrate_fertiliser','kg n',6.1,0.00678,0.0241,55.71725572,0.0268);
+INSERT INTO "upstream_database" VALUES('urea_fert','kg n',3.43,0.00387,0.025,57.5,1.81e-05);
+INSERT INTO "upstream_database" VALUES('triple_superphosphate','kg p2o5',2.02,0.0453,0.037,28.27442827,0.0136);
+INSERT INTO "upstream_database" VALUES('potassium_chloride','kg k2o',0.495,0.000766,0.00172,8.316008316,0.004);
+INSERT INTO "upstream_database" VALUES('lime','kg caco3',0.204,0.0004,0.000683,3.305613306,0.00159);
+INSERT INTO "upstream_database" VALUES('agrochemicals','kg a_i',10.1,0.0325,0.0971,174.4282744,0.0839);
+INSERT INTO "upstream_database" VALUES('ww_seed','kg',0.574,0.00634,0.00388,3.40956341,0.00164);
+INSERT INTO "upstream_database" VALUES('sb_seed','kg',0.407,0.00696,0.00349,2.827442827,0.00136);
+INSERT INTO "upstream_database" VALUES('osr_seed','kg',1.73,0.0127,0.018,11.26819127,0.00542);
+INSERT INTO "upstream_database" VALUES('maize_seed','kg',1.92,0.0179,0.00796,13.16008316,0.00633);
+INSERT INTO "upstream_database" VALUES('grass_seed','kg',1.9,0.00507,0.0102,16.00831601,0.0077);
+INSERT INTO "upstream_database" VALUES('diesel_indirect','kg',0.6937,0.00089,0.00619,51.559,0.0248);
+INSERT INTO "upstream_database" VALUES('electricity_consumed','kwh_consumed',0.01028,3.96e-05,4.35e-05,0.0,1.29e-06);
+INSERT INTO "upstream_database" VALUES('transport_tractor_trailer','kg_or_tkm',0.161,0.000248,0.0011,2.141372141,0.00103);
+INSERT INTO "upstream_database" VALUES('marginal_electricity','kwh_generated',0.41976,6.402e-05,0.0002255,7.318087318,0.00352);
+INSERT INTO "upstream_database" VALUES('concentrate_feed','kg',0.577,0.00708,0.0041,3.035343035,0.00146);
+INSERT INTO "upstream_database" VALUES('concentrate_feed_iluc','kg',0.71,0.000566,0.0,0.0,0.0);
+INSERT INTO "upstream_database" VALUES('sbmedirect','kg',0.249336641,0.003934465,0.001770274,6.824616269,0.003282656);
+INSERT INTO "upstream_database" VALUES('sbme_iluc','kg',11.02618662,0.003536943,0.0,0.0,0.0);
+INSERT INTO "upstream_database" VALUES('transport_more_than_16t_ch_av','tkm',0.106,0.00139,0.00596,1.384615385,0.000666);
+INSERT INTO "upstream_database" VALUES('transport_16_to_32 t_euro_iv','tkm',0.134,0.000107,0.00049,1.752598753,0.000843);
+INSERT INTO "upstream_database" VALUES('transport_more_than32t_truck_euro_5','tkm',0.0813,6.69e-05,0.000304,1.064449064,0.000512);
+INSERT INTO "upstream_database" VALUES('liquid_tanker_transport_28t','tkm',0.0962,0.0009,0.00165,0.708939709,0.000341);
+INSERT INTO "upstream_database" VALUES('ocean_transport','tkm',0.00244,7.61e-06,8.05e-05,0.030977131,1.49e-05);
+INSERT INTO "upstream_database" VALUES('mw_collection_ch','tkm',1.26,0.0012,0.00552,16.46569647,0.00792);
+INSERT INTO "upstream_database" VALUES('landfill_waste','kg',0.517172562,0.000144623,0.000419128,-1.563107642,-0.000751855);
+INSERT INTO "upstream_database" VALUES('oil_heat_100kw_condensing','kwhth',0.33732,9.612e-05,0.0007308,4.505613306,0.0021672);
+INSERT INTO "upstream_database" VALUES('oil_heat_10_kw_condensing','kwhth',0.3402,0.00010764,0.0007488,4.550519751,0.0021888);
+INSERT INTO "upstream_database" VALUES('natual_gas_heat_more_than_100kw_condensing_modulating','kwhth',0.25668,0.00045,0.0022212,4.408316008,0.0021204);
+INSERT INTO "upstream_database" VALUES('natual_gas_heat_more_than_100kw_condensing_modulating','kwhth',0.23976,2.88e-05,0.00017712,4.221205821,0.0020304);
+INSERT INTO "upstream_database" VALUES('coal_electricity','mj fuel',0.108,0.000105,0.00016,1.783783784,0.000858);
+INSERT INTO "upstream_database" VALUES('miscanthus_combustion_direct','kwhth',NULL,5.6e-05,0.0003024,0.0,0.0);
+INSERT INTO "upstream_database" VALUES('biodiesel_trans_and_process','t seeds',192.7341117,0.179159731,0.459807925,3198.926049,1.53868343);
+INSERT INTO "upstream_database" VALUES('ww_bioethanol_trans_and_process','t ww grain',242.3483185,0.195088925,0.537325631,4055.041042,1.950474741);
+INSERT INTO "upstream_database" VALUES('sb_bioethanol_trans_and_process','t sb grain',0.0,0.0,0.0,0.0,0.0);
+INSERT INTO "upstream_database" VALUES('diesel_direct','kg',3.0468,0.0,0.0,0.0,0.0);
+INSERT INTO "upstream_database" VALUES('petrol_indirect_and_direct','kg',3.886,0.000958,0.00695,52.80665281,0.0254);
+INSERT INTO "upstream_database" VALUES('palm_oil_direct','kg',2.33,0.0057,0.0084,0.005966736,2.87e-06);
+INSERT INTO "upstream_database" VALUES('palm_oil_iluc','kg',5.330349632,0.002100208,NULL,NULL,NULL);
+INSERT INTO "upstream_database" VALUES('maize','kg dm',0.168353489,0.001481882,0.003792413,0.319186411,0.000153529);
+INSERT INTO "upstream_database" VALUES('maize_iluc_factor','kg dm',1.860524153,0.000733064,NULL,0.0,0.0);
+INSERT INTO "upstream_database" VALUES('pig_slurry_per_kg_n_excreted','kg nex',9.601107714,0.0273275,0.124925714,0.0,0.0);
 COMMIT;
