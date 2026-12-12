@@ -787,6 +787,16 @@ class LCADataManager:
             float: The emissions factor for indirect N2O from atmospheric deposition to soils and water.
         """
         return self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water()
+
+    def get_eutrophication_nh3_n_stand_in(self):
+        """
+        Retrieves the multiplier on NH3-N used by the eutrophication totals: a stand-in kept at the 0.3.1 value
+        until the eutrophication method is corrected (review finding C4). It is not EF4, which applies to N2O only.
+
+        Returns:
+            float: The multiplier.
+        """
+        return self.loader_class.emissions_factors.get_ef_eutrophication_nh3_n_stand_in()
     
 
     def get_indirect_leaching(self):

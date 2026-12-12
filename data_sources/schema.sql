@@ -53,7 +53,8 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_nex_protein_to_n"	REAL,
 	"ef_nex_milk_protein_to_n"	REAL,
 	"ef_nex_gain_protein_intercept"	REAL,
-	"ef_nex_gain_protein_neg_slope"	REAL
+	"ef_nex_gain_protein_neg_slope"	REAL,
+	"ef_eutrophication_nh3_n_stand_in"	REAL
 );
 
 CREATE TABLE "animal_features_database" (

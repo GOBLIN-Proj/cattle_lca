@@ -647,6 +647,7 @@ class Emissions_Factors(object):
             ef_nex_milk_protein_to_n = row.get("ef_nex_milk_protein_to_n")
             ef_nex_gain_protein_intercept = row.get("ef_nex_gain_protein_intercept")
             ef_nex_gain_protein_neg_slope = row.get("ef_nex_gain_protein_neg_slope")
+            ef_eutrophication_nh3_n_stand_in = row.get("ef_eutrophication_nh3_n_stand_in")
 
             self.emissions_factors = {
                 "ef_net_energy_for_maintenance_non_lactating_cow": ef_net_energy_for_maintenance_non_lactating_cow,
@@ -699,6 +700,7 @@ class Emissions_Factors(object):
                 "ef_nex_milk_protein_to_n": ef_nex_milk_protein_to_n,
                 "ef_nex_gain_protein_intercept": ef_nex_gain_protein_intercept,
                 "ef_nex_gain_protein_neg_slope": ef_nex_gain_protein_neg_slope,
+                "ef_eutrophication_nh3_n_stand_in": ef_eutrophication_nh3_n_stand_in,
             }
 
     def get_ef_net_energy_for_maintenance_non_lactating_cow(self):
@@ -1162,6 +1164,16 @@ class Emissions_Factors(object):
             float: The factor.
         """
         return self.emissions_factors.get("ef_nex_gain_protein_neg_slope")
+
+    def get_ef_eutrophication_nh3_n_stand_in(self):
+        """
+        Multiplier on NH3-N in the eutrophication totals. A stand-in kept at the 0.3.1 value (0.01) until the
+        eutrophication method is corrected (review finding C4); it is not EF4.
+
+        Returns:
+            float: The multiplier.
+        """
+        return self.emissions_factors.get("ef_eutrophication_nh3_n_stand_in")
 
     def get_data(self):
         """

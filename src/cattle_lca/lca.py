@@ -2569,7 +2569,7 @@ class EutrophicationTotals:
             Total ammonia emissions from manure management converted to phosphorus equivalent.
         """
         indirect_atmosphere = (
-            self.data_manager_class.get_indirect_atmospheric_deposition()
+            self.data_manager_class.get_eutrophication_nh3_n_stand_in()
         )
 
         NH3N = 0
@@ -2606,7 +2606,7 @@ class EutrophicationTotals:
             Total ammonia and leaching emissions from fertilizers, converted to phosphorus equivalent.
         """
         indirect_atmosphere = (
-            self.data_manager_class.get_indirect_atmospheric_deposition()
+            self.data_manager_class.get_eutrophication_nh3_n_stand_in()
         )
 
         NH3N = self.fertiliser_class.urea_NH3(
@@ -2631,7 +2631,7 @@ class EutrophicationTotals:
             Total ammonia and leaching emissions from grazing, converted to phosphorus equivalent.
         """
         indirect_atmosphere = (
-            self.data_manager_class.get_indirect_atmospheric_deposition()
+            self.data_manager_class.get_eutrophication_nh3_n_stand_in()
         )
 
         NH3N = 0
