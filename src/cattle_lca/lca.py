@@ -19,6 +19,12 @@ Key Features:
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 import copy
 import math
+import warnings
+
+
+def _deprecated(old, new):
+    warnings.warn(f"{old} is deprecated since cattle_lca 0.4.0; use {new}", DeprecationWarning, stacklevel=3)
+
 
 class Energy:
     """
@@ -2560,13 +2566,13 @@ class EutrophicationTotals:
     --------
         create_emissions_dictionary(keys): Creates a structured dictionary for tracking eutrophication emissions.
         create_expanded_emissions_dictionary(keys): Creates a more detailed structured dictionary for tracking eutrophication emissions, including upstream processes.
-        total_manure_NH3_EP(animal): Calculates the total ammonia emissions from manure management, converted to phosphate equivalents.
-        total_fertiliser_soils_NH3_and_LEACH_EP(total_urea, total_urea_abated, total_n_fert): Calculates total ammonia and leaching from fertiliser application to soils, converted to phosphate equivalents.
-        total_grazing_soils_NH3_and_LEACH_EP(animal): Calculates total ammonia and leaching from grazing management to soils, converted to phosphate equivalents.
-        fertiliser_soils_P_LEACH_EP(total_urea, total_urea_abated, total_n_fert, total_p_fert): Calculates total phosphorus leaching from fertiliser application, contributing to eutrophication.
-        grazing_soils_P_LEACH_EP(animal): Calculates total phosphorus leaching from grazing, contributing to eutrophication.
-        total_fertilser_soils_EP(total_urea, total_urea_abated, total_n_fert, total_p_fert): Aggregates total eutrophication potential from fertiliser applications to soils.
-        total_grazing_soils_EP(animal): Aggregates total eutrophication potential from grazing management.
+        total_manure_NH3_PO4e_cml(animal): Calculates the total ammonia emissions from manure management, converted to phosphate equivalents.
+        total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(total_urea, total_urea_abated, total_n_fert): Calculates total ammonia and leaching from fertiliser application to soils, converted to phosphate equivalents.
+        total_grazing_soils_NH3_and_LEACH_PO4e_cml(animal): Calculates total ammonia and leaching from grazing management to soils, converted to phosphate equivalents.
+        fertiliser_soils_P_LEACH_PO4e_cml(total_urea, total_urea_abated, total_n_fert, total_p_fert): Calculates total phosphorus leaching from fertiliser application, contributing to eutrophication.
+        grazing_soils_P_LEACH_PO4e_cml(animal): Calculates total phosphorus leaching from grazing, contributing to eutrophication.
+        total_fertiliser_soils_PO4e_cml(total_urea, total_urea_abated, total_n_fert, total_p_fert): Aggregates total eutrophication potential from fertiliser applications to soils.
+        total_grazing_soils_PO4e_cml(animal): Aggregates total eutrophication potential from grazing management.
         upstream_and_inputs_and_fuel_po4(diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert): Calculates total eutrophication potential from upstream activities and inputs, including fuel and electricity usage.
         po4_from_concentrate_production(animal): Calculates total phosphorus emissions from concentrate production used in animal diets.
     """
@@ -2641,7 +2647,7 @@ class EutrophicationTotals:
         return emissions_dict
     
     # Manure Management
-    def total_manure_NH3_EP(self, animal):
+    def total_manure_NH3_PO4e_cml(self, animal):
         """
         Eutrophication from the NH3 lost in the house and the store, kg PO4e per year (CML weight):
         NH3-N (AirQualityTotals.total_manure_NH3_AQ, kg) x 17/14 (N to NH3) x 0.35 kg PO4e per kg NH3.
@@ -2656,7 +2662,7 @@ class EutrophicationTotals:
         nh3_n_to_po4e = (17 / 14) * self.data_manager_class.get_eutrophication_nh3()
         return self.air_quality_class.total_manure_NH3_AQ(animal) * nh3_n_to_po4e
 
-    def total_fertiliser_soils_NH3_and_LEACH_EP(
+    def total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(
         self, total_urea, total_urea_abated, total_n_fert
     ):
         """
@@ -2695,7 +2701,7 @@ class EutrophicationTotals:
             total_urea, total_urea_abated
         ) + self.fertiliser_class.n_fertiliser_nleach(total_n_fert)
 
-    def total_grazing_soils_NH3_and_LEACH_EP(self, animal):
+    def total_grazing_soils_NH3_and_LEACH_PO4e_cml(self, animal):
         """
         Eutrophication from NH3 lost at grazing and spreading and N leached, kg PO4e per year (CML weights):
         NH3-N (AirQualityTotals.total_grazing_soils_NH3_AQ) x 17/14 x 0.35 + N leached
@@ -2739,7 +2745,7 @@ class EutrophicationTotals:
                 ) * animal.__getattribute__(key).pop
         return LEACH
 
-    def fertiliser_soils_P_LEACH_EP(
+    def fertiliser_soils_P_LEACH_PO4e_cml(
         self, total_urea, total_urea_abated, total_n_fert, total_p_fert
     ):
         """
@@ -2773,7 +2779,7 @@ class EutrophicationTotals:
             + self.fertiliser_class.p_fertiliser_P_leach(total_p_fert)
         )
 
-    def grazing_soils_P_LEACH_EP(self, animal):
+    def grazing_soils_P_LEACH_PO4e_cml(self, animal):
         """
         Eutrophication from P leached at grass and after spreading, kg PO4e per year (CML weight):
         P leached (total_grazing_soils_P_leach) x 3.06.
@@ -2811,7 +2817,7 @@ class EutrophicationTotals:
                 ) * animal.__getattribute__(key).pop
         return PLEACH
 
-    def total_fertilser_soils_EP(
+    def total_fertiliser_soils_PO4e_cml(
         self,
         total_urea,
         total_urea_abated,
@@ -2827,13 +2833,13 @@ class EutrophicationTotals:
         Returns:
             Total eutrophication potential from fertilizer application.
         """
-        return self.total_fertiliser_soils_NH3_and_LEACH_EP(
+        return self.total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(
             total_urea, total_urea_abated, total_n_fert
-        ) + self.fertiliser_soils_P_LEACH_EP(
+        ) + self.fertiliser_soils_P_LEACH_PO4e_cml(
             total_urea, total_urea_abated, total_n_fert, total_p_fert
         )
 
-    def total_grazing_soils_EP(self, animal):
+    def total_grazing_soils_PO4e_cml(self, animal):
         """
         Calculates total eutrophication potential from grazing soils.
         
@@ -2843,8 +2849,8 @@ class EutrophicationTotals:
         Returns:
             Total eutrophication potential from grazing activities.
         """
-        return self.total_grazing_soils_NH3_and_LEACH_EP(animal
-        ) + self.grazing_soils_P_LEACH_EP(animal)
+        return self.total_grazing_soils_NH3_and_LEACH_PO4e_cml(animal
+        ) + self.grazing_soils_P_LEACH_PO4e_cml(animal)
 
     
     def upstream_and_inputs_and_fuel_po4(
@@ -2897,6 +2903,43 @@ class EutrophicationTotals:
 ###############################################################################
 # Air Quality Ammonia
 ###############################################################################
+
+    # Names used up to 0.3.1, kept for one release (DeprecationWarning). The new names say the unit and the
+    # method of the weights: kg PO4e, CML. DEPRECATED_NAME total_fertilser_soils_EP was also misspelt.
+    def total_manure_NH3_EP(self, animal):
+        """Deprecated since 0.4.0: use total_manure_NH3_PO4e_cml."""
+        _deprecated("total_manure_NH3_EP", "total_manure_NH3_PO4e_cml")
+        return self.total_manure_NH3_PO4e_cml(animal)
+
+    def total_fertiliser_soils_NH3_and_LEACH_EP(self, total_urea, total_urea_abated, total_n_fert):
+        """Deprecated since 0.4.0: use total_fertiliser_soils_NH3_and_LEACH_PO4e_cml."""
+        _deprecated("total_fertiliser_soils_NH3_and_LEACH_EP", "total_fertiliser_soils_NH3_and_LEACH_PO4e_cml")
+        return self.total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(total_urea, total_urea_abated, total_n_fert)
+
+    def total_grazing_soils_NH3_and_LEACH_EP(self, animal):
+        """Deprecated since 0.4.0: use total_grazing_soils_NH3_and_LEACH_PO4e_cml."""
+        _deprecated("total_grazing_soils_NH3_and_LEACH_EP", "total_grazing_soils_NH3_and_LEACH_PO4e_cml")
+        return self.total_grazing_soils_NH3_and_LEACH_PO4e_cml(animal)
+
+    def fertiliser_soils_P_LEACH_EP(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
+        """Deprecated since 0.4.0: use fertiliser_soils_P_LEACH_PO4e_cml."""
+        _deprecated("fertiliser_soils_P_LEACH_EP", "fertiliser_soils_P_LEACH_PO4e_cml")
+        return self.fertiliser_soils_P_LEACH_PO4e_cml(total_urea, total_urea_abated, total_n_fert, total_p_fert)
+
+    def grazing_soils_P_LEACH_EP(self, animal):
+        """Deprecated since 0.4.0: use grazing_soils_P_LEACH_PO4e_cml."""
+        _deprecated("grazing_soils_P_LEACH_EP", "grazing_soils_P_LEACH_PO4e_cml")
+        return self.grazing_soils_P_LEACH_PO4e_cml(animal)
+
+    def total_fertilser_soils_EP(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
+        """Deprecated since 0.4.0: use total_fertiliser_soils_PO4e_cml."""
+        _deprecated("total_fertilser_soils_EP", "total_fertiliser_soils_PO4e_cml")
+        return self.total_fertiliser_soils_PO4e_cml(total_urea, total_urea_abated, total_n_fert, total_p_fert)
+
+    def total_grazing_soils_EP(self, animal):
+        """Deprecated since 0.4.0: use total_grazing_soils_PO4e_cml."""
+        _deprecated("total_grazing_soils_EP", "total_grazing_soils_PO4e_cml")
+        return self.total_grazing_soils_PO4e_cml(animal)
 
 
 class AirQualityTotals:

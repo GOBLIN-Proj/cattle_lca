@@ -647,9 +647,6 @@ class Emissions_Factors(object):
             ef_nex_milk_protein_to_n = row.get("ef_nex_milk_protein_to_n")
             ef_nex_gain_protein_intercept = row.get("ef_nex_gain_protein_intercept")
             ef_nex_gain_protein_neg_slope = row.get("ef_nex_gain_protein_neg_slope")
-            ef_eutrophication_nh3 = row.get("ef_eutrophication_nh3")
-            ef_eutrophication_n_to_water = row.get("ef_eutrophication_n_to_water")
-            ef_eutrophication_p_to_water = row.get("ef_eutrophication_p_to_water")
             ef_prp_n2o_cattle_urine = row.get("ef_prp_n2o_cattle_urine")
             ef_prp_n2o_cattle_dung = row.get("ef_prp_n2o_cattle_dung")
             ef_nex_dung_n_per_kg_dmi_dairy = row.get("ef_nex_dung_n_per_kg_dmi_dairy")
@@ -707,9 +704,6 @@ class Emissions_Factors(object):
                 "ef_nex_milk_protein_to_n": ef_nex_milk_protein_to_n,
                 "ef_nex_gain_protein_intercept": ef_nex_gain_protein_intercept,
                 "ef_nex_gain_protein_neg_slope": ef_nex_gain_protein_neg_slope,
-                "ef_eutrophication_nh3": ef_eutrophication_nh3,
-                "ef_eutrophication_n_to_water": ef_eutrophication_n_to_water,
-                "ef_eutrophication_p_to_water": ef_eutrophication_p_to_water,
                 "ef_prp_n2o_cattle_urine": ef_prp_n2o_cattle_urine,
                 "ef_prp_n2o_cattle_dung": ef_prp_n2o_cattle_dung,
                 "ef_nex_dung_n_per_kg_dmi_dairy": ef_nex_dung_n_per_kg_dmi_dairy,
@@ -1178,33 +1172,6 @@ class Emissions_Factors(object):
             float: The factor.
         """
         return self.emissions_factors.get("ef_nex_gain_protein_neg_slope")
-
-    def get_ef_eutrophication_nh3(self):
-        """
-        Eutrophication weight of NH3 emitted to air, kg PO4e per kg NH3 (Farm LCA TOTAL!P4, Q4).
-
-        Returns:
-            float: The weight.
-        """
-        return self.emissions_factors.get("ef_eutrophication_nh3")
-
-    def get_ef_eutrophication_n_to_water(self):
-        """
-        Eutrophication weight of N leached to water, kg PO4e per kg N (Farm LCA TOTAL!P4, Q4).
-
-        Returns:
-            float: The weight.
-        """
-        return self.emissions_factors.get("ef_eutrophication_n_to_water")
-
-    def get_ef_eutrophication_p_to_water(self):
-        """
-        Eutrophication weight of P leached to water, kg PO4e per kg P (Farm LCA TOTAL!Q4).
-
-        Returns:
-            float: The weight.
-        """
-        return self.emissions_factors.get("ef_eutrophication_p_to_water")
 
     def get_ef_prp_n2o_cattle_urine(self):
         """
@@ -1824,3 +1791,35 @@ def print_livestock_data(data):
                     )
 
 
+class CharacterisationFactors(object):
+    """
+    Characterisation factors of one method: the weights that turn an emission (kg) into an impact score.
+    Kept apart from the emission factors (owner, 2026-12-14). One row per factor: category, flow, compartment,
+    location, unit, value, with its status and source.
+
+    Args:
+        data (pd.DataFrame): A characterisation factor table (e.g. characterisation_factors_cml).
+    """
+
+    def __init__(self, data):
+        self.data_frame = data
+
+    def get_factor(self, category, flow, compartment):
+        """
+        Returns the factor for a flow (e.g. "ammonia") emitted to a compartment (e.g. "air") in an impact
+        category (e.g. "eutrophication").
+
+        Raises:
+            KeyError: if the table has no such factor.
+        """
+        d = self.data_frame
+        rows = d[(d["category"] == category) & (d["flow"] == flow) & (d["compartment"] == compartment)]
+        if len(rows) != 1:
+            raise KeyError(f"no single factor for {category}, {flow}, {compartment}")
+        return rows["value"].iloc[0]
+
+    def get_data(self):
+        """
+        Returns the DataFrame of factors.
+        """
+        return self.data_frame

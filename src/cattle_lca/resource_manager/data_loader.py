@@ -13,6 +13,7 @@ from cattle_lca.resource_manager.models import (
     Concentrate,
     Upstream,
     Emissions_Factors,
+    CharacterisationFactors,
 )
 
 
@@ -50,6 +51,9 @@ class Loader:
         self.concentrates = self.get_concentrates()
         self.emissions_factors = self.get_emissions_factors()
         self.upstream = self.get_upstream()
+        self.characterisation_factors_cml = CharacterisationFactors(
+            self.dataframes.characterisation_factors_data("cml")
+        )
 
 
     def get_grass(self):

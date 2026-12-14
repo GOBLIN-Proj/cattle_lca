@@ -84,12 +84,12 @@ class EutrophicationDoesNotReadEF4TestCase(unittest.TestCase):
     def test_manure_nh3_ignores_ef4(self):
         herd = _herd()
         ep = EutrophicationTotals("ireland")
-        before = ep.total_manure_NH3_EP(herd)
+        before = ep.total_manure_NH3_PO4e_cml(herd)
         ep.data_manager_class.get_indirect_atmospheric_deposition = lambda: 1.0
         ep.data_manager_class.get_cohort_parameter = (lambda orig: lambda c, k: (lambda: 1.0)
                                                       if k == "atmospheric_deposition" else orig(c, k))(
             ep.data_manager_class.get_cohort_parameter)
-        self.assertEqual(ep.total_manure_NH3_EP(herd), before)
+        self.assertEqual(ep.total_manure_NH3_PO4e_cml(herd), before)
 
 
 class EF4DatabaseTestCase(unittest.TestCase):

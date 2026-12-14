@@ -74,9 +74,6 @@ emissions_factors_database,ireland,ef_nex_protein_to_n,6.25
 emissions_factors_database,ireland,ef_nex_milk_protein_to_n,6.38
 emissions_factors_database,ireland,ef_nex_gain_protein_intercept,268.0
 emissions_factors_database,ireland,ef_nex_gain_protein_neg_slope,7.03
-emissions_factors_database,ireland,ef_eutrophication_nh3,0.35
-emissions_factors_database,ireland,ef_eutrophication_n_to_water,0.42
-emissions_factors_database,ireland,ef_eutrophication_p_to_water,3.06
 emissions_factors_database,ireland,ef_prp_n2o_cattle_urine,0.012
 emissions_factors_database,ireland,ef_prp_n2o_cattle_dung,0.0031
 emissions_factors_database,ireland,ef_nex_dung_n_per_kg_dmi_dairy,0.008

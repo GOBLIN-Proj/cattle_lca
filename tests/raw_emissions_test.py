@@ -57,11 +57,11 @@ class RawEmissionsTestCase(unittest.TestCase):
         dm = self.ep.data_manager_class
         nh3, n, p = (17 / 14) * dm.get_eutrophication_nh3(), dm.get_eutrophication_n_to_water(), \
             dm.get_eutrophication_p_to_water()
-        self.assertClose(self.ep.total_manure_NH3_EP(self.herd), self.aq.total_manure_NH3_AQ(self.herd) * nh3)
-        self.assertClose(self.ep.total_grazing_soils_NH3_and_LEACH_EP(self.herd),
+        self.assertClose(self.ep.total_manure_NH3_PO4e_cml(self.herd), self.aq.total_manure_NH3_AQ(self.herd) * nh3)
+        self.assertClose(self.ep.total_grazing_soils_NH3_and_LEACH_PO4e_cml(self.herd),
                          self.aq.total_grazing_soils_NH3_AQ(self.herd) * nh3
                          + self.ep.total_grazing_soils_N_leach(self.herd) * n)
-        self.assertClose(self.ep.grazing_soils_P_LEACH_EP(self.herd), self.ep.total_grazing_soils_P_leach(self.herd) * p)
+        self.assertClose(self.ep.grazing_soils_P_LEACH_PO4e_cml(self.herd), self.ep.total_grazing_soils_P_leach(self.herd) * p)
 
 
 if __name__ == "__main__":

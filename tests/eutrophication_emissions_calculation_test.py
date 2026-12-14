@@ -508,15 +508,15 @@ class EmissionCalculationTestCase(unittest.TestCase):
 
         self.emissions_dict["manure_management"][
             self.baseline_index
-        ] += self.eutrophication.total_manure_NH3_EP(past_animals[past_animals_loc]["animals"])
+        ] += self.eutrophication.total_manure_NH3_PO4e_cml(past_animals[past_animals_loc]["animals"])
 
         self.emissions_dict["soils"][
             self.baseline_index
-        ] += self.eutrophication.total_grazing_soils_EP(past_animals[past_animals_loc]["animals"])
+        ] += self.eutrophication.total_grazing_soils_PO4e_cml(past_animals[past_animals_loc]["animals"])
 
         self.emissions_dict["soils"][
             self.baseline_index
-        ] += self.eutrophication.total_fertilser_soils_EP(
+        ] += self.eutrophication.total_fertiliser_soils_PO4e_cml(
             past_farms[past_farm_loc].total_urea,
             past_farms[past_farm_loc].total_urea_abated,
             past_farms[past_farm_loc].total_n_fert,

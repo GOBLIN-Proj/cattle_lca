@@ -32,15 +32,32 @@ INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','1');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','25db935d96d8a3a5ced7177ed32edaab366acbaa1655b400f19bb7b560fa07eb');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','a3c48e42e83c6f29db61514fd75d600474135ff1ee8e324b6652352a83b8f58e');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','395ff04c4243e645ce8e10d61de1744c4408277073cdffd22d29e5bdfe48a7ab');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','b0e9c2b62037466590353e6bb15a3d480a5c5a2faa1553e32ab0dfaf5a2c2648');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','6ac923ae779308a95e56b4be09a9d27547d8e8a0bd1a177a9871bdeb0475dd5d');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','f986ed9ecf5cdf2e58165115523dc42a280af76d7c4be40d45228c0289840d5e');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','83cbf9ba0f12badfe3eafd5fef215ceeb792df8df4fa04c278a52e72b773f062');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','3482f3c5c848d8bca676ca99a0c2df7f44b574d4cffbe8eb696fb3631ae0a10f');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','6984f81ea9d36231fb2cf623810a5fb2412a3bd2124d05393f1aa0e141347466');
+INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','ae54737ed96484c1a400466348d729d7fec9f9fa18f4110158344d45a0e951f7');
+CREATE TABLE "characterisation_factors_cml" (
+	"method"	TEXT,
+	"category"	TEXT,
+	"flow"	TEXT,
+	"compartment"	TEXT,
+	"location"	TEXT,
+	"unit"	TEXT,
+	"value"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "characterisation_factors_cml" VALUES('CML','eutrophication','ammonia','air','default','kg PO4e (kg NH3)-1',0.35,'workbook','cml','Farm LCA TOTAL!P4, Q4; confirmed as CML by the workbook author, 2026-12-14','Applied to NH3-N x 17/14 (N to NH3)');
+INSERT INTO "characterisation_factors_cml" VALUES('CML','eutrophication','nitrogen','water','default','kg PO4e (kg N)-1',0.42,'workbook','cml','Farm LCA TOTAL!P4, Q4; confirmed as CML by the workbook author, 2026-12-14','N leached');
+INSERT INTO "characterisation_factors_cml" VALUES('CML','eutrophication','phosphorus','water','default','kg PO4e (kg P)-1',3.06,'workbook','cml','Farm LCA TOTAL!Q4; confirmed as CML by the workbook author, 2026-12-14','P leached');
 CREATE TABLE "column_metadata" (
     "table_name" TEXT, "column_name" TEXT, "unit" TEXT, "description" TEXT, "status" TEXT,
     "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT
@@ -101,9 +118,6 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_protei
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_milk_protein_to_n','kg protein (kg N)-1','milk protein to milk N (Eq 10.33)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gain_protein_intercept','g protein (kg gain)-1','N retained in weight gain: 268 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gain_protein_neg_slope','g protein (MJ NEg)-1','N retained in weight gain: 7.03 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_eutrophication_nh3','kg PO4e (kg NH3)-1','Eutrophication weight of NH3 emitted to air (NH3-N x 17/14 gives NH3); total_manure_NH3_EP, total_grazing_soils_NH3_and_LEACH_EP, total_fertiliser_soils_NH3_and_LEACH_EP','workbook','farm_lca_workbook','typed into the formulas TOTAL!P4, Q4, no note','TOTAL!P4, Q4','Primary source to trace: the values match the CML characterisation factors (Leiden), version unknown; asked the workbook author 2026-12-14 (C4)');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_eutrophication_n_to_water','kg PO4e (kg N)-1','Eutrophication weight of N leached to water; total_grazing_soils_NH3_and_LEACH_EP, total_fertiliser_soils_NH3_and_LEACH_EP','workbook','farm_lca_workbook','typed into the formulas TOTAL!P4, Q4, no note','TOTAL!P4, Q4','Primary source to trace: the values match the CML characterisation factors (Leiden), version unknown; asked the workbook author 2026-12-14 (C4)');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_eutrophication_p_to_water','kg PO4e (kg P)-1','Eutrophication weight of P leached to water; grazing_soils_P_LEACH_EP, fertiliser_soils_P_LEACH_EP','workbook','farm_lca_workbook','typed into the formula TOTAL!Q4, no note','TOTAL!Q4','Primary source to trace: the values match the CML characterisation factors (Leiden), version unknown; asked the workbook author 2026-12-14 (C4)');
 INSERT INTO "column_metadata" VALUES('animal_features_database','ef_country','','country key','key','','','','');
 INSERT INTO "column_metadata" VALUES('animal_features_database','birth_weight','kg','birth weight','not_traced','none','','none','');
 INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_bulls','kg','mature weight, bulls','not_traced','none','','none','');
@@ -149,6 +163,17 @@ INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_po4e','kg 
 INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_so2e','kg SO2e per FU','acidification','row','','see row_sources','REFS!N','');
 INSERT INTO "column_metadata" VALUES('upstream_database','upstream_mje','MJ per FU','primary energy','row','','see row_sources','REFS!O','');
 INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_sbe','kg Sb eq per FU','abiotic resource depletion','row','','see row_sources','REFS!P','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','method','','characterisation method','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','category','','impact category','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','flow','','emission (ammonia, nitrogen, phosphorus)','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','compartment','','where it is emitted (air, water)','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','location','','country the factor is for, or ''default'' where the method gives no country value','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','unit','','unit of the factor, per kg of the flow','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','value','','the characterisation factor (source per row)','row','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','status','','provenance status of the row','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','source_id','','source of the row (sources table)','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','reference','','table, page or file of the source','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','note','','note','key','','','','');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -222,16 +247,13 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_nex_milk_protein_to_n"	REAL,
 	"ef_nex_gain_protein_intercept"	REAL,
 	"ef_nex_gain_protein_neg_slope"	REAL,
-	"ef_eutrophication_nh3"	REAL,
-	"ef_eutrophication_n_to_water"	REAL,
-	"ef_eutrophication_p_to_water"	REAL,
 	"ef_prp_n2o_cattle_urine"	REAL,
 	"ef_prp_n2o_cattle_dung"	REAL,
 	"ef_nex_dung_n_per_kg_dmi_dairy"	REAL,
 	"ef_nex_urine_share_diet_n_slope"	REAL,
 	"ef_nex_urine_share_intercept"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.35,0.42,3.06,0.012,0.0031,0.008,0.1369,0.262);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -376,6 +398,7 @@ INSERT INTO "sources" VALUES('forrestal2016','Forrestal, P.J. et al. (2016) Ammo
 INSERT INTO "sources" VALUES('ahdb_beef_ration','AHDB Beef Ration Calculator, 12% protein compound ("12% protein comp, AHDB Beef Ration Calc" in the Farm LCA workbook)','version not yet traced','','no','Cited only through the Farm LCA workbook');
 INSERT INTO "sources" VALUES('ecoinvent39','ecoinvent v3.9 (electricity, RER market average, per the Farm LCA workbook REFS!J16)','3.9','','no','Only the electricity row names it; edition of the other upstream rows not yet traced');
 INSERT INTO "sources" VALUES('farm_lca_workbook','Farm LCA workbook, Farm_LCA_2024.01.17_EXAMPLE_UNMASKED.xlsx, sheet REFS (the ancestor of cattle_lca)','2024-01-17','','no','An origin, not a source: values marked status ''workbook'' still need their primary source traced (RULES.md, 2026-12-10). Not in this repo');
+INSERT INTO "sources" VALUES('cml','CML-IA characterisation factors, Institute of Environmental Sciences (CML), Leiden University','version not known','','no','Values taken over from the Farm LCA workbook (TOTAL!P4, Q4); confirmed as CML by the workbook author, 2026-12-14. Document not held');
 INSERT INTO "sources" VALUES('none','No source or origin found yet','','','','status not_traced');
 CREATE TABLE "upstream_database" (
 	"upstream_type"	TEXT,

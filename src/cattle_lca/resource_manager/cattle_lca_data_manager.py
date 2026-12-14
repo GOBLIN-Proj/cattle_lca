@@ -833,6 +833,16 @@ class LCADataManager:
         """
         return self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water()
 
+    def get_characterisation_factor_cml(self, category, flow, compartment):
+        """
+        Retrieves a CML characterisation factor (table characterisation_factors_cml), e.g.
+        ("eutrophication", "ammonia", "air") -> kg PO4e per kg NH3.
+
+        Returns:
+            float: The factor.
+        """
+        return self.loader_class.characterisation_factors_cml.get_factor(category, flow, compartment)
+
     def get_eutrophication_nh3(self):
         """
         Retrieves the eutrophication weight of NH3 emitted to air (kg PO4e per kg NH3).
@@ -840,7 +850,7 @@ class LCADataManager:
         Returns:
             float: The weight.
         """
-        return self.loader_class.emissions_factors.get_ef_eutrophication_nh3()
+        return self.get_characterisation_factor_cml("eutrophication", "ammonia", "air")
 
     def get_eutrophication_n_to_water(self):
         """
@@ -849,7 +859,7 @@ class LCADataManager:
         Returns:
             float: The weight.
         """
-        return self.loader_class.emissions_factors.get_ef_eutrophication_n_to_water()
+        return self.get_characterisation_factor_cml("eutrophication", "nitrogen", "water")
 
     def get_eutrophication_p_to_water(self):
         """
@@ -858,7 +868,7 @@ class LCADataManager:
         Returns:
             float: The weight.
         """
-        return self.loader_class.emissions_factors.get_ef_eutrophication_p_to_water()
+        return self.get_characterisation_factor_cml("eutrophication", "phosphorus", "water")
     
 
     def get_indirect_leaching(self):

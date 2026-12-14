@@ -54,9 +54,6 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_nex_milk_protein_to_n"	REAL,
 	"ef_nex_gain_protein_intercept"	REAL,
 	"ef_nex_gain_protein_neg_slope"	REAL,
-	"ef_eutrophication_nh3"	REAL,
-	"ef_eutrophication_n_to_water"	REAL,
-	"ef_eutrophication_p_to_water"	REAL,
 	"ef_prp_n2o_cattle_urine"	REAL,
 	"ef_prp_n2o_cattle_dung"	REAL,
 	"ef_nex_dung_n_per_kg_dmi_dairy"	REAL,
@@ -121,3 +118,16 @@ CREATE TABLE "upstream_database" (
 	"upstream_kg_sbe"	REAL
 );
 
+CREATE TABLE "characterisation_factors_cml" (
+	"method"	TEXT,
+	"category"	TEXT,
+	"flow"	TEXT,
+	"compartment"	TEXT,
+	"location"	TEXT,
+	"unit"	TEXT,
+	"value"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);

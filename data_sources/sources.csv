@@ -12,4 +12,5 @@ forrestal2016,"Forrestal, P.J. et al. (2016) Ammonia emissions from urea, stabil
 ahdb_beef_ration,"AHDB Beef Ration Calculator, 12% protein compound (""12% protein comp, AHDB Beef Ration Calc"" in the Farm LCA workbook)",version not yet traced,,no,Cited only through the Farm LCA workbook
 ecoinvent39,"ecoinvent v3.9 (electricity, RER market average, per the Farm LCA workbook REFS!J16)",3.9,,no,Only the electricity row names it; edition of the other upstream rows not yet traced
 farm_lca_workbook,"Farm LCA workbook, Farm_LCA_2024.01.17_EXAMPLE_UNMASKED.xlsx, sheet REFS (the ancestor of cattle_lca)",2024-01-17,,no,"An origin, not a source: values marked status 'workbook' still need their primary source traced (RULES.md, 2026-12-10). Not in this repo"
+cml,"CML-IA characterisation factors, Institute of Environmental Sciences (CML), Leiden University",version not known,,no,"Values taken over from the Farm LCA workbook (TOTAL!P4, Q4); confirmed as CML by the workbook author, 2026-12-14. Document not held"
 none,No source or origin found yet,,,,status not_traced

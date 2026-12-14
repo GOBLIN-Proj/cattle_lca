@@ -9,7 +9,11 @@ Data tables (the code reads these; names, columns and column types are unchanged
 - ``grass_database``, ``concentrate_database``, ``upstream_database``: one row per type, from
   ``data_sources/grass.csv``, ``concentrate.csv`` and ``upstream.csv``. The tropical grass genera and the Latin
   American feed types are kept as types (owner, 2026-12-10).
-- Table definitions: ``data_sources/schema.sql``, copied verbatim from 0.3.1.
+- Table definitions: ``data_sources/schema.sql`` (the 0.3.1 tables, plus the columns and tables added since).
+
+Characterisation factor tables (weights that turn an emission into an impact score; kept apart from the emission
+factors, owner 2026-12-14), one row per factor, each row with its own status and source:
+- ``characterisation_factors_cml``: from ``data_sources/characterisation_factors_cml.csv``.
 
 Provenance tables:
 - ``column_metadata``: for every column of every data table, its unit, meaning, status, source id, reference
@@ -54,11 +58,14 @@ TYPE_TABLES = {  # table -> (source file, key column)
     "concentrate_database": ("concentrate.csv", "con_type"),
     "upstream_database": ("upstream.csv", "upstream_type"),
 }
+CF_TABLES = {  # table -> source file; one row per factor, provenance per row
+    "characterisation_factors_cml": "characterisation_factors_cml.csv",
+}
 DATA_TABLES = COUNTRY_TABLES + list(TYPE_TABLES)
 STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced", "key", "row"}
 ROW_STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced"}
 INPUT_FILES = ["schema.sql", "country_values.csv", "grass.csv", "concentrate.csv", "upstream.csv",
-               "column_metadata.csv", "row_sources.csv", "sources.csv"]
+               "column_metadata.csv", "row_sources.csv", "sources.csv"] + list(CF_TABLES.values())
 
 PROVENANCE_SCHEMA = """
 CREATE TABLE "column_metadata" (
@@ -124,7 +131,7 @@ def _check(con, meta, row_sources, sources):
             raise ValueError(f"column_metadata: bad status {m['status']!r} for {key}")
         if m["status"] not in ("key", "row") and m["source_id"] not in source_ids:
             raise ValueError(f"column_metadata: unknown source {m['source_id']!r} for {key}")
-    for table in DATA_TABLES:
+    for table in DATA_TABLES + list(CF_TABLES):
         cols = set(_columns(con, table))
         documented = {c for t, c in seen if t == table}
         if cols != documented:
@@ -138,6 +145,10 @@ def _check(con, meta, row_sources, sources):
         for r in rs:
             if r["status"] not in ROW_STATUSES or r["source_id"] not in source_ids:
                 raise ValueError(f"row_sources: bad status or source for {table} row {r['row']}")
+    for table in CF_TABLES:
+        for n, (status, source) in enumerate(con.execute(f'SELECT status, source_id FROM "{table}"'), 1):
+            if status not in ROW_STATUSES or source not in source_ids:
+                raise ValueError(f"{table}: bad status or source in row {n}")
 
 
 def build(db_path):
@@ -177,6 +188,14 @@ def build(db_path):
                 con.execute(f'INSERT INTO "{table}" VALUES ({",".join("?" * len(cols))})',
                             [_value(r[c]) for c in cols])
 
+        for table, fn in CF_TABLES.items():
+            cols = _columns(con, table)
+            for r in _read_csv(fn):
+                if list(r) != cols:
+                    raise ValueError(f"{fn}: columns differ from {table}")
+                con.execute(f'INSERT INTO "{table}" VALUES ({",".join("?" * len(cols))})',
+                            [_value(r[c]) for c in cols])
+
         _check(con, meta, row_sources, sources)
 
         con.executemany('INSERT INTO "column_metadata" VALUES (?,?,?,?,?,?,?,?,?)',
@@ -206,7 +225,7 @@ def write_copies(db_path):
         dump = "\n".join(con.iterdump()) + "\n"
         with open(os.path.join(DB_DIR, "cattle_database_transaction.sql"), "w", newline="", encoding="utf-8") as fh:
             fh.write(dump.replace("\r\n", "\n").replace("\n", "\r\n"))
-        for table in DATA_TABLES:
+        for table in DATA_TABLES + list(CF_TABLES):
             cur = con.execute(f'SELECT * FROM "{table}" ORDER BY rowid')
             buf = io.StringIO()
             w = csv.writer(buf, lineterminator="\r\n")

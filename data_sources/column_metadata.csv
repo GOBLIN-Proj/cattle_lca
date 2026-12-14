@@ -55,9 +55,6 @@ emissions_factors_database,ef_nex_protein_to_n,kg protein (kg N)-1,"dietary prot
 emissions_factors_database,ef_nex_milk_protein_to_n,kg protein (kg N)-1,milk protein to milk N (Eq 10.33),inventory,nid2026,"Annex 3.3.E, Eq 10.33, printed pp. 365-366",none,
 emissions_factors_database,ef_nex_gain_protein_intercept,g protein (kg gain)-1,N retained in weight gain: 268 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8),inventory,nid2026,"Annex 3.3.E, Eq 10.33, printed pp. 365-366",none,
 emissions_factors_database,ef_nex_gain_protein_neg_slope,g protein (MJ NEg)-1,N retained in weight gain: 7.03 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8),inventory,nid2026,"Annex 3.3.E, Eq 10.33, printed pp. 365-366",none,
-emissions_factors_database,ef_eutrophication_nh3,kg PO4e (kg NH3)-1,"Eutrophication weight of NH3 emitted to air (NH3-N x 17/14 gives NH3); total_manure_NH3_EP, total_grazing_soils_NH3_and_LEACH_EP, total_fertiliser_soils_NH3_and_LEACH_EP",workbook,farm_lca_workbook,"typed into the formulas TOTAL!P4, Q4, no note","TOTAL!P4, Q4","Primary source to trace: the values match the CML characterisation factors (Leiden), version unknown; asked the workbook author 2026-12-14 (C4)"
-emissions_factors_database,ef_eutrophication_n_to_water,kg PO4e (kg N)-1,"Eutrophication weight of N leached to water; total_grazing_soils_NH3_and_LEACH_EP, total_fertiliser_soils_NH3_and_LEACH_EP",workbook,farm_lca_workbook,"typed into the formulas TOTAL!P4, Q4, no note","TOTAL!P4, Q4","Primary source to trace: the values match the CML characterisation factors (Leiden), version unknown; asked the workbook author 2026-12-14 (C4)"
-emissions_factors_database,ef_eutrophication_p_to_water,kg PO4e (kg P)-1,"Eutrophication weight of P leached to water; grazing_soils_P_LEACH_EP, fertiliser_soils_P_LEACH_EP",workbook,farm_lca_workbook,"typed into the formula TOTAL!Q4, no note",TOTAL!Q4,"Primary source to trace: the values match the CML characterisation factors (Leiden), version unknown; asked the workbook author 2026-12-14 (C4)"
 animal_features_database,ef_country,,country key,key,,,,
 animal_features_database,birth_weight,kg,birth weight,not_traced,none,,none,
 animal_features_database,mature_weight_bulls,kg,"mature weight, bulls",not_traced,none,,none,
@@ -103,3 +100,14 @@ upstream_database,upstream_kg_po4e,kg PO4e per FU,eutrophication,row,,see row_so
 upstream_database,upstream_kg_so2e,kg SO2e per FU,acidification,row,,see row_sources,REFS!N,
 upstream_database,upstream_mje,MJ per FU,primary energy,row,,see row_sources,REFS!O,
 upstream_database,upstream_kg_sbe,kg Sb eq per FU,abiotic resource depletion,row,,see row_sources,REFS!P,
+characterisation_factors_cml,method,,characterisation method,key,,,,
+characterisation_factors_cml,category,,impact category,key,,,,
+characterisation_factors_cml,flow,,"emission (ammonia, nitrogen, phosphorus)",key,,,,
+characterisation_factors_cml,compartment,,"where it is emitted (air, water)",key,,,,
+characterisation_factors_cml,location,,"country the factor is for, or 'default' where the method gives no country value",key,,,,
+characterisation_factors_cml,unit,,"unit of the factor, per kg of the flow",key,,,,
+characterisation_factors_cml,value,,the characterisation factor (source per row),row,,,,
+characterisation_factors_cml,status,,provenance status of the row,key,,,,
+characterisation_factors_cml,source_id,,source of the row (sources table),key,,,,
+characterisation_factors_cml,reference,,"table, page or file of the source",key,,,,
+characterisation_factors_cml,note,,note,key,,,,

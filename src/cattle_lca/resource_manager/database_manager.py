@@ -131,6 +131,21 @@ class DataManager:
         return dataframe
     
 
+    def characterisation_factors_data(self, method):
+        """
+        Retrieves a characterisation factor table: the weights that turn an emission into an impact score,
+        kept apart from the emission factors. One row per factor (category, flow, compartment, unit, value),
+        each with its status and source.
+
+        Args:
+            method (str): "cml" (CML, kg PO4e).
+
+        Returns:
+            pd.DataFrame: The factors of that method.
+        """
+        tables = {"cml": "characterisation_factors_cml"}
+        return pd.read_sql("SELECT * FROM '%s'" % tables[method], self.engine)
+
     def concentrate_data(self, index=None):
         """
         Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.
