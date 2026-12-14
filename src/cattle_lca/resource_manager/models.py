@@ -650,6 +650,11 @@ class Emissions_Factors(object):
             ef_eutrophication_nh3 = row.get("ef_eutrophication_nh3")
             ef_eutrophication_n_to_water = row.get("ef_eutrophication_n_to_water")
             ef_eutrophication_p_to_water = row.get("ef_eutrophication_p_to_water")
+            ef_prp_n2o_cattle_urine = row.get("ef_prp_n2o_cattle_urine")
+            ef_prp_n2o_cattle_dung = row.get("ef_prp_n2o_cattle_dung")
+            ef_nex_dung_n_per_kg_dmi_dairy = row.get("ef_nex_dung_n_per_kg_dmi_dairy")
+            ef_nex_urine_share_diet_n_slope = row.get("ef_nex_urine_share_diet_n_slope")
+            ef_nex_urine_share_intercept = row.get("ef_nex_urine_share_intercept")
 
             self.emissions_factors = {
                 "ef_net_energy_for_maintenance_non_lactating_cow": ef_net_energy_for_maintenance_non_lactating_cow,
@@ -705,6 +710,11 @@ class Emissions_Factors(object):
                 "ef_eutrophication_nh3": ef_eutrophication_nh3,
                 "ef_eutrophication_n_to_water": ef_eutrophication_n_to_water,
                 "ef_eutrophication_p_to_water": ef_eutrophication_p_to_water,
+                "ef_prp_n2o_cattle_urine": ef_prp_n2o_cattle_urine,
+                "ef_prp_n2o_cattle_dung": ef_prp_n2o_cattle_dung,
+                "ef_nex_dung_n_per_kg_dmi_dairy": ef_nex_dung_n_per_kg_dmi_dairy,
+                "ef_nex_urine_share_diet_n_slope": ef_nex_urine_share_diet_n_slope,
+                "ef_nex_urine_share_intercept": ef_nex_urine_share_intercept,
             }
 
     def get_ef_net_energy_for_maintenance_non_lactating_cow(self):
@@ -1195,6 +1205,51 @@ class Emissions_Factors(object):
             float: The weight.
         """
         return self.emissions_factors.get("ef_eutrophication_p_to_water")
+
+    def get_ef_prp_n2o_cattle_urine(self):
+        """
+        EF3, direct N2O from urine N deposited by grazing cattle (kg N2O-N (kg N)-1); NID 2026 Table 5.6, p. 183 (Krol et al. 2016).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_prp_n2o_cattle_urine")
+
+    def get_ef_prp_n2o_cattle_dung(self):
+        """
+        EF3, direct N2O from dung N deposited by grazing cattle (kg N2O-N (kg N)-1); NID 2026 Table 5.6, p. 183 (Krol et al. 2016).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_prp_n2o_cattle_dung")
+
+    def get_ef_nex_dung_n_per_kg_dmi_dairy(self):
+        """
+        Dairy cows: N in dung per kg dry matter eaten (kg N (kg DM)-1); NID 2026 Annex 3.3.E, p. 366 (Burke et al. 2008).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_nex_dung_n_per_kg_dmi_dairy")
+
+    def get_ef_nex_urine_share_diet_n_slope(self):
+        """
+        Other cattle: urine share of N excreted = slope x % N in diet + intercept ((% N in diet)-1); NID 2026 Annex 3.3.E, p. 366 (De Prado et al. 2006).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_nex_urine_share_diet_n_slope")
+
+    def get_ef_nex_urine_share_intercept(self):
+        """
+        Other cattle: urine share of N excreted = slope x % N in diet + intercept (dimensionless); NID 2026 Annex 3.3.E, p. 366 (De Prado et al. 2006).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_nex_urine_share_intercept")
 
     def get_data(self):
         """

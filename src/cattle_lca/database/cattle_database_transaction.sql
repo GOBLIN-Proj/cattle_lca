@@ -32,12 +32,12 @@ INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','1');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','7e95b6349bae21696d8c97b34b596960034fe9873144ab4a6de6aafe4faa0ccd');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','5bb153ca163bc43a5308b9d742ea71372ddeb2b3b4aa89ec947edfbd1b89983b');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','25db935d96d8a3a5ced7177ed32edaab366acbaa1655b400f19bb7b560fa07eb');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','a3c48e42e83c6f29db61514fd75d600474135ff1ee8e324b6652352a83b8f58e');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','f6a9c2308e6e1b7e6d4712bc73e5e7633e884d0ea4359a6bfe5e9c3ce84e8bb0');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','6ac923ae779308a95e56b4be09a9d27547d8e8a0bd1a177a9871bdeb0475dd5d');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','83cbf9ba0f12badfe3eafd5fef215ceeb792df8df4fa04c278a52e72b773f062');
 INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','3482f3c5c848d8bca676ca99a0c2df7f44b574d4cffbe8eb696fb3631ae0a10f');
@@ -61,7 +61,12 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_co
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_calves','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_bulls','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition','kg NH3-N (kg TAN)-1','NH3 loss from TAN in urine and dung deposited at pasture','workbook','uk_nh3_inventory','edition not traced','REFS!B44','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o','kg N2O-N (kg N)-1','EF3 PRP, cattle (0.02 x 0.44)','workbook','nir2021','page not traced','REFS!B34','Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default; NID 2026 IEF 0.0079 (report D9)');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o','kg N2O-N (kg N)-1','EF3 PRP, cattle, one combined value for urine and dung (0.02 x 0.44)','workbook','nir2021','page not traced','REFS!B34','Not read by the calculations since 0.4.0: grazing N2O uses ef_prp_n2o_cattle_urine and ef_prp_n2o_cattle_dung (dossier D9b). Kept as the workbook value. Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_prp_n2o_cattle_urine','kg N2O-N (kg N)-1','EF3, direct N2O from urine N deposited by grazing cattle','inventory','nid2026','Table 5.6, p. 183 (Krol et al. 2016)','none','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_prp_n2o_cattle_dung','kg N2O-N (kg N)-1','EF3, direct N2O from dung N deposited by grazing cattle','inventory','nid2026','Table 5.6, p. 183 (Krol et al. 2016)','none','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_dung_n_per_kg_dmi_dairy','kg N (kg DM)-1','Dairy cows: N in dung per kg dry matter eaten','inventory','nid2026','Annex 3.3.E, p. 366 (Burke et al. 2008)','none','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_urine_share_diet_n_slope','(% N in diet)-1','Other cattle: urine share of N excreted = slope x % N in diet + intercept','inventory','nid2026','Annex 3.3.E, p. 366 (De Prado et al. 2006)','none','The NID prints Nurine = (0.1369 x % N in diet) + 0.262 without a unit; as kg N a year it would be under 1 kg, so it is read as the urine share of N excreted');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_urine_share_intercept','dimensionless','Other cattle: urine share of N excreted = slope x % N in diet + intercept','inventory','nid2026','Annex 3.3.E, p. 366 (De Prado et al. 2006)','none','As ef_nex_urine_share_diet_n_slope');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_direct_n2o_emissions_soils','kg N2O-N (kg N)-1','EF1, direct N2O from manure N spread on land','ipcc','ipcc2019_v4_ch11','Table 11.1 (Updated), p. 11.13, other N inputs (animal manures, footnote 6), wet climate','REFS!B32','Workbook 0.01 (IPCC 2006 aggregate); CRT 2026 3.D.1.b.i IEF 0.00592');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_atmospheric_deposition_to_soils_and_water','kg N2O-N (kg NH3-N + NOx-N volatilised)-1','EF4','inventory','nid2026','Eq 11.9, p. 184','REFS!B37','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_from_leaching_and_runoff','kg N2O-N (kg N leached)-1','EF5','inventory','crt2026','Table3.D, 3.D.2.b IEF 0.011 (2020); IPCC 2019 Refinement Table 11.3','REFS!B39 (0.0075, IPCC 2006)','Departs from the workbook; matches the inventory and the 2019 Refinement');
@@ -219,9 +224,14 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_nex_gain_protein_neg_slope"	REAL,
 	"ef_eutrophication_nh3"	REAL,
 	"ef_eutrophication_n_to_water"	REAL,
-	"ef_eutrophication_p_to_water"	REAL
+	"ef_eutrophication_p_to_water"	REAL,
+	"ef_prp_n2o_cattle_urine"	REAL,
+	"ef_prp_n2o_cattle_dung"	REAL,
+	"ef_nex_dung_n_per_kg_dmi_dairy"	REAL,
+	"ef_nex_urine_share_diet_n_slope"	REAL,
+	"ef_nex_urine_share_intercept"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.35,0.42,3.06);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.35,0.42,3.06,0.012,0.0031,0.008,0.1369,0.262);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,

@@ -776,10 +776,48 @@ class GrazingStage:
 
     # direct and indirect (from leaching) N20 from PRP
 
+    def urine_n_share(self, animal):
+        """
+        Returns the share of the N excreted that is in urine (the rest is in dung), NID 2026 Annex 3.3.E (p. 366).
+
+        Dairy cows: dung N = 0.008 kg N per kg dry matter eaten (Burke et al. 2008); urine N = N excreted - dung N.
+        Other cattle: urine share = 0.1369 x % N in the diet + 0.262 (De Prado et al. 2006). The NID prints this
+        regression without a unit; it is read as the urine share of N excreted (as kg N a year it would be under 1 kg).
+
+        Dry matter eaten = GE x 365 / GE per kg DM and diet N = Energy.n_intake_per_year, as in the N excretion
+        method (NID Eq 10.32). The share is kept within 0-1.
+
+        Parameters:
+        ----------
+        animal : object
+            The animal (cohort) object.
+
+        Returns:
+        -------
+        float
+            Urine N as a share of N excreted.
+        """
+        dm = self.data_manager_class
+        en = self.energy_class
+        dmi = (
+            (en.gross_energy_from_concentrate(animal) + en.gross_energy_from_grass(animal)) * 365
+        ) / en.data_manager_class.get_nex_gross_energy_per_kg_dm()
+        if animal.cohort == "dairy_cows":
+            nex = en.n_excretion_per_year(animal)
+            if nex <= 0:
+                return 0.0
+            share = (nex - dm.get_nex_dung_n_per_kg_dmi_dairy() * dmi) / nex
+        else:
+            diet_n_percent = en.n_intake_per_year(animal) / dmi * 100
+            share = dm.get_nex_urine_share_diet_n_slope() * diet_n_percent + dm.get_nex_urine_share_intercept()
+        return min(1.0, max(0.0, share))
+
     def PRP_N2O_direct(self, animal):
         """
-        Returns the direct nitrous oxide (N2O) emissions from pasture, range, and paddock (PRP) as a result
-        of animal grazing.
+        Returns the direct N2O-N (kg/head/year) from dung and urine deposited at pasture, NID 2026 Table 5.6 (p. 183):
+        N to pasture x [urine share x EF3 urine (0.012) + (1 - urine share) x EF3 dung (0.0031)] (Krol et al. 2016),
+        with the urine share from GrazingStage.urine_n_share. Until 0.4.0 one factor, 0.0088, applied to all N at
+        pasture (Farm LCA REFS!B34); that database value is kept but no longer read (dossier D9b).
 
         Parameters:
         ----------
@@ -789,9 +827,13 @@ class GrazingStage:
         Returns:
         -------
         float
-            The direct N2O emissions from PRP due to grazing.
+            The direct N2O-N emissions from dung and urine at pasture.
         """
-        EF = self.data_manager_class.get_cohort_parameter(animal.cohort, "direct_n2o_emissions_factors")()
+        urine = self.urine_n_share(animal)
+        EF = (
+            urine * self.data_manager_class.get_prp_n2o_cattle_urine()
+            + (1 - urine) * self.data_manager_class.get_prp_n2o_cattle_dung()
+        )
 
         return self.net_excretion_GRAZING(animal) * EF
 

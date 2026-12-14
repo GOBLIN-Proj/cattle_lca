@@ -16,6 +16,7 @@
 - **Direct N2O from spread manure falls by 40%** (EF1 0.01 → 0.006, below): `Total_N2O_Spreading` and `Total_N2O_Spreading_direct`. National 2020 cattle N2O 11.22 → 10.22 kt. No code change is needed downstream.
 - **Manure CH4 falls by 8.7%** (grazing volatile solids corrected, below): `CH4_manure_management`, `Total_manure_ch4` and the grazing VS and CH4 per head. National 2020 cattle 40.46 → 36.95 kt CH4. No code change is needed downstream.
 - **Eutrophication from ammonia rises about 100-fold** (the Farm LCA workbook factors, below): `total_manure_NH3_EP`, `total_grazing_soils_NH3_and_LEACH_EP`, `total_grazing_soils_EP`, `total_fertiliser_soils_NH3_and_LEACH_EP`, `total_fertilser_soils_EP`. National 2020 cattle eutrophication 34.0 → 81.6 kt PO4e (×2.4). No code change is needed downstream.
+- **Grazing N2O: urine and dung get their own factors** (below): `N2O_total_PRP_N2O_direct` +1.4% for the national 2020 herd (3.91 → 3.97 kt N2O). New method `GrazingStage.urine_n_share`. No code change is needed downstream.
 - **New methods** `ClimateChangeTotals.Total_N2O_Spreading_direct` and `Total_N2O_Spreading_indirect`, whose sum is `Total_N2O_Spreading`. A consumer can use them to report the indirect part as indirect.
 - **New optional input column `milk_protein`** (% of milk) on the animal DataFrame. It is used for the N in milk. When the column is missing or a value is blank, the database default applies (3.55%, Ireland 2020).
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
@@ -24,6 +25,18 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Direct N2O from dung and urine at grass: separate factors, by the inventory method (changes results).**
+  - **What happens physically.** Grazing cattle drop dung pats and urine patches. Urine N turns into N2O far more readily than dung N (Irish trials: 1.2% against 0.31% of the N). The more protein in the diet, the more of the N goes out in urine.
+  - **Before.** One factor, 0.0088 kg N2O-N per kg N, for all N at pasture, every cohort: **the Farm LCA workbook value** (REFS!B34, 0.02 × 0.44, noted there as the 2021 NIR's combined urine and dung factor).
+  - **Now.** The NID 2026 method. Each cohort's N at pasture is split into urine N and dung N (Annex 3.3.E, p. 366):
+    - dairy cows: dung N = 0.008 kg N per kg dry matter eaten (Burke et al. 2008); urine N = the rest;
+    - other cattle: urine share = 0.1369 × % N in the diet + 0.262 (De Prado et al. 2006); dung N = the rest. The NID prints this regression without a unit; it is read as the urine share of N excreted (as kg N a year it would be under 1 kg);
+    - then urine N × **0.012** + dung N × **0.0031** kg N2O-N per kg N (Table 5.6, p. 183; Krol et al. 2016, the Teagasc trials).
+
+    Dry matter eaten and diet N are those of the package's N excretion method (GE × 365 / 18.8; NID Eq 10.32). Five new database values, source NID 2026. The 0.0088 value stays in the database, labelled as no longer read.
+  - **Worked case: dairy cow**, 2020 national herd, per head per year. Dry matter 5,197 kg, so dung N 41.6 kg of 115.2 kg excreted: urine share 0.639. N at pasture 65.21 kg: urine 41.68 kg × 0.012 + dung 23.54 kg × 0.0031 = 0.573 kg N2O-N (before 65.21 × 0.0088 = 0.574). A suckler cow (diet 2.90% N): urine share 0.659, 0.428 kg N2O-N (before 0.420).
+  - **Effect on the national 2020 herd:** urine share 0.63-0.67 by cohort. Direct N2O from grazing **3.913 → 3.968 kt N2O (+1.4%)**; the combined factor comes out at 0.00892 (NID 2026: 0.0086 for cattle; the package's diet N is higher, see Known issues). Cattle N2O +0.05 kt. Nothing else changes.
+  - Decision record: the review dossier D9b (owner, 2026-12-14). This commit.
 - **Eutrophication from ammonia by the Farm LCA workbook factors (changes results).**
   - **What happens physically.** Ammonia lost from the house, the store, spreading, grazing and fertiliser settles on land and water and adds N to it; N and P leached reach rivers directly. Eutrophication potential weights each by how much it fertilises water compared with 1 kg of phosphate (kg PO4e). It is not in the national inventory or the IPCC guidelines, which cover greenhouse gases only.
   - **Before.** NH3-N × 0.01 (EF4, an N2O factor), then × 0.42 again for housing and storage: 0.0042 kg PO4e per kg NH3-N from manure and 0.01 from spreading, grazing and fertiliser. In effect only 1% of the ammonia was counted. No source.
@@ -214,6 +227,9 @@
 - **EF1 test** (`tests/ef1_test.py`): spreading direct N2O equals N to spreading × 0.006 for every cohort of the national herd, every cohort reads 0.006, and the database records one source for EF1 (IPCC 2019 Table 11.1). `tests/spreading_n2o_test.py` now writes out EF1 = 0.006.
 - **EF4 test** (`tests/ef4_test.py`): each indirect N2O method equals NH3-N × 0.014 (+ leached N × 0.011 where it includes leaching), every cohort reads 0.014, the eutrophication totals do not read EF4, and the database records one source for EF4.
 - **Database columns `ef_eutrophication_nh3`, `ef_eutrophication_n_to_water`, `ef_eutrophication_p_to_water`** (`emissions_factors_database`: 0.35, 0.42, 3.06 kg PO4e per kg NH3, N, P; status `workbook`) and their getters on `Emissions_Factors` (`get_ef_...`) and `LCADataManager` (`get_eutrophication_nh3`, `get_eutrophication_n_to_water`, `get_eutrophication_p_to_water`).
+- **`GrazingStage.urine_n_share(animal)`**: the share of N excreted that is in urine (NID 2026 Annex 3.3.E).
+- **Database columns** `ef_prp_n2o_cattle_urine` (0.012), `ef_prp_n2o_cattle_dung` (0.0031), `ef_nex_dung_n_per_kg_dmi_dairy` (0.008), `ef_nex_urine_share_diet_n_slope` (0.1369), `ef_nex_urine_share_intercept` (0.262), source NID 2026, with getters on `Emissions_Factors` (`get_ef_...`) and `LCADataManager` (`get_prp_n2o_cattle_urine`, `get_prp_n2o_cattle_dung`, `get_nex_dung_n_per_kg_dmi_dairy`, `get_nex_urine_share_diet_n_slope`, `get_nex_urine_share_intercept`).
+- **Grazing N2O test** (`tests/grazing_n2o_test.py`): the urine share and direct N2O of every cohort with the NID numbers written out, the dairy-cow case, a higher-protein grass raising the urine share, and the five database values with their source.
 - **Eutrophication test** (`tests/eutrophication_test.py`): each eutrophication total equals its NH3-N × 17/14 × 0.35, N × 0.42 and P × 3.06 terms built from the per-head methods, and the database records the three weights with status `workbook`.
 - **`ClimateChangeTotals.Total_N2O_Spreading_direct(animal)` and `Total_N2O_Spreading_indirect(animal)`** (kg N2O/yr): direct and indirect N2O from manure spreading, summed over the herd. `Total_N2O_Spreading` is their sum.
 - **Spreading N2O test** (`tests/spreading_n2o_test.py`): herd totals equal the per-head values × population × 44/28, built independently of the methods under test. It also covers a dairy-cow case with the factors written out, checks that doubling the population doubles every total, and checks that sheep cohorts in a mixed collection are skipped.
@@ -225,6 +241,7 @@
 - The eutrophication weights (0.35, 0.42, 3.06 kg PO4e) are the Farm LCA workbook's, with no primary source yet (status `workbook`; they match the CML factors, version unknown).
 - Cattle housing and storage NH3 (70.8 kt NH3-N, 2020) is above the inventory's 47.7 kt for all animals (3.B.5). The NH3 factors come from the workbook and are still to be traced.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
+- Feed quality (grass crude protein 18.5%, digestibility 70%; concentrate crude protein 13.8%) is still to be traced, and the NID uses other values. It sets N intake, so N excreted and now the urine share at grass (diet 2.8-2.9% N; combined grazing factor 0.00892 against the NID's 0.0086). Under review (D7).
 - Manure CH4 (36.95 kt, 2020) is below the inventory (53.38 kt): B0 is a fixed 0.10 in the code (CRT implies 0.24 dairy, 0.18 other cattle) and the MCFs come from the workbook (IPCC 2006); NID 2026 uses other values. Under review (D4, D5).
 - Database values that differ from the Farm LCA workbook:
   - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);

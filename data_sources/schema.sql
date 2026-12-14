@@ -56,7 +56,12 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_nex_gain_protein_neg_slope"	REAL,
 	"ef_eutrophication_nh3"	REAL,
 	"ef_eutrophication_n_to_water"	REAL,
-	"ef_eutrophication_p_to_water"	REAL
+	"ef_eutrophication_p_to_water"	REAL,
+	"ef_prp_n2o_cattle_urine"	REAL,
+	"ef_prp_n2o_cattle_dung"	REAL,
+	"ef_nex_dung_n_per_kg_dmi_dairy"	REAL,
+	"ef_nex_urine_share_diet_n_slope"	REAL,
+	"ef_nex_urine_share_intercept"	REAL
 );
 
 CREATE TABLE "animal_features_database" (
