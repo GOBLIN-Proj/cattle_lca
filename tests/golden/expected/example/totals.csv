@@ -10,6 +10,8 @@ farm_id,class,method,value
 2018,ClimateChangeTotals,Total_N2O_Spreading_direct,132634.87421010304
 2018,ClimateChangeTotals,Total_N2O_Spreading_indirect,87821.9713769829
 2018,ClimateChangeTotals,Total_storage_N2O,270611.6612225266
+2018,ClimateChangeTotals,Total_storage_N2O_direct,133735.8087857568
+2018,ClimateChangeTotals,Total_storage_N2O_indirect,136875.8524367698
 2018,ClimateChangeTotals,co2_from_concentrate_production,152670587.95704317
 2018,ClimateChangeTotals,upstream_and_inputs_and_fuel_co2,84753740.987188
 2018,EutrophicationTotals,fertiliser_soils_P_LEACH_EP,2117907.8090387997

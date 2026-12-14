@@ -2279,18 +2279,11 @@ class ClimateChangeTotals:
         """
         return self.Total_N2O_Spreading_direct(animal) + self.Total_N2O_Spreading_indirect(animal)
 
-    def Total_storage_N2O(self, animal):
+    def _storage_n2o_n_parts(self, animal):
         """
-        Calculates the total N2O emissions related to the storage of manure for a given animal collection.
-
-        Parameters:
-            animal (AnimalCategory): The animal collection for which emissions are being calculated.
-
-        Returns:
-            float: Total N2O emissions from manure storage for the specified animal collection.
+        Sums over the cattle cohorts (x population), kg N2O-N per year: storage direct, storage indirect and
+        housing indirect. Used by Total_storage_N2O, Total_storage_N2O_direct and Total_storage_N2O_indirect.
         """
-        mole_weight = 44 / 28
-
         n2o_direct = 0
         n2o_indirect_storage = 0
         n2o_indirect_housing = 0
@@ -2317,6 +2310,50 @@ class ClimateChangeTotals:
                     * animal.__getattribute__(key).pop
                 )
 
+        return n2o_direct, n2o_indirect_storage, n2o_indirect_housing
+
+    def Total_storage_N2O_direct(self, animal):
+        """
+        Calculates the direct N2O emissions from stored manure for a given animal collection (inventory 3.B.1):
+        StorageStage.STORAGE_N2O_direct x population, summed over cattle cohorts, x 44/28.
+
+        Parameters:
+            animal (AnimalCategory): The animal collection for which emissions are being calculated.
+
+        Returns:
+            float: Direct N2O emissions from manure storage, kg N2O per year.
+        """
+        n2o_direct, _, _ = self._storage_n2o_n_parts(animal)
+        return n2o_direct * (44 / 28)
+
+    def Total_storage_N2O_indirect(self, animal):
+        """
+        Calculates the indirect N2O emissions from manure management for a given animal collection (inventory
+        3.B.5): N2O from the NH3-N lost in the house and the store, re-deposited elsewhere (EF4)
+        (HousingStage.HOUSING_N2O_indirect + StorageStage.STORAGE_N2O_indirect) x population, x 44/28.
+
+        Parameters:
+            animal (AnimalCategory): The animal collection for which emissions are being calculated.
+
+        Returns:
+            float: Indirect N2O emissions from housing and storage, kg N2O per year.
+        """
+        _, n2o_indirect_storage, n2o_indirect_housing = self._storage_n2o_n_parts(animal)
+        return (n2o_indirect_storage + n2o_indirect_housing) * (44 / 28)
+
+    def Total_storage_N2O(self, animal):
+        """
+        Calculates the total N2O emissions from manure management (house and store) for a given animal collection:
+        Total_storage_N2O_direct + Total_storage_N2O_indirect.
+
+        Parameters:
+            animal (AnimalCategory): The animal collection for which emissions are being calculated.
+
+        Returns:
+            float: Total N2O emissions from manure storage for the specified animal collection, kg N2O per year.
+        """
+        mole_weight = 44 / 28
+        n2o_direct, n2o_indirect_storage, n2o_indirect_housing = self._storage_n2o_n_parts(animal)
         return (n2o_direct + n2o_indirect_storage + n2o_indirect_housing) * mole_weight
 
     def N2O_total_PRP_N2O_direct(self, animal):

@@ -16,6 +16,7 @@
 - **Direct N2O from spread manure falls by 40%** (EF1 0.01 → 0.006, below): `Total_N2O_Spreading` and `Total_N2O_Spreading_direct`. National 2020 cattle N2O 11.22 → 10.22 kt. No code change is needed downstream.
 - **Manure CH4 falls by 8.7%** (grazing volatile solids corrected, below): `CH4_manure_management`, `Total_manure_ch4` and the grazing VS and CH4 per head. National 2020 cattle 40.46 → 36.95 kt CH4. No code change is needed downstream.
 - **Eutrophication from ammonia rises about 100-fold** (the Farm LCA workbook factors, below): `total_manure_NH3_EP`, `total_grazing_soils_NH3_and_LEACH_EP`, `total_grazing_soils_EP`, `total_fertiliser_soils_NH3_and_LEACH_EP`, `total_fertilser_soils_EP`. National 2020 cattle eutrophication 34.0 → 81.6 kt PO4e (×2.4). No code change is needed downstream.
+- **New methods** `ClimateChangeTotals.Total_storage_N2O_direct` and `Total_storage_N2O_indirect`, whose sum is `Total_storage_N2O` (unchanged). A consumer can use them to report indirect manure management N2O (inventory 3.B.5) apart from direct (3.B.1).
 - **Grazing N2O: urine and dung get their own factors** (below): `N2O_total_PRP_N2O_direct` +1.4% for the national 2020 herd (3.91 → 3.97 kt N2O). New method `GrazingStage.urine_n_share`. No code change is needed downstream.
 - **New methods** `ClimateChangeTotals.Total_N2O_Spreading_direct` and `Total_N2O_Spreading_indirect`, whose sum is `Total_N2O_Spreading`. A consumer can use them to report the indirect part as indirect.
 - **New optional input column `milk_protein`** (% of milk) on the animal DataFrame. It is used for the N in milk. When the column is missing or a value is blank, the database default applies (3.55%, Ireland 2020).
@@ -25,6 +26,7 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Manure management N2O split into direct and indirect (no change in results).** `Total_storage_N2O` added N2O from the stored manure and N2O from the NH3 lost in the house and the store into one number. Two new methods give the parts: `Total_storage_N2O_direct` (storage direct; inventory 3.B.1) and `Total_storage_N2O_indirect` (housing + storage indirect, EF4; inventory 3.B.5). National 2020 herd: 1.522 + 1.558 = 3.080 kt N2O (CRT 2026: 3.B.1 cattle direct 0.994 kt; 3.B.5 all animals 1.048 kt). As advised by the Farm LCA workbook author (2026-12-14): count indirect N2O separately.
 - **The example (`README.md`, `tests/example.py`) files indirect spreading N2O as indirect (no change in results).** It put `Total_N2O_Spreading` (direct + indirect) into `manure_applied_N`, and so into `soil_organic_N_direct`. It now puts `Total_N2O_Spreading_direct` into `manure_applied_N` and adds `Total_N2O_Spreading_indirect` to `soil_organic_N_indirect`. On the example herd 87.8 t N2O moves from direct to indirect; `soils_N2O` is unchanged. goblin_lite and geo_goblin_py follow the old pattern and should change the same way when they move to 0.4.0.
 - **Direct N2O from dung and urine at grass: separate factors, by the inventory method (changes results).**
   - **What happens physically.** Grazing cattle drop dung pats and urine patches. Urine N turns into N2O far more readily than dung N (Irish trials: 1.2% against 0.31% of the N). The more protein in the diet, the more of the N goes out in urine.
@@ -223,6 +225,7 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **Storage N2O test** (`tests/storage_n2o_test.py`): direct and indirect equal the per-head methods × population × 44/28, and their sum equals `Total_storage_N2O`.
 - **Weight gain test** (`tests/weight_gain_test.py`): every cohort reads its own weight-gain column from the database.
 - **Volatile solids test** (`tests/volatile_solids_test.py`): for every cohort of the national herd, grazing VS = whole VS × time outdoors, grazing + housed VS = whole VS (built from the energy and feed getters), and an animal housed all year has no VS or CH4 at pasture.
 - **EF1 test** (`tests/ef1_test.py`): spreading direct N2O equals N to spreading × 0.006 for every cohort of the national herd, every cohort reads 0.006, and the database records one source for EF1 (IPCC 2019 Table 11.1). `tests/spreading_n2o_test.py` now writes out EF1 = 0.006.
