@@ -194,7 +194,7 @@ class Animal_Features(object):
             DxD_calves_f_weight_gain = row.get("DxD_calves_f_weight_gain")
             DxD_calves_m_weight_gain = row.get("DxD_calves_m_weight_gain")
             DxB_calves_f_weight_gain = row.get("DxB_calves_f_weight_gain")
-            DxB_calves_m_weight_gain = row.get("DxB_calves_f_weight_gain")
+            DxB_calves_m_weight_gain = row.get("DxB_calves_m_weight_gain")
             BxB_calves_m_weight_gain = row.get("BxB_calves_m_weight_gain")
             BxB_calves_f_weight_gain = row.get("BxB_calves_f_weight_gain")
             DxD_heifers_less_2_yr_weight_gain = row.get(

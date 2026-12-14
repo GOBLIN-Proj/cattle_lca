@@ -23,6 +23,13 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **DxB male calves read their own weight gain (bug fix; changes results).**
+  - **What happens physically.** A growing calf needs energy for its gain in weight, so it eats more, belches more CH4 and excretes more N.
+  - **Before.** `Animal_Features` read the DxB male calves' daily gain from the DxB female calves' database column: 0.53 kg/day.
+  - **Now.** Their own column, `DxB_calves_m_weight_gain` = 0.54 kg/day. The value itself is unchanged and still to be traced (status `not_traced`). The other 20 cohorts already read their own column (checked by the new test).
+  - **Worked case: DxB male calf**, 2020 national herd: grass intake 2.281 → 2.299 kg DM/day; enteric CH4 27.69 → 27.83 kg/yr; N excreted 28.10 → 28.16 kg/yr.
+  - **Effect on the national 2020 herd** (320,162 DxB male calves): enteric CH4 455.33 → 455.38 kt (+0.01%); manure CH4 and every N output rise by 0.02% or less. Nothing for other cohorts.
+  - Decision record: the review dossier F6 (owner, 2026-12-14). This commit.
 - **Grazing volatile solids: the share of time outdoors applies to the whole amount (bug fix; changes results).**
   - **What happens physically.** Volatile solids (VS) are the organic matter in dung that can turn into methane. An animal outdoors for part of the day drops that share of its VS at pasture and the rest in the house; the two parts add up to what it excretes.
   - **Before.** `GrazingStage.volatile_solids_excretion_rate_GRAZING` = grass VS + concentrate VS × share outdoors: a misplaced bracket scaled only the concentrate part, so all the grass VS went to pasture, whatever the time outdoors, while the housed method also counted the indoor share of it. An animal housed all year still had VS at pasture.
@@ -185,6 +192,7 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **Weight gain test** (`tests/weight_gain_test.py`): every cohort reads its own weight-gain column from the database.
 - **Volatile solids test** (`tests/volatile_solids_test.py`): for every cohort of the national herd, grazing VS = whole VS × time outdoors, grazing + housed VS = whole VS (built from the energy and feed getters), and an animal housed all year has no VS or CH4 at pasture.
 - **EF1 test** (`tests/ef1_test.py`): spreading direct N2O equals N to spreading × 0.006 for every cohort of the national herd, every cohort reads 0.006, and the database records one source for EF1 (IPCC 2019 Table 11.1). `tests/spreading_n2o_test.py` now writes out EF1 = 0.006.
 - **EF4 test** (`tests/ef4_test.py`): each indirect N2O method equals NH3-N × 0.014 (+ leached N × 0.011 where it includes leaching), every cohort reads 0.014, the eutrophication totals still use 0.01, and the database records one source for EF4 and labels the stand-in.
@@ -196,7 +204,6 @@
 - **N excretion test** (`tests/n_excretion_test.py`): the NID method with its numbers written out, the milk protein input and its default, and the database factors with their sources.
 
 ### Known issues (found in the review, not yet changed)
-- `Animal_Features` reads the DxB male calves' weight gain from the female column (0.53 kg/day in place of 0.54). This affects their growth energy, intake and N retention.
 - The eutrophication totals multiply NH3-N by a stand-in 0.01 (formerly EF4) and leached N by 0.42; the Farm LCA workbook uses CML factors (NH3-N × 17/14 × 0.35, N × 0.42, P × 3.06). Under review (C4).
 - Cattle housing and storage NH3 (70.8 kt NH3-N, 2020) is above the inventory's 47.7 kt for all animals (3.B.5). The NH3 factors come from the workbook and are still to be traced.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
