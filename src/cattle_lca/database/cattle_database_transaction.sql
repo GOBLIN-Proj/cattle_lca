@@ -33,13 +33,13 @@ CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','1');
 INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','e587e50909176935052fe61c6d5a3e418aed2c37afd15d3004503b1b72f12883');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','b9b3667d0e146d2c3aafe281a12dff51aa252f9e7ae8bcfae67ab09a55f8ce68');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','fcc8c22c4b823722d2e4515987fd5fa6adf0b7bda2ecaa0e0eece6bb54119a2a');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','f312c7fa2025c0155f936ee22fb236ab12245c312704b81b20a28ff1ffc338a3');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','8a47112b0e0d5194227f5e2b2e736c437a785a1b635c69df6f25dbeaa85ab630');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','08bccec14ecf1b444d28e723675469dd899ddae360946f1965608695bcd207b4');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','83cbf9ba0f12badfe3eafd5fef215ceeb792df8df4fa04c278a52e72b773f062');
 INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','3482f3c5c848d8bca676ca99a0c2df7f44b574d4cffbe8eb696fb3631ae0a10f');
 CREATE TABLE "column_metadata" (
     "table_name" TEXT, "column_name" TEXT, "unit" TEXT, "description" TEXT, "status" TEXT,
@@ -62,7 +62,7 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_co
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_bulls','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition','kg NH3-N (kg TAN)-1','NH3 loss from TAN in urine and dung deposited at pasture','workbook','uk_nh3_inventory','edition not traced','REFS!B44','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o','kg N2O-N (kg N)-1','EF3 PRP, cattle (0.02 x 0.44)','workbook','nir2021','page not traced','REFS!B34','Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default; NID 2026 IEF 0.0079 (report D9)');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_direct_n2o_emissions_soils','kg N2O-N (kg N)-1','EF1, direct N2O from N applied (manure spreading)','ipcc','ipcc2006_v4_ch11','Table 11.1 (to check)','REFS!B32','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_direct_n2o_emissions_soils','kg N2O-N (kg N)-1','EF1, direct N2O from manure N spread on land','ipcc','ipcc2019_v4_ch11','Table 11.1 (Updated), p. 11.13, other N inputs (animal manures, footnote 6), wet climate','REFS!B32','Workbook 0.01 (IPCC 2006 aggregate); CRT 2026 3.D.1.b.i IEF 0.00592');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_atmospheric_deposition_to_soils_and_water','kg N2O-N (kg NH3-N + NOx-N volatilised)-1','EF4','inventory','nid2026','Eq 11.9, p. 184','REFS!B37','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_from_leaching_and_runoff','kg N2O-N (kg N leached)-1','EF5','inventory','crt2026','Table3.D, 3.D.2.b IEF 0.011 (2020); IPCC 2019 Refinement Table 11.3','REFS!B39 (0.0075, IPCC 2006)','Departs from the workbook; matches the inventory and the 2019 Refinement');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_liquid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, liquid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F24','');
@@ -217,7 +217,7 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_nex_gain_protein_neg_slope"	REAL,
 	"ef_eutrophication_nh3_n_stand_in"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.01,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.01);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.01);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -351,7 +351,7 @@ CREATE TABLE "sources" (
 );
 INSERT INTO "sources" VALUES('ipcc2006_v4_ch10','IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 4, Ch. 10: Emissions from livestock and manure management','2006','https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html','no','Table and equation numbers cited from the Farm LCA workbook REFS sheet and memory; to check against the PDF');
 INSERT INTO "sources" VALUES('ipcc2006_v4_ch11','IPCC (2006) 2006 IPCC Guidelines, Vol. 4, Ch. 11: N2O emissions from managed soils, and CO2 emissions from lime and urea application','2006','https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html','no','Table and equation numbers to check against the PDF');
-INSERT INTO "sources" VALUES('ipcc2019_v4_ch11','IPCC (2019) 2019 Refinement to the 2006 IPCC Guidelines, Vol. 4, Ch. 11','2019','https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html','no','Table number to check against the PDF');
+INSERT INTO "sources" VALUES('ipcc2019_v4_ch11','IPCC (2019) 2019 Refinement to the 2006 IPCC Guidelines, Vol. 4, Ch. 11','2019','https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html','no','Copy in .goblin-context/data/IPCC/2019/ (not in this repo); Tables 11.1 and 11.3 checked against it, 2026-12-13');
 INSERT INTO "sources" VALUES('crt2026','Ireland, Common Reporting Tables (CRT) 2026 submission, V1.0','IRL-CRT-2026-V1.0, 2020 workbook','','no','Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo)');
 INSERT INTO "sources" VALUES('nid2026','EPA (2026) Ireland''s National Inventory Document 2026','2026','','no','Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo); cited as printed page');
 INSERT INTO "sources" VALUES('nir2024_annex33','EPA (2024) Ireland''s National Inventory Report 2024, Annex 3.3 (workbook "Annex 3.3 Ireland NIR 2024.xlsx")','2024','','no','Copy in .goblin-context/data/inventory/NIR/NIR_2024/ (not in this repo)');

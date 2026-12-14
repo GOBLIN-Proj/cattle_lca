@@ -13,6 +13,7 @@
   Methane and upstream outputs do not change.
 - **Spreading N2O rises** (`ClimateChangeTotals.Total_N2O_Spreading`, which goblin_lite and geo_goblin_py write to `manure_applied_N`). The direct part is now counted for every animal, not once per cohort (below): national 2020 herd 0.79 → 3.31 kt N2O. No code change is needed downstream; the method keeps its name, argument and units.
 - **N2O from deposited ammonia rises by 40%** (EF4 0.01 → 0.014, below), and with it `Total_storage_N2O`, `Total_N2O_Spreading`, `N2O_total_PRP_N2O_indirect` and `N2O_fertiliser_indirect`. National 2020 cattle N2O 10.51 → 11.22 kt. The eutrophication totals do not change with it. No code change is needed downstream.
+- **Direct N2O from spread manure falls by 40%** (EF1 0.01 → 0.006, below): `Total_N2O_Spreading` and `Total_N2O_Spreading_direct`. National 2020 cattle N2O 11.22 → 10.22 kt. No code change is needed downstream.
 - **New methods** `ClimateChangeTotals.Total_N2O_Spreading_direct` and `Total_N2O_Spreading_indirect`, whose sum is `Total_N2O_Spreading`. A consumer can use them to report the indirect part as indirect.
 - **New optional input column `milk_protein`** (% of milk) on the animal DataFrame. It is used for the N in milk. When the column is missing or a value is blank, the database default applies (3.55%, Ireland 2020).
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
@@ -21,6 +22,23 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **EF1 0.01 → 0.006: direct N2O from manure spread on land (changes results).**
+  - **What happens physically.** Slurry and farmyard manure spread on land carry N (from urine and dung, after the losses in the house and the store). Soil microbes turn a share of that N into N2O on the spot. EF1 is that share. It does not change how much N is spread or lost as NH3.
+  - **Before.** EF1 = 0.01 kg N2O-N per kg N: **the Farm LCA workbook value** (REFS!B32, the IPCC 2006 aggregate default for all N applied).
+  - **Now.** EF1 = **0.006**, the IPCC 2019 Refinement (Vol 4 Ch 11, Table 11.1 (Updated), p. 11.13) value for "other N inputs" in wet climates, which the table's footnote 6 defines as organic amendments and animal manures (slurries, digested manures). Synthetic fertiliser has its own factor there (0.016), not used here. NID 2026 names 0.006 as the 2019 default (p. 182); the inventory applied 0.00592 to the manure spread in 2020 (CRT 2026, 3.D.1.b.i), the check. This departs from the workbook value. One database value changes (`ef_direct_n2o_emissions_soils`, source IPCC 2019).
+  - **Where it acts:** `DailySpread.SPREAD_N2O_direct` (N to spreading × EF1) only, and the totals built on it (`Total_N2O_Spreading_direct`, `Total_N2O_Spreading`). Fertiliser and grazing N2O use other factors.
+  - **Worked case: dairy cow**, 2020 national herd, per head per year. N spread 34.43 kg. Before × 0.01 = 0.344 kg N2O-N; now × 0.006 = 0.207 kg N2O-N: −0.216 kg N2O per cow, −327 t N2O for the 1,511,850 dairy cows.
+  - **Effect on the national 2020 herd** (6.83 M head), kt N2O:
+
+    | | before | after | inventory (CRT 2026, 2020) |
+    |---|---|---|---|
+    | spreading, direct | 2.516 | 1.510 (−40%) | 1.641 for all manure spread (3.D.1.b.i: 176.3 kt N, IEF 0.00592) |
+    | spreading, direct + indirect (`Total_N2O_Spreading`) | 3.516 | 2.509 | |
+    | **cattle N2O** (storage, spreading, pasture) | **11.222** | **10.216** (−9.0%) | |
+    | cattle CO2e, Mt (AR5, N2O 265) | | −0.27 | |
+
+    Nothing else changes: EF1 is not subtracted from any N flow.
+  - Decision record: the review dossier D9a (owner, 2026-12-14). This commit.
 - **EF4 0.01 → 0.014: N2O from the ammonia lost from manure and fertiliser (changes results).**
   - **What happens physically.** NH3 leaves the manure in the house, in the store, when it is spread and from dung and urine at grass; fertiliser loses NH3 too. That N lands on soil or water elsewhere, and a share of it is emitted there as N2O. EF4 is that share. It does not change how much NH3 is lost.
   - **Before.** EF4 = 0.01 kg N2O-N per kg NH3-N + NOx-N volatilised: **the Farm LCA workbook value** (REFS!B37, noted there as IPCC 2006; the workbook's "2020 update" row below it is blank).
@@ -159,6 +177,7 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **EF1 test** (`tests/ef1_test.py`): spreading direct N2O equals N to spreading × 0.006 for every cohort of the national herd, every cohort reads 0.006, and the database records one source for EF1 (IPCC 2019 Table 11.1). `tests/spreading_n2o_test.py` now writes out EF1 = 0.006.
 - **EF4 test** (`tests/ef4_test.py`): each indirect N2O method equals NH3-N × 0.014 (+ leached N × 0.011 where it includes leaching), every cohort reads 0.014, the eutrophication totals still use 0.01, and the database records one source for EF4 and labels the stand-in.
 - **Database column `ef_eutrophication_nh3_n_stand_in`** (`emissions_factors_database`, 0.01, status `not_traced`) and the getters `Emissions_Factors.get_ef_eutrophication_nh3_n_stand_in` and `LCADataManager.get_eutrophication_nh3_n_stand_in`.
 - **`ClimateChangeTotals.Total_N2O_Spreading_direct(animal)` and `Total_N2O_Spreading_indirect(animal)`** (kg N2O/yr): direct and indirect N2O from manure spreading, summed over the herd. `Total_N2O_Spreading` is their sum.
@@ -169,7 +188,6 @@
 
 ### Known issues (found in the review, not yet changed)
 - `Animal_Features` reads the DxB male calves' weight gain from the female column (0.53 kg/day in place of 0.54). This affects their growth energy, intake and N retention.
-- EF1 for manure spread on land (0.01) is the IPCC 2006 value taken over from the Farm LCA workbook; NID 2026 uses about 0.006 (CRT IEF 0.00592). Under review (D9).
 - The eutrophication totals multiply NH3-N by a stand-in 0.01 (formerly EF4) and leached N by 0.42; the Farm LCA workbook uses CML factors (NH3-N × 17/14 × 0.35, N × 0.42, P × 3.06). Under review (C4).
 - Cattle housing and storage NH3 (70.8 kt NH3-N, 2020) is above the inventory's 47.7 kt for all animals (3.B.5). The NH3 factors come from the workbook and are still to be traced.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).

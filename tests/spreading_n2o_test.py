@@ -11,8 +11,8 @@ Herd (ClimateChangeTotals), kg N2O/yr:
 
 The expected values are built here from the per-head methods, not from the herd methods under test. The factors are
 written out on purpose, so a change to them in the database fails this test and has to be made knowingly:
-EF1 0.01 is the package's value (Farm LCA REFS!B32, IPCC 2006; NID 2026 uses about 0.006, decision D9). EF4 0.014
-is NID 2026 Eq 11.9 (dossier D8). FracLEACH 0.1 and EF5 0.011 equal NID 2026 Eq 11.10.
+EF1 0.006 is IPCC 2019 Refinement Table 11.1, other N inputs, wet climate (dossier D9a; workbook REFS!B32 had 0.01).
+EF4 0.014 is NID 2026 Eq 11.9 (dossier D8). FracLEACH 0.1 and EF5 0.011 equal NID 2026 Eq 11.10.
 """
 import math
 import os
@@ -25,7 +25,7 @@ from cattle_lca.resource_manager.models import load_livestock_data
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 N2O_N_TO_N2O = 44 / 28
-EF1 = 0.01         # package value, REFS!B32 (NID 2026: CRT IEF 0.0059; D9)
+EF1 = 0.006        # IPCC 2019 Table 11.1 (D9a; workbook REFS!B32 had 0.01; CRT IEF 0.00592)
 EF4 = 0.014        # NID 2026 Eq 11.9, p. 184 (D8; workbook REFS!B37 had 0.01)
 EF5 = 0.011        # NID 2026 Eq 11.10; CRT 2026 3.D.2.b
 FRAC_LEACH = 0.1   # NID 2026 Table 5.7
