@@ -788,15 +788,32 @@ class LCADataManager:
         """
         return self.loader_class.emissions_factors.get_ef_indirect_n2o_atmospheric_deposition_to_soils_and_water()
 
-    def get_eutrophication_nh3_n_stand_in(self):
+    def get_eutrophication_nh3(self):
         """
-        Retrieves the multiplier on NH3-N used by the eutrophication totals: a stand-in kept at the 0.3.1 value
-        until the eutrophication method is corrected (review finding C4). It is not EF4, which applies to N2O only.
+        Retrieves the eutrophication weight of NH3 emitted to air (kg PO4e per kg NH3).
 
         Returns:
-            float: The multiplier.
+            float: The weight.
         """
-        return self.loader_class.emissions_factors.get_ef_eutrophication_nh3_n_stand_in()
+        return self.loader_class.emissions_factors.get_ef_eutrophication_nh3()
+
+    def get_eutrophication_n_to_water(self):
+        """
+        Retrieves the eutrophication weight of N leached to water (kg PO4e per kg N).
+
+        Returns:
+            float: The weight.
+        """
+        return self.loader_class.emissions_factors.get_ef_eutrophication_n_to_water()
+
+    def get_eutrophication_p_to_water(self):
+        """
+        Retrieves the eutrophication weight of P leached to water (kg PO4e per kg P).
+
+        Returns:
+            float: The weight.
+        """
+        return self.loader_class.emissions_factors.get_ef_eutrophication_p_to_water()
     
 
     def get_indirect_leaching(self):

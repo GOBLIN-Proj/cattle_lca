@@ -2571,9 +2571,8 @@ class EutrophicationTotals:
         Returns:
             Total ammonia emissions from manure management converted to phosphorus equivalent.
         """
-        indirect_atmosphere = (
-            self.data_manager_class.get_eutrophication_nh3_n_stand_in()
-        )
+        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
+        nh3_n_to_po4e = (17 / 14) * self.data_manager_class.get_eutrophication_nh3()
 
         NH3N = 0
 
@@ -2591,7 +2590,7 @@ class EutrophicationTotals:
                     )
                 ) * animal.__getattribute__(key).pop
 
-        return (NH3N * indirect_atmosphere) * 0.42
+        return NH3N * nh3_n_to_po4e
 
     # SOILS
     def total_fertiliser_soils_NH3_and_LEACH_EP(
@@ -2608,9 +2607,9 @@ class EutrophicationTotals:
         Returns:
             Total ammonia and leaching emissions from fertilizers, converted to phosphorus equivalent.
         """
-        indirect_atmosphere = (
-            self.data_manager_class.get_eutrophication_nh3_n_stand_in()
-        )
+        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
+        nh3_n_to_po4e = (17 / 14) * self.data_manager_class.get_eutrophication_nh3()
+        n_to_po4e = self.data_manager_class.get_eutrophication_n_to_water()
 
         NH3N = self.fertiliser_class.urea_NH3(
             total_urea, total_urea_abated
@@ -2620,7 +2619,7 @@ class EutrophicationTotals:
             total_urea, total_urea_abated
         ) + self.fertiliser_class.n_fertiliser_nleach(total_n_fert)
 
-        return (NH3N * indirect_atmosphere) + LEACH * 0.42
+        return (NH3N * nh3_n_to_po4e) + LEACH * n_to_po4e
 
 
     def total_grazing_soils_NH3_and_LEACH_EP(self, animal):
@@ -2633,9 +2632,9 @@ class EutrophicationTotals:
         Returns:
             Total ammonia and leaching emissions from grazing, converted to phosphorus equivalent.
         """
-        indirect_atmosphere = (
-            self.data_manager_class.get_eutrophication_nh3_n_stand_in()
-        )
+        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
+        nh3_n_to_po4e = (17 / 14) * self.data_manager_class.get_eutrophication_nh3()
+        n_to_po4e = self.data_manager_class.get_eutrophication_n_to_water()
 
         NH3N = 0
 
@@ -2662,7 +2661,7 @@ class EutrophicationTotals:
                     )
                 ) * animal.__getattribute__(key).pop
 
-        return (NH3N * indirect_atmosphere) + LEACH * 0.42
+        return (NH3N * nh3_n_to_po4e) + LEACH * n_to_po4e
 
     def fertiliser_soils_P_LEACH_EP(
         self, total_urea, total_urea_abated, total_n_fert, total_p_fert
@@ -2685,7 +2684,7 @@ class EutrophicationTotals:
             + self.fertiliser_class.p_fertiliser_P_leach(total_p_fert)
         )
 
-        return PLEACH * 3.06
+        return PLEACH * self.data_manager_class.get_eutrophication_p_to_water()
 
     def grazing_soils_P_LEACH_EP(self, animal):
         """
@@ -2711,7 +2710,7 @@ class EutrophicationTotals:
                     + self.grazing_class.PLeach_GRAZING(animal.__getattribute__(key))
                 ) * animal.__getattribute__(key).pop
 
-        return PLEACH * 3.06
+        return PLEACH * self.data_manager_class.get_eutrophication_p_to_water()
 
     def total_fertilser_soils_EP(
         self,

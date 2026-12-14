@@ -647,7 +647,9 @@ class Emissions_Factors(object):
             ef_nex_milk_protein_to_n = row.get("ef_nex_milk_protein_to_n")
             ef_nex_gain_protein_intercept = row.get("ef_nex_gain_protein_intercept")
             ef_nex_gain_protein_neg_slope = row.get("ef_nex_gain_protein_neg_slope")
-            ef_eutrophication_nh3_n_stand_in = row.get("ef_eutrophication_nh3_n_stand_in")
+            ef_eutrophication_nh3 = row.get("ef_eutrophication_nh3")
+            ef_eutrophication_n_to_water = row.get("ef_eutrophication_n_to_water")
+            ef_eutrophication_p_to_water = row.get("ef_eutrophication_p_to_water")
 
             self.emissions_factors = {
                 "ef_net_energy_for_maintenance_non_lactating_cow": ef_net_energy_for_maintenance_non_lactating_cow,
@@ -700,7 +702,9 @@ class Emissions_Factors(object):
                 "ef_nex_milk_protein_to_n": ef_nex_milk_protein_to_n,
                 "ef_nex_gain_protein_intercept": ef_nex_gain_protein_intercept,
                 "ef_nex_gain_protein_neg_slope": ef_nex_gain_protein_neg_slope,
-                "ef_eutrophication_nh3_n_stand_in": ef_eutrophication_nh3_n_stand_in,
+                "ef_eutrophication_nh3": ef_eutrophication_nh3,
+                "ef_eutrophication_n_to_water": ef_eutrophication_n_to_water,
+                "ef_eutrophication_p_to_water": ef_eutrophication_p_to_water,
             }
 
     def get_ef_net_energy_for_maintenance_non_lactating_cow(self):
@@ -1165,15 +1169,32 @@ class Emissions_Factors(object):
         """
         return self.emissions_factors.get("ef_nex_gain_protein_neg_slope")
 
-    def get_ef_eutrophication_nh3_n_stand_in(self):
+    def get_ef_eutrophication_nh3(self):
         """
-        Multiplier on NH3-N in the eutrophication totals. A stand-in kept at the 0.3.1 value (0.01) until the
-        eutrophication method is corrected (review finding C4); it is not EF4.
+        Eutrophication weight of NH3 emitted to air, kg PO4e per kg NH3 (Farm LCA TOTAL!P4, Q4).
 
         Returns:
-            float: The multiplier.
+            float: The weight.
         """
-        return self.emissions_factors.get("ef_eutrophication_nh3_n_stand_in")
+        return self.emissions_factors.get("ef_eutrophication_nh3")
+
+    def get_ef_eutrophication_n_to_water(self):
+        """
+        Eutrophication weight of N leached to water, kg PO4e per kg N (Farm LCA TOTAL!P4, Q4).
+
+        Returns:
+            float: The weight.
+        """
+        return self.emissions_factors.get("ef_eutrophication_n_to_water")
+
+    def get_ef_eutrophication_p_to_water(self):
+        """
+        Eutrophication weight of P leached to water, kg PO4e per kg P (Farm LCA TOTAL!Q4).
+
+        Returns:
+            float: The weight.
+        """
+        return self.emissions_factors.get("ef_eutrophication_p_to_water")
 
     def get_data(self):
         """

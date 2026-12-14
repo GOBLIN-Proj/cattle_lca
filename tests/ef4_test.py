@@ -5,7 +5,8 @@ as N2O where it lands. Each indirect N2O method is checked against NH3-N x EF4 (
 includes leaching), built here from the per-head NH3 and leaching methods.
 
 The eutrophication totals used to multiply NH3-N by EF4 too, which the Farm LCA workbook does not do (finding C4).
-They keep 0.01 through a column of their own (status not_traced, a stand-in until C4), so EF4 does not move them.
+They now use the workbook's eutrophication factors (tests/eutrophication_test.py); this file checks EF4 does not
+move them.
 
 Values are written out on purpose, so a change to the database fails this test and has to be made knowingly.
 """
@@ -24,8 +25,6 @@ from cattle_lca.resource_manager.models import load_livestock_data
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 EF4 = 0.014              # NID 2026 Eq 11.9, p. 184 (wet climate); CRT 2026 3.D.2.a IEF 0.014
 EF5 = 0.011              # NID 2026 Eq 11.10; CRT 2026 3.D.2.b
-EP_NH3_STAND_IN = 0.01   # the eutrophication totals' multiplier on NH3-N, unchanged from 0.3.1 (C4)
-EP_N = 0.42              # kg PO4e per kg N, as in the package
 UREA, UREA_ABATED, N_FERT = 1000.0, 400.0, 2500.0   # kg N, an arbitrary fertiliser case
 
 
@@ -79,31 +78,18 @@ class EF4N2OTestCase(unittest.TestCase):
                          f.n_fertiliser_NH3(N_FERT) * EF4 + f.n_fertiliser_nleach(N_FERT) * EF5)
 
 
-class EutrophicationKeepsItsStandInTestCase(unittest.TestCase):
-    """EF4 does not move the eutrophication totals (option B, dossier D8)."""
+class EutrophicationDoesNotReadEF4TestCase(unittest.TestCase):
+    """EF4 is an N2O factor; the eutrophication totals do not read it (dossiers D8, C4)."""
 
-    @classmethod
-    def setUpClass(cls):
-        cls.herd = _herd()
-        cls.ep = EutrophicationTotals("ireland")
-        cls.housing, cls.storage = HousingStage("ireland"), StorageStage("ireland")
-        cls.fert = FertiliserInputs("ireland")
-
-    def assertClose(self, a, b):
-        self.assertTrue(math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12), f"{a} != {b}")
-
-    def test_manure_nh3(self):
-        keys = self.ep.data_manager_class.get_cohort_keys()
-        nh3 = sum((self.storage.nh3_emissions_per_year_STORAGE(a) + self.housing.nh3_emissions_per_year_HOUSED(a))
-                  * a.pop for k, a in self.herd.__dict__.items() if k in keys and a.pop != 0)
-        self.assertClose(self.ep.total_manure_NH3_EP(self.herd), nh3 * EP_NH3_STAND_IN * EP_N)
-
-    def test_fertiliser_nh3_and_leach(self):
-        f = self.fert
-        nh3 = f.urea_NH3(UREA, UREA_ABATED) + f.n_fertiliser_NH3(N_FERT)
-        leach = f.urea_nleach(UREA, UREA_ABATED) + f.n_fertiliser_nleach(N_FERT)
-        self.assertClose(self.ep.total_fertiliser_soils_NH3_and_LEACH_EP(UREA, UREA_ABATED, N_FERT),
-                         nh3 * EP_NH3_STAND_IN + leach * EP_N)
+    def test_manure_nh3_ignores_ef4(self):
+        herd = _herd()
+        ep = EutrophicationTotals("ireland")
+        before = ep.total_manure_NH3_EP(herd)
+        ep.data_manager_class.get_indirect_atmospheric_deposition = lambda: 1.0
+        ep.data_manager_class.get_cohort_parameter = (lambda orig: lambda c, k: (lambda: 1.0)
+                                                      if k == "atmospheric_deposition" else orig(c, k))(
+            ep.data_manager_class.get_cohort_parameter)
+        self.assertEqual(ep.total_manure_NH3_EP(herd), before)
 
 
 class EF4DatabaseTestCase(unittest.TestCase):
@@ -128,11 +114,6 @@ class EF4DatabaseTestCase(unittest.TestCase):
         self.assertEqual((status, source), ("inventory", "nid2026"))
         self.assertIn("Eq 11.9", reference)
         self.assertEqual(cell, "REFS!B37")
-
-    def test_eutrophication_stand_in_is_labelled(self):
-        value, (status, source, _, _) = self._value_and_source("ef_eutrophication_nh3_n_stand_in")
-        self.assertEqual(value, EP_NH3_STAND_IN)
-        self.assertEqual((status, source), ("not_traced", "none"))
 
 
 if __name__ == "__main__":
