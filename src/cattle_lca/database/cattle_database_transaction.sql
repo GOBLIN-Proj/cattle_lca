@@ -32,16 +32,17 @@ INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','1');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','395ff04c4243e645ce8e10d61de1744c4408277073cdffd22d29e5bdfe48a7ab');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','1f55e72e3fdfecce4a8771851ce77affddd087a99e913e7ff31c9f58708c3d64');
 INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','b0e9c2b62037466590353e6bb15a3d480a5c5a2faa1553e32ab0dfaf5a2c2648');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','f986ed9ecf5cdf2e58165115523dc42a280af76d7c4be40d45228c0289840d5e');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','a2fcf0583b240759883e12cf1b9e4a421ef6e2da972f184e16a4895f5d385b74');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','6984f81ea9d36231fb2cf623810a5fb2412a3bd2124d05393f1aa0e141347466');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','7664c6c2ba122c540184c44b99b5d9c9e46ed4019069d92eb4155c998d7286bd');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','ae54737ed96484c1a400466348d729d7fec9f9fa18f4110158344d45a0e951f7');
+INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','ffa870c3affc55d4a4dcea887b053cf21cf79eb3ba4ac5c7d1d2aff2fd225c2a');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -58,6 +59,23 @@ CREATE TABLE "characterisation_factors_cml" (
 INSERT INTO "characterisation_factors_cml" VALUES('CML','eutrophication','ammonia','air','default','kg PO4e (kg NH3)-1',0.35,'workbook','cml','Farm LCA TOTAL!P4, Q4; confirmed as CML by the workbook author, 2026-12-14','Applied to NH3-N x 17/14 (N to NH3)');
 INSERT INTO "characterisation_factors_cml" VALUES('CML','eutrophication','nitrogen','water','default','kg PO4e (kg N)-1',0.42,'workbook','cml','Farm LCA TOTAL!P4, Q4; confirmed as CML by the workbook author, 2026-12-14','N leached');
 INSERT INTO "characterisation_factors_cml" VALUES('CML','eutrophication','phosphorus','water','default','kg PO4e (kg P)-1',3.06,'workbook','cml','Farm LCA TOTAL!Q4; confirmed as CML by the workbook author, 2026-12-14','P leached');
+CREATE TABLE "characterisation_factors_ef31" (
+	"method"	TEXT,
+	"category"	TEXT,
+	"flow"	TEXT,
+	"compartment"	TEXT,
+	"location"	TEXT,
+	"unit"	TEXT,
+	"value"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "characterisation_factors_ef31" VALUES('EF 3.1','eutrophication_freshwater','phosphorus','water','default','kg P eq (kg P)-1',1.0,'literature','jrc_ef31','EF 3.1 ILCD lciamethods/b53ec18f-7377-4ad3-86eb-cc3f4f276b2b.xml (Eutrophication, freshwater)','EF 3.1 flow: phosphorus, total(Mass,kg,Emissions to water, unspecified)');
+INSERT INTO "characterisation_factors_ef31" VALUES('EF 3.1','eutrophication_marine','ammonia','air','IE','kg N eq (kg NH3)-1',0.092,'literature','jrc_ef31','EF 3.1 ILCD lciamethods/b5c619fa-def3-11e6-bf01-fe55135034f3.xml (Eutrophication marine)','EF 3.1 flow: ammonia(Mass,kg,Emissions to air, unspecified)');
+INSERT INTO "characterisation_factors_ef31" VALUES('EF 3.1','eutrophication_marine','nitrogen','water','default','kg N eq (kg N)-1',1.0,'literature','jrc_ef31','EF 3.1 ILCD lciamethods/b5c619fa-def3-11e6-bf01-fe55135034f3.xml (Eutrophication marine)','EF 3.1 flow: nitrogen, total (excluding N2)(Mass,kg,Emissions to water, unspecified)');
+INSERT INTO "characterisation_factors_ef31" VALUES('EF 3.1','eutrophication_terrestrial','ammonia','air','IE','mol N eq (kg NH3)-1',1.085,'literature','jrc_ef31','EF 3.1 ILCD lciamethods/b5c614d2-def3-11e6-bf01-fe55135034f3.xml (Eutrophication, terrestrial)','EF 3.1 flow: ammonia(Mass,kg,Emissions to air, unspecified)');
 CREATE TABLE "column_metadata" (
     "table_name" TEXT, "column_name" TEXT, "unit" TEXT, "description" TEXT, "status" TEXT,
     "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT
@@ -174,6 +192,17 @@ INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','status','',
 INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','source_id','','source of the row (sources table)','key','','','','');
 INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','reference','','table, page or file of the source','key','','','','');
 INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','note','','note','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','method','','characterisation method','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','category','','impact category','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','flow','','emission (ammonia, nitrogen, phosphorus)','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','compartment','','where it is emitted (air, water)','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','location','','country the factor is for, or ''default'' where the method gives no country value','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','unit','','unit of the factor, per kg of the flow','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','value','','the characterisation factor (source per row)','row','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','status','','provenance status of the row','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','source_id','','source of the row (sources table)','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','reference','','table, page or file of the source','key','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','note','','note','key','','','','');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -399,6 +428,7 @@ INSERT INTO "sources" VALUES('ahdb_beef_ration','AHDB Beef Ration Calculator, 12
 INSERT INTO "sources" VALUES('ecoinvent39','ecoinvent v3.9 (electricity, RER market average, per the Farm LCA workbook REFS!J16)','3.9','','no','Only the electricity row names it; edition of the other upstream rows not yet traced');
 INSERT INTO "sources" VALUES('farm_lca_workbook','Farm LCA workbook, Farm_LCA_2024.01.17_EXAMPLE_UNMASKED.xlsx, sheet REFS (the ancestor of cattle_lca)','2024-01-17','','no','An origin, not a source: values marked status ''workbook'' still need their primary source traced (RULES.md, 2026-12-10). Not in this repo');
 INSERT INTO "sources" VALUES('cml','CML-IA characterisation factors, Institute of Environmental Sciences (CML), Leiden University','version not known','','no','Values taken over from the Farm LCA workbook (TOTAL!P4, Q4); confirmed as CML by the workbook author, 2026-12-14. Document not held');
+INSERT INTO "sources" VALUES('jrc_ef31','European Commission, Joint Research Centre: Environmental Footprint reference package 3.1 (EF 3.1), characterisation factors (ILCD format)','3.1','https://knowledge-for-policy.ec.europa.eu/european-platform-life-cycle-assessment-eplca/life-cycle-data-network-lcdn/reference-package_en','no','Copy in .goblin-context/data/JRC/ (not in this repo); extracted by tools/extract_ef31.py. Suggested by the Farm LCA workbook author, 2026-12-14');
 INSERT INTO "sources" VALUES('none','No source or origin found yet','','','','status not_traced');
 CREATE TABLE "upstream_database" (
 	"upstream_type"	TEXT,

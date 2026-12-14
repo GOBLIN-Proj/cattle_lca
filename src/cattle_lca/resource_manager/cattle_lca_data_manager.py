@@ -843,6 +843,16 @@ class LCADataManager:
         """
         return self.loader_class.characterisation_factors_cml.get_factor(category, flow, compartment)
 
+    def get_characterisation_factor_ef31(self, category, flow, compartment):
+        """
+        Retrieves a JRC Environmental Footprint 3.1 characterisation factor (table characterisation_factors_ef31), e.g.
+        ("eutrophication_marine", "ammonia", "air") -> kg N eq per kg NH3 (Irish value where EF 3.1 has one).
+
+        Returns:
+            float: The factor.
+        """
+        return self.loader_class.characterisation_factors_ef31.get_factor(category, flow, compartment)
+
     def get_eutrophication_nh3(self):
         """
         Retrieves the eutrophication weight of NH3 emitted to air (kg PO4e per kg NH3).

@@ -2904,6 +2904,93 @@ class EutrophicationTotals:
 # Air Quality Ammonia
 ###############################################################################
 
+    # JRC Environmental Footprint 3.1 (EF 3.1), alongside CML (owner, 2026-12-14). Three categories, each in its own
+    # unit, never added together: freshwater (kg P eq), marine (kg N eq), terrestrial (mol N eq). Same raw emissions
+    # as the CML results; weights from table characterisation_factors_ef31 (Irish value where EF 3.1 has one).
+    def _ef31(self, category, flow, compartment):
+        return self.data_manager_class.get_characterisation_factor_ef31(category, flow, compartment)
+
+    def total_manure_eutrophication_marine_ef31(self, animal):
+        """
+        Marine eutrophication from the NH3 lost in the house and the store (EF 3.1): NH3-N x 17/14 x 0.092 (Ireland).
+
+        Returns:
+            float: kg N eq per year.
+        """
+        return self.air_quality_class.total_manure_NH3_AQ(animal) * (17 / 14) * self._ef31(
+            "eutrophication_marine", "ammonia", "air")
+
+    def total_manure_eutrophication_terrestrial_ef31(self, animal):
+        """
+        Terrestrial eutrophication from the NH3 lost in the house and the store (EF 3.1): NH3-N x 17/14 x 1.085 (Ireland).
+
+        Returns:
+            float: mol N eq per year.
+        """
+        return self.air_quality_class.total_manure_NH3_AQ(animal) * (17 / 14) * self._ef31(
+            "eutrophication_terrestrial", "ammonia", "air")
+
+    def total_grazing_soils_eutrophication_freshwater_ef31(self, animal):
+        """
+        Freshwater eutrophication from P leached at grass and after spreading (EF 3.1): P leached x 1.0.
+
+        Returns:
+            float: kg P eq per year.
+        """
+        return self.total_grazing_soils_P_leach(animal) * self._ef31("eutrophication_freshwater", "phosphorus", "water")
+
+    def total_grazing_soils_eutrophication_marine_ef31(self, animal):
+        """
+        Marine eutrophication from grazing and spreading (EF 3.1): NH3-N x 17/14 x 0.092 (Ireland) + N leached x 1.0.
+
+        Returns:
+            float: kg N eq per year.
+        """
+        nh3 = self.air_quality_class.total_grazing_soils_NH3_AQ(animal) * (17 / 14)
+        return nh3 * self._ef31("eutrophication_marine", "ammonia", "air") + self.total_grazing_soils_N_leach(
+            animal) * self._ef31("eutrophication_marine", "nitrogen", "water")
+
+    def total_grazing_soils_eutrophication_terrestrial_ef31(self, animal):
+        """
+        Terrestrial eutrophication from the NH3 lost at grazing and spreading (EF 3.1): NH3-N x 17/14 x 1.085 (Ireland).
+
+        Returns:
+            float: mol N eq per year.
+        """
+        return self.air_quality_class.total_grazing_soils_NH3_AQ(animal) * (17 / 14) * self._ef31(
+            "eutrophication_terrestrial", "ammonia", "air")
+
+    def total_fertiliser_soils_eutrophication_freshwater_ef31(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
+        """
+        Freshwater eutrophication from P leached after fertiliser (EF 3.1): P leached x 1.0.
+
+        Returns:
+            float: kg P eq per year.
+        """
+        return self.total_fertiliser_soils_P_leach(total_urea, total_urea_abated, total_n_fert, total_p_fert) * self._ef31(
+            "eutrophication_freshwater", "phosphorus", "water")
+
+    def total_fertiliser_soils_eutrophication_marine_ef31(self, total_urea, total_urea_abated, total_n_fert):
+        """
+        Marine eutrophication from fertiliser (EF 3.1): NH3-N x 17/14 x 0.092 (Ireland) + N leached x 1.0.
+
+        Returns:
+            float: kg N eq per year.
+        """
+        nh3 = self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea, total_urea_abated, total_n_fert) * (17 / 14)
+        return nh3 * self._ef31("eutrophication_marine", "ammonia", "air") + self.total_fertiliser_soils_N_leach(
+            total_urea, total_urea_abated, total_n_fert) * self._ef31("eutrophication_marine", "nitrogen", "water")
+
+    def total_fertiliser_soils_eutrophication_terrestrial_ef31(self, total_urea, total_urea_abated, total_n_fert):
+        """
+        Terrestrial eutrophication from fertiliser NH3 (EF 3.1): NH3-N x 17/14 x 1.085 (Ireland).
+
+        Returns:
+            float: mol N eq per year.
+        """
+        return self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea, total_urea_abated, total_n_fert) * (17 / 14) * self._ef31(
+            "eutrophication_terrestrial", "ammonia", "air")
+
     # Names used up to 0.3.1, kept for one release (DeprecationWarning). The new names say the unit and the
     # method of the weights: kg PO4e, CML. DEPRECATED_NAME total_fertilser_soils_EP was also misspelt.
     def total_manure_NH3_EP(self, animal):

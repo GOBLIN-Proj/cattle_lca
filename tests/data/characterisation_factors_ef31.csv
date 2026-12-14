@@ -1,0 +1,5 @@
+method,category,flow,compartment,location,unit,value,status,source_id,reference,note
+EF 3.1,eutrophication_freshwater,phosphorus,water,default,kg P eq (kg P)-1,1.0,literature,jrc_ef31,"EF 3.1 ILCD lciamethods/b53ec18f-7377-4ad3-86eb-cc3f4f276b2b.xml (Eutrophication, freshwater)","EF 3.1 flow: phosphorus, total(Mass,kg,Emissions to water, unspecified)"
+EF 3.1,eutrophication_marine,ammonia,air,IE,kg N eq (kg NH3)-1,0.092,literature,jrc_ef31,EF 3.1 ILCD lciamethods/b5c619fa-def3-11e6-bf01-fe55135034f3.xml (Eutrophication marine),"EF 3.1 flow: ammonia(Mass,kg,Emissions to air, unspecified)"
+EF 3.1,eutrophication_marine,nitrogen,water,default,kg N eq (kg N)-1,1.0,literature,jrc_ef31,EF 3.1 ILCD lciamethods/b5c619fa-def3-11e6-bf01-fe55135034f3.xml (Eutrophication marine),"EF 3.1 flow: nitrogen, total (excluding N2)(Mass,kg,Emissions to water, unspecified)"
+EF 3.1,eutrophication_terrestrial,ammonia,air,IE,mol N eq (kg NH3)-1,1.085,literature,jrc_ef31,"EF 3.1 ILCD lciamethods/b5c614d2-def3-11e6-bf01-fe55135034f3.xml (Eutrophication, terrestrial)","EF 3.1 flow: ammonia(Mass,kg,Emissions to air, unspecified)"

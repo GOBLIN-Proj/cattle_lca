@@ -131,3 +131,17 @@ CREATE TABLE "characterisation_factors_cml" (
 	"reference"	TEXT,
 	"note"	TEXT
 );
+
+CREATE TABLE "characterisation_factors_ef31" (
+	"method"	TEXT,
+	"category"	TEXT,
+	"flow"	TEXT,
+	"compartment"	TEXT,
+	"location"	TEXT,
+	"unit"	TEXT,
+	"value"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);

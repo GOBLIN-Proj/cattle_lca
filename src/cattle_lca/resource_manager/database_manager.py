@@ -138,12 +138,12 @@ class DataManager:
         each with its status and source.
 
         Args:
-            method (str): "cml" (CML, kg PO4e).
+            method (str): "cml" (CML, kg PO4e) or "ef31" (JRC Environmental Footprint 3.1).
 
         Returns:
             pd.DataFrame: The factors of that method.
         """
-        tables = {"cml": "characterisation_factors_cml"}
+        tables = {"cml": "characterisation_factors_cml", "ef31": "characterisation_factors_ef31"}
         return pd.read_sql("SELECT * FROM '%s'" % tables[method], self.engine)
 
     def concentrate_data(self, index=None):

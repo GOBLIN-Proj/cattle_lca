@@ -13,7 +13,9 @@ Data tables (the code reads these; names, columns and column types are unchanged
 
 Characterisation factor tables (weights that turn an emission into an impact score; kept apart from the emission
 factors, owner 2026-12-14), one row per factor, each row with its own status and source:
-- ``characterisation_factors_cml``: from ``data_sources/characterisation_factors_cml.csv``.
+- ``characterisation_factors_cml``: from ``data_sources/characterisation_factors_cml.csv``;
+- ``characterisation_factors_ef31``: from ``data_sources/characterisation_factors_ef31.csv``, written by
+  ``tools/extract_ef31.py`` from the JRC EF 3.1 package.
 
 Provenance tables:
 - ``column_metadata``: for every column of every data table, its unit, meaning, status, source id, reference
@@ -60,6 +62,7 @@ TYPE_TABLES = {  # table -> (source file, key column)
 }
 CF_TABLES = {  # table -> source file; one row per factor, provenance per row
     "characterisation_factors_cml": "characterisation_factors_cml.csv",
+    "characterisation_factors_ef31": "characterisation_factors_ef31.csv",
 }
 DATA_TABLES = COUNTRY_TABLES + list(TYPE_TABLES)
 STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced", "key", "row"}

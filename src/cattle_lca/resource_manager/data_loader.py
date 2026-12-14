@@ -54,6 +54,9 @@ class Loader:
         self.characterisation_factors_cml = CharacterisationFactors(
             self.dataframes.characterisation_factors_data("cml")
         )
+        self.characterisation_factors_ef31 = CharacterisationFactors(
+            self.dataframes.characterisation_factors_data("ef31")
+        )
 
 
     def get_grass(self):
