@@ -14,6 +14,7 @@
 - **Spreading N2O rises** (`ClimateChangeTotals.Total_N2O_Spreading`, which goblin_lite and geo_goblin_py write to `manure_applied_N`). The direct part is now counted for every animal, not once per cohort (below): national 2020 herd 0.79 → 3.31 kt N2O. No code change is needed downstream; the method keeps its name, argument and units.
 - **N2O from deposited ammonia rises by 40%** (EF4 0.01 → 0.014, below), and with it `Total_storage_N2O`, `Total_N2O_Spreading`, `N2O_total_PRP_N2O_indirect` and `N2O_fertiliser_indirect`. National 2020 cattle N2O 10.51 → 11.22 kt. The eutrophication totals do not change with it. No code change is needed downstream.
 - **Direct N2O from spread manure falls by 40%** (EF1 0.01 → 0.006, below): `Total_N2O_Spreading` and `Total_N2O_Spreading_direct`. National 2020 cattle N2O 11.22 → 10.22 kt. No code change is needed downstream.
+- **Manure CH4 falls by 8.7%** (grazing volatile solids corrected, below): `CH4_manure_management`, `Total_manure_ch4` and the grazing VS and CH4 per head. National 2020 cattle 40.46 → 36.95 kt CH4. No code change is needed downstream.
 - **New methods** `ClimateChangeTotals.Total_N2O_Spreading_direct` and `Total_N2O_Spreading_indirect`, whose sum is `Total_N2O_Spreading`. A consumer can use them to report the indirect part as indirect.
 - **New optional input column `milk_protein`** (% of milk) on the animal DataFrame. It is used for the N in milk. When the column is missing or a value is blank, the database default applies (3.55%, Ireland 2020).
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
@@ -22,6 +23,13 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Grazing volatile solids: the share of time outdoors applies to the whole amount (bug fix; changes results).**
+  - **What happens physically.** Volatile solids (VS) are the organic matter in dung that can turn into methane. An animal outdoors for part of the day drops that share of its VS at pasture and the rest in the house; the two parts add up to what it excretes.
+  - **Before.** `GrazingStage.volatile_solids_excretion_rate_GRAZING` = grass VS + concentrate VS × share outdoors: a misplaced bracket scaled only the concentrate part, so all the grass VS went to pasture, whatever the time outdoors, while the housed method also counted the indoor share of it. An animal housed all year still had VS at pasture.
+  - **Now.** (grass VS + concentrate VS) × share outdoors, as the housed method ((grass VS + concentrate VS) × share indoors) and the Farm LCA workbook (`Milking_cows!P4`: whole VS × (1 − housed share)). No factor changes: B0 0.10, 0.67 and MCF pasture 0.02 as before.
+  - **Worked case: dairy cow**, 2020 national herd, outdoors 57% of the day. Whole VS 4.17 kg/day. Before: pasture 3.96 + house 1.81 = 5.77 kg/day (38% more than excreted). Now: pasture 2.36 + house 1.81 = 4.17. Pasture CH4 1.94 → 1.15 kg CH4 per cow per year; manure CH4 per cow 9.45 → 8.67 kg.
+  - **Effect on the national 2020 herd:** manure management CH4 **40.46 → 36.95 kt CH4 (−8.7%)**; CRT 2026 (2020), cattle: 53.38 kt. The package was already below the inventory and moves further below it; the larger gap is in B0 (0.10 here; the CRT implies 0.24 dairy, 0.18 other cattle) and MCF, which are still to be reviewed (Known issues). Nothing else changes: VS feeds only manure CH4.
+  - Decision record: the review dossier C2 (owner, 2026-12-14). This commit.
 - **EF1 0.01 → 0.006: direct N2O from manure spread on land (changes results).**
   - **What happens physically.** Slurry and farmyard manure spread on land carry N (from urine and dung, after the losses in the house and the store). Soil microbes turn a share of that N into N2O on the spot. EF1 is that share. It does not change how much N is spread or lost as NH3.
   - **Before.** EF1 = 0.01 kg N2O-N per kg N: **the Farm LCA workbook value** (REFS!B32, the IPCC 2006 aggregate default for all N applied).
@@ -177,6 +185,7 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **Volatile solids test** (`tests/volatile_solids_test.py`): for every cohort of the national herd, grazing VS = whole VS × time outdoors, grazing + housed VS = whole VS (built from the energy and feed getters), and an animal housed all year has no VS or CH4 at pasture.
 - **EF1 test** (`tests/ef1_test.py`): spreading direct N2O equals N to spreading × 0.006 for every cohort of the national herd, every cohort reads 0.006, and the database records one source for EF1 (IPCC 2019 Table 11.1). `tests/spreading_n2o_test.py` now writes out EF1 = 0.006.
 - **EF4 test** (`tests/ef4_test.py`): each indirect N2O method equals NH3-N × 0.014 (+ leached N × 0.011 where it includes leaching), every cohort reads 0.014, the eutrophication totals still use 0.01, and the database records one source for EF4 and labels the stand-in.
 - **Database column `ef_eutrophication_nh3_n_stand_in`** (`emissions_factors_database`, 0.01, status `not_traced`) and the getters `Emissions_Factors.get_ef_eutrophication_nh3_n_stand_in` and `LCADataManager.get_eutrophication_nh3_n_stand_in`.
@@ -191,7 +200,7 @@
 - The eutrophication totals multiply NH3-N by a stand-in 0.01 (formerly EF4) and leached N by 0.42; the Farm LCA workbook uses CML factors (NH3-N × 17/14 × 0.35, N × 0.42, P × 3.06). Under review (C4).
 - Cattle housing and storage NH3 (70.8 kt NH3-N, 2020) is above the inventory's 47.7 kt for all animals (3.B.5). The NH3 factors come from the workbook and are still to be traced.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
-- Grazing volatile solids scale only the concentrate part by the share of time outdoors. Fixing this lowers manure CH4 by 8.7% (national 2020).
+- Manure CH4 (36.95 kt, 2020) is below the inventory (53.38 kt): B0 is a fixed 0.10 in the code (CRT implies 0.24 dairy, 0.18 other cattle) and the MCFs come from the workbook (IPCC 2006); NID 2026 uses other values. Under review (D4, D5).
 - Database values that differ from the Farm LCA workbook:
   - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);
   - broadcast slurry NH3 0.342 (workbook 0.324);

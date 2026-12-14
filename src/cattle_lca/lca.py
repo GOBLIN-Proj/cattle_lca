@@ -671,8 +671,11 @@ class GrazingStage:
         GEG = self.energy_class.gross_energy_from_grass(animal)
         OUT = self.percent_outdoors(animal)
 
-        return (((GEG * (1 - (DMD / 100))) + (UE * GEG)) * ((1 - ASH) / 18.45)) + (
-            (GEC * (1 - (DEC / 100)) + (UE * GEC)) * (((1 - ASH) / 18.45))
+        # The share of time outdoors applies to the whole VS, grass and concentrate (as the housed method and
+        # Farm LCA Milking_cows!P4). Until 0.4.0 it scaled only the concentrate part (dossier C2).
+        return (
+            (((GEG * (1 - (DMD / 100))) + (UE * GEG)) * ((1 - ASH) / 18.45))
+            + ((GEC * (1 - (DEC / 100)) + (UE * GEC)) * ((1 - ASH) / 18.45))
         ) * OUT
 
     def net_excretion_GRAZING(self, animal):
