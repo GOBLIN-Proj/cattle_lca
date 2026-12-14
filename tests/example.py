@@ -89,8 +89,10 @@ def main():
         )
         
     )
+    # Direct N2O from manure spread on land. Its indirect part (from NH3 and leaching) is added to
+    # soil_organic_N_indirect below, so direct and indirect are reported apart.
     emissions_dict["manure_applied_N"][index] += (
-        climatechange.Total_N2O_Spreading(
+        climatechange.Total_N2O_Spreading_direct(
             animals[animals_loc]["animals"]
         )
         
@@ -139,9 +141,12 @@ def main():
         emissions_dict["manure_applied_N"][index]
         + emissions_dict["N_direct_PRP"][index]
     )
-    emissions_dict["soil_organic_N_indirect"][index] = emissions_dict[
-        "N_indirect_PRP"
-    ][index]
+    emissions_dict["soil_organic_N_indirect"][index] = (
+        emissions_dict["N_indirect_PRP"][index]
+        + climatechange.Total_N2O_Spreading_indirect(
+            animals[animals_loc]["animals"]
+        )
+    )
 
     emissions_dict["soil_inorganic_N_direct"][index] = emissions_dict[
         "N_direct_fertiliser"

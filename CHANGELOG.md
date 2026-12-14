@@ -25,6 +25,7 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **The example (`README.md`, `tests/example.py`) files indirect spreading N2O as indirect (no change in results).** It put `Total_N2O_Spreading` (direct + indirect) into `manure_applied_N`, and so into `soil_organic_N_direct`. It now puts `Total_N2O_Spreading_direct` into `manure_applied_N` and adds `Total_N2O_Spreading_indirect` to `soil_organic_N_indirect`. On the example herd 87.8 t N2O moves from direct to indirect; `soils_N2O` is unchanged. goblin_lite and geo_goblin_py follow the old pattern and should change the same way when they move to 0.4.0.
 - **Direct N2O from dung and urine at grass: separate factors, by the inventory method (changes results).**
   - **What happens physically.** Grazing cattle drop dung pats and urine patches. Urine N turns into N2O far more readily than dung N (Irish trials: 1.2% against 0.31% of the N). The more protein in the diet, the more of the N goes out in urine.
   - **Before.** One factor, 0.0088 kg N2O-N per kg N, for all N at pasture, every cohort: **the Farm LCA workbook value** (REFS!B34, 0.02 × 0.44, noted there as the 2021 NIR's combined urine and dung factor).
