@@ -2578,6 +2578,7 @@ class EutrophicationTotals:
         self.spread_class = DailySpread(ef_country)
         self.fertiliser_class = FertiliserInputs(ef_country)
         self.upstream_class = Upstream(ef_country)
+        self.air_quality_class = AirQualityTotals(ef_country)
 
 
     def create_emissions_dictionary(self, keys):
@@ -2642,141 +2643,161 @@ class EutrophicationTotals:
     # Manure Management
     def total_manure_NH3_EP(self, animal):
         """
-        Calculates total ammonia emissions from manure, converted to equivalent phosphorus, contributing to eutrophication potential.
-        
+        Eutrophication from the NH3 lost in the house and the store, kg PO4e per year (CML weight):
+        NH3-N (AirQualityTotals.total_manure_NH3_AQ, kg) x 17/14 (N to NH3) x 0.35 kg PO4e per kg NH3.
+
         Parameters:
-            animal: Animal data object containing manure emission details.
-        
+            animal: Animal collection.
+
         Returns:
-            Total ammonia emissions from manure management converted to phosphorus equivalent.
+            float: kg PO4e per year.
         """
         # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
         nh3_n_to_po4e = (17 / 14) * self.data_manager_class.get_eutrophication_nh3()
+        return self.air_quality_class.total_manure_NH3_AQ(animal) * nh3_n_to_po4e
 
-        NH3N = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                NH3N += (
-                    self.storage_class.nh3_emissions_per_year_STORAGE(
-                        animal.__getattribute__(key)
-                    )
-                    + self.housing_class.nh3_emissions_per_year_HOUSED(
-                        animal.__getattribute__(key)
-                    )
-                ) * animal.__getattribute__(key).pop
-
-        return NH3N * nh3_n_to_po4e
-
-    # SOILS
     def total_fertiliser_soils_NH3_and_LEACH_EP(
         self, total_urea, total_urea_abated, total_n_fert
     ):
         """
-        Calculates total ammonia and leaching emissions from fertilizer application, converted to phosphorus equivalent.
-        
+        Eutrophication from fertiliser NH3 and N leached, kg PO4e per year (CML weights):
+        NH3-N (AirQualityTotals.total_fertiliser_soils_NH3_AQ) x 17/14 x 0.35 + N leached
+        (total_fertiliser_soils_N_leach) x 0.42.
+
         Parameters:
             total_urea: Total amount of urea applied.
             total_urea_abated: Total amount of urea with abatement measures applied.
             total_n_fert: Total amount of nitrogen fertilizers applied.
-        
+
         Returns:
-            Total ammonia and leaching emissions from fertilizers, converted to phosphorus equivalent.
+            float: kg PO4e per year.
         """
         # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
         nh3_n_to_po4e = (17 / 14) * self.data_manager_class.get_eutrophication_nh3()
         n_to_po4e = self.data_manager_class.get_eutrophication_n_to_water()
+        NH3N = self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea, total_urea_abated, total_n_fert)
+        LEACH = self.total_fertiliser_soils_N_leach(total_urea, total_urea_abated, total_n_fert)
+        return (NH3N * nh3_n_to_po4e) + LEACH * n_to_po4e
 
-        NH3N = self.fertiliser_class.urea_NH3(
-            total_urea, total_urea_abated
-        ) + self.fertiliser_class.n_fertiliser_NH3(total_n_fert)
+    def total_fertiliser_soils_N_leach(self, total_urea, total_urea_abated, total_n_fert):
+        """
+        N leached from fertiliser N, kg N per year (raw emission, no weight): urea_nleach + n_fertiliser_nleach.
 
-        LEACH = self.fertiliser_class.urea_nleach(
+        Parameters:
+            total_urea: Total amount of urea applied.
+            total_urea_abated: Total amount of urea with abatement measures applied.
+            total_n_fert: Total amount of nitrogen fertilizers applied.
+
+        Returns:
+            float: kg N per year.
+        """
+        return self.fertiliser_class.urea_nleach(
             total_urea, total_urea_abated
         ) + self.fertiliser_class.n_fertiliser_nleach(total_n_fert)
 
-        return (NH3N * nh3_n_to_po4e) + LEACH * n_to_po4e
-
-
     def total_grazing_soils_NH3_and_LEACH_EP(self, animal):
         """
-        Calculates total ammonia and leaching emissions from grazing soils, converted to phosphorus equivalent.
-        
+        Eutrophication from NH3 lost at grazing and spreading and N leached, kg PO4e per year (CML weights):
+        NH3-N (AirQualityTotals.total_grazing_soils_NH3_AQ) x 17/14 x 0.35 + N leached
+        (total_grazing_soils_N_leach) x 0.42.
+
         Parameters:
-            animal: Animal data object containing grazing information.
-        
+            animal: Animal collection.
+
         Returns:
-            Total ammonia and leaching emissions from grazing, converted to phosphorus equivalent.
+            float: kg PO4e per year.
         """
         # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
         nh3_n_to_po4e = (17 / 14) * self.data_manager_class.get_eutrophication_nh3()
         n_to_po4e = self.data_manager_class.get_eutrophication_n_to_water()
+        NH3N = self.air_quality_class.total_grazing_soils_NH3_AQ(animal)
+        LEACH = self.total_grazing_soils_N_leach(animal)
+        return (NH3N * nh3_n_to_po4e) + LEACH * n_to_po4e
 
-        NH3N = 0
+    def total_grazing_soils_N_leach(self, animal):
+        """
+        N leached from dung and urine at grass and from spread manure, kg N per year (raw emission, no weight):
+        (GrazingStage.Nleach_GRAZING + DailySpread.leach_nitrogen_SPREAD) x population, over cattle cohorts.
 
+        Parameters:
+            animal: Animal collection.
+
+        Returns:
+            float: kg N per year.
+        """
         LEACH = 0
-
         for key in animal.__dict__.keys():
             if (
                 key in self.data_manager_class.get_cohort_keys()
                 and animal.__getattribute__(key).pop != 0
             ):
-                NH3N += (
-                    self.grazing_class.nh3_emissions_per_year_GRAZING(
-                        animal.__getattribute__(key)
-                    )
-                    + self.spread_class.nh3_emissions_per_year_SPREAD(
-                        animal.__getattribute__(key)
-                    )
-                ) * animal.__getattribute__(key).pop
-
                 LEACH += (
                     self.grazing_class.Nleach_GRAZING(animal.__getattribute__(key))
                     + self.spread_class.leach_nitrogen_SPREAD(
                         animal.__getattribute__(key)
                     )
                 ) * animal.__getattribute__(key).pop
-
-        return (NH3N * nh3_n_to_po4e) + LEACH * n_to_po4e
+        return LEACH
 
     def fertiliser_soils_P_LEACH_EP(
         self, total_urea, total_urea_abated, total_n_fert, total_p_fert
     ):
         """
-        Calculates phosphorus leaching from fertilizer application on soils.
-        
+        Eutrophication from P leached after fertiliser, kg PO4e per year (CML weight):
+        P leached (total_fertiliser_soils_P_leach) x 3.06.
+
         Parameters:
-            total_urea: Total amount of urea applied.
-            total_urea_abated: Total amount of urea with abatement measures applied.
-            total_n_fert: Total amount of nitrogen fertilizers applied.
-            total_p_fert: Total amount of phosphorus fertilizers applied.
-        
+            total_urea, total_urea_abated, total_n_fert, total_p_fert: amounts of fertiliser applied.
+
         Returns:
-            Total phosphorus leaching from fertilizers application.
+            float: kg PO4e per year.
         """
-        PLEACH = (
+        return self.total_fertiliser_soils_P_leach(
+            total_urea, total_urea_abated, total_n_fert, total_p_fert
+        ) * self.data_manager_class.get_eutrophication_p_to_water()
+
+    def total_fertiliser_soils_P_leach(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
+        """
+        P leached after fertiliser application, kg P per year (raw emission, no weight):
+        urea_P_leach + n_fertiliser_P_leach + p_fertiliser_P_leach.
+
+        Parameters:
+            total_urea, total_urea_abated, total_n_fert, total_p_fert: amounts of fertiliser applied.
+
+        Returns:
+            float: kg P per year.
+        """
+        return (
             self.fertiliser_class.urea_P_leach(total_urea, total_urea_abated)
             + self.fertiliser_class.n_fertiliser_P_leach(total_n_fert)
             + self.fertiliser_class.p_fertiliser_P_leach(total_p_fert)
         )
 
-        return PLEACH * self.data_manager_class.get_eutrophication_p_to_water()
-
     def grazing_soils_P_LEACH_EP(self, animal):
         """
-        Calculates phosphorus leaching from grazing soils.
-        
+        Eutrophication from P leached at grass and after spreading, kg PO4e per year (CML weight):
+        P leached (total_grazing_soils_P_leach) x 3.06.
+
         Parameters:
-            animal: Animal data object containing grazing information.
-        
+            animal: Animal collection.
+
         Returns:
-            Total phosphorus leaching from grazing activities.
+            float: kg PO4e per year.
+        """
+        return self.total_grazing_soils_P_leach(animal) * self.data_manager_class.get_eutrophication_p_to_water()
+
+    def total_grazing_soils_P_leach(self, animal):
+        """
+        P leached at grass and after manure spreading, kg P per year (raw emission, no weight):
+        (DailySpread.leach_phospherous_SPREAD + GrazingStage.PLeach_GRAZING) x population, over cattle cohorts.
+
+        Parameters:
+            animal: Animal collection.
+
+        Returns:
+            float: kg P per year.
         """
         PLEACH = 0
-
         for key in animal.__dict__.keys():
             if (
                 key in self.data_manager_class.get_cohort_keys()
@@ -2788,8 +2809,7 @@ class EutrophicationTotals:
                     )
                     + self.grazing_class.PLeach_GRAZING(animal.__getattribute__(key))
                 ) * animal.__getattribute__(key).pop
-
-        return PLEACH * self.data_manager_class.get_eutrophication_p_to_water()
+        return PLEACH
 
     def total_fertilser_soils_EP(
         self,
