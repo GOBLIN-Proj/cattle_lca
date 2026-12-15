@@ -13,7 +13,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_f,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_calves_f,Energy,total_gross_energy,80.89840903076616
 2018,BxB_calves_f,Energy,volatile_solids_per_day,1.1348501801050896
-2018,BxB_calves_f,GrassFeed,ch4_emissions_factor,34.48903421841738
+2018,BxB_calves_f,GrassFeed,ch4_emissions_factor,33.427833165543
 2018,BxB_calves_f,GrassFeed,dry_matter_from_grass,3.1372853033098376
 2018,BxB_calves_f,GrassFeed,gross_amount_from_con_in_percent,0.4252567234503042
 2018,BxB_calves_f,GrazingStage,Nleach_GRAZING,1.1763750697863775
@@ -47,7 +47,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,9.828502371392323
 2018,BxB_calves_f,Upstream,co2_from_concentrate_production,0.0
 2018,BxB_calves_f,Upstream,po4_from_concentrate_production,0.0
-2018,BxB_calves_f,ClimateChangeTotals,Enteric_CH4,34.48903421841738
+2018,BxB_calves_f,ClimateChangeTotals,Enteric_CH4,33.427833165543
 2018,BxB_calves_f,ClimateChangeTotals,PRP_Total,0.19325574352708913
 2018,BxB_calves_f,ClimateChangeTotals,Total_manure_ch4,7.095373563706649
 2018,BxB_calves_m,Energy,gross_energy_from_concentrate,16.605
@@ -64,7 +64,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_m,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_calves_m,Energy,total_gross_energy,79.22471834407466
 2018,BxB_calves_m,Energy,volatile_solids_per_day,1.1098957691520475
-2018,BxB_calves_m,GrassFeed,ch4_emissions_factor,33.77549762287819
+2018,BxB_calves_m,GrassFeed,ch4_emissions_factor,32.73625154217425
 2018,BxB_calves_m,GrassFeed,dry_matter_from_grass,3.047366672259847
 2018,BxB_calves_m,GrassFeed,gross_amount_from_con_in_percent,0.416458673822146
 2018,BxB_calves_m,GrazingStage,Nleach_GRAZING,1.0331935348481538
@@ -98,7 +98,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,8.632234198236059
 2018,BxB_calves_m,Upstream,co2_from_concentrate_production,0.0
 2018,BxB_calves_m,Upstream,po4_from_concentrate_production,0.0
-2018,BxB_calves_m,ClimateChangeTotals,Enteric_CH4,33.77549762287819
+2018,BxB_calves_m,ClimateChangeTotals,Enteric_CH4,32.73625154217425
 2018,BxB_calves_m,ClimateChangeTotals,PRP_Total,0.1696692717337807
 2018,BxB_calves_m,ClimateChangeTotals,Total_manure_ch4,6.939352204342992
 2018,BxB_heifers_less_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -115,7 +115,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_heifers_less_2_yr,Energy,total_gross_energy,153.75840691112006
 2018,BxB_heifers_less_2_yr,Energy,volatile_solids_per_day,2.1591557851010097
-2018,BxB_heifers_less_2_yr,GrassFeed,ch4_emissions_factor,65.55109081700492
+2018,BxB_heifers_less_2_yr,GrassFeed,ch4_emissions_factor,63.53413417648169
 2018,BxB_heifers_less_2_yr,GrassFeed,dry_matter_from_grass,8.311265238438923
 2018,BxB_heifers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.8082581241009885
 2018,BxB_heifers_less_2_yr,GrazingStage,Nleach_GRAZING,3.9780358485569622
@@ -149,7 +149,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,17.69514030641665
 2018,BxB_heifers_less_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,BxB_heifers_less_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,BxB_heifers_less_2_yr,ClimateChangeTotals,Enteric_CH4,65.55109081700492
+2018,BxB_heifers_less_2_yr,ClimateChangeTotals,Enteric_CH4,63.53413417648169
 2018,BxB_heifers_less_2_yr,ClimateChangeTotals,PRP_Total,0.6652709713833594
 2018,BxB_heifers_less_2_yr,ClimateChangeTotals,Total_manure_ch4,10.559353198754975
 2018,BxB_heifers_more_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -166,7 +166,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_heifers_more_2_yr,Energy,total_gross_energy,36.3116498955495
 2018,BxB_heifers_more_2_yr,Energy,volatile_solids_per_day,0.5027497085309134
-2018,BxB_heifers_more_2_yr,GrassFeed,ch4_emissions_factor,15.480573113601292
+2018,BxB_heifers_more_2_yr,GrassFeed,ch4_emissions_factor,15.004247787028945
 2018,BxB_heifers_more_2_yr,GrassFeed,dry_matter_from_grass,1.962791886245919
 2018,BxB_heifers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.19087857774537148
 2018,BxB_heifers_more_2_yr,GrazingStage,Nleach_GRAZING,0.9875318729082168
@@ -200,7 +200,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,3.830191252131396
 2018,BxB_heifers_more_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,BxB_heifers_more_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,BxB_heifers_more_2_yr,ClimateChangeTotals,Enteric_CH4,15.480573113601292
+2018,BxB_heifers_more_2_yr,ClimateChangeTotals,Enteric_CH4,15.004247787028945
 2018,BxB_heifers_more_2_yr,ClimateChangeTotals,PRP_Total,0.16515092205616916
 2018,BxB_heifers_more_2_yr,ClimateChangeTotals,Total_manure_ch4,2.303101996027993
 2018,BxB_steers_less_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -217,7 +217,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_steers_less_2_yr,Energy,total_gross_energy,166.14744850851957
 2018,BxB_steers_less_2_yr,Energy,volatile_solids_per_day,2.333129172145433
-2018,BxB_steers_less_2_yr,GrassFeed,ch4_emissions_factor,70.83285203710021
+2018,BxB_steers_less_2_yr,GrassFeed,ch4_emissions_factor,68.6533796667279
 2018,BxB_steers_less_2_yr,GrassFeed,dry_matter_from_grass,8.98094316262268
 2018,BxB_steers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.8733833014625851
 2018,BxB_steers_less_2_yr,GrazingStage,Nleach_GRAZING,4.175562677941575
@@ -251,7 +251,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,18.57378119687274
 2018,BxB_steers_less_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,BxB_steers_less_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,BxB_steers_less_2_yr,ClimateChangeTotals,Enteric_CH4,70.83285203710021
+2018,BxB_steers_less_2_yr,ClimateChangeTotals,Enteric_CH4,68.6533796667279
 2018,BxB_steers_less_2_yr,ClimateChangeTotals,PRP_Total,0.6983045765748876
 2018,BxB_steers_less_2_yr,ClimateChangeTotals,Total_manure_ch4,11.410170195685945
 2018,BxB_steers_more_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -268,7 +268,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_steers_more_2_yr,Energy,total_gross_energy,49.678386648685034
 2018,BxB_steers_more_2_yr,Energy,volatile_solids_per_day,0.6120916367758508
-2018,BxB_steers_more_2_yr,GrassFeed,ch4_emissions_factor,21.179150462534633
+2018,BxB_steers_more_2_yr,GrassFeed,ch4_emissions_factor,20.527484294456645
 2018,BxB_steers_more_2_yr,GrassFeed,dry_matter_from_grass,2.685318197226218
 2018,BxB_steers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.2611431817464144
 2018,BxB_steers_more_2_yr,GrazingStage,Nleach_GRAZING,2.0834306561874207
@@ -302,7 +302,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.4180545474595445
 2018,BxB_steers_more_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,BxB_steers_more_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,BxB_steers_more_2_yr,ClimateChangeTotals,Enteric_CH4,21.179150462534633
+2018,BxB_steers_more_2_yr,ClimateChangeTotals,Enteric_CH4,20.527484294456645
 2018,BxB_steers_more_2_yr,ClimateChangeTotals,PRP_Total,0.34842469731751297
 2018,BxB_steers_more_2_yr,ClimateChangeTotals,Total_manure_ch4,1.3390261712900329
 2018,DxB_calves_f,Energy,gross_energy_from_concentrate,16.605
@@ -319,7 +319,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_f,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_calves_f,Energy,total_gross_energy,57.38376986143615
 2018,DxB_calves_f,Energy,volatile_solids_per_day,0.7842513664115509
-2018,DxB_calves_f,GrassFeed,ch4_emissions_factor,24.464149864556564
+2018,DxB_calves_f,GrassFeed,ch4_emissions_factor,23.71140679180098
 2018,DxB_calves_f,GrassFeed,dry_matter_from_grass,1.8766027945439419
 2018,DxB_calves_f,GrassFeed,gross_amount_from_con_in_percent,0.301647884585964
 2018,DxB_calves_f,GrazingStage,Nleach_GRAZING,0.7419024132170623
@@ -353,7 +353,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,6.198524445923295
 2018,DxB_calves_f,Upstream,co2_from_concentrate_production,0.0
 2018,DxB_calves_f,Upstream,po4_from_concentrate_production,0.0
-2018,DxB_calves_f,ClimateChangeTotals,Enteric_CH4,24.464149864556564
+2018,DxB_calves_f,ClimateChangeTotals,Enteric_CH4,23.71140679180098
 2018,DxB_calves_f,ClimateChangeTotals,PRP_Total,0.12098179827410453
 2018,DxB_calves_f,ClimateChangeTotals,Total_manure_ch4,4.903340114923404
 2018,DxB_calves_m,Energy,gross_energy_from_concentrate,16.605
@@ -370,7 +370,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_m,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_calves_m,Energy,total_gross_energy,53.46605515846598
 2018,DxB_calves_m,Energy,volatile_solids_per_day,0.7258389826466924
-2018,DxB_calves_m,GrassFeed,ch4_emissions_factor,22.793929175823994
+2018,DxB_calves_m,GrassFeed,ch4_emissions_factor,22.092577508875564
 2018,DxB_calves_m,GrassFeed,dry_matter_from_grass,1.6673510798539917
 2018,DxB_calves_m,GrassFeed,gross_amount_from_con_in_percent,0.281053727816273
 2018,DxB_calves_m,GrazingStage,Nleach_GRAZING,0.6018197122765102
@@ -404,7 +404,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,5.028146737531978
 2018,DxB_calves_m,Upstream,co2_from_concentrate_production,0.0
 2018,DxB_calves_m,Upstream,po4_from_concentrate_production,0.0
-2018,DxB_calves_m,ClimateChangeTotals,Enteric_CH4,22.793929175823994
+2018,DxB_calves_m,ClimateChangeTotals,Enteric_CH4,22.092577508875564
 2018,DxB_calves_m,ClimateChangeTotals,PRP_Total,0.09795482670684513
 2018,DxB_calves_m,ClimateChangeTotals,Total_manure_ch4,4.538130952670915
 2018,DxB_heifers_less_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -421,7 +421,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_heifers_less_2_yr,Energy,total_gross_energy,129.8038526982139
 2018,DxB_heifers_less_2_yr,Energy,volatile_solids_per_day,1.822773434715383
-2018,DxB_heifers_less_2_yr,GrassFeed,ch4_emissions_factor,55.338659573497296
+2018,DxB_heifers_less_2_yr,GrassFeed,ch4_emissions_factor,53.63593158662045
 2018,DxB_heifers_less_2_yr,GrassFeed,dry_matter_from_grass,7.016424470173724
 2018,DxB_heifers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.6823367943945038
 2018,DxB_heifers_less_2_yr,GrazingStage,Nleach_GRAZING,3.324757777122711
@@ -455,7 +455,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,14.789222015778897
 2018,DxB_heifers_less_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,DxB_heifers_less_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,DxB_heifers_less_2_yr,ClimateChangeTotals,Enteric_CH4,55.338659573497296
+2018,DxB_heifers_less_2_yr,ClimateChangeTotals,Enteric_CH4,53.63593158662045
 2018,DxB_heifers_less_2_yr,ClimateChangeTotals,PRP_Total,0.5560193322046512
 2018,DxB_heifers_less_2_yr,ClimateChangeTotals,Total_manure_ch4,8.914275028824305
 2018,DxB_heifers_more_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -472,7 +472,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_heifers_more_2_yr,Energy,total_gross_energy,32.48094863505102
 2018,DxB_heifers_more_2_yr,Energy,volatile_solids_per_day,0.44501701627782153
-2018,DxB_heifers_more_2_yr,GrassFeed,ch4_emissions_factor,13.847448452229749
+2018,DxB_heifers_more_2_yr,GrassFeed,ch4_emissions_factor,13.421373115238064
 2018,DxB_heifers_more_2_yr,GrassFeed,dry_matter_from_grass,1.7557269532460011
 2018,DxB_heifers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.1707418224485275
 2018,DxB_heifers_more_2_yr,GrazingStage,Nleach_GRAZING,0.9588906398348999
@@ -506,7 +506,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,3.362472236959178
 2018,DxB_heifers_more_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,DxB_heifers_more_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,DxB_heifers_more_2_yr,ClimateChangeTotals,Enteric_CH4,13.847448452229749
+2018,DxB_heifers_more_2_yr,ClimateChangeTotals,Enteric_CH4,13.421373115238064
 2018,DxB_heifers_more_2_yr,ClimateChangeTotals,PRP_Total,0.1603610755908049
 2018,DxB_heifers_more_2_yr,ClimateChangeTotals,Total_manure_ch4,1.9376272074846757
 2018,DxB_steers_less_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -523,7 +523,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_steers_less_2_yr,Energy,total_gross_energy,151.27865272286485
 2018,DxB_steers_less_2_yr,Energy,volatile_solids_per_day,2.124333782787376
-2018,DxB_steers_less_2_yr,GrassFeed,ch4_emissions_factor,64.49390899999943
+2018,DxB_steers_less_2_yr,GrassFeed,ch4_emissions_factor,62.50948103076869
 2018,DxB_steers_less_2_yr,GrassFeed,dry_matter_from_grass,8.177224471506207
 2018,DxB_steers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.7952228598270207
 2018,DxB_steers_less_2_yr,GrazingStage,Nleach_GRAZING,3.84283397298725
@@ -557,7 +557,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,17.093733921714357
 2018,DxB_steers_less_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,DxB_steers_less_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,DxB_steers_less_2_yr,ClimateChangeTotals,Enteric_CH4,64.49390899999943
+2018,DxB_steers_less_2_yr,ClimateChangeTotals,Enteric_CH4,62.50948103076869
 2018,DxB_steers_less_2_yr,ClimateChangeTotals,PRP_Total,0.6426603448034751
 2018,DxB_steers_less_2_yr,ClimateChangeTotals,Total_manure_ch4,10.389056166898923
 2018,DxB_steers_more_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -574,7 +574,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_steers_more_2_yr,Energy,total_gross_energy,43.30259919684763
 2018,DxB_steers_more_2_yr,Energy,volatile_solids_per_day,0.5335350160721994
-2018,DxB_steers_more_2_yr,GrassFeed,ch4_emissions_factor,18.46099130180072
+2018,DxB_steers_more_2_yr,GrassFeed,ch4_emissions_factor,17.89296080020685
 2018,DxB_steers_more_2_yr,GrassFeed,dry_matter_from_grass,2.3406810376674394
 2018,DxB_steers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.2276277330043656
 2018,DxB_steers_more_2_yr,GrazingStage,Nleach_GRAZING,1.7302983047148262
@@ -608,7 +608,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.008204915172779
 2018,DxB_steers_more_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,DxB_steers_more_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,DxB_steers_more_2_yr,ClimateChangeTotals,Enteric_CH4,18.46099130180072
+2018,DxB_steers_more_2_yr,ClimateChangeTotals,Enteric_CH4,17.89296080020685
 2018,DxB_steers_more_2_yr,ClimateChangeTotals,PRP_Total,0.28936824045418835
 2018,DxB_steers_more_2_yr,ClimateChangeTotals,Total_manure_ch4,1.1671738460330319
 2018,DxD_calves_f,Energy,gross_energy_from_concentrate,16.605
@@ -625,7 +625,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_f,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_calves_f,Energy,total_gross_energy,65.29979437222129
 2018,DxD_calves_f,Energy,volatile_solids_per_day,0.9022777916807132
-2018,DxD_calves_f,GrassFeed,ch4_emissions_factor,27.83895097000809
+2018,DxD_calves_f,GrassFeed,ch4_emissions_factor,26.982367863238608
 2018,DxD_calves_f,GrassFeed,dry_matter_from_grass,2.3002458157793586
 2018,DxD_calves_f,GrassFeed,gross_amount_from_con_in_percent,0.3432598604769675
 2018,DxD_calves_f,GrazingStage,Nleach_GRAZING,0.9511732488785898
@@ -659,7 +659,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,7.946962471676495
 2018,DxD_calves_f,Upstream,co2_from_concentrate_production,0.0
 2018,DxD_calves_f,Upstream,po4_from_concentrate_production,0.0
-2018,DxD_calves_f,ClimateChangeTotals,Enteric_CH4,27.83895097000809
+2018,DxD_calves_f,ClimateChangeTotals,Enteric_CH4,26.982367863238608
 2018,DxD_calves_f,ClimateChangeTotals,PRP_Total,0.15558793756860534
 2018,DxD_calves_f,ClimateChangeTotals,Total_manure_ch4,5.6412715109391
 2018,DxD_calves_m,Energy,gross_energy_from_concentrate,16.605
@@ -676,7 +676,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_m,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_calves_m,Energy,total_gross_energy,53.93859812498299
 2018,DxD_calves_m,Energy,volatile_solids_per_day,0.7328845087245996
-2018,DxD_calves_m,GrassFeed,ch4_emissions_factor,22.99538617278026
+2018,DxD_calves_m,GrassFeed,ch4_emissions_factor,22.287835829002407
 2018,DxD_calves_m,GrassFeed,dry_matter_from_grass,1.69257316829856
 2018,DxD_calves_m,GrassFeed,gross_amount_from_con_in_percent,0.28353773307716873
 2018,DxD_calves_m,GrazingStage,Nleach_GRAZING,0.6251877025207118
@@ -710,7 +710,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,5.223384084385575
 2018,DxD_calves_m,Upstream,co2_from_concentrate_production,0.0
 2018,DxD_calves_m,Upstream,po4_from_concentrate_production,0.0
-2018,DxD_calves_m,ClimateChangeTotals,Enteric_CH4,22.99538617278026
+2018,DxD_calves_m,ClimateChangeTotals,Enteric_CH4,22.287835829002407
 2018,DxD_calves_m,ClimateChangeTotals,PRP_Total,0.10178279539861448
 2018,DxD_calves_m,ClimateChangeTotals,Total_manure_ch4,4.582181383601771
 2018,DxD_heifers_less_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -727,7 +727,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_heifers_less_2_yr,Energy,total_gross_energy,135.499006947733
 2018,DxD_heifers_less_2_yr,Energy,volatile_solids_per_day,1.9027477625711593
-2018,DxD_heifers_less_2_yr,GrassFeed,ch4_emissions_factor,57.76664761608203
+2018,DxD_heifers_less_2_yr,GrassFeed,ch4_emissions_factor,55.989212304817976
 2018,DxD_heifers_less_2_yr,GrassFeed,dry_matter_from_grass,7.324270645823405
 2018,DxD_heifers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.7122743749317615
 2018,DxD_heifers_less_2_yr,GrazingStage,Nleach_GRAZING,3.5521253848510415
@@ -761,7 +761,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,15.800600965857125
 2018,DxD_heifers_less_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,DxD_heifers_less_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,DxD_heifers_less_2_yr,ClimateChangeTotals,Enteric_CH4,57.76664761608203
+2018,DxD_heifers_less_2_yr,ClimateChangeTotals,Enteric_CH4,55.989212304817976
 2018,DxD_heifers_less_2_yr,ClimateChangeTotals,PRP_Total,0.5940433910651078
 2018,DxD_heifers_less_2_yr,ClimateChangeTotals,Total_manure_ch4,9.305389547049153
 2018,DxD_heifers_more_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -778,7 +778,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_heifers_more_2_yr,Energy,total_gross_energy,45.77365492548283
 2018,DxD_heifers_more_2_yr,Energy,volatile_solids_per_day,0.6271385595273882
-2018,DxD_heifers_more_2_yr,GrassFeed,ch4_emissions_factor,19.51446474585948
+2018,DxD_heifers_more_2_yr,GrassFeed,ch4_emissions_factor,18.914019676756112
 2018,DxD_heifers_more_2_yr,GrassFeed,dry_matter_from_grass,2.4742516175936666
 2018,DxD_heifers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.240617272294599
 2018,DxD_heifers_more_2_yr,GrazingStage,Nleach_GRAZING,1.2465665941779176
@@ -812,7 +812,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,4.371244634493148
 2018,DxD_heifers_more_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,DxD_heifers_more_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,DxD_heifers_more_2_yr,ClimateChangeTotals,Enteric_CH4,19.51446474585948
+2018,DxD_heifers_more_2_yr,ClimateChangeTotals,Enteric_CH4,18.914019676756112
 2018,DxD_heifers_more_2_yr,ClimateChangeTotals,PRP_Total,0.20847086365589707
 2018,DxD_heifers_more_2_yr,ClimateChangeTotals,Total_manure_ch4,2.730593867998067
 2018,DxD_steers_less_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -829,7 +829,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_steers_less_2_yr,Energy,total_gross_energy,146.59392911645628
 2018,DxD_steers_less_2_yr,Energy,volatile_solids_per_day,2.058548449291931
-2018,DxD_steers_less_2_yr,GrassFeed,ch4_emissions_factor,62.496693050995965
+2018,DxD_steers_less_2_yr,GrassFeed,ch4_emissions_factor,60.57371788019609
 2018,DxD_steers_less_2_yr,GrassFeed,dry_matter_from_grass,7.923996168457096
 2018,DxD_steers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.7705967857793352
 2018,DxD_steers_less_2_yr,GrazingStage,Nleach_GRAZING,3.7224572181535884
@@ -863,7 +863,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,16.55827279277922
 2018,DxD_steers_less_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,DxD_steers_less_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,DxD_steers_less_2_yr,ClimateChangeTotals,Enteric_CH4,62.496693050995965
+2018,DxD_steers_less_2_yr,ClimateChangeTotals,Enteric_CH4,60.57371788019609
 2018,DxD_steers_less_2_yr,ClimateChangeTotals,PRP_Total,0.6225290127418959
 2018,DxD_steers_less_2_yr,ClimateChangeTotals,Total_manure_ch4,10.067332937630503
 2018,DxD_steers_more_2_yr,Energy,gross_energy_from_concentrate,0.0
@@ -880,7 +880,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_steers_more_2_yr,Energy,total_gross_energy,44.8019152239654
 2018,DxD_steers_more_2_yr,Energy,volatile_solids_per_day,0.5520082166528201
-2018,DxD_steers_more_2_yr,GrassFeed,ch4_emissions_factor,19.100187577512653
+2018,DxD_steers_more_2_yr,GrassFeed,ch4_emissions_factor,18.512489498204573
 2018,DxD_steers_more_2_yr,GrassFeed,dry_matter_from_grass,2.421725147241373
 2018,DxD_steers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.23550915154828467
 2018,DxD_steers_more_2_yr,GrazingStage,Nleach_GRAZING,1.8515689103798625
@@ -914,7 +914,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.148953031089499
 2018,DxD_steers_more_2_yr,Upstream,co2_from_concentrate_production,0.0
 2018,DxD_steers_more_2_yr,Upstream,po4_from_concentrate_production,0.0
-2018,DxD_steers_more_2_yr,ClimateChangeTotals,Enteric_CH4,19.100187577512653
+2018,DxD_steers_more_2_yr,ClimateChangeTotals,Enteric_CH4,18.512489498204573
 2018,DxD_steers_more_2_yr,ClimateChangeTotals,PRP_Total,0.3096490565912006
 2018,DxD_steers_more_2_yr,ClimateChangeTotals,Total_manure_ch4,1.2075862574412926
 2018,bulls,Energy,gross_energy_from_concentrate,10.862010657405
@@ -931,7 +931,7 @@ farm_id,cohort,class,method,value
 2018,bulls,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,bulls,Energy,total_gross_energy,171.42320195419808
 2018,bulls,Energy,volatile_solids_per_day,2.369974831221427
-2018,bulls,GrassFeed,ch4_emissions_factor,73.08203892836208
+2018,bulls,GrassFeed,ch4_emissions_factor,70.8333608074894
 2018,bulls,GrassFeed,dry_matter_from_grass,8.4453777639104
 2018,bulls,GrassFeed,gross_amount_from_con_in_percent,0.9011162278689334
 2018,bulls,GrazingStage,Nleach_GRAZING,4.669351866020468
@@ -965,7 +965,7 @@ farm_id,cohort,class,method,value
 2018,bulls,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,20.77025938296479
 2018,bulls,Upstream,co2_from_concentrate_production,0.0
 2018,bulls,Upstream,po4_from_concentrate_production,0.0
-2018,bulls,ClimateChangeTotals,Enteric_CH4,73.08203892836208
+2018,bulls,ClimateChangeTotals,Enteric_CH4,70.8333608074894
 2018,bulls,ClimateChangeTotals,PRP_Total,0.7766239892314226
 2018,bulls,ClimateChangeTotals,Total_manure_ch4,11.590363922655085
 2018,dairy_cows,Energy,gross_energy_from_concentrate,49.69591385507999
@@ -982,7 +982,7 @@ farm_id,cohort,class,method,value
 2018,dairy_cows,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,dairy_cows,Energy,total_gross_energy,267.66455179975594
 2018,dairy_cows,Energy,volatile_solids_per_day,3.2747560491546728
-2018,dairy_cows,GrassFeed,ch4_emissions_factor,114.1121561805788
+2018,dairy_cows,GrassFeed,ch4_emissions_factor,110.60101291348406
 2018,dairy_cows,GrassFeed,dry_matter_from_grass,10.762890077362101
 2018,dairy_cows,GrassFeed,gross_amount_from_con_in_percent,1.407025819739788
 2018,dairy_cows,GrazingStage,Nleach_GRAZING,6.521458518850324
@@ -1016,7 +1016,7 @@ farm_id,cohort,class,method,value
 2018,dairy_cows,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,20.65801424161381
 2018,dairy_cows,Upstream,co2_from_concentrate_production,0.0
 2018,dairy_cows,Upstream,po4_from_concentrate_production,0.0
-2018,dairy_cows,ClimateChangeTotals,Enteric_CH4,114.1121561805788
+2018,dairy_cows,ClimateChangeTotals,Enteric_CH4,110.60101291348406
 2018,dairy_cows,ClimateChangeTotals,PRP_Total,1.0649249301090409
 2018,dairy_cows,ClimateChangeTotals,Total_manure_ch4,18.020296142873573
 2018,suckler_cows,Energy,gross_energy_from_concentrate,13.993890401025
@@ -1033,7 +1033,7 @@ farm_id,cohort,class,method,value
 2018,suckler_cows,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,suckler_cows,Energy,total_gross_energy,171.82749701505534
 2018,suckler_cows,Energy,volatile_solids_per_day,2.4566924253864206
-2018,suckler_cows,GrassFeed,ch4_emissions_factor,73.25440012007526
+2018,suckler_cows,GrassFeed,ch4_emissions_factor,71.0004185779191
 2018,suckler_cows,GrassFeed,dry_matter_from_grass,8.232733747098338
 2018,suckler_cows,GrassFeed,gross_amount_from_con_in_percent,0.903241476003565
 2018,suckler_cows,GrazingStage,Nleach_GRAZING,4.79406220954464
@@ -1067,6 +1067,6 @@ farm_id,cohort,class,method,value
 2018,suckler_cows,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,18.937006881079995
 2018,suckler_cows,Upstream,co2_from_concentrate_production,0.0
 2018,suckler_cows,Upstream,po4_from_concentrate_production,0.0
-2018,suckler_cows,ClimateChangeTotals,Enteric_CH4,73.25440012007526
+2018,suckler_cows,ClimateChangeTotals,Enteric_CH4,71.0004185779191
 2018,suckler_cows,ClimateChangeTotals,PRP_Total,0.7961184490368808
 2018,suckler_cows,ClimateChangeTotals,Total_manure_ch4,11.355511422456814

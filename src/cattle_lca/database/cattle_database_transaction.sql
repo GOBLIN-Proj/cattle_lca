@@ -32,19 +32,20 @@ CREATE TABLE "animal_features_database" (
 INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.5);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','3');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','50561f2ae94386ff2bf49a031f0b5408bb2c0048c6c6aa41971775dba4d3d16e');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','f9286efe76edfb4add5a429e867e226df061d8d61e64ea00984cab94b83ce531');
+INSERT INTO "build_info" VALUES('schema_version','4');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','0161668e6661ec21bbf8aa8b1cb6f0c3b84f53a72a53b23f18d3fce420665feb');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','069fff733f528232cba09021f4094b73f48c3ece78faac4c0f393cb13b4d4739');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','de12d76f6bdb66b7f332445d6f5e40ca7e2bc6583cd3aa108af585f908eb726a');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','75f319ea44bbed78ae28bb415fb40832c3cd79d5d0ef1143576cd461eb42b63c');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','ce6364b7eb1ebccce5961c14ae130c24b6db36b929948c9ef1a53254ac2249fe');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
 INSERT INTO "build_info" VALUES('sha256:data_sources/volatile_solids_feeds.csv','a82fd583aa0bba0ac398f3cf240b85dbb26efb964b0159c57f2178cf2c06160d');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','856a357c2ddb8edb82a5258b60ee1aae90c26f149d5cd2f4e137a4a570f1e393');
+INSERT INTO "build_info" VALUES('sha256:data_sources/methane_conversion_factors.csv','1adb1e696da85185889152b7afe893064dba24b535fc8a3f95384e54c79be1a5');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','6a5987886b913c09a9c80ad501d84289b397895360d1efbfe1bc8dd9d7ca3930');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -94,10 +95,6 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_castrates','dimensionless','C, growth coefficient, castrates (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F14','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_bulls','dimensionless','C, growth coefficient, bulls (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F15','DB 1.0; workbook and IPCC 1.2 (finding F1, D-DB dossier); kept unchanged','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_pregnancy','dimensionless','Cpregnancy (Eq 10.13)','ipcc','ipcc2006_v4_ch10','Table 10.7 (to check)','REFS!F16','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_dairy_cow','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_steer','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_calves','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_bulls','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition','kg NH3-N (kg TAN)-1','NH3 loss from TAN in urine and dung deposited at pasture','workbook','uk_nh3_inventory','edition not traced','REFS!B44','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o','kg N2O-N (kg N)-1','EF3 PRP, cattle, one combined value for urine and dung (0.02 x 0.44)','workbook','nir2021','page not traced','REFS!B34','Not read by the calculations since 0.4.0: grazing N2O uses ef_prp_n2o_cattle_urine and ef_prp_n2o_cattle_dung (dossier D9b). Kept as the workbook value. Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_prp_n2o_cattle_urine','kg N2O-N (kg N)-1','EF3, direct N2O from urine N deposited by grazing cattle','inventory','nid2026','Table 5.6, p. 183 (Krol et al. 2016)','none','','','','');
@@ -240,6 +237,20 @@ INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','status','','proven
 INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','source_id','','source of the row (sources table)','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','reference','','table or page of the source','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','note','','note','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','ef_country','','country','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','animal_group','','dairy_cows or other_cattle (every other cohort, suckler cows included)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','milk_level','','low, medium or high for dairy cows; any for other cattle','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','diet','','diet of the row; any where milk yield alone decides','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','milk_from','kg milk cow-1 yr-1','lower milk limit of the row (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','milk_to','kg milk cow-1 yr-1','upper milk limit of the row (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','feed_digestibility','% of GE','digestible energy of the diet, as printed (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','neutral_detergent_fibre','% of dry matter','fibre content of the diet, as printed (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','methane_conversion_factor','fraction of GE','Ym, share of feed energy lost as enteric CH4 (source per row; uncertainty +/- 20%)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','is_default','','1: used unless another diet is asked for','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','reference','','table or page of the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('methane_conversion_factors','note','','note','key','','','','','','','');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -273,10 +284,6 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_net_energy_for_growth_castrates"	INTEGER,
 	"ef_net_energy_for_growth_bulls"	REAL,
 	"ef_net_energy_for_pregnancy"	INTEGER,
-	"ef_methane_conversion_factor_dairy_cow"	INTEGER,
-	"ef_methane_conversion_factor_steer"	INTEGER,
-	"ef_methane_conversion_factor_calves"	INTEGER,
-	"ef_methane_conversion_factor_bulls"	INTEGER,
 	"ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"	INTEGER,
 	"ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"	INTEGER,
 	"ef_direct_n2o_emissions_soils"	INTEGER,
@@ -342,7 +349,7 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.21,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.21,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -381,6 +388,30 @@ INSERT INTO "grass_database" VALUES('Trifolium_repens',77.3,NULL,18.3);
 INSERT INTO "grass_database" VALUES('Urochoa',NULL,8.48,NULL);
 INSERT INTO "grass_database" VALUES('Vicia',NULL,23.27,18.5);
 INSERT INTO "grass_database" VALUES('irish_grass',70.0,18.5,18.5);
+CREATE TABLE "methane_conversion_factors" (
+	"ef_country"	TEXT,
+	"animal_group"	TEXT,
+	"milk_level"	TEXT,
+	"diet"	TEXT,
+	"milk_from"	REAL,
+	"milk_to"	REAL,
+	"feed_digestibility"	TEXT,
+	"neutral_detergent_fibre"	TEXT,
+	"methane_conversion_factor"	REAL,
+	"is_default"	INTEGER,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "methane_conversion_factors" VALUES('ireland','dairy_cows','low','any',NULL,5000.0,'62 or less','over 38',0.065,1,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','Under 5,000 kg. NID 2026 p. 168 uses 6.5% below 5,000 kg too');
+INSERT INTO "methane_conversion_factors" VALUES('ireland','dairy_cows','medium','any',5000.0,8500.0,'63-70','over 37',0.063,1,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','Both limits included. NID 2026 p. 168 uses 6.3% over 5,000 kg. Ireland 2012-2024: 5,149 to 5,974 kg per cow (NID 2026 Annex 3.3 Table 3.3.J(ii))');
+INSERT INTO "methane_conversion_factors" VALUES('ireland','dairy_cows','high','high_fibre',8500.0,NULL,'70 or more','35 or more',0.06,1,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46; text p. 10.44','Over 8,500 kg. The default over 8,500 kg: the value for high production on high quality silage');
+INSERT INTO "methane_conversion_factors" VALUES('ireland','dairy_cows','high','low_fibre',8500.0,NULL,'70 or more','35 or less',0.057,0,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','Over 8,500 kg, for diets low in fibre. Not used unless asked for; the package holds no fibre content');
+INSERT INTO "methane_conversion_factors" VALUES('ireland','other_cattle','any','good_quality_forage',NULL,NULL,'62-71',NULL,0.063,1,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','Over 75% high quality forage, or mixed rations with 15 to 75% forage. The default for every cohort but dairy cows; NID 2026 p. 168 uses 6.3%');
+INSERT INTO "methane_conversion_factors" VALUES('ireland','other_cattle','any','low_quality_forage',NULL,NULL,'62 or less',NULL,0.07,0,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','Over 75% forage, low quality. Not used unless asked for');
+INSERT INTO "methane_conversion_factors" VALUES('ireland','other_cattle','any','feedlot',NULL,NULL,'72 or more',NULL,0.04,0,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','0 to 15% forage, all grains but steam-flaked corn. Not used unless asked for');
+INSERT INTO "methane_conversion_factors" VALUES('ireland','other_cattle','any','feedlot_steam_flaked_corn',NULL,NULL,'75 or more',NULL,0.03,0,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','0 to 10% forage. Not used unless asked for');
 CREATE TABLE "row_sources" (
     "table_name" TEXT, "row_number" INTEGER, "row_key" TEXT, "status" TEXT,
     "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT

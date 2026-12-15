@@ -15,6 +15,7 @@ The build also regenerates `src/cattle_lca/database/cattle_database_transaction.
 | `grass.csv`, `concentrate.csv`, `upstream.csv` | `grass_database`, `concentrate_database`, `upstream_database`, one row per type |
 | `column_metadata.csv` | for every column: unit, description, status, source id, reference, the Farm LCA workbook cell, note, and the last check against the source (checked_against, checked_on, check_result) |
 | `volatile_solids_feeds.csv` | `volatile_solids_feeds`: the feeds used for volatile solids (O'Mara 2006), one row per feed and animal group, each with its own status and source |
+| `methane_conversion_factors.csv` | `methane_conversion_factors`: every value of IPCC 2019 Table 10.12 (Ym, the share of feed energy lost as enteric CH4), one row per animal group, milk level and diet. `is_default` marks the value used unless another diet is asked for |
 | `row_sources.csv` | for every row of the three per-type tables: status, source id, reference, workbook cell, note |
 | `sources.csv` | the documents behind the source ids |
 

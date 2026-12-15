@@ -14,10 +14,6 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_net_energy_for_growth_castrates"	INTEGER,
 	"ef_net_energy_for_growth_bulls"	REAL,
 	"ef_net_energy_for_pregnancy"	INTEGER,
-	"ef_methane_conversion_factor_dairy_cow"	INTEGER,
-	"ef_methane_conversion_factor_steer"	INTEGER,
-	"ef_methane_conversion_factor_calves"	INTEGER,
-	"ef_methane_conversion_factor_bulls"	INTEGER,
 	"ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"	INTEGER,
 	"ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"	INTEGER,
 	"ef_direct_n2o_emissions_soils"	INTEGER,
@@ -170,6 +166,22 @@ CREATE TABLE "characterisation_factors_ef31" (
 	"note"	TEXT
 );
 
+CREATE TABLE "methane_conversion_factors" (
+	"ef_country"	TEXT,
+	"animal_group"	TEXT,
+	"milk_level"	TEXT,
+	"diet"	TEXT,
+	"milk_from"	REAL,
+	"milk_to"	REAL,
+	"feed_digestibility"	TEXT,
+	"neutral_detergent_fibre"	TEXT,
+	"methane_conversion_factor"	REAL,
+	"is_default"	INTEGER,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
 CREATE TABLE "volatile_solids_feeds" (
 	"ef_country"	TEXT,
 	"feed"	TEXT,

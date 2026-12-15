@@ -86,30 +86,6 @@ class TestDataStructureIntegrity(unittest.TestCase):
             "BxB_steers_more_2_yr": self.loader_class.emissions_factors.get_ef_net_energy_for_growth_castrates,
         }
 
-        self.methane_conversion_factor = {
-            "dairy_cows": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-            "suckler_cows": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-            "bulls": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_bulls,
-            "DxD_calves_m": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-            "DxD_calves_f": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-            "DxB_calves_m": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-            "DxB_calves_f": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-            "BxB_calves_m": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-            "BxB_calves_f": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_calves,
-            "DxD_heifers_less_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-            "DxD_steers_less_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-            "DxB_heifers_less_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-            "DxB_steers_less_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-            "BxB_heifers_less_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-            "BxB_steers_less_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-            "DxD_heifers_more_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-            "DxD_steers_more_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-            "DxB_heifers_more_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-            "DxB_steers_more_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-            "BxB_heifers_more_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_dairy_cow,
-            "BxB_steers_more_2_yr": self.loader_class.emissions_factors.get_ef_methane_conversion_factor_steer,
-        }
-
         self.total_ammonia_nitrogen = {
             "dairy_cows": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
             "suckler_cows": self.loader_class.emissions_factors.get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,

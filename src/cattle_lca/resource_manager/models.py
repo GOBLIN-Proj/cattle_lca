@@ -584,18 +584,6 @@ class Emissions_Factors(object):
             )
             ef_net_energy_for_growth_bulls = row.get("ef_net_energy_for_growth_bulls")
             ef_net_energy_for_pregnancy = row.get("ef_net_energy_for_pregnancy")
-            ef_methane_conversion_factor_dairy_cow = row.get(
-                "ef_methane_conversion_factor_dairy_cow"
-            )
-            ef_methane_conversion_factor_steer = row.get(
-                "ef_methane_conversion_factor_steer"
-            )
-            ef_methane_conversion_factor_calves = row.get(
-                "ef_methane_conversion_factor_calves"
-            )
-            ef_methane_conversion_factor_bulls = row.get(
-                "ef_methane_conversion_factor_bulls"
-            )
             ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition = row.get(
                 "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"
             )
@@ -698,10 +686,6 @@ class Emissions_Factors(object):
                 "ef_net_energy_for_growth_castrates": ef_net_energy_for_growth_castrates,
                 "ef_net_energy_for_growth_bulls": ef_net_energy_for_growth_bulls,
                 "ef_net_energy_for_pregnancy": ef_net_energy_for_pregnancy,
-                "ef_methane_conversion_factor_dairy_cow": ef_methane_conversion_factor_dairy_cow,
-                "ef_methane_conversion_factor_steer": ef_methane_conversion_factor_steer,
-                "ef_methane_conversion_factor_calves": ef_methane_conversion_factor_calves,
-                "ef_methane_conversion_factor_bulls": ef_methane_conversion_factor_bulls,
                 "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition": ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition,
                 "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o": ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o,
                 "ef_direct_n2o_emissions_soils": ef_direct_n2o_emissions_soils,
@@ -859,42 +843,6 @@ class Emissions_Factors(object):
             float: The net energy required for pregnancy.
         """
         return self.emissions_factors.get("ef_net_energy_for_pregnancy")
-
-    def get_ef_methane_conversion_factor_dairy_cow(self):
-        """
-        Get the methane conversion factor for dairy cows.
-
-        Returns:
-            float: The methane conversion factor for dairy cows.
-        """
-        return self.emissions_factors.get("ef_methane_conversion_factor_dairy_cow")
-
-    def get_ef_methane_conversion_factor_steer(self):
-        """
-        Get the methane conversion factor for steers.
-
-        Returns:
-            float: The methane conversion factor for steers.
-        """
-        return self.emissions_factors.get("ef_methane_conversion_factor_steer")
-
-    def get_ef_methane_conversion_factor_calves(self):
-        """
-        Get the methane conversion factor for calves.
-
-        Returns:
-            float: The methane conversion factor for calves.
-        """
-        return self.emissions_factors.get("ef_methane_conversion_factor_calves")
-
-    def get_ef_methane_conversion_factor_bulls(self):
-        """
-        Get the methane conversion factor for bulls.
-
-        Returns:
-            float: The methane conversion factor for bulls.
-        """
-        return self.emissions_factors.get("ef_methane_conversion_factor_bulls")
 
     def get_ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition(self):
         """
@@ -2081,6 +2029,52 @@ class CharacterisationFactors(object):
         if len(rows) != 1:
             raise KeyError(f"no single factor for {category}, {flow}, {compartment}")
         return rows["value"].iloc[0]
+
+    def get_data(self):
+        """
+        Returns the DataFrame of factors.
+        """
+        return self.data_frame
+
+
+class MethaneConversionFactors(object):
+    """
+    The share of feed energy lost as enteric CH4 (Ym), IPCC 2019 Refinement, Vol 4 Ch 10, Table 10.12: one row per
+    animal group, milk level and diet.
+
+    Args:
+        data (pd.DataFrame): The methane_conversion_factors table, one country.
+    """
+
+    def __init__(self, data):
+        self.data_frame = data
+
+    def get_milk_level(self, milk_kg_per_year):
+        """
+        Returns the milk level of a dairy cow: "low", "medium" (both limits included) or "high".
+        """
+        d = self.data_frame
+        medium = d[(d["animal_group"] == "dairy_cows") & (d["milk_level"] == "medium")].iloc[0]
+        if milk_kg_per_year < medium["milk_from"]:
+            return "low"
+        if milk_kg_per_year > medium["milk_to"]:
+            return "high"
+        return "medium"
+
+    def get_factor(self, animal_group, milk_level="any", diet=None):
+        """
+        Returns Ym (fraction of gross energy) of an animal group ("dairy_cows" or "other_cattle") at a milk level,
+        for the default diet of the table or for the diet asked for.
+
+        Raises:
+            KeyError: if the table has no such row.
+        """
+        d = self.data_frame
+        rows = d[(d["animal_group"] == animal_group) & (d["milk_level"] == milk_level)]
+        rows = rows[rows["is_default"] == 1] if diet is None else rows[rows["diet"] == diet]
+        if len(rows) != 1:
+            raise KeyError(f"no single methane conversion factor for {animal_group}, {milk_level}, {diet}")
+        return float(rows["methane_conversion_factor"].iloc[0])
 
     def get_data(self):
         """

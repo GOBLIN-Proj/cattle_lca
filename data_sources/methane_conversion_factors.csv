@@ -1,0 +1,9 @@
+ef_country,animal_group,milk_level,diet,milk_from,milk_to,feed_digestibility,neutral_detergent_fibre,methane_conversion_factor,is_default,status,source_id,reference,note
+ireland,dairy_cows,low,any,,5000,62 or less,over 38,0.065,1,ipcc,ipcc2019_v4_ch10,"Table 10.12 (Updated), p. 10.46","Under 5,000 kg. NID 2026 p. 168 uses 6.5% below 5,000 kg too"
+ireland,dairy_cows,medium,any,5000,8500,63-70,over 37,0.063,1,ipcc,ipcc2019_v4_ch10,"Table 10.12 (Updated), p. 10.46","Both limits included. NID 2026 p. 168 uses 6.3% over 5,000 kg. Ireland 2012-2024: 5,149 to 5,974 kg per cow (NID 2026 Annex 3.3 Table 3.3.J(ii))"
+ireland,dairy_cows,high,high_fibre,8500,,70 or more,35 or more,0.06,1,ipcc,ipcc2019_v4_ch10,"Table 10.12 (Updated), p. 10.46; text p. 10.44","Over 8,500 kg. The default over 8,500 kg: the value for high production on high quality silage"
+ireland,dairy_cows,high,low_fibre,8500,,70 or more,35 or less,0.057,0,ipcc,ipcc2019_v4_ch10,"Table 10.12 (Updated), p. 10.46","Over 8,500 kg, for diets low in fibre. Not used unless asked for; the package holds no fibre content"
+ireland,other_cattle,any,good_quality_forage,,,62-71,,0.063,1,ipcc,ipcc2019_v4_ch10,"Table 10.12 (Updated), p. 10.46","Over 75% high quality forage, or mixed rations with 15 to 75% forage. The default for every cohort but dairy cows; NID 2026 p. 168 uses 6.3%"
+ireland,other_cattle,any,low_quality_forage,,,62 or less,,0.07,0,ipcc,ipcc2019_v4_ch10,"Table 10.12 (Updated), p. 10.46","Over 75% forage, low quality. Not used unless asked for"
+ireland,other_cattle,any,feedlot,,,72 or more,,0.04,0,ipcc,ipcc2019_v4_ch10,"Table 10.12 (Updated), p. 10.46","0 to 15% forage, all grains but steam-flaked corn. Not used unless asked for"
+ireland,other_cattle,any,feedlot_steam_flaked_corn,,,75 or more,,0.03,0,ipcc,ipcc2019_v4_ch10,"Table 10.12 (Updated), p. 10.46",0 to 10% forage. Not used unless asked for

@@ -15,6 +15,7 @@ from cattle_lca.resource_manager.models import (
     Emissions_Factors,
     CharacterisationFactors,
     VolatileSolidsFeeds,
+    MethaneConversionFactors,
 )
 
 
@@ -59,6 +60,7 @@ class Loader:
             self.dataframes.characterisation_factors_data("ef31")
         )
         self.volatile_solids_feeds = VolatileSolidsFeeds(self.dataframes.volatile_solids_feeds_data())
+        self.methane_conversion_factors = MethaneConversionFactors(self.dataframes.methane_conversion_factors_data())
 
 
     def get_grass(self):

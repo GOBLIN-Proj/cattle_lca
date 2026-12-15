@@ -18,6 +18,7 @@
 - **Manure CH4 falls by 8.7%** (grazing volatile solids corrected, below): `CH4_manure_management`, `Total_manure_ch4` and the grazing VS and CH4 per head. National 2020 cattle 40.46 → 36.95 kt CH4. No code change is needed downstream.
 - **Manure CH4 then rises, to the national inventory method** (volatile solids, B0 and MCF, below): `CH4_manure_management`, `Total_manure_ch4`, and the volatile solids and manure CH4 per head. National 2020 cattle 36.95 → 68.06 kt CH4. No code change is needed downstream, but **the hours indoors passed in should be the inventory's stored share of manure**; with the current livestock_generation hours a dairy cow comes out 32% above the inventory.
 - **Weight gains of young cattle are now those of livestock_generation** (below). Every feed-related output of young cattle changes, from −10% to +14% enteric CH4 per head; every national 2020 total changes by less than 0.5%. No code change is needed downstream.
+- **Enteric CH4 falls by 3.1%, and the dairy cow's rate now follows her milk yield** (IPCC 2019, below): `CH4_enteric_ch4`, `Enteric_CH4`. National 2020 cattle 456.6 → 442.5 kt CH4. No code change is needed downstream: the yield is the `daily_milk` (litres) already passed in.
 - **Eutrophication from ammonia rises about 100-fold** (the Farm LCA workbook factors, below): `total_manure_NH3_EP`, `total_grazing_soils_NH3_and_LEACH_EP`, `total_grazing_soils_EP`, `total_fertiliser_soils_NH3_and_LEACH_EP`, `total_fertilser_soils_EP`. National 2020 cattle eutrophication 34.0 → 81.6 kt PO4e (×2.4). No code change is needed downstream.
 - **Eutrophication by EF 3.1 is available alongside CML.** New methods give the JRC Environmental Footprint 3.1 results: freshwater (kg P eq), marine (kg N eq) and terrestrial (mol N eq), for manure, grazing soils and fertiliser soils (below). The CML kg PO4e results are unchanged; a consumer can report either or both.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
@@ -41,9 +42,27 @@
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
 - **Removed:**
   - the fixed N retention fractions: the `*_n_retention` database columns, the `Animal_Features.get_*_n_retention()` getters, and the `"N_retention"` entry of `LCADataManager.cohorts_data`. No GOBLIN package uses them (checked 2026-12-10).
+  - the four `ef_methane_conversion_factor_*` database columns and their `Emissions_Factors` getters, and the `"methane_conversion_factor"` entry of `LCADataManager.cohorts_data`, replaced by the table `methane_conversion_factors`. No GOBLIN package uses them (checked 2026-12-15).
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Enteric CH4 rate (Ym): IPCC 2019 values, by milk yield for dairy cows (changes results).**
+  - **What it is.** Part of the energy in the feed is lost as methane when the animal digests it. Ym is that part. The better the feed and the higher the yield, the smaller it is.
+  - **Before.** 6.5% for every animal (Farm LCA workbook, the IPCC 2006 value), whatever the milk yield.
+  - **Now.** IPCC 2019 Refinement, Vol 4 Ch 10, Table 10.12, p. 10.46:
+
+    | | rate |
+    |---|---|
+    | dairy cows under 5,000 kg milk a year | 6.5% |
+    | dairy cows, 5,000 to 8,500 kg | 6.3% |
+    | dairy cows over 8,500 kg | 6.0% (the table's value for high fibre diets, such as good silage) |
+    | all other cattle, suckler cows included | 6.3% (good quality forage) |
+
+    NID 2026 p. 168 states the same 6.5% and 6.3%. The other values of the table are in the database but are not used unless asked for: low quality forage 7.0%, dairy cows over 8,500 kg on low fibre diets 5.7%, feedlots 4.0% and 3.0%.
+  - **One dairy cow, 2020:** 14.953 litres a day = 5,638 kg a year, so 6.3%. 267.7 MJ of feed a day × 365 × 0.063 / 55.65 = 110.6 kg CH4 a year (114.1 before; NID 2026 119.9).
+  - **When efficiency changes** (same cow, 0.2 kg concentrate per litre): at 4,500 kg milk, 103.8 kg CH4 a year, 23.1 g per kg milk; at 7,500 kg, 126.9 kg and 16.9 g; at 9,500 kg, 137.6 kg and 14.5 g.
+  - **National 2020 cattle:** enteric CH4 456.6 → 442.5 kt (−3.1%; NID 2026 432.1). Nothing else changes: not feed intake, manure, N excretion or grass demand.
+  - Decision record: the review dossier D2 (owner, 2026-12-15). This commit.
 - **Weight gains of young cattle: one set in both packages (changes results).**
   - **What it is.** The feed an animal needs to grow depends on its weight gain (kg a day). `livestock_generation` supplies the animals' weights, built from its own gains; cattle_lca worked out the feed for growth from a different, older set.
   - **Before.** 18 gains with no recorded source. For DxD male calves the weight assumed 0.72 kg a day, while the feed assumed 0.56.
@@ -305,6 +324,8 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **Database table `methane_conversion_factors`**: all eight values of IPCC 2019 Table 10.12, one row per animal group, milk level and diet, with the milk limits, feed digestibility, fibre and source of each. `is_default` marks the values used. Read by `LCADataManager.get_methane_conversion_factor(cohort, milk_kg_per_year, diet)`; for example `diet="low_quality_forage"` returns 7.0%. Database schema version 4.
+- **Enteric rate test** (`tests/enteric_rate_test.py`): the rate on each side of both milk limits, 6.3% for every other cohort whatever its milk, the 2020 dairy cow, and the whole table written out.
 - **Database table `volatile_solids_feeds`** (gross energy, organic matter and its digestibility for each feed and animal group, each row with its source), read by `LCADataManager.get_volatile_solids_feed`; `Energy.volatile_solids_per_day(animal)`. `ef_manure_b0` becomes `ef_manure_b0_dairy_cows` and `ef_manure_b0_other_cattle`. The three Eq 10.24 constants stay in the database, marked not used.
 - **Manure CH4 test** (`tests/manure_ch4_test.py`): store and pasture CH4 of every cohort with the inventory's B0 and MCF written out, and the dairy cow with the inventory stored share.
 - `resource_manager/units.py`, with `SOURCES`: unit, source, date checked and result for every conversion.
@@ -337,8 +358,10 @@
 - Feed quality (grass crude protein 18.5%, digestibility 70%; concentrate crude protein 13.8%) is still to be traced, and the NID uses other values. It sets N intake, so N excreted and now the urine share at grass (diet 2.8-2.9% N; combined grazing factor 0.00892 against the NID's 0.0086). Under review (D7).
 - Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.02 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.
 - Manure CH4 of young cattle stays above NID 2026 even then (2020: 33.8 against 23.9 kt; under 1 year 11.6 against 8.2, over 1 year 22.1 against 15.7). Two causes: they eat more here (over 1 year 13% more), and their feed is less digestible here: about 72% by O'Mara's beef feeds, against about 77% implied by the inventory's figures. With the digestibilities of NID 2026 p. 176 (silage 70%, grazed grass 80%, concentrate 80%) the difference over 1 year would fall from 41% to 24%, but dairy cows would go from 1% to 9% below the inventory. Kept as it is.
-- The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 33.6 here; of a female calf 31.8, 23.0, 30.7 here. All cattle, enteric: 457 kt here, 450 (NIR 2024), 432 (NID 2026).
-- Part of the growth of cattle over 2 years gets no feed. Their gain is spread over a full year (Henn et al. 2023), but the herd numbers are also already reduced for the part of the year they are present, so the part year counts twice in the feed for growth. A DxD steer slaughtered at about 820 days (2020) gains about 65 kg in its third year and is fed for about 16 kg. The average weights are right. Feeding the 1-2 year gain instead would raise national 2020 enteric CH4 by 6.8 kt (456.6 → 463.4; NID 2026 432.1), all of it in cattle over 1 year, already 17% above the inventory. Kept as it is, to be looked at with the feed of young cattle as a whole.
+- The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 32.6 here; of a female calf 31.8, 23.0, 29.8 here. All cattle, enteric: 443 kt here, 450 (NIR 2024), 432 (NID 2026).
+- Part of the growth of cattle over 2 years gets no feed. Their gain is spread over a full year (Henn et al. 2023), but the herd numbers are also already reduced for the part of the year they are present, so the part year counts twice in the feed for growth. A DxD steer slaughtered at about 820 days (2020) gains about 65 kg in its third year and is fed for about 16 kg. The average weights are right. Feeding the 1-2 year gain instead would raise national 2020 enteric CH4 by 6.6 kt (442.5 → 449.1; NID 2026 432.1), all of it in cattle over 1 year, already 13% above the inventory. Kept as it is, to be looked at with the feed of young cattle as a whole.
+- The enteric CH4 rate of dairy cows changes in steps, as printed by the IPCC: a cow that passes 5,000 kg milk a year drops 3.1% in CH4 at once, and one that passes 8,500 kg drops 4.8%. A scenario that crosses a limit shows the jump.
+- Enteric CH4 of a dairy cow is 8% below NID 2026 (110.6 against 119.9 kg, 2020), although her feed energy is only 2% below. The inventory also describes the equation of Yan et al. (2000) for dairy cows, and its published figures work out at a higher rate than the 6.3% it states. With all cattle 2.4% above the inventory, cows 6% too low offset part of young cattle 15% too high.
 - O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
 - The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
 - Milk fat is fixed at 3.5%. The inventory has 4.20% for 2020 (NIR 2024 Annex 3.3 Table 3.3.J(ii)). Under review (D3).

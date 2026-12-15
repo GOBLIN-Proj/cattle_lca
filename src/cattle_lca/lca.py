@@ -598,7 +598,8 @@ class GrassFeed:
 
         """
         year = units.DAYS_PER_YEAR
-        Ym = self.data_manager_class.get_cohort_parameter(animal.cohort, "methane_conversion_factor")()
+        milk = animal.daily_milk * self.data_manager_class.get_milk_density() * year
+        Ym = self.data_manager_class.get_methane_conversion_factor(animal.cohort, milk)
 
         methane_energy = units.CH4_ENERGY_MJ_PER_KG
 
