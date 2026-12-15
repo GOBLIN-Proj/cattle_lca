@@ -708,14 +708,35 @@ class LCADataManager:
         """
         return self.loader_class.emissions_factors.get_ef_vs_gross_energy_per_kg_dm()
 
-    def get_manure_b0(self):
+    def get_manure_b0(self, cohort):
         """
-        Retrieves B0, the maximum methane from manure (IPCC Eq 10.23).
+        Retrieves B0, the maximum methane from manure (IPCC Eq 10.23): one value for dairy cows, one for all other
+        cattle.
+
+        Args:
+            cohort (str): The cohort name.
 
         Returns:
             float: m3 CH4 per kg volatile solids.
         """
-        return self.loader_class.emissions_factors.get_ef_manure_b0()
+        ef = self.loader_class.emissions_factors
+        if cohort == "dairy_cows":
+            return ef.get_ef_manure_b0_dairy_cows()
+        return ef.get_ef_manure_b0_other_cattle()
+
+    def get_volatile_solids_feed(self, feed, cohort):
+        """
+        Retrieves the values used for volatile solids of a feed eaten by a cohort (O'Mara 2006).
+
+        Args:
+            feed (str): "silage", "concentrate" or "grass".
+            cohort (str): The cohort name; every cohort but dairy and suckler cows reads the "other_cattle" row.
+
+        Returns:
+            tuple: (gross energy in MJ per kg dry matter, organic matter content, organic matter digestibility).
+        """
+        group = cohort if cohort in ("dairy_cows", "suckler_cows") else "other_cattle"
+        return self.loader_class.volatile_solids_feeds.get_feed(feed, group)
 
     def get_mcf_pasture(self):
         """

@@ -14,6 +14,7 @@ The build also regenerates `src/cattle_lca/database/cattle_database_transaction.
 | `country_values.csv` | `emissions_factors_database` and `animal_features_database`, long format: table, ef_country, column, value. Ireland only |
 | `grass.csv`, `concentrate.csv`, `upstream.csv` | `grass_database`, `concentrate_database`, `upstream_database`, one row per type |
 | `column_metadata.csv` | for every column: unit, description, status, source id, reference, the Farm LCA workbook cell, note, and the last check against the source (checked_against, checked_on, check_result) |
+| `volatile_solids_feeds.csv` | `volatile_solids_feeds`: the feeds used for volatile solids (O'Mara 2006), one row per feed and animal group, each with its own status and source |
 | `row_sources.csv` | for every row of the three per-type tables: status, source id, reference, workbook cell, note |
 | `sources.csv` | the documents behind the source ids |
 

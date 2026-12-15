@@ -146,6 +146,16 @@ class DataManager:
         tables = {"cml": "characterisation_factors_cml", "ef31": "characterisation_factors_ef31"}
         return pd.read_sql("SELECT * FROM '%s'" % tables[method], self.engine)
 
+    def volatile_solids_feeds_data(self):
+        """
+        Retrieves the feeds used for volatile solids (O'Mara 2006): gross energy, organic matter content and
+        organic matter digestibility, one row per feed and animal group, each with its status and source.
+
+        Returns:
+            pd.DataFrame: The feeds of the country.
+        """
+        return pd.read_sql("SELECT * FROM 'volatile_solids_feeds' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+
     def concentrate_data(self, index=None):
         """
         Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.

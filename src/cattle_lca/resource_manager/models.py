@@ -679,7 +679,8 @@ class Emissions_Factors(object):
             ef_vs_urinary_energy_fraction = row.get("ef_vs_urinary_energy_fraction")
             ef_vs_ash_fraction = row.get("ef_vs_ash_fraction")
             ef_vs_gross_energy_per_kg_dm = row.get("ef_vs_gross_energy_per_kg_dm")
-            ef_manure_b0 = row.get("ef_manure_b0")
+            ef_manure_b0_dairy_cows = row.get("ef_manure_b0_dairy_cows")
+            ef_manure_b0_other_cattle = row.get("ef_manure_b0_other_cattle")
             ef_mcf_pasture = row.get("ef_mcf_pasture")
             ef_tan_fraction_of_n = row.get("ef_tan_fraction_of_n")
             ef_p_per_n_excreted = row.get("ef_p_per_n_excreted")
@@ -758,7 +759,8 @@ class Emissions_Factors(object):
                 "ef_vs_urinary_energy_fraction": ef_vs_urinary_energy_fraction,
                 "ef_vs_ash_fraction": ef_vs_ash_fraction,
                 "ef_vs_gross_energy_per_kg_dm": ef_vs_gross_energy_per_kg_dm,
-                "ef_manure_b0": ef_manure_b0,
+                "ef_manure_b0_dairy_cows": ef_manure_b0_dairy_cows,
+                "ef_manure_b0_other_cattle": ef_manure_b0_other_cattle,
                 "ef_mcf_pasture": ef_mcf_pasture,
                 "ef_tan_fraction_of_n": ef_tan_fraction_of_n,
                 "ef_p_per_n_excreted": ef_p_per_n_excreted,
@@ -1417,14 +1419,23 @@ class Emissions_Factors(object):
         """
         return self.emissions_factors.get("ef_vs_gross_energy_per_kg_dm")
 
-    def get_ef_manure_b0(self):
+    def get_ef_manure_b0_dairy_cows(self):
         """
-        B0, maximum methane from manure (Eq 10.23), used for stored manure and for dung at pasture (m3 CH4 (kg VS)-1).
+        B0, maximum methane from manure (Eq 10.23), dairy cows, stored manure and dung at pasture (m3 CH4 (kg VS)-1).
 
         Returns:
             float: The value.
         """
-        return self.emissions_factors.get("ef_manure_b0")
+        return self.emissions_factors.get("ef_manure_b0_dairy_cows")
+
+    def get_ef_manure_b0_other_cattle(self):
+        """
+        B0, maximum methane from manure (Eq 10.23), all other cattle, stored manure and dung at pasture (m3 CH4 (kg VS)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_manure_b0_other_cattle")
 
     def get_ef_mcf_pasture(self):
         """
@@ -2074,5 +2085,39 @@ class CharacterisationFactors(object):
     def get_data(self):
         """
         Returns the DataFrame of factors.
+        """
+        return self.data_frame
+
+
+class VolatileSolidsFeeds(object):
+    """
+    The feeds used for volatile solids (O'Mara 2006): gross energy (MJ per kg dry matter), organic matter content and
+    organic matter digestibility (fractions), one row per feed and animal group.
+
+    Args:
+        data (pd.DataFrame): The volatile_solids_feeds table, one country.
+    """
+
+    def __init__(self, data):
+        self.data_frame = data
+
+    def get_feed(self, feed, animal_group):
+        """
+        Returns (gross energy, organic matter, organic matter digestibility) of a feed ("silage", "concentrate" or
+        "grass") for an animal group ("dairy_cows", "suckler_cows" or "other_cattle").
+
+        Raises:
+            KeyError: if the table has no such feed.
+        """
+        d = self.data_frame
+        rows = d[(d["feed"] == feed) & (d["animal_group"] == animal_group)]
+        if len(rows) != 1:
+            raise KeyError(f"no single feed for {feed}, {animal_group}")
+        row = rows.iloc[0]
+        return (float(row["gross_energy"]), float(row["organic_matter"]), float(row["organic_matter_digestibility"]))
+
+    def get_data(self):
+        """
+        Returns the DataFrame of feeds.
         """
         return self.data_frame

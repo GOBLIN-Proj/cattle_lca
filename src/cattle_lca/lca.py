@@ -49,6 +49,7 @@ class Energy:
         gross_energy_from_concentrate(animal): Calculates the total gross energy intake from concentrates.
         gross_energy_from_grass(animal): Estimates the total gross energy intake from grasses, adjusted for energy intake from concentrates.
         total_gross_energy(animal): Estimates the total gross energy intake from all sources.
+        volatile_solids_per_day(animal): Calculates the volatile solids (organic matter) excreted, by O'Mara (2006).
 
     Note:
         This class requires detailed data about the animal cohorts, their diets, and physiological states to perform accurate calculations.
@@ -331,6 +332,42 @@ class Energy:
         NEG = self.net_energy_for_weight_gain(animal)
 
         return (((NEM + NEA + NEL + NEP) / REM) + (NEG / REG)) / (DMD / 100.0)
+
+    def volatile_solids_per_day(self, animal):
+        """
+        Calculates the volatile solids excreted, indoors and outdoors together (kg/head/day): the organic matter the
+        animal eats and does not digest (O'Mara 2006, the method of NID 2026 pp. 174-176).
+
+        Parameters:
+        ----------
+        animal : Animal object
+            The animal for which the volatile solids are being calculated.
+
+        Returns:
+        -------
+        float
+            Volatile solids (organic matter) excreted, kg per head per day.
+
+        Notes:
+        -----
+        For each feed: gross energy eaten / gross energy per kg dry matter x organic matter content
+        x (1 - organic matter digestibility). Forage is silage for the share of time indoors and grass for the rest.
+        The feed values are used for volatile solids only; intake keeps its own digestibility.
+        """
+        indoors = (animal.t_indoors + animal.t_stabled) / units.HOURS_PER_DAY
+        forage = self.gross_energy_from_grass(animal)
+        eaten = {
+            "concentrate": self.gross_energy_from_concentrate(animal),
+            "silage": forage * indoors,
+            "grass": forage * (1 - indoors),
+        }
+        total = 0
+        for feed, energy in eaten.items():
+            energy_per_kg, organic_matter, digestibility = self.data_manager_class.get_volatile_solids_feed(
+                feed, animal.cohort
+            )
+            total += energy / energy_per_kg * organic_matter * (1 - digestibility)
+        return total
 
     def _milk_protein_percent(self, animal):
         """
@@ -640,9 +677,8 @@ class GrazingStage:
 
     def volatile_solids_excretion_rate_GRAZING(self, animal):
         """
-        Calculates the volatile solids excretion rate (kg/day) to pasture for grazing animals. This measure
-        is an indicator of the amount of waste produced by the animal that can contribute to
-        greenhouse gas emissions.
+        Calculates the volatile solids excreted at pasture (kg/head/day): the whole volatile solids
+        (Energy.volatile_solids_per_day, O'Mara 2006) x the share of time outdoors.
 
         Parameters:
         ----------
@@ -653,35 +689,8 @@ class GrazingStage:
         -------
         float
             The volatile solids excretion rate to pasture.
-            This function calculates Volitile Solids Excretion Rate (kg/day -1) to pasture
-
-        Notes:
-        ------
-            GEC   = Gross Energy from Concentrates
-            GEG   = Gross Energy from grass
-            DE    = Percentage of Digestible Energy
-            UE    = Urinary Energy
-            ASH   = Ash content of manure
-            GE_PER_KG_DM = conversion factor for dietary GE per kg of dry matter, MJ kg-1.
         """
-
-        DEC = self.data_manager_class.get_concentrate_digestable_energy(
-            animal.con_type
-        )  # Digestibility
-        UE = self.data_manager_class.get_vs_urinary_energy_fraction()
-        ASH = self.data_manager_class.get_vs_ash_fraction()
-        GE_PER_KG_DM = self.data_manager_class.get_vs_gross_energy_per_kg_dm()
-        DMD = self.data_manager_class.get_forage_digestibility(animal.forage)
-        GEC = self.energy_class.gross_energy_from_concentrate(animal)
-        GEG = self.energy_class.gross_energy_from_grass(animal)
-        OUT = self.percent_outdoors(animal)
-
-        # The share of time outdoors applies to the whole VS, grass and concentrate (as the housed method and
-        # Farm LCA Milking_cows!P4). Until 0.4.0 it scaled only the concentrate part (dossier C2).
-        return (
-            (((GEG * (1 - (DMD / 100))) + (UE * GEG)) * ((1 - ASH) / GE_PER_KG_DM))
-            + ((GEC * (1 - (DEC / 100)) + (UE * GEC)) * ((1 - ASH) / GE_PER_KG_DM))
-        ) * OUT
+        return self.energy_class.volatile_solids_per_day(animal) * self.percent_outdoors(animal)
 
     def net_excretion_GRAZING(self, animal):
         """
@@ -719,7 +728,7 @@ class GrazingStage:
         return (
             self.volatile_solids_excretion_rate_GRAZING(animal)
             * year
-            * self.data_manager_class.get_manure_b0()
+            * self.data_manager_class.get_manure_b0(animal.cohort)
             * units.CH4_KG_PER_M3
             * self.data_manager_class.get_mcf_pasture()
         )
@@ -923,8 +932,8 @@ class HousingStage:
 
     def volatile_solids_excretion_rate_HOUSED(self, animal):
         """
-        Calculates the rate of volatile solids excreted by housed animals per day, considering the energy
-        content of their diet and time spent indoors.
+        Calculates the volatile solids excreted while housed (kg/head/day): the whole volatile solids
+        (Energy.volatile_solids_per_day, O'Mara 2006) x the share of time indoors.
 
         Parameters:
         ----------
@@ -935,32 +944,8 @@ class HousingStage:
         -------
         float
             The daily rate of volatile solids excretion for housed animals.
-
-        Notes:
-        ------
-            Volitile Solids Excretion Rate (kg/day -1)
-            GEcon = Gross Energy from Concentrates
-            GEgrass = Gross Energy from grass
-            DE= Percentage of Digestible Energy
-            UE = Urinary Energy
-            ASH = Ash content of manure
-            GE_PER_KG_DM = conversion factor for dietary GE per kg of dry matter, MJ kg-1.
         """
-        DEC = self.data_manager_class.get_concentrate_digestable_energy(
-            animal.con_type
-        )  # Digestibility of concentrate
-        UE = self.data_manager_class.get_vs_urinary_energy_fraction()
-        ASH = self.data_manager_class.get_vs_ash_fraction()
-        GE_PER_KG_DM = self.data_manager_class.get_vs_gross_energy_per_kg_dm()
-        DMD = self.data_manager_class.get_forage_digestibility(animal.forage)
-        GEC = self.energy_class.gross_energy_from_concentrate(animal)
-        GEG = self.energy_class.gross_energy_from_grass(animal)
-        IN = self.percent_indoors(animal)
-
-        return (
-            (((GEC * (1 - (DEC / 100))) + (UE * GEC)) * ((1 - ASH) / GE_PER_KG_DM))
-            + ((GEG * (1 - (DMD / 100)) + (UE * GEG)) * ((1 - ASH) / GE_PER_KG_DM))
-        ) * IN
+        return self.energy_class.volatile_solids_per_day(animal) * self.percent_indoors(animal)
 
     def net_excretion_HOUSED(self, animal):
         """
@@ -1133,7 +1118,7 @@ class StorageStage:
         return (
             self.housing_class.volatile_solids_excretion_rate_HOUSED(animal) * units.DAYS_PER_YEAR
         ) * (
-            self.data_manager_class.get_manure_b0()
+            self.data_manager_class.get_manure_b0(animal.cohort)
             * units.CH4_KG_PER_M3
             * self.data_manager_class.get_storage_MCF(animal.mm_storage)()
         )

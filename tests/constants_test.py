@@ -26,7 +26,7 @@ CHECK_RESULTS = {"current", "superseded", "differs from inventory", "not traced"
 
 EF, AF = "emissions_factors_database", "animal_features_database"
 # (table, column) -> (value, [(class, method) it must reach])
-VS = [("GrazingStage", "volatile_solids_excretion_rate_GRAZING"), ("HousingStage", "volatile_solids_excretion_rate_HOUSED")]
+B0 = [("GrazingStage", "ch4_emissions_for_grazing"), ("StorageStage", "CH4_STORAGE")]
 REM, REG = [("Energy", "ratio_of_net_energy_maintenance")], [("Energy", "ratio_of_net_energy_growth")]
 NEG, NEL = [("Energy", "net_energy_for_weight_gain")], [("Energy", "net_energy_for_lactation")]
 MOVED = {
@@ -43,11 +43,13 @@ MOVED = {
     (EF, "ef_neg_gain_exponent"): (1.097, NEG),
     (EF, "ef_nel_constant"): (1.47, NEL),
     (EF, "ef_nel_fat_slope"): (0.40, NEL),
-    (EF, "ef_vs_urinary_energy_fraction"): (0.04, VS),
-    (EF, "ef_vs_ash_fraction"): (0.08, VS),
-    (EF, "ef_vs_gross_energy_per_kg_dm"): (18.45, VS),
-    (EF, "ef_manure_b0"): (0.10, [("GrazingStage", "ch4_emissions_for_grazing"), ("StorageStage", "CH4_STORAGE")]),
-    (EF, "ef_mcf_pasture"): (0.02, [("GrazingStage", "ch4_emissions_for_grazing")]),
+    # IPCC Eq 10.24, kept for reference: not used since volatile solids follow O'Mara (2006) (dossier D7)
+    (EF, "ef_vs_urinary_energy_fraction"): (0.04, []),
+    (EF, "ef_vs_ash_fraction"): (0.08, []),
+    (EF, "ef_vs_gross_energy_per_kg_dm"): (18.45, []),
+    (EF, "ef_manure_b0_dairy_cows"): (0.24, B0),
+    (EF, "ef_manure_b0_other_cattle"): (0.18, B0),
+    (EF, "ef_mcf_pasture"): (0.0047, [("GrazingStage", "ch4_emissions_for_grazing")]),
     (EF, "ef_tan_fraction_of_n"): (0.6, [
         ("GrazingStage", "nh3_emissions_per_year_GRAZING"), ("HousingStage", "total_ammonia_nitrogen_nh4_HOUSED"),
         ("StorageStage", "total_ammonia_nitrogen_nh4_STORAGE"), ("DailySpread", "total_ammonia_nitrogen_nh4_SPREAD")]),
@@ -111,7 +113,7 @@ class DatabaseConstantsTestCase(unittest.TestCase):
                       for t in (EF, AF)}
         con.close()
 
-    def test_values_are_unchanged_by_the_move(self):
+    def test_values(self):
         for (table, column), (value, _) in MOVED.items():
             self.assertEqual(self.values[table][column], value, column)
 
@@ -146,8 +148,9 @@ class ValuesReachTheCalculationTestCase(unittest.TestCase):
         for (table, column), (_, uses) in MOVED.items():
             for cls, method in uses:
                 with self.subTest(column=column, method=f"{cls}.{method}"):
-                    # dairy cows give milk; steers gain weight
-                    animal = herd.DxD_steers_less_2_yr if method == "net_energy_for_weight_gain" else herd.dairy_cows
+                    # dairy cows give milk; steers gain weight and have the B0 of other cattle
+                    steer = method == "net_energy_for_weight_gain" or column == "ef_manure_b0_other_cattle"
+                    animal = herd.DxD_steers_less_2_yr if steer else herd.dairy_cows
                     before = getattr(getattr(L, cls)("ireland"), method)(animal)
                     with self._changed(table, column):
                         after = getattr(getattr(L, cls)("ireland"), method)(animal)

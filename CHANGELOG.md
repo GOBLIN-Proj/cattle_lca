@@ -4,17 +4,19 @@
 
 ### Upgrading from 0.3.1
 - **No code change is needed downstream.** Every public class, method and signature that other packages call is unchanged. The input DataFrame columns are unchanged, apart from one new optional column (`milk_protein`, below).
+- **The national inventory takes priority over the Farm LCA workbook** (decided 2026-12-15). Where the two give different values or methods, the inventory (NID 2026) is followed. The workbook is kept where the inventory gives nothing, as for the CML eutrophication weights. Some values still come from the workbook or IPCC defaults and are being reviewed one by one, among them manure methane (*Known issues*), enteric Ym and N2O from stored manure.
 - **Results change.** N excretion now follows the national inventory method (below). Every output that starts from N excreted falls by about 13% for the national 2020 herd:
   - N2O from pasture, storage and spreading;
   - NH3;
   - N and P leaching;
   - the eutrophication and air-quality totals.
 
-  Methane and upstream outputs do not change.
+  Methane and upstream outputs do not change with it.
 - **Spreading N2O rises** (`ClimateChangeTotals.Total_N2O_Spreading`, which goblin_lite and geo_goblin_py write to `manure_applied_N`). The direct part is now counted for every animal, not once per cohort (below): national 2020 herd 0.79 → 3.31 kt N2O. No code change is needed downstream; the method keeps its name, argument and units.
 - **N2O from deposited ammonia rises by 40%** (EF4 0.01 → 0.014, below), and with it `Total_storage_N2O`, `Total_N2O_Spreading`, `N2O_total_PRP_N2O_indirect` and `N2O_fertiliser_indirect`. National 2020 cattle N2O 10.51 → 11.22 kt. The eutrophication totals do not change with it. No code change is needed downstream.
 - **Direct N2O from spread manure falls by 40%** (EF1 0.01 → 0.006, below): `Total_N2O_Spreading` and `Total_N2O_Spreading_direct`. National 2020 cattle N2O 11.22 → 10.22 kt. No code change is needed downstream.
 - **Manure CH4 falls by 8.7%** (grazing volatile solids corrected, below): `CH4_manure_management`, `Total_manure_ch4` and the grazing VS and CH4 per head. National 2020 cattle 40.46 → 36.95 kt CH4. No code change is needed downstream.
+- **Manure CH4 then rises, to the national inventory method** (volatile solids, B0 and MCF, below): `CH4_manure_management`, `Total_manure_ch4`, and the volatile solids and manure CH4 per head. National 2020 cattle 36.95 → 68.06 kt CH4. No code change is needed downstream, but **the hours indoors passed in should be the inventory's stored share of manure**; with the current livestock_generation hours a dairy cow comes out 32% above the inventory.
 - **Eutrophication from ammonia rises about 100-fold** (the Farm LCA workbook factors, below): `total_manure_NH3_EP`, `total_grazing_soils_NH3_and_LEACH_EP`, `total_grazing_soils_EP`, `total_fertiliser_soils_NH3_and_LEACH_EP`, `total_fertilser_soils_EP`. National 2020 cattle eutrophication 34.0 → 81.6 kt PO4e (×2.4). No code change is needed downstream.
 - **Eutrophication by EF 3.1 is available alongside CML.** New methods give the JRC Environmental Footprint 3.1 results: freshwater (kg P eq), marine (kg N eq) and terrestrial (mol N eq), for manure, grazing soils and fertiliser soils (below). The CML kg PO4e results are unchanged; a consumer can report either or both.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
@@ -41,6 +43,28 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Manure CH4 by the national inventory method: volatile solids, B0 and MCF (changes results).**
+  - **What it is.** Part of what an animal eats is not digested and ends up in the dung (volatile solids). B0 is the most CH4 a kg of it can give; MCF is the share of that which really forms, high in a slurry tank and very low on grass.
+  - **Before.** Volatile solids by IPCC Eq 10.24 as in the Farm LCA workbook (one digestibility, 70%, for all forage, plus 4% of energy for urine). B0 0.10 for all cattle, typed in the workbook with no source (it is the IPCC value for buffalo). MCF 17% in a slurry tank, 2% at pasture.
+  - **Now.** The inventory takes priority over the workbook:
+    - volatile solids = organic matter eaten × (1 − its digestibility), feed by feed: O'Mara (2006), EPA ERTDI Report 46, the method of NID 2026 pp. 174-176. Organic matter digestibility: silage 0.70 for dairy cows, 0.63 for suckler cows and 0.66 for other cattle; grass 0.774; concentrate 0.782 for cows and 0.79 for other cattle. Forage is silage for the time indoors and grass for the rest;
+    - B0 **0.24** for dairy cows and **0.18** for other cattle (IPCC 2019 Refinement Vol 4 Ch 10 Table 10.16A);
+    - MCF **21%** in a slurry tank and **0.47%** at pasture (Table 10.17; NID 2026 p. 176). `solid` and `biodigester` are unchanged.
+  - **Not changed:** feed intake, enteric CH4, N excretion, N2O, NH3 and leaching. Intake keeps its own digestibility.
+  - **One dairy cow** (49.7 MJ concentrate and 218.0 MJ forage a day, 43.4% of the time indoors): 0.54 kg from concentrate + 1.37 from silage + 1.36 from grass = 3.27 kg volatile solids a day (4.17 before; inventory 3.26).
+  - **Use it with the inventory's stored share of manure.** The time indoors decides how much manure goes to the store. kg CH4 per head, 2020:
+
+    | | before | now, current hours | now, inventory stored share | NID 2026 |
+    |---|---|---|---|---|
+    | dairy cow | 8.67 | 18.02 | 13.43 | 13.63 |
+    | suckler cow | 6.43 | 11.42 | 9.71 | 8.78 |
+    | bull | 6.78 | 11.65 | 7.02 | 10.38 |
+    | male under 1 | 3.34 | 6.49 | 5.69 | 4.14 (NIR 2024: 5.86) |
+    | female under 1 | 3.37 | 6.55 | 5.53 | 3.60 (NIR 2024: 5.55) |
+
+    Cattle over 1 year are compared as national totals, not per head: the inventory divides by the June count, which includes animals slaughtered during the year, while the herd numbers used here are standing animals over the whole year (Henn et al. 2023, doi 10.1016/j.agsy.2023.103772). With the inventory stored share they give 22.0 kt CH4; NID 2026 15.7 kt, NIR 2024 13.3 kt (*Known issues*).
+  - National 2020 cattle: 36.95 → 68.06 kt CH4 with the current hours (inventory 53.38).
+  - Decision record: the review dossier D7 (owner, 2026-12-15). This commit.
 - **Every number typed into the calculations now has one home and a source (no change in results).** About 35 numbers were written straight into `lca.py` and the data manager with no source, some of them in several places.
   - **What changes physically:** nothing. Every value and every output is the same to the last digit (golden test, both dependency sets).
   - **Conversions** go to the new module `resource_manager/units.py`: 44/12, 44/28, 17/14, 365 days, 24 hours, 1000 g/kg, 0.67 kg CH4 per m3, 55.65 MJ per kg CH4, 1.033 kg per litre of milk. Same place and pattern as landcover_lca and landcover_assignment.
@@ -261,6 +285,8 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **Database table `volatile_solids_feeds`** (gross energy, organic matter and its digestibility for each feed and animal group, each row with its source), read by `LCADataManager.get_volatile_solids_feed`; `Energy.volatile_solids_per_day(animal)`. `ef_manure_b0` becomes `ef_manure_b0_dairy_cows` and `ef_manure_b0_other_cattle`. The three Eq 10.24 constants stay in the database, marked not used.
+- **Manure CH4 test** (`tests/manure_ch4_test.py`): store and pasture CH4 of every cohort with the inventory's B0 and MCF written out, and the dairy cow with the inventory stored share.
 - `resource_manager/units.py`, with `SOURCES`: unit, source, date checked and result for every conversion.
 - `column_metadata` columns `checked_against`, `checked_on`, `check_result` (blank for the older columns not yet checked); database schema version 2.
 - `Allocation` takes an optional `ef_country` (default `"ireland"`), because its two energy values now come from the database. `Allocation()` works as before.
@@ -268,7 +294,7 @@
 - **Raw emissions test** (`tests/raw_emissions_test.py`): the four raw totals equal the per-head methods × population, and each kg PO4e result equals raw emission × weight.
 - **Storage N2O test** (`tests/storage_n2o_test.py`): direct and indirect equal the per-head methods × population × 44/28, and their sum equals `Total_storage_N2O`.
 - **Weight gain test** (`tests/weight_gain_test.py`): every cohort reads its own weight-gain column from the database.
-- **Volatile solids test** (`tests/volatile_solids_test.py`): for every cohort of the national herd, grazing VS = whole VS × time outdoors, grazing + housed VS = whole VS (built from the energy and feed getters), and an animal housed all year has no VS or CH4 at pasture.
+- **Volatile solids test** (`tests/volatile_solids_test.py`): O'Mara's feed values written out for every cohort, his own worked cow (1,018 kg organic matter a year) reproduced, and grazing + housed VS = whole VS.
 - **EF1 test** (`tests/ef1_test.py`): spreading direct N2O equals N to spreading × 0.006 for every cohort of the national herd, every cohort reads 0.006, and the database records one source for EF1 (IPCC 2019 Table 11.1). `tests/spreading_n2o_test.py` now writes out EF1 = 0.006.
 - **EF4 test** (`tests/ef4_test.py`): each indirect N2O method equals NH3-N × 0.014 (+ leached N × 0.011 where it includes leaching), every cohort reads 0.014, the eutrophication totals do not read EF4, and the database records one source for EF4.
 - **Database table `characterisation_factors_cml`** (method, category, flow, compartment, location, unit, value, status, source_id, reference, note): the CML eutrophication weights, 0.35, 0.42, 3.06 kg PO4e per kg NH3, N, P. Read through `DataManager.characterisation_factors_data`, `models.CharacterisationFactors`, `LCADataManager.get_characterisation_factor_cml` (and `get_eutrophication_nh3`, `get_eutrophication_n_to_water`, `get_eutrophication_p_to_water`).
@@ -289,10 +315,12 @@
 - Cattle housing and storage NH3 (70.8 kt NH3-N, 2020) is above the inventory's 47.7 kt for all animals (3.B.5). The NH3 factors come from the workbook and are still to be traced.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
 - Feed quality (grass crude protein 18.5%, digestibility 70%; concentrate crude protein 13.8%) is still to be traced, and the NID uses other values. It sets N intake, so N excreted and now the urine share at grass (diet 2.8-2.9% N; combined grazing factor 0.00892 against the NID's 0.0086). Under review (D7).
-- Manure CH4 (36.95 kt, 2020) is below the inventory (53.38 kt). Under review (D4, D5):
-  - **B0 is 0.10 for all cattle, which is the IPCC value for buffalo** (2006 Table 10A-6; 2019 Refinement Table 10.16A). Cattle are 0.24 (dairy) and 0.18 (other); dung at grass is 0.19 for all animals. The CRT uses 0.24 and 0.18.
-  - **Pasture MCF is 0.02, the IPCC 2006 value for a warm climate** (Table 10.17; cool 0.01). It is now 0.0047 (2019 Refinement Table 10.17; NID 2026 p. 176).
-  - Stored slurry MCF is 0.17 (NID 2026 p. 176: 0.21).
+- Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.02 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.
+- Manure CH4 of cattle over 1 year stays above the inventory even then (2020: 22.0 kt; NID 2026 15.7 kt, NIR 2024 13.3 kt). Cause not yet found.
+- The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 31.6 here; of a female calf 31.8, 23.0, 31.9 here. All cattle, enteric: 455 kt here, 450 (NIR 2024), 432 (NID 2026).
+- The weight gains here are older than those in livestock_generation, which supplies the weights. Under review (Q5).
+- O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
+- The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
 - Milk fat is fixed at 3.5%. The inventory has 4.20% for 2020 (NIR 2024 Annex 3.3 Table 3.3.J(ii)). Under review (D3).
 - No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5), P leached (0.03) and milk density (1.033), all from the Farm LCA workbook; and the allocation energies 12.36 and 2.5 MJ/kg, which are not in the workbook either.
 - Database values that differ from the Farm LCA workbook:

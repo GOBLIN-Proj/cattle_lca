@@ -32,18 +32,19 @@ CREATE TABLE "animal_features_database" (
 INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.71,0.56,0.53,0.54,0.85,0.87,0.65,0.81,0.56,0.83,0.68,0.84,0.09,0.22,0.06,0.2,0.07,0.26,0.0,3.55199807135969081e+00,3.5);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','2');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','f69086fee1d1a14780fc30cf95f3ac2114dda7813ff915da73f34b0a3a733e36');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','be9e6e20a944da260d072f376e19d17838c0ee8b3dbb18aa66090511307ff032');
+INSERT INTO "build_info" VALUES('schema_version','3');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','50561f2ae94386ff2bf49a031f0b5408bb2c0048c6c6aa41971775dba4d3d16e');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','64181b1906eaac0c3bba277e51f25676a37be0a19c5bfc24dc4e961ce6dc6dc8');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','5f8e69325ba015703c8b50ce4da9803f86ba74b26353b97b03dae0e324aa8e97');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','912bf19744cb04fc362c63654c78300c71b687aaecbd89971ee8fcefff5b5308');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','2ffdbf583276467af51b4672dc6cc87e46cf08b5ecc59afc359ceb56b9520d99');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','11aca510d301da8c4ee5705c5a8735d1b2874699cdb186c1f7d42d608abc3466');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','6c34ee5278d158fe516bd616277c0a750edaf53ddd45a725c5a2a90525a80d01');
+INSERT INTO "build_info" VALUES('sha256:data_sources/volatile_solids_feeds.csv','a82fd583aa0bba0ac398f3cf240b85dbb26efb964b0159c57f2178cf2c06160d');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','856a357c2ddb8edb82a5258b60ee1aae90c26f149d5cd2f4e137a4a570f1e393');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -111,7 +112,7 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, solid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F25','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_tank','kg NH3-N (kg TAN)-1','NH3 loss from TAN in tank storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F26','The code uses it only for ''biodigester''; tank storage uses ef_TAN_house_liquid (report C6)','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in solid storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F27','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, liquid tank without crust, 10 C','ipcc','ipcc2006_v4_ch10','Table 10.17 (to check)','REFS!AU2 (temperature 10 C, REFS!AO2)','NID 2026 uses 21% (p. 176); report D5','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, slurry tank, 6 months, cool temperate moist climate','ipcc','ipcc2019_v4_ch10','Table 10.17, p. 10.69; NID 2026 p. 176','REFS!AU2 (temperature 10 C, REFS!AO2)','Was 0.17 (IPCC 2006 Table 10.17, 10 C, no crust; Farm LCA workbook)','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_storage','fraction','MCF, solid storage','workbook','farm_lca_workbook','IPCC 2006 Table 10.17 row to check','REFS!AT2 0.1 (REFS!F21 holds 0.04)','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_anaerobic_digestion','fraction','MCF, anaerobic digestion','not_traced','none','','none (REFS!F22 holds 0)','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_liquid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank liquid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
@@ -151,11 +152,12 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_neg_coeffi
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_neg_gain_exponent','dimensionless','exponent on daily weight gain in net energy for growth (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6, p. 10.17','Steers!J4','','IPCC 2006 Vol 4 Ch 10 Eq 10.6, p. 10.17; 2019 Refinement Eq 10.6, p. 10.25 (same value)','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nel_constant','MJ (kg milk)-1','net energy for lactation, constant (Eq 10.8)','ipcc','ipcc2006_v4_ch10','Eq 10.8, p. 10.18','Milking_cows!K4','NID 2026 uses another equation: 0.376 fat + 0.209 protein + 0.948 (p. 168); report D3','IPCC 2006 Vol 4 Ch 10 Eq 10.8, p. 10.18; 2019 Refinement Eq 10.8, p. 10.26 (same value)','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nel_fat_slope','MJ (kg milk)-1 (% fat)-1','net energy for lactation, coefficient on milk fat (Eq 10.8)','ipcc','ipcc2006_v4_ch10','Eq 10.8, p. 10.18','Milking_cows!K4','As ef_nel_constant','IPCC 2006 Vol 4 Ch 10 Eq 10.8, p. 10.18; 2019 Refinement Eq 10.8, p. 10.26 (same value)','2026-12-15','current');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_urinary_energy_fraction','fraction of GE','UE, urinary energy in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42','Milking_cows!P4, X4','','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42; 2019 Refinement Eq 10.24, p. 10.65 (same value)','2026-12-15','current');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_ash_fraction','fraction of dry matter intake','ASH, ash content of manure in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42 (0.08 for cattle)','Milking_cows!P4, X4','The 2019 Refinement example, 0.06, is for sows','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42 (0.08 for cattle); 2019 Refinement p. 10.65 gives no new cattle value','2026-12-15','current');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_gross_energy_per_kg_dm','MJ (kg DM)-1','gross energy per kg dietary dry matter in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42','Milking_cows!P4, X4','N intake uses 18.8 (NID 2026 Eq 10.32, ef_nex_gross_energy_per_kg_dm)','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42; 2019 Refinement Eq 10.24, p. 10.65 (same value)','2026-12-15','current');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_manure_b0','m3 CH4 (kg VS)-1','B0, maximum methane from manure (Eq 10.23), used for stored manure and for dung at pasture','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!R4, AJ4','0.10 is the IPCC value for buffalo (2006 Table 10A-6, 2019 Table 10.16A). Cattle: 0.24 dairy, 0.18 other, 0.19 for all dung at pasture (2019 Table 10.16A, Western Europe); CRT 2026 uses 0.24 and 0.18. Report D4, register F07','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.16A, p. 10.67; CRT 2026 Table3.B(a), 2020','2026-12-15','differs from inventory');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_pasture','fraction','MCF, dung deposited at pasture','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!R4','0.02 is the IPCC 2006 value for a warm climate (Table 10.17, p. 10.44; cool climate 0.01). Now 0.0047, to be used with B0 0.19. Report D5, register F08','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','superseded');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_urinary_energy_fraction','fraction of GE','UE, urinary energy in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42','Milking_cows!P4, X4','Not used since 0.4.0: volatile solids follow O''Mara (2006), table volatile_solids_feeds','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42; 2019 Refinement Eq 10.24, p. 10.65 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_ash_fraction','fraction of dry matter intake','ASH, ash content of manure in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42 (0.08 for cattle)','Milking_cows!P4, X4','The 2019 Refinement example, 0.06, is for sows. Not used since 0.4.0: volatile solids follow O''Mara (2006), table volatile_solids_feeds','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42 (0.08 for cattle); 2019 Refinement p. 10.65 gives no new cattle value','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_gross_energy_per_kg_dm','MJ (kg DM)-1','gross energy per kg dietary dry matter in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42','Milking_cows!P4, X4','N intake uses 18.8 (NID 2026 Eq 10.32, ef_nex_gross_energy_per_kg_dm). Not used since 0.4.0: volatile solids follow O''Mara (2006), table volatile_solids_feeds','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42; 2019 Refinement Eq 10.24, p. 10.65 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_manure_b0_dairy_cows','m3 CH4 (kg VS)-1','B0, maximum methane from manure (Eq 10.23), dairy cows; stored manure and dung at pasture','ipcc','ipcc2019_v4_ch10','Table 10.16A, p. 10.67 (Western Europe)','Milking_cows!R4, AJ4','Was 0.10 for all cattle (Farm LCA workbook, no source; the IPCC value for buffalo). One B0 for stored manure and pasture, as O''Mara (2006, PDF pp. 15, 22) and the inventory','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.16A, p. 10.67; CRT 2026 Table3.B(a)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_manure_b0_other_cattle','m3 CH4 (kg VS)-1','B0, maximum methane from manure (Eq 10.23), all other cattle; stored manure and dung at pasture','ipcc','ipcc2019_v4_ch10','Table 10.16A, p. 10.67 (Western Europe)','Milking_cows!R4, AJ4','Was 0.10 for all cattle (Farm LCA workbook, no source; the IPCC value for buffalo). One B0 for stored manure and pasture, as O''Mara (2006, PDF pp. 15, 22) and the inventory','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.16A, p. 10.67; CRT 2026 Table3.B(a)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_pasture','fraction','MCF, dung deposited at pasture','ipcc','ipcc2019_v4_ch10','Table 10.17, p. 10.69; NID 2026 p. 176','Milking_cows!R4','Was 0.02 (Farm LCA workbook; the IPCC 2006 value for a warm climate). IPCC pairs 0.0047 with B0 0.19 for all animals; the inventory uses each animal''s own B0','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_tan_fraction_of_n','kg TAN (kg N)-1','ammoniacal N (TAN) as a share of N, at pasture, in the house, in the store and at spreading','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!T4, Z4, AF4, AY4','','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_p_per_n_excreted','kg P (kg N)-1','P excreted per kg N excreted (1.8 / 5)','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!W4, BE4','Written 1.8/5 in the workbook','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation_live_weight_energy','MJ (kg live weight)-1','energy in live weight sold, for milk / meat allocation','not_traced','none','','none','Not found in the Farm LCA workbook','Farm LCA workbook formulas searched, not found','2026-12-15','not traced');
@@ -228,6 +230,16 @@ INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','status',''
 INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','source_id','','source of the row (sources table)','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','reference','','table, page or file of the source','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','note','','note','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','ef_country','','country','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','feed','','silage, concentrate or grass','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','animal_group','','dairy_cows, suckler_cows or other_cattle (every other cohort)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','gross_energy','MJ (kg DM)-1','gross energy of the feed (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','organic_matter','kg (kg DM)-1','organic matter content of the feed (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','organic_matter_digestibility','fraction','share of the organic matter that is digested (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','reference','','table or page of the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('volatile_solids_feeds','note','','note','key','','','','','','','');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -322,14 +334,15 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_vs_urinary_energy_fraction"	REAL,
 	"ef_vs_ash_fraction"	REAL,
 	"ef_vs_gross_energy_per_kg_dm"	REAL,
-	"ef_manure_b0"	REAL,
+	"ef_manure_b0_dairy_cows"	REAL,
+	"ef_manure_b0_other_cattle"	REAL,
 	"ef_mcf_pasture"	REAL,
 	"ef_tan_fraction_of_n"	REAL,
 	"ef_p_per_n_excreted"	REAL,
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.1,0.02,0.6,0.36,12.36,2.5);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.21,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -477,6 +490,7 @@ INSERT INTO "sources" VALUES('ecoinvent39','ecoinvent v3.9 (electricity, RER mar
 INSERT INTO "sources" VALUES('farm_lca_workbook','Farm LCA workbook, Farm_LCA_2024.01.17_EXAMPLE_UNMASKED.xlsx, sheet REFS (the ancestor of cattle_lca)','2024-01-17','','no','An origin, not a source: values marked status ''workbook'' still need their primary source traced (RULES.md, 2026-12-10). Not in this repo');
 INSERT INTO "sources" VALUES('cml','CML-IA characterisation factors, Institute of Environmental Sciences (CML), Leiden University','version not known','','no','Values taken over from the Farm LCA workbook (TOTAL!P4, Q4); confirmed as CML by the workbook author, 2026-12-14. Document not held');
 INSERT INTO "sources" VALUES('jrc_ef31','European Commission, Joint Research Centre: Environmental Footprint reference package 3.1 (EF 3.1), characterisation factors (ILCD format)','3.1','https://knowledge-for-policy.ec.europa.eu/european-platform-life-cycle-assessment-eplca/life-cycle-data-network-lcdn/reference-package_en','no','Copy in .goblin-context/data/JRC/ (not in this repo); extracted by tools/extract_ef31.py. Suggested by the Farm LCA workbook author, 2026-12-14');
+INSERT INTO "sources" VALUES('omara2006','O''Mara, F. (2006) Climate Change: Development of Emission Factors for the Irish Cattle Herd. Special Report, ERTDI Report 46 (2000-LS-5.1.1-M1). EPA, Ireland','2006','https://www.epa.ie/publications/research/reports/climate-change-development-of-emission-factors-for-the-irish-cattle-herd.php','2026-12-15','Copy in .goblin-context/data/papers/ (not in this repo); cited as PDF page. The method the NID 2026 cites for organic matter (volatile solids) excretion');
 INSERT INTO "sources" VALUES('none','No source or origin found yet','','','','status not_traced');
 CREATE TABLE "upstream_database" (
 	"upstream_type"	TEXT,
@@ -529,4 +543,25 @@ INSERT INTO "upstream_database" VALUES('palm_oil_iluc','kg',5.330349632,0.002100
 INSERT INTO "upstream_database" VALUES('maize','kg dm',0.168353489,0.001481882,0.003792413,0.319186411,0.000153529);
 INSERT INTO "upstream_database" VALUES('maize_iluc_factor','kg dm',1.860524153,0.000733064,NULL,0.0,0.0);
 INSERT INTO "upstream_database" VALUES('pig_slurry_per_kg_n_excreted','kg nex',9.601107714,0.0273275,0.124925714,0.0,0.0);
+CREATE TABLE "volatile_solids_feeds" (
+	"ef_country"	TEXT,
+	"feed"	TEXT,
+	"animal_group"	TEXT,
+	"gross_energy"	REAL,
+	"organic_matter"	REAL,
+	"organic_matter_digestibility"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','silage','dairy_cows',18.8,0.906,0.7,'literature','omara2006','PDF p. 12; Table A2.1, p. 56 (2003)',NULL);
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','silage','suckler_cows',18.4,0.91,0.63,'literature','omara2006','Table A2.3, PDF p. 57 (2003, spring calvers)','Autumn calvers 0.66');
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','silage','other_cattle',18.4,0.91,0.66,'literature','omara2006','Table A2.4, PDF p. 58 (2003, growing cattle)','Finishing cattle 18.8 MJ and 0.69');
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','concentrate','dairy_cows',18.8,0.942,0.782,'literature','omara2006','PDF p. 12; Table A2.1, p. 56','One mix of the raw materials used in Ireland; used for every con_type');
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','concentrate','suckler_cows',18.8,0.942,0.782,'literature','omara2006','Table A2.3, PDF p. 57 (0.94 and 0.78; three decimals on p. 12)','Same mix as dairy cows');
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','concentrate','other_cattle',18.4,0.93,0.79,'literature','omara2006','Table A2.4, PDF p. 58','Used for every con_type');
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','grass','dairy_cows',18.8,0.92,0.774,'literature','omara2006','PDF p. 12; Table A2.1, p. 56','0.80 to May, 0.78 June-August, 0.74 September on, weighted by the grass eaten by his worked cow (PDF p. 60); plain average 0.773');
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','grass','suckler_cows',18.8,0.92,0.774,'literature','omara2006','Table A2.3, PDF p. 57','As dairy cows (same seasonal values)');
+INSERT INTO "volatile_solids_feeds" VALUES('ireland','grass','other_cattle',18.8,0.92,0.774,'literature','omara2006','Table A2.4, PDF p. 58','As dairy cows (same seasonal values)');
 COMMIT;

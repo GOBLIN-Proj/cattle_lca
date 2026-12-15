@@ -22,7 +22,7 @@ emissions_factors_database,ireland,ef_TAN_house_liquid,0.277
 emissions_factors_database,ireland,ef_TAN_house_solid,0.168
 emissions_factors_database,ireland,ef_TAN_storage_tank,0.1
 emissions_factors_database,ireland,ef_TAN_storage_solid,0.35
-emissions_factors_database,ireland,ef_mcf_liquid_tank,0.17
+emissions_factors_database,ireland,ef_mcf_liquid_tank,0.21
 emissions_factors_database,ireland,ef_mcf_solid_storage,0.1
 emissions_factors_database,ireland,ef_mcf_anaerobic_digestion,0.0959
 emissions_factors_database,ireland,ef_n2o_direct_storage_tank_liquid,0.005
@@ -95,8 +95,9 @@ emissions_factors_database,ireland,ef_nel_fat_slope,0.4
 emissions_factors_database,ireland,ef_vs_urinary_energy_fraction,0.04
 emissions_factors_database,ireland,ef_vs_ash_fraction,0.08
 emissions_factors_database,ireland,ef_vs_gross_energy_per_kg_dm,18.45
-emissions_factors_database,ireland,ef_manure_b0,0.1
-emissions_factors_database,ireland,ef_mcf_pasture,0.02
+emissions_factors_database,ireland,ef_manure_b0_dairy_cows,0.24
+emissions_factors_database,ireland,ef_manure_b0_other_cattle,0.18
+emissions_factors_database,ireland,ef_mcf_pasture,0.0047
 emissions_factors_database,ireland,ef_tan_fraction_of_n,0.6
 emissions_factors_database,ireland,ef_p_per_n_excreted,0.36
 emissions_factors_database,ireland,ef_allocation_live_weight_energy,12.36

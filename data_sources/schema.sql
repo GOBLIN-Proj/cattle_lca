@@ -75,7 +75,8 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_vs_urinary_energy_fraction"	REAL,
 	"ef_vs_ash_fraction"	REAL,
 	"ef_vs_gross_energy_per_kg_dm"	REAL,
-	"ef_manure_b0"	REAL,
+	"ef_manure_b0_dairy_cows"	REAL,
+	"ef_manure_b0_other_cattle"	REAL,
 	"ef_mcf_pasture"	REAL,
 	"ef_tan_fraction_of_n"	REAL,
 	"ef_p_per_n_excreted"	REAL,
@@ -163,6 +164,19 @@ CREATE TABLE "characterisation_factors_ef31" (
 	"location"	TEXT,
 	"unit"	TEXT,
 	"value"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+
+CREATE TABLE "volatile_solids_feeds" (
+	"ef_country"	TEXT,
+	"feed"	TEXT,
+	"animal_group"	TEXT,
+	"gross_energy"	REAL,
+	"organic_matter"	REAL,
+	"organic_matter_digestibility"	REAL,
 	"status"	TEXT,
 	"source_id"	TEXT,
 	"reference"	TEXT,
