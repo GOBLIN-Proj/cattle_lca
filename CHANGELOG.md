@@ -17,6 +17,7 @@
 - **Direct N2O from spread manure falls by 40%** (EF1 0.01 → 0.006, below): `Total_N2O_Spreading` and `Total_N2O_Spreading_direct`. National 2020 cattle N2O 11.22 → 10.22 kt. No code change is needed downstream.
 - **Manure CH4 falls by 8.7%** (grazing volatile solids corrected, below): `CH4_manure_management`, `Total_manure_ch4` and the grazing VS and CH4 per head. National 2020 cattle 40.46 → 36.95 kt CH4. No code change is needed downstream.
 - **Manure CH4 then rises, to the national inventory method** (volatile solids, B0 and MCF, below): `CH4_manure_management`, `Total_manure_ch4`, and the volatile solids and manure CH4 per head. National 2020 cattle 36.95 → 68.06 kt CH4. No code change is needed downstream, but **the hours indoors passed in should be the inventory's stored share of manure**; with the current livestock_generation hours a dairy cow comes out 32% above the inventory.
+- **Weight gains of young cattle are now those of livestock_generation** (below). Every feed-related output of young cattle changes, from −10% to +14% enteric CH4 per head; every national 2020 total changes by less than 0.5%. No code change is needed downstream.
 - **Eutrophication from ammonia rises about 100-fold** (the Farm LCA workbook factors, below): `total_manure_NH3_EP`, `total_grazing_soils_NH3_and_LEACH_EP`, `total_grazing_soils_EP`, `total_fertiliser_soils_NH3_and_LEACH_EP`, `total_fertilser_soils_EP`. National 2020 cattle eutrophication 34.0 → 81.6 kt PO4e (×2.4). No code change is needed downstream.
 - **Eutrophication by EF 3.1 is available alongside CML.** New methods give the JRC Environmental Footprint 3.1 results: freshwater (kg P eq), marine (kg N eq) and terrestrial (mol N eq), for manure, grazing soils and fertiliser soils (below). The CML kg PO4e results are unchanged; a consumer can report either or both.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
@@ -43,6 +44,25 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Weight gains of young cattle: one set in both packages (changes results).**
+  - **What it is.** The feed an animal needs to grow depends on its weight gain (kg a day). `livestock_generation` supplies the animals' weights, built from its own gains; cattle_lca worked out the feed for growth from a different, older set.
+  - **Before.** 18 gains with no recorded source. For DxD male calves the weight assumed 0.72 kg a day, while the feed assumed 0.56.
+  - **Now.** The `livestock_generation` set everywhere, from the COHORTS herd model (Henn et al. 2023, Agricultural Systems 212, 103772): one steady gain from birth to slaughter, from ICBF slaughter ages and weights.
+
+    | kg a day, before → now | under 1 | 1-2 years | over 2 |
+    |---|---|---|---|
+    | DxD males | 0.56 → 0.72 | 0.81 → 0.72 | 0.22 → 0.15 |
+    | DxD females | 0.71 → 0.54 | 0.65 → 0.54 | 0.09 → 0.26 |
+    | DxB males | 0.54 → 0.75 | 0.83 → 0.75 | 0.20 (same) |
+    | DxB females | 0.53 → 0.65 | 0.56 → 0.65 | 0.06 → 0.07 |
+    | BxB males | 0.87 → 0.94 | 0.84 → 0.94 | 0.26 → 0.14 |
+    | BxB females | 0.85 → 0.74 | 0.68 → 0.74 | 0.07 → 0.13 |
+
+  - **One DxD male calf:** energy for growth 3.77 → 4.96 MJ a day; enteric CH4 27.45 → 29.64 kg a year.
+  - **National 2020 cattle:** enteric CH4 455.4 → 456.6 kt (+0.3%; NID 2026 432.1); manure CH4 68.06 → 68.33 kt; N excretion 515.4 → 516.2 kt (+0.2%); grass eaten +0.3%.
+  - **Source:** Henn et al. 2023, https://doi.org/10.1016/j.agsy.2023.103772, sections 2.2 and 2.3 for the method. The paper prints no table of gains; its author confirmed the values and supplied the yearly gains of 2006 to 2020 (2026-12-15). The values are the means of 2012 to 2020, rounded to two decimals.
+  - **Over 2 years** the gain is spread over a full year, although most animals are slaughtered part way through it (*Known issues*).
+  - Decision record: the review dossier Q5 (owner, 2026-12-15). This commit.
 - **Manure CH4 by the national inventory method: volatile solids, B0 and MCF (changes results).**
   - **What it is.** Part of what an animal eats is not digested and ends up in the dung (volatile solids). B0 is the most CH4 a kg of it can give; MCF is the share of that which really forms, high in a slurry tank and very low on grass.
   - **Before.** Volatile solids by IPCC Eq 10.24 as in the Farm LCA workbook (one digestibility, 70%, for all forage, plus 4% of energy for urine). B0 0.10 for all cattle, typed in the workbook with no source (it is the IPCC value for buffalo). MCF 17% in a slurry tank, 2% at pasture.
@@ -293,7 +313,7 @@
 - `tests/constants_test.py`: fails if a number is typed into `lca.py` or the data manager, if a conversion or a moved value lacks a source or a check, or if a database value does not reach every method that uses it.
 - **Raw emissions test** (`tests/raw_emissions_test.py`): the four raw totals equal the per-head methods × population, and each kg PO4e result equals raw emission × weight.
 - **Storage N2O test** (`tests/storage_n2o_test.py`): direct and indirect equal the per-head methods × population × 44/28, and their sum equals `Total_storage_N2O`.
-- **Weight gain test** (`tests/weight_gain_test.py`): every cohort reads its own weight-gain column from the database.
+- **Weight gain test** (`tests/weight_gain_test.py`): every cohort reads its own weight-gain column from the database; the gains are the COHORTS model's, the same under 1 year and from 1 to 2 years.
 - **Volatile solids test** (`tests/volatile_solids_test.py`): O'Mara's feed values written out for every cohort, his own worked cow (1,018 kg organic matter a year) reproduced, and grazing + housed VS = whole VS.
 - **EF1 test** (`tests/ef1_test.py`): spreading direct N2O equals N to spreading × 0.006 for every cohort of the national herd, every cohort reads 0.006, and the database records one source for EF1 (IPCC 2019 Table 11.1). `tests/spreading_n2o_test.py` now writes out EF1 = 0.006.
 - **EF4 test** (`tests/ef4_test.py`): each indirect N2O method equals NH3-N × 0.014 (+ leached N × 0.011 where it includes leaching), every cohort reads 0.014, the eutrophication totals do not read EF4, and the database records one source for EF4.
@@ -316,9 +336,9 @@
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
 - Feed quality (grass crude protein 18.5%, digestibility 70%; concentrate crude protein 13.8%) is still to be traced, and the NID uses other values. It sets N intake, so N excreted and now the urine share at grass (diet 2.8-2.9% N; combined grazing factor 0.00892 against the NID's 0.0086). Under review (D7).
 - Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.02 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.
-- Manure CH4 of cattle over 1 year stays above the inventory even then (2020: 22.0 kt; NID 2026 15.7 kt, NIR 2024 13.3 kt). Cause not yet found.
-- The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 31.6 here; of a female calf 31.8, 23.0, 31.9 here. All cattle, enteric: 455 kt here, 450 (NIR 2024), 432 (NID 2026).
-- The weight gains here are older than those in livestock_generation, which supplies the weights. Under review (Q5).
+- Manure CH4 of young cattle stays above NID 2026 even then (2020: 33.8 against 23.9 kt; under 1 year 11.6 against 8.2, over 1 year 22.1 against 15.7). Two causes: they eat more here (over 1 year 13% more), and their feed is less digestible here: about 72% by O'Mara's beef feeds, against about 77% implied by the inventory's figures. With the digestibilities of NID 2026 p. 176 (silage 70%, grazed grass 80%, concentrate 80%) the difference over 1 year would fall from 41% to 24%, but dairy cows would go from 1% to 9% below the inventory. Kept as it is.
+- The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 33.6 here; of a female calf 31.8, 23.0, 30.7 here. All cattle, enteric: 457 kt here, 450 (NIR 2024), 432 (NID 2026).
+- Part of the growth of cattle over 2 years gets no feed. Their gain is spread over a full year (Henn et al. 2023), but the herd numbers are also already reduced for the part of the year they are present, so the part year counts twice in the feed for growth. A DxD steer slaughtered at about 820 days (2020) gains about 65 kg in its third year and is fed for about 16 kg. The average weights are right. Feeding the 1-2 year gain instead would raise national 2020 enteric CH4 by 6.8 kt (456.6 → 463.4; NID 2026 432.1), all of it in cattle over 1 year, already 17% above the inventory. Kept as it is, to be looked at with the feed of young cattle as a whole.
 - O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
 - The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
 - Milk fat is fixed at 3.5%. The inventory has 4.20% for 2020 (NIR 2024 Annex 3.3 Table 3.3.J(ii)). Under review (D3).

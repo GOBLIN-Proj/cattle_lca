@@ -62,15 +62,15 @@ class EF31TestCase(unittest.TestCase):
                          nh3 * TERRESTRIAL_NH3)
 
     def test_national_2020_cattle(self):
-        """Measured before the change (plan, 2026-12-14): freshwater 4.79 kt P eq, marine 57.0 kt N eq,
-        terrestrial 150.0 million mol N eq."""
+        """Freshwater 4.79 kt P eq, marine 57.1 kt N eq, terrestrial 150.3 million mol N eq (4.786, 57.03 and 150.02
+        before the weight gains of the COHORTS model, dossier Q5)."""
         h = self.herd
-        self.assertAlmostEqual(self.ep.total_grazing_soils_eutrophication_freshwater_ef31(h) / 1e6, 4.786, places=3)
+        self.assertAlmostEqual(self.ep.total_grazing_soils_eutrophication_freshwater_ef31(h) / 1e6, 4.793, places=3)
         marine = self.ep.total_manure_eutrophication_marine_ef31(h) + self.ep.total_grazing_soils_eutrophication_marine_ef31(h)
-        self.assertAlmostEqual(marine / 1e6, 57.03, places=2)
+        self.assertAlmostEqual(marine / 1e6, 57.12, places=2)
         terrestrial = (self.ep.total_manure_eutrophication_terrestrial_ef31(h)
                        + self.ep.total_grazing_soils_eutrophication_terrestrial_ef31(h))
-        self.assertAlmostEqual(terrestrial / 1e6, 150.02, places=2)
+        self.assertAlmostEqual(terrestrial / 1e6, 150.33, places=2)
 
 
 class EF31TableTestCase(unittest.TestCase):
