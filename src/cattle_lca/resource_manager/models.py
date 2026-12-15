@@ -235,6 +235,7 @@ class Animal_Features(object):
             )
             bulls_weight_gain = row.get("bulls_weight_gain")
             milk_protein_percent = row.get("milk_protein_percent")
+            milk_fat_percent = row.get("milk_fat_percent")
 
             self.animal_features = {
                 "birth_weight": birth_weight,
@@ -263,6 +264,7 @@ class Animal_Features(object):
                 "BxB_steers_more_2_yr_weight_gain": BxB_steers_more_2_yr_weight_gain,
                 "bulls_weight_gain": bulls_weight_gain,
                 "milk_protein_percent": milk_protein_percent,
+                "milk_fat_percent": milk_fat_percent,
             }
 
     def get_birth_weight(self):
@@ -499,6 +501,15 @@ class Animal_Features(object):
         """
         return self.animal_features.get("milk_protein_percent")
 
+    def get_milk_fat_percent(self):
+        """
+        Milk fat content, in net energy for lactation (Eq 10.8) (% of milk).
+
+        Returns:
+            float: The value.
+        """
+        return self.animal_features.get("milk_fat_percent")
+
     def get_data(self):
         """
         Get the DataFrame containing the animal features data.
@@ -652,6 +663,28 @@ class Emissions_Factors(object):
             ef_nex_dung_n_per_kg_dmi_dairy = row.get("ef_nex_dung_n_per_kg_dmi_dairy")
             ef_nex_urine_share_diet_n_slope = row.get("ef_nex_urine_share_diet_n_slope")
             ef_nex_urine_share_intercept = row.get("ef_nex_urine_share_intercept")
+            ef_rem_constant = row.get("ef_rem_constant")
+            ef_rem_de_slope = row.get("ef_rem_de_slope")
+            ef_rem_de_squared = row.get("ef_rem_de_squared")
+            ef_rem_de_inverse = row.get("ef_rem_de_inverse")
+            ef_reg_constant = row.get("ef_reg_constant")
+            ef_reg_de_slope = row.get("ef_reg_de_slope")
+            ef_reg_de_squared = row.get("ef_reg_de_squared")
+            ef_reg_de_inverse = row.get("ef_reg_de_inverse")
+            ef_metabolic_weight_exponent = row.get("ef_metabolic_weight_exponent")
+            ef_neg_coefficient = row.get("ef_neg_coefficient")
+            ef_neg_gain_exponent = row.get("ef_neg_gain_exponent")
+            ef_nel_constant = row.get("ef_nel_constant")
+            ef_nel_fat_slope = row.get("ef_nel_fat_slope")
+            ef_vs_urinary_energy_fraction = row.get("ef_vs_urinary_energy_fraction")
+            ef_vs_ash_fraction = row.get("ef_vs_ash_fraction")
+            ef_vs_gross_energy_per_kg_dm = row.get("ef_vs_gross_energy_per_kg_dm")
+            ef_manure_b0 = row.get("ef_manure_b0")
+            ef_mcf_pasture = row.get("ef_mcf_pasture")
+            ef_tan_fraction_of_n = row.get("ef_tan_fraction_of_n")
+            ef_p_per_n_excreted = row.get("ef_p_per_n_excreted")
+            ef_allocation_live_weight_energy = row.get("ef_allocation_live_weight_energy")
+            ef_allocation_milk_energy = row.get("ef_allocation_milk_energy")
 
             self.emissions_factors = {
                 "ef_net_energy_for_maintenance_non_lactating_cow": ef_net_energy_for_maintenance_non_lactating_cow,
@@ -709,6 +742,28 @@ class Emissions_Factors(object):
                 "ef_nex_dung_n_per_kg_dmi_dairy": ef_nex_dung_n_per_kg_dmi_dairy,
                 "ef_nex_urine_share_diet_n_slope": ef_nex_urine_share_diet_n_slope,
                 "ef_nex_urine_share_intercept": ef_nex_urine_share_intercept,
+                "ef_rem_constant": ef_rem_constant,
+                "ef_rem_de_slope": ef_rem_de_slope,
+                "ef_rem_de_squared": ef_rem_de_squared,
+                "ef_rem_de_inverse": ef_rem_de_inverse,
+                "ef_reg_constant": ef_reg_constant,
+                "ef_reg_de_slope": ef_reg_de_slope,
+                "ef_reg_de_squared": ef_reg_de_squared,
+                "ef_reg_de_inverse": ef_reg_de_inverse,
+                "ef_metabolic_weight_exponent": ef_metabolic_weight_exponent,
+                "ef_neg_coefficient": ef_neg_coefficient,
+                "ef_neg_gain_exponent": ef_neg_gain_exponent,
+                "ef_nel_constant": ef_nel_constant,
+                "ef_nel_fat_slope": ef_nel_fat_slope,
+                "ef_vs_urinary_energy_fraction": ef_vs_urinary_energy_fraction,
+                "ef_vs_ash_fraction": ef_vs_ash_fraction,
+                "ef_vs_gross_energy_per_kg_dm": ef_vs_gross_energy_per_kg_dm,
+                "ef_manure_b0": ef_manure_b0,
+                "ef_mcf_pasture": ef_mcf_pasture,
+                "ef_tan_fraction_of_n": ef_tan_fraction_of_n,
+                "ef_p_per_n_excreted": ef_p_per_n_excreted,
+                "ef_allocation_live_weight_energy": ef_allocation_live_weight_energy,
+                "ef_allocation_milk_energy": ef_allocation_milk_energy,
             }
 
     def get_ef_net_energy_for_maintenance_non_lactating_cow(self):
@@ -1217,6 +1272,204 @@ class Emissions_Factors(object):
             float: The value.
         """
         return self.emissions_factors.get("ef_nex_urine_share_intercept")
+
+    def get_ef_rem_constant(self):
+        """
+        REM constant (Eq 10.14) (dimensionless).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_rem_constant")
+
+    def get_ef_rem_de_slope(self):
+        """
+        REM coefficient on digestible energy (Eq 10.14) (10^-3 (% DE)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_rem_de_slope")
+
+    def get_ef_rem_de_squared(self):
+        """
+        REM coefficient on digestible energy squared (Eq 10.14) (10^-5 (% DE)-2).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_rem_de_squared")
+
+    def get_ef_rem_de_inverse(self):
+        """
+        REM coefficient on 1 / digestible energy (Eq 10.14) (% DE).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_rem_de_inverse")
+
+    def get_ef_reg_constant(self):
+        """
+        REG constant (Eq 10.15) (dimensionless).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_reg_constant")
+
+    def get_ef_reg_de_slope(self):
+        """
+        REG coefficient on digestible energy (Eq 10.15) (10^-3 (% DE)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_reg_de_slope")
+
+    def get_ef_reg_de_squared(self):
+        """
+        REG coefficient on digestible energy squared (Eq 10.15) (10^-5 (% DE)-2).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_reg_de_squared")
+
+    def get_ef_reg_de_inverse(self):
+        """
+        REG coefficient on 1 / digestible energy (Eq 10.15) (% DE).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_reg_de_inverse")
+
+    def get_ef_metabolic_weight_exponent(self):
+        """
+        Exponent on live weight (Eq 10.3) and on relative weight (Eq 10.6) (dimensionless).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_metabolic_weight_exponent")
+
+    def get_ef_neg_coefficient(self):
+        """
+        Coefficient in net energy for growth (Eq 10.6) (dimensionless).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_neg_coefficient")
+
+    def get_ef_neg_gain_exponent(self):
+        """
+        Exponent on daily weight gain in net energy for growth (Eq 10.6) (dimensionless).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_neg_gain_exponent")
+
+    def get_ef_nel_constant(self):
+        """
+        Net energy for lactation, constant (Eq 10.8) (MJ (kg milk)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_nel_constant")
+
+    def get_ef_nel_fat_slope(self):
+        """
+        Net energy for lactation, coefficient on milk fat (Eq 10.8) (MJ (kg milk)-1 (% fat)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_nel_fat_slope")
+
+    def get_ef_vs_urinary_energy_fraction(self):
+        """
+        UE, urinary energy in volatile solids (Eq 10.24) (fraction of GE).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_vs_urinary_energy_fraction")
+
+    def get_ef_vs_ash_fraction(self):
+        """
+        ASH, ash content of manure in volatile solids (Eq 10.24) (fraction of dry matter intake).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_vs_ash_fraction")
+
+    def get_ef_vs_gross_energy_per_kg_dm(self):
+        """
+        Gross energy per kg dietary dry matter in volatile solids (Eq 10.24) (MJ (kg DM)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_vs_gross_energy_per_kg_dm")
+
+    def get_ef_manure_b0(self):
+        """
+        B0, maximum methane from manure (Eq 10.23), used for stored manure and for dung at pasture (m3 CH4 (kg VS)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_manure_b0")
+
+    def get_ef_mcf_pasture(self):
+        """
+        MCF, dung deposited at pasture (fraction).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_mcf_pasture")
+
+    def get_ef_tan_fraction_of_n(self):
+        """
+        Ammoniacal N (TAN) as a share of N, at pasture, in the house, in the store and at spreading (kg TAN (kg N)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_tan_fraction_of_n")
+
+    def get_ef_p_per_n_excreted(self):
+        """
+        P excreted per kg N excreted (1.8 / 5) (kg P (kg N)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_p_per_n_excreted")
+
+    def get_ef_allocation_live_weight_energy(self):
+        """
+        Energy in live weight sold, for milk / meat allocation (MJ (kg live weight)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_allocation_live_weight_energy")
+
+    def get_ef_allocation_milk_energy(self):
+        """
+        Energy in milk sold, for milk / meat allocation (MJ (kg milk)-1).
+
+        Returns:
+            float: The value.
+        """
+        return self.emissions_factors.get("ef_allocation_milk_energy")
 
     def get_data(self):
         """

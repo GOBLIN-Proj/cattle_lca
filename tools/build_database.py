@@ -19,7 +19,8 @@ factors, owner 2026-12-14), one row per factor, each row with its own status and
 
 Provenance tables:
 - ``column_metadata``: for every column of every data table, its unit, meaning, status, source id, reference
-  (table, equation or page), the Farm LCA workbook cell it came from, and a note;
+  (table, equation or page), the Farm LCA workbook cell it came from, a note, and the last check against the latest
+  edition of its source (what it was checked against, the date, the result; blank when not yet checked);
 - ``row_sources``: for the three tables with one row per type, the source of each row;
 - ``sources``: the documents behind the source ids;
 - ``build_info``: the package version (from the file name), the schema version, and the SHA-256 of every input
@@ -33,6 +34,12 @@ Status vocabulary:
 - ``not_traced``: no source or origin found yet;
 - ``key``: an identifier column;
 - ``row``: the source is given per row in ``row_sources``.
+
+Check results (``column_metadata.check_result``, and ``SOURCES`` in ``resource_manager/units.py``):
+- ``current``: equals the latest edition of its source;
+- ``superseded``: a newer edition gives another value (in the note);
+- ``differs from inventory``: Ireland's inventory uses another value (in the note);
+- ``not traced``: no primary source found yet.
 
 The script also regenerates the copies that must not drift: ``src/cattle_lca/database/cattle_database_transaction.sql``
 (an SQL dump) and ``tests/data/<table>.csv``, both CRLF.
@@ -53,7 +60,7 @@ SOURCES_DIR = os.path.join(ROOT, "data_sources")
 DB_DIR = os.path.join(ROOT, "src", "cattle_lca", "database")
 TEST_DATA = os.path.join(ROOT, "tests", "data")
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 COUNTRY_TABLES = ["emissions_factors_database", "animal_features_database"]
 TYPE_TABLES = {  # table -> (source file, key column)
     "grass_database": ("grass.csv", "grass_genus"),
@@ -65,6 +72,7 @@ CF_TABLES = {  # table -> source file; one row per factor, provenance per row
     "characterisation_factors_ef31": "characterisation_factors_ef31.csv",
 }
 DATA_TABLES = COUNTRY_TABLES + list(TYPE_TABLES)
+CHECK_RESULTS = {"current", "superseded", "differs from inventory", "not traced"}
 STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced", "key", "row"}
 ROW_STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced"}
 INPUT_FILES = ["schema.sql", "country_values.csv", "grass.csv", "concentrate.csv", "upstream.csv",
@@ -73,7 +81,8 @@ INPUT_FILES = ["schema.sql", "country_values.csv", "grass.csv", "concentrate.csv
 PROVENANCE_SCHEMA = """
 CREATE TABLE "column_metadata" (
     "table_name" TEXT, "column_name" TEXT, "unit" TEXT, "description" TEXT, "status" TEXT,
-    "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT
+    "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT,
+    "checked_against" TEXT, "checked_on" TEXT, "check_result" TEXT
 );
 CREATE TABLE "row_sources" (
     "table_name" TEXT, "row_number" INTEGER, "row_key" TEXT, "status" TEXT,
@@ -134,6 +143,9 @@ def _check(con, meta, row_sources, sources):
             raise ValueError(f"column_metadata: bad status {m['status']!r} for {key}")
         if m["status"] not in ("key", "row") and m["source_id"] not in source_ids:
             raise ValueError(f"column_metadata: unknown source {m['source_id']!r} for {key}")
+        check = (m["checked_against"], m["checked_on"], m["check_result"])
+        if any(check) and not (all(check) and m["check_result"] in CHECK_RESULTS):
+            raise ValueError(f"column_metadata: incomplete or unknown check {check} for {key}")
     for table in DATA_TABLES + list(CF_TABLES):
         cols = set(_columns(con, table))
         documented = {c for t, c in seen if t == table}
@@ -201,9 +213,10 @@ def build(db_path):
 
         _check(con, meta, row_sources, sources)
 
-        con.executemany('INSERT INTO "column_metadata" VALUES (?,?,?,?,?,?,?,?,?)',
+        con.executemany('INSERT INTO "column_metadata" VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
                         [(m["table"], m["column"], m["unit"], m["description"], m["status"], m["source_id"],
-                          m["reference"], m["workbook_cell"], m["note"]) for m in meta])
+                          m["reference"], m["workbook_cell"], m["note"], m["checked_against"], m["checked_on"],
+                          m["check_result"]) for m in meta])
         con.executemany('INSERT INTO "row_sources" VALUES (?,?,?,?,?,?,?,?)',
                         [(r["table"], int(r["row"]), r["key"], r["status"], r["source_id"], r["reference"],
                           r["workbook_cell"], r["note"]) for r in row_sources])

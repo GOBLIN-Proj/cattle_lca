@@ -8,6 +8,7 @@ animal characteristics, and other environmental impact parameters specific to va
 and management practices (e.g., feeding, manure management). This centralized management supports the calculation and analysis of environmental 
 impacts associated with different livestock management strategies.
 """
+from cattle_lca.resource_manager import units
 from cattle_lca.resource_manager.data_loader import Loader
 
 class LCADataManager:
@@ -437,9 +438,9 @@ class LCADataManager:
         }
 
 
-        self.milk_density = 1.033  # kg/l
+        self.milk_density = units.MILK_KG_PER_LITRE  # kg/l
 
-        self.fat = 3.5  # %
+        self.fat = self.loader_class.animal_features.get_milk_fat_percent()  # %
 
 
         self.storage_TAN = {
@@ -620,6 +621,146 @@ class LCADataManager:
         """
         ef = self.loader_class.emissions_factors
         return ef.get_ef_nex_gain_protein_intercept(), ef.get_ef_nex_gain_protein_neg_slope()
+
+    def get_rem_coefficients(self):
+        """
+        Retrieves the coefficients a, b, c, d of REM = a - b x DE + c x DE^2 - d / DE (IPCC Eq 10.14), powers of ten applied.
+
+        Returns:
+            tuple: (a, b, c, d).
+        """
+        ef = self.loader_class.emissions_factors
+        return (
+            ef.get_ef_rem_constant(),
+            ef.get_ef_rem_de_slope() * units.PER_THOUSAND,
+            ef.get_ef_rem_de_squared() * units.PER_HUNDRED_THOUSAND,
+            ef.get_ef_rem_de_inverse(),
+        )
+
+    def get_reg_coefficients(self):
+        """
+        Retrieves the coefficients a, b, c, d of REG = a - b x DE + c x DE^2 - d / DE (IPCC Eq 10.15), powers of ten applied.
+
+        Returns:
+            tuple: (a, b, c, d).
+        """
+        ef = self.loader_class.emissions_factors
+        return (
+            ef.get_ef_reg_constant(),
+            ef.get_ef_reg_de_slope() * units.PER_THOUSAND,
+            ef.get_ef_reg_de_squared() * units.PER_HUNDRED_THOUSAND,
+            ef.get_ef_reg_de_inverse(),
+        )
+
+    def get_metabolic_weight_exponent(self):
+        """
+        Retrieves the exponent on live weight (IPCC Eq 10.3) and on relative weight (Eq 10.6).
+
+        Returns:
+            float: dimensionless.
+        """
+        return self.loader_class.emissions_factors.get_ef_metabolic_weight_exponent()
+
+    def get_neg_coefficients(self):
+        """
+        Retrieves the coefficient and the weight-gain exponent of net energy for growth (IPCC Eq 10.6).
+
+        Returns:
+            tuple: (coefficient, exponent).
+        """
+        ef = self.loader_class.emissions_factors
+        return ef.get_ef_neg_coefficient(), ef.get_ef_neg_gain_exponent()
+
+    def get_nel_coefficients(self):
+        """
+        Retrieves the constant and the milk fat coefficient of net energy for lactation (IPCC Eq 10.8).
+
+        Returns:
+            tuple: (constant, fat coefficient), MJ per kg milk.
+        """
+        ef = self.loader_class.emissions_factors
+        return ef.get_ef_nel_constant(), ef.get_ef_nel_fat_slope()
+
+    def get_vs_urinary_energy_fraction(self):
+        """
+        Retrieves UE, the share of gross energy lost in urine (IPCC Eq 10.24).
+
+        Returns:
+            float: fraction of GE.
+        """
+        return self.loader_class.emissions_factors.get_ef_vs_urinary_energy_fraction()
+
+    def get_vs_ash_fraction(self):
+        """
+        Retrieves ASH, the ash content of manure (IPCC Eq 10.24).
+
+        Returns:
+            float: fraction of dry matter intake.
+        """
+        return self.loader_class.emissions_factors.get_ef_vs_ash_fraction()
+
+    def get_vs_gross_energy_per_kg_dm(self):
+        """
+        Retrieves the gross energy per kg dietary dry matter used for volatile solids (IPCC Eq 10.24).
+
+        Returns:
+            float: MJ per kg dry matter.
+        """
+        return self.loader_class.emissions_factors.get_ef_vs_gross_energy_per_kg_dm()
+
+    def get_manure_b0(self):
+        """
+        Retrieves B0, the maximum methane from manure (IPCC Eq 10.23).
+
+        Returns:
+            float: m3 CH4 per kg volatile solids.
+        """
+        return self.loader_class.emissions_factors.get_ef_manure_b0()
+
+    def get_mcf_pasture(self):
+        """
+        Retrieves the methane conversion factor for dung deposited at pasture.
+
+        Returns:
+            float: fraction.
+        """
+        return self.loader_class.emissions_factors.get_ef_mcf_pasture()
+
+    def get_tan_fraction_of_n(self):
+        """
+        Retrieves the ammoniacal N (TAN) share of N.
+
+        Returns:
+            float: kg TAN per kg N.
+        """
+        return self.loader_class.emissions_factors.get_ef_tan_fraction_of_n()
+
+    def get_p_per_n_excreted(self):
+        """
+        Retrieves the P excreted per kg N excreted.
+
+        Returns:
+            float: kg P per kg N.
+        """
+        return self.loader_class.emissions_factors.get_ef_p_per_n_excreted()
+
+    def get_allocation_live_weight_energy(self):
+        """
+        Retrieves the energy in live weight sold, for milk / meat allocation.
+
+        Returns:
+            float: MJ per kg live weight.
+        """
+        return self.loader_class.emissions_factors.get_ef_allocation_live_weight_energy()
+
+    def get_allocation_milk_energy(self):
+        """
+        Retrieves the energy in milk sold, for milk / meat allocation.
+
+        Returns:
+            float: MJ per kg milk.
+        """
+        return self.loader_class.emissions_factors.get_ef_allocation_milk_energy()
 
     def get_fat(self):
         """

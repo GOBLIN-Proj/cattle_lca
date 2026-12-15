@@ -58,7 +58,29 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_prp_n2o_cattle_dung"	REAL,
 	"ef_nex_dung_n_per_kg_dmi_dairy"	REAL,
 	"ef_nex_urine_share_diet_n_slope"	REAL,
-	"ef_nex_urine_share_intercept"	REAL
+	"ef_nex_urine_share_intercept"	REAL,
+	"ef_rem_constant"	REAL,
+	"ef_rem_de_slope"	REAL,
+	"ef_rem_de_squared"	REAL,
+	"ef_rem_de_inverse"	REAL,
+	"ef_reg_constant"	REAL,
+	"ef_reg_de_slope"	REAL,
+	"ef_reg_de_squared"	REAL,
+	"ef_reg_de_inverse"	REAL,
+	"ef_metabolic_weight_exponent"	REAL,
+	"ef_neg_coefficient"	REAL,
+	"ef_neg_gain_exponent"	REAL,
+	"ef_nel_constant"	REAL,
+	"ef_nel_fat_slope"	REAL,
+	"ef_vs_urinary_energy_fraction"	REAL,
+	"ef_vs_ash_fraction"	REAL,
+	"ef_vs_gross_energy_per_kg_dm"	REAL,
+	"ef_manure_b0"	REAL,
+	"ef_mcf_pasture"	REAL,
+	"ef_tan_fraction_of_n"	REAL,
+	"ef_p_per_n_excreted"	REAL,
+	"ef_allocation_live_weight_energy"	REAL,
+	"ef_allocation_milk_energy"	REAL
 );
 
 CREATE TABLE "animal_features_database" (
@@ -88,7 +110,8 @@ CREATE TABLE "animal_features_database" (
 	"BxB_heifers_more_2_yr_weight_gain"	REAL,
 	"BxB_steers_more_2_yr_weight_gain"	REAL,
 	"bulls_weight_gain"	REAL,
-	"milk_protein_percent"	REAL
+	"milk_protein_percent"	REAL,
+	"milk_fat_percent"	REAL
 );
 
 CREATE TABLE "grass_database" (

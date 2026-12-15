@@ -41,6 +41,13 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Every number typed into the calculations now has one home and a source (no change in results).** About 35 numbers were written straight into `lca.py` and the data manager with no source, some of them in several places.
+  - **What changes physically:** nothing. Every value and every output is the same to the last digit (golden test, both dependency sets).
+  - **Conversions** go to the new module `resource_manager/units.py`: 44/12, 44/28, 17/14, 365 days, 24 hours, 1000 g/kg, 0.67 kg CH4 per m3, 55.65 MJ per kg CH4, 1.033 kg per litre of milk. Same place and pattern as landcover_lca and landcover_assignment.
+  - **Every other value** goes to the database (23 new columns): the coefficients of IPCC Eq 10.3, 10.6, 10.8, 10.14 and 10.15; urinary energy 0.04, ash 0.08 and 18.45 MJ/kg DM for volatile solids; B0 0.10; pasture MCF 0.02; ammoniacal share of N 0.6; P per N 1.8/5; milk fat 3.5%; the milk / meat allocation energies 12.36 and 2.5 MJ/kg.
+  - **One value, read everywhere.** The fractions of N (0.1) and P (0.03) leached were already in the database, but only fertiliser read them; grazing and spreading used their own typed copies. Worked case: doubling the N fraction in the database used to raise fertiliser N leached from 2,146 to 4,291 t (national 2020 herd, example farm inputs) and leave the 44,311 t from grazing and spreading unchanged. Now all three move together.
+  - **Each value was checked against the latest edition of its source** (2026-12-15), and the result is recorded with it: `current`, `superseded`, `differs from inventory` or `not traced`. Values that are out of date are marked, not changed, here: see *Known issues*. Each will be changed on its own, with its effect measured.
+  - Decision record: owner, 2026-12-15 (dossier D-Const). This commit.
 - **Eutrophication by the JRC Environmental Footprint 3.1 method, alongside CML (new results; CML unchanged).**
   - **What happens physically.** The same emissions as for CML: ammonia lost to air, N and P leached to water. EF 3.1 scores where each one does harm, in three separate categories with their own units, never added together:
     - freshwater, kg P eq: P leached × 1.0 (rivers and lakes are short of P);
@@ -254,6 +261,10 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- `resource_manager/units.py`, with `SOURCES`: unit, source, date checked and result for every conversion.
+- `column_metadata` columns `checked_against`, `checked_on`, `check_result` (blank for the older columns not yet checked); database schema version 2.
+- `Allocation` takes an optional `ef_country` (default `"ireland"`), because its two energy values now come from the database. `Allocation()` works as before.
+- `tests/constants_test.py`: fails if a number is typed into `lca.py` or the data manager, if a conversion or a moved value lacks a source or a check, or if a database value does not reach every method that uses it.
 - **Raw emissions test** (`tests/raw_emissions_test.py`): the four raw totals equal the per-head methods × population, and each kg PO4e result equals raw emission × weight.
 - **Storage N2O test** (`tests/storage_n2o_test.py`): direct and indirect equal the per-head methods × population × 44/28, and their sum equals `Total_storage_N2O`.
 - **Weight gain test** (`tests/weight_gain_test.py`): every cohort reads its own weight-gain column from the database.
@@ -278,7 +289,12 @@
 - Cattle housing and storage NH3 (70.8 kt NH3-N, 2020) is above the inventory's 47.7 kt for all animals (3.B.5). The NH3 factors come from the workbook and are still to be traced.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
 - Feed quality (grass crude protein 18.5%, digestibility 70%; concentrate crude protein 13.8%) is still to be traced, and the NID uses other values. It sets N intake, so N excreted and now the urine share at grass (diet 2.8-2.9% N; combined grazing factor 0.00892 against the NID's 0.0086). Under review (D7).
-- Manure CH4 (36.95 kt, 2020) is below the inventory (53.38 kt): B0 is a fixed 0.10 in the code (CRT implies 0.24 dairy, 0.18 other cattle) and the MCFs come from the workbook (IPCC 2006); NID 2026 uses other values. Under review (D4, D5).
+- Manure CH4 (36.95 kt, 2020) is below the inventory (53.38 kt). Under review (D4, D5):
+  - **B0 is 0.10 for all cattle, which is the IPCC value for buffalo** (2006 Table 10A-6; 2019 Refinement Table 10.16A). Cattle are 0.24 (dairy) and 0.18 (other); dung at grass is 0.19 for all animals. The CRT uses 0.24 and 0.18.
+  - **Pasture MCF is 0.02, the IPCC 2006 value for a warm climate** (Table 10.17; cool 0.01). It is now 0.0047 (2019 Refinement Table 10.17; NID 2026 p. 176).
+  - Stored slurry MCF is 0.17 (NID 2026 p. 176: 0.21).
+- Milk fat is fixed at 3.5%. The inventory has 4.20% for 2020 (NIR 2024 Annex 3.3 Table 3.3.J(ii)). Under review (D3).
+- No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5), P leached (0.03) and milk density (1.033), all from the Farm LCA workbook; and the allocation energies 12.36 and 2.5 MJ/kg, which are not in the workbook either.
 - Database values that differ from the Farm LCA workbook:
   - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);
   - broadcast slurry NH3 0.342 (workbook 0.324);

@@ -26,23 +26,24 @@ CREATE TABLE "animal_features_database" (
 	"BxB_heifers_more_2_yr_weight_gain"	REAL,
 	"BxB_steers_more_2_yr_weight_gain"	REAL,
 	"bulls_weight_gain"	REAL,
-	"milk_protein_percent"	REAL
+	"milk_protein_percent"	REAL,
+	"milk_fat_percent"	REAL
 );
-INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.71,0.56,0.53,0.54,0.85,0.87,0.65,0.81,0.56,0.83,0.68,0.84,0.09,0.22,0.06,0.2,0.07,0.26,0.0,3.55199807135969081e+00);
+INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.71,0.56,0.53,0.54,0.85,0.87,0.65,0.81,0.56,0.83,0.68,0.84,0.09,0.22,0.06,0.2,0.07,0.26,0.0,3.55199807135969081e+00,3.5);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','1');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','1f55e72e3fdfecce4a8771851ce77affddd087a99e913e7ff31c9f58708c3d64');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','b0e9c2b62037466590353e6bb15a3d480a5c5a2faa1553e32ab0dfaf5a2c2648');
+INSERT INTO "build_info" VALUES('schema_version','2');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','f69086fee1d1a14780fc30cf95f3ac2114dda7813ff915da73f34b0a3a733e36');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','be9e6e20a944da260d072f376e19d17838c0ee8b3dbb18aa66090511307ff032');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','a2fcf0583b240759883e12cf1b9e4a421ef6e2da972f184e16a4895f5d385b74');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','5f8e69325ba015703c8b50ce4da9803f86ba74b26353b97b03dae0e324aa8e97');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','7664c6c2ba122c540184c44b99b5d9c9e46ed4019069d92eb4155c998d7286bd');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','2ffdbf583276467af51b4672dc6cc87e46cf08b5ecc59afc359ceb56b9520d99');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','ffa870c3affc55d4a4dcea887b053cf21cf79eb3ba4ac5c7d1d2aff2fd225c2a');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','6c34ee5278d158fe516bd616277c0a750edaf53ddd45a725c5a2a90525a80d01');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -78,131 +79,155 @@ INSERT INTO "characterisation_factors_ef31" VALUES('EF 3.1','eutrophication_mari
 INSERT INTO "characterisation_factors_ef31" VALUES('EF 3.1','eutrophication_terrestrial','ammonia','air','IE','mol N eq (kg NH3)-1',1.085,'literature','jrc_ef31','EF 3.1 ILCD lciamethods/b5c614d2-def3-11e6-bf01-fe55135034f3.xml (Eutrophication, terrestrial)','EF 3.1 flow: ammonia(Mass,kg,Emissions to air, unspecified)');
 CREATE TABLE "column_metadata" (
     "table_name" TEXT, "column_name" TEXT, "unit" TEXT, "description" TEXT, "status" TEXT,
-    "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT
+    "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT,
+    "checked_against" TEXT, "checked_on" TEXT, "check_result" TEXT
 );
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_country','','country key','key','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_non_lactating_cow','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F8','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_lactating_cow','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F9','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_bulls','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F10','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_pasture','dimensionless','Ca, activity coefficient, pasture (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','REFS!F11','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_large_area','dimensionless','Ca, activity coefficient, large grazing area (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','REFS!F12','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_stall','dimensionless','Ca, activity coefficient, stall (0) (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_females','dimensionless','C, growth coefficient, females (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F13','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_castrates','dimensionless','C, growth coefficient, castrates (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F14','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_bulls','dimensionless','C, growth coefficient, bulls (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F15','DB 1.0; workbook and IPCC 1.2 (finding F1, D-DB dossier); kept unchanged');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_pregnancy','dimensionless','Cpregnancy (Eq 10.13)','ipcc','ipcc2006_v4_ch10','Table 10.7 (to check)','REFS!F16','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_dairy_cow','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_steer','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_calves','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_bulls','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition','kg NH3-N (kg TAN)-1','NH3 loss from TAN in urine and dung deposited at pasture','workbook','uk_nh3_inventory','edition not traced','REFS!B44','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o','kg N2O-N (kg N)-1','EF3 PRP, cattle, one combined value for urine and dung (0.02 x 0.44)','workbook','nir2021','page not traced','REFS!B34','Not read by the calculations since 0.4.0: grazing N2O uses ef_prp_n2o_cattle_urine and ef_prp_n2o_cattle_dung (dossier D9b). Kept as the workbook value. Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_prp_n2o_cattle_urine','kg N2O-N (kg N)-1','EF3, direct N2O from urine N deposited by grazing cattle','inventory','nid2026','Table 5.6, p. 183 (Krol et al. 2016)','none','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_prp_n2o_cattle_dung','kg N2O-N (kg N)-1','EF3, direct N2O from dung N deposited by grazing cattle','inventory','nid2026','Table 5.6, p. 183 (Krol et al. 2016)','none','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_dung_n_per_kg_dmi_dairy','kg N (kg DM)-1','Dairy cows: N in dung per kg dry matter eaten','inventory','nid2026','Annex 3.3.E, p. 366 (Burke et al. 2008)','none','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_urine_share_diet_n_slope','(% N in diet)-1','Other cattle: urine share of N excreted = slope x % N in diet + intercept','inventory','nid2026','Annex 3.3.E, p. 366 (De Prado et al. 2006)','none','The NID prints Nurine = (0.1369 x % N in diet) + 0.262 without a unit; as kg N a year it would be under 1 kg, so it is read as the urine share of N excreted');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_urine_share_intercept','dimensionless','Other cattle: urine share of N excreted = slope x % N in diet + intercept','inventory','nid2026','Annex 3.3.E, p. 366 (De Prado et al. 2006)','none','As ef_nex_urine_share_diet_n_slope');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_direct_n2o_emissions_soils','kg N2O-N (kg N)-1','EF1, direct N2O from manure N spread on land','ipcc','ipcc2019_v4_ch11','Table 11.1 (Updated), p. 11.13, other N inputs (animal manures, footnote 6), wet climate','REFS!B32','Workbook 0.01 (IPCC 2006 aggregate); CRT 2026 3.D.1.b.i IEF 0.00592');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_atmospheric_deposition_to_soils_and_water','kg N2O-N (kg NH3-N + NOx-N volatilised)-1','EF4','inventory','nid2026','Eq 11.9, p. 184','REFS!B37','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_from_leaching_and_runoff','kg N2O-N (kg N leached)-1','EF5','inventory','crt2026','Table3.D, 3.D.2.b IEF 0.011 (2020); IPCC 2019 Refinement Table 11.3','REFS!B39 (0.0075, IPCC 2006)','Departs from the workbook; matches the inventory and the 2019 Refinement');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_liquid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, liquid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F24','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, solid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F25','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_tank','kg NH3-N (kg TAN)-1','NH3 loss from TAN in tank storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F26','The code uses it only for ''biodigester''; tank storage uses ef_TAN_house_liquid (report C6)');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in solid storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F27','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, liquid tank without crust, 10 C','ipcc','ipcc2006_v4_ch10','Table 10.17 (to check)','REFS!AU2 (temperature 10 C, REFS!AO2)','NID 2026 uses 21% (p. 176); report D5');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_storage','fraction','MCF, solid storage','workbook','farm_lca_workbook','IPCC 2006 Table 10.17 row to check','REFS!AT2 0.1 (REFS!F21 holds 0.04)','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_anaerobic_digestion','fraction','MCF, anaerobic digestion','not_traced','none','','none (REFS!F22 holds 0)','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_liquid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank liquid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_solid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank solid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_solid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, solid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_anaerobic_digestion','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank anaerobic digestion','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_daily_spreading_none','kg NH3-N (kg TAN)-1','NH3 loss, no spreading (0)','workbook','farm_lca_workbook','','REFS!B59','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_manure','kg NH3-N (kg TAN)-1','NH3 loss, solid manure spreading','workbook','uk_nh3_inventory','edition not traced','REFS!B63 (0.683), REFS!B45','DB 0.68; workbook 0.683 (finding F2); kept unchanged');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_broadcast','kg NH3-N (kg TAN)-1','NH3 loss, slurry broadcast','workbook','uk_nh3_inventory','edition not traced','REFS!B57 (0.324), REFS!B43','DB 0.342; workbook 0.324; trailing hose and injection are 0.324 x 0.7 and x 0.3 (report Q10); kept unchanged');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_injection','kg NH3-N (kg TAN)-1','NH3 loss, slurry injection (broadcast x 0.3)','workbook','uk_nh3_inventory','edition not traced','REFS!B58 = B57 x 0.3','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_trailing_hose','kg NH3-N (kg TAN)-1','NH3 loss, trailing hose (broadcast x 0.7)','workbook','uk_nh3_inventory','edition not traced','REFS!B60 = B57 x 0.7','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea','kg N2O-N (kg N)-1','EF1, urea','workbook','nir2019','page not traced','REFS!B30','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_and_nbpt','kg N2O-N (kg N)-1','EF1, urea + NBPT','workbook','nir2019','page not traced','REFS!B31','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea','workbook','uk_nh3_inventory','edition not traced','REFS!B40','Report Q6');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_and_nbpt_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea + NBPT (urea x 0.215)','literature','forrestal2016','0.45 x 0.215','REFS!B41','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_frac_leach_runoff','kg N (kg N)-1','FracLEACH-(H)','inventory','crt2026','Table3.D, FracLEACH 0.1 (2020)','REFS!B46','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_ammonium_nitrate','kg N2O-N (kg N)-1','EF1, CAN / AN','workbook','nir2019','page not traced','REFS!B29','CRT 2026 3.D.1.a IEF 0.0121 (2020)');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, ammonium fertilisers','workbook','uk_nh3_inventory','edition not traced','REFS!B42','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','Frac_P_Leach','kg P (kg P)-1','fraction of P lost by leaching','workbook','farm_lca_workbook','no source note in the workbook','REFS!B47','Also applied to N fertiliser (report Q7)');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_co2','t C (t urea)-1','EF, urea CO2 (Eq 11.13)','ipcc','ipcc2006_v4_ch11','Eq 11.13 (to check)','none','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_lime_co2','t C (t limestone)-1','EF, limestone CO2 (Eq 11.12)','ipcc','ipcc2006_v4_ch11','Eq 11.12 (to check)','none','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gross_energy_per_kg_dm','MJ (kg DM)-1','N intake: gross energy per kg dietary dry matter (Eq 10.32)','inventory','nid2026','Annex 3.3.E, Eq 10.32, printed p. 365','none (workbook uses 18.45)','NID cites O''Mara (2006); the IPCC 2006 default is 18.45');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_protein_to_n','kg protein (kg N)-1','dietary protein to N, also tissue protein to N in the weight-gain term (Eq 10.32, 10.33)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','Milking_cows!Q4 (6.25)','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_milk_protein_to_n','kg protein (kg N)-1','milk protein to milk N (Eq 10.33)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gain_protein_intercept','g protein (kg gain)-1','N retained in weight gain: 268 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gain_protein_neg_slope','g protein (MJ NEg)-1','N retained in weight gain: 7.03 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','');
-INSERT INTO "column_metadata" VALUES('animal_features_database','ef_country','','country key','key','','','','');
-INSERT INTO "column_metadata" VALUES('animal_features_database','birth_weight','kg','birth weight','not_traced','none','','none','');
-INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_bulls','kg','mature weight, bulls','not_traced','none','','none','');
-INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_dairy_cows','kg','mature weight, dairy cows','not_traced','none','','none','NID 2026: dairy cow 535 kg (DAFM, p. 168)');
-INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_suckler_cows','kg','mature weight, suckler cows','not_traced','none','','none','');
-INSERT INTO "column_metadata" VALUES('animal_features_database','dairy_cows_weight_gain','kg day-1','liveweight gain, dairy_cows','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','suckler_cows_weight_gain','kg day-1','liveweight gain, suckler_cows','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_f_weight_gain','kg day-1','liveweight gain, DxD_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_m_weight_gain','kg day-1','liveweight gain, DxD_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_f_weight_gain','kg day-1','liveweight gain, DxB_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_m_weight_gain','kg day-1','liveweight gain, DxB_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_f_weight_gain','kg day-1','liveweight gain, BxB_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_m_weight_gain','kg day-1','liveweight gain, BxB_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxD_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxD_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxB_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxB_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, BxB_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, BxB_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxD_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxD_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxB_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxB_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, BxB_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, BxB_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','bulls_weight_gain','kg day-1','liveweight gain, bulls','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5');
-INSERT INTO "column_metadata" VALUES('animal_features_database','milk_protein_percent','% of milk','milk protein content, default when the input has no milk_protein value (Eq 10.33)','inventory','nir2024_annex33','Table 3.3.J(ii) "Protein Content (%)", 2020 (sheet "3.3.J Energy metabolism", row 15)','none','Published as a fraction (0.03551998071359691); stored x 100. NID 2026 cites the CSO for milk protein (p. 366)');
-INSERT INTO "column_metadata" VALUES('grass_database','grass_genus','','grass type key','key','','','','');
-INSERT INTO "column_metadata" VALUES('grass_database','forage_dry_matter_digestibility','% of DM','forage dry matter digestibility','row','','see row_sources','REFS!X-Y','');
-INSERT INTO "column_metadata" VALUES('grass_database','crude_protein','% of DM','forage crude protein','row','','see row_sources','REFS!AA-AB','');
-INSERT INTO "column_metadata" VALUES('grass_database','gross_energy','MJ (kg DM)-1','forage gross energy','row','','see row_sources','','');
-INSERT INTO "column_metadata" VALUES('concentrate_database','con_type','','feed type key','key','','','','');
-INSERT INTO "column_metadata" VALUES('concentrate_database','con_dry_matter_digestibility','%','dry matter digestibility; also used as the DM content in Energy.gross_energy_from_concentrate','row','','see row_sources','','Report Q11');
-INSERT INTO "column_metadata" VALUES('concentrate_database','con_digestible_energy','% of GE','digestible energy','row','','see row_sources','','');
-INSERT INTO "column_metadata" VALUES('concentrate_database','con_crude_protein','% of DM','crude protein','row','','see row_sources','','');
-INSERT INTO "column_metadata" VALUES('concentrate_database','gross_energy_mje_dry_matter','MJ (kg DM)-1','gross energy','row','','see row_sources','','');
-INSERT INTO "column_metadata" VALUES('concentrate_database','con_co2_e','kg CO2e kg-1','upstream emissions of the feed','row','','see row_sources','','');
-INSERT INTO "column_metadata" VALUES('concentrate_database','con_po4_e','kg PO4e kg-1','upstream eutrophication of the feed','row','','see row_sources','','');
-INSERT INTO "column_metadata" VALUES('upstream_database','upstream_type','','upstream input key','key','','','','');
-INSERT INTO "column_metadata" VALUES('upstream_database','upstream_fu','','functional unit','row','','see row_sources','REFS!K','');
-INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_co2e','kg CO2e per FU','climate change','row','','see row_sources','REFS!L','');
-INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_po4e','kg PO4e per FU','eutrophication','row','','see row_sources','REFS!M','');
-INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_so2e','kg SO2e per FU','acidification','row','','see row_sources','REFS!N','');
-INSERT INTO "column_metadata" VALUES('upstream_database','upstream_mje','MJ per FU','primary energy','row','','see row_sources','REFS!O','');
-INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_sbe','kg Sb eq per FU','abiotic resource depletion','row','','see row_sources','REFS!P','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','method','','characterisation method','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','category','','impact category','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','flow','','emission (ammonia, nitrogen, phosphorus)','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','compartment','','where it is emitted (air, water)','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','location','','country the factor is for, or ''default'' where the method gives no country value','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','unit','','unit of the factor, per kg of the flow','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','value','','the characterisation factor (source per row)','row','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','status','','provenance status of the row','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','source_id','','source of the row (sources table)','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','reference','','table, page or file of the source','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','note','','note','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','method','','characterisation method','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','category','','impact category','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','flow','','emission (ammonia, nitrogen, phosphorus)','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','compartment','','where it is emitted (air, water)','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','location','','country the factor is for, or ''default'' where the method gives no country value','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','unit','','unit of the factor, per kg of the flow','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','value','','the characterisation factor (source per row)','row','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','status','','provenance status of the row','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','source_id','','source of the row (sources table)','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','reference','','table, page or file of the source','key','','','','');
-INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','note','','note','key','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_country','','country key','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_non_lactating_cow','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F8','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_lactating_cow','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F9','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_maintenance_bulls','MJ day-1 kg-0.75','Cfi, net energy for maintenance coefficient (Eq 10.3)','ipcc','ipcc2006_v4_ch10','Table 10.4 (to check)','REFS!F10','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_pasture','dimensionless','Ca, activity coefficient, pasture (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','REFS!F11','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_large_area','dimensionless','Ca, activity coefficient, large grazing area (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','REFS!F12','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_stall','dimensionless','Ca, activity coefficient, stall (0) (Eq 10.4)','ipcc','ipcc2006_v4_ch10','Table 10.5 (to check)','','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_females','dimensionless','C, growth coefficient, females (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F13','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_castrates','dimensionless','C, growth coefficient, castrates (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F14','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_bulls','dimensionless','C, growth coefficient, bulls (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F15','DB 1.0; workbook and IPCC 1.2 (finding F1, D-DB dossier); kept unchanged','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_pregnancy','dimensionless','Cpregnancy (Eq 10.13)','ipcc','ipcc2006_v4_ch10','Table 10.7 (to check)','REFS!F16','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_dairy_cow','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_steer','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_calves','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_methane_conversion_factor_bulls','fraction of GE','Ym, methane conversion factor','ipcc','ipcc2006_v4_ch10','Table 10.12 (to check)','REFS!S2-S5 (Temperate)','NID 2026 uses 6.3% (p. 168); report D2','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition','kg NH3-N (kg TAN)-1','NH3 loss from TAN in urine and dung deposited at pasture','workbook','uk_nh3_inventory','edition not traced','REFS!B44','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o','kg N2O-N (kg N)-1','EF3 PRP, cattle, one combined value for urine and dung (0.02 x 0.44)','workbook','nir2021','page not traced','REFS!B34','Not read by the calculations since 0.4.0: grazing N2O uses ef_prp_n2o_cattle_urine and ef_prp_n2o_cattle_dung (dossier D9b). Kept as the workbook value. Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_prp_n2o_cattle_urine','kg N2O-N (kg N)-1','EF3, direct N2O from urine N deposited by grazing cattle','inventory','nid2026','Table 5.6, p. 183 (Krol et al. 2016)','none','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_prp_n2o_cattle_dung','kg N2O-N (kg N)-1','EF3, direct N2O from dung N deposited by grazing cattle','inventory','nid2026','Table 5.6, p. 183 (Krol et al. 2016)','none','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_dung_n_per_kg_dmi_dairy','kg N (kg DM)-1','Dairy cows: N in dung per kg dry matter eaten','inventory','nid2026','Annex 3.3.E, p. 366 (Burke et al. 2008)','none','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_urine_share_diet_n_slope','(% N in diet)-1','Other cattle: urine share of N excreted = slope x % N in diet + intercept','inventory','nid2026','Annex 3.3.E, p. 366 (De Prado et al. 2006)','none','The NID prints Nurine = (0.1369 x % N in diet) + 0.262 without a unit; as kg N a year it would be under 1 kg, so it is read as the urine share of N excreted','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_urine_share_intercept','dimensionless','Other cattle: urine share of N excreted = slope x % N in diet + intercept','inventory','nid2026','Annex 3.3.E, p. 366 (De Prado et al. 2006)','none','As ef_nex_urine_share_diet_n_slope','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_direct_n2o_emissions_soils','kg N2O-N (kg N)-1','EF1, direct N2O from manure N spread on land','ipcc','ipcc2019_v4_ch11','Table 11.1 (Updated), p. 11.13, other N inputs (animal manures, footnote 6), wet climate','REFS!B32','Workbook 0.01 (IPCC 2006 aggregate); CRT 2026 3.D.1.b.i IEF 0.00592','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_atmospheric_deposition_to_soils_and_water','kg N2O-N (kg NH3-N + NOx-N volatilised)-1','EF4','inventory','nid2026','Eq 11.9, p. 184','REFS!B37','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_from_leaching_and_runoff','kg N2O-N (kg N leached)-1','EF5','inventory','crt2026','Table3.D, 3.D.2.b IEF 0.011 (2020); IPCC 2019 Refinement Table 11.3','REFS!B39 (0.0075, IPCC 2006)','Departs from the workbook; matches the inventory and the 2019 Refinement','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_liquid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, liquid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F24','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, solid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F25','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_tank','kg NH3-N (kg TAN)-1','NH3 loss from TAN in tank storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F26','The code uses it only for ''biodigester''; tank storage uses ef_TAN_house_liquid (report C6)','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in solid storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F27','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, liquid tank without crust, 10 C','ipcc','ipcc2006_v4_ch10','Table 10.17 (to check)','REFS!AU2 (temperature 10 C, REFS!AO2)','NID 2026 uses 21% (p. 176); report D5','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_storage','fraction','MCF, solid storage','workbook','farm_lca_workbook','IPCC 2006 Table 10.17 row to check','REFS!AT2 0.1 (REFS!F21 holds 0.04)','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_anaerobic_digestion','fraction','MCF, anaerobic digestion','not_traced','none','','none (REFS!F22 holds 0)','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_liquid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank liquid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_solid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank solid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_solid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, solid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_anaerobic_digestion','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank anaerobic digestion','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_daily_spreading_none','kg NH3-N (kg TAN)-1','NH3 loss, no spreading (0)','workbook','farm_lca_workbook','','REFS!B59','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_manure','kg NH3-N (kg TAN)-1','NH3 loss, solid manure spreading','workbook','uk_nh3_inventory','edition not traced','REFS!B63 (0.683), REFS!B45','DB 0.68; workbook 0.683 (finding F2); kept unchanged','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_broadcast','kg NH3-N (kg TAN)-1','NH3 loss, slurry broadcast','workbook','uk_nh3_inventory','edition not traced','REFS!B57 (0.324), REFS!B43','DB 0.342; workbook 0.324; trailing hose and injection are 0.324 x 0.7 and x 0.3 (report Q10); kept unchanged','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_injection','kg NH3-N (kg TAN)-1','NH3 loss, slurry injection (broadcast x 0.3)','workbook','uk_nh3_inventory','edition not traced','REFS!B58 = B57 x 0.3','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_trailing_hose','kg NH3-N (kg TAN)-1','NH3 loss, trailing hose (broadcast x 0.7)','workbook','uk_nh3_inventory','edition not traced','REFS!B60 = B57 x 0.7','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea','kg N2O-N (kg N)-1','EF1, urea','workbook','nir2019','page not traced','REFS!B30','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_and_nbpt','kg N2O-N (kg N)-1','EF1, urea + NBPT','workbook','nir2019','page not traced','REFS!B31','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea','workbook','uk_nh3_inventory','edition not traced','REFS!B40','Report Q6','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_and_nbpt_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea + NBPT (urea x 0.215)','literature','forrestal2016','0.45 x 0.215','REFS!B41','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_frac_leach_runoff','kg N (kg N)-1','FracLEACH-(H)','inventory','crt2026','Table3.D, FracLEACH 0.1 (2020)','REFS!B46','Read for fertiliser, grazing and spreading','CRT 2026 Table3.D, FracLEACH-(H), 2020','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_ammonium_nitrate','kg N2O-N (kg N)-1','EF1, CAN / AN','workbook','nir2019','page not traced','REFS!B29','CRT 2026 3.D.1.a IEF 0.0121 (2020)','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, ammonium fertilisers','workbook','uk_nh3_inventory','edition not traced','REFS!B42','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','Frac_P_Leach','kg P (kg P)-1','fraction of P lost by leaching','workbook','farm_lca_workbook','no source note in the workbook','REFS!B47','Also applied to N fertiliser (report Q7)','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_co2','t C (t urea)-1','EF, urea CO2 (Eq 11.13)','ipcc','ipcc2006_v4_ch11','Eq 11.13 (to check)','none','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_lime_co2','t C (t limestone)-1','EF, limestone CO2 (Eq 11.12)','ipcc','ipcc2006_v4_ch11','Eq 11.12 (to check)','none','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gross_energy_per_kg_dm','MJ (kg DM)-1','N intake: gross energy per kg dietary dry matter (Eq 10.32)','inventory','nid2026','Annex 3.3.E, Eq 10.32, printed p. 365','none (workbook uses 18.45)','NID cites O''Mara (2006); the IPCC 2006 default is 18.45','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_protein_to_n','kg protein (kg N)-1','dietary protein to N, also tissue protein to N in the weight-gain term (Eq 10.32, 10.33)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','Milking_cows!Q4 (6.25)','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_milk_protein_to_n','kg protein (kg N)-1','milk protein to milk N (Eq 10.33)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gain_protein_intercept','g protein (kg gain)-1','N retained in weight gain: 268 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_gain_protein_neg_slope','g protein (MJ NEg)-1','N retained in weight gain: 7.03 in (268 - 7.03 NEg/WG) (Eq 10.33; NRC 1996 Eq 3-8)','inventory','nid2026','Annex 3.3.E, Eq 10.33, printed pp. 365-366','none','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_rem_constant','dimensionless','REM constant (Eq 10.14)','ipcc','ipcc2006_v4_ch10','Eq 10.14, p. 10.20','Milking_cows!C4','','IPCC 2006 Vol 4 Ch 10 Eq 10.14, p. 10.20; 2019 Refinement Eq 10.14, p. 10.29 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_rem_de_slope','10^-3 (% DE)-1','REM coefficient on digestible energy (Eq 10.14)','ipcc','ipcc2006_v4_ch10','Eq 10.14, p. 10.20','Milking_cows!C4','Stored as printed; the power of ten 10^-3 is applied on read (units.py)','IPCC 2006 Vol 4 Ch 10 Eq 10.14, p. 10.20; 2019 Refinement Eq 10.14, p. 10.29 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_rem_de_squared','10^-5 (% DE)-2','REM coefficient on digestible energy squared (Eq 10.14)','ipcc','ipcc2006_v4_ch10','Eq 10.14, p. 10.20','Milking_cows!C4','Stored as printed; the power of ten 10^-5 is applied on read (units.py)','IPCC 2006 Vol 4 Ch 10 Eq 10.14, p. 10.20; 2019 Refinement Eq 10.14, p. 10.29 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_rem_de_inverse','% DE','REM coefficient on 1 / digestible energy (Eq 10.14)','ipcc','ipcc2006_v4_ch10','Eq 10.14, p. 10.20','Milking_cows!C4','','IPCC 2006 Vol 4 Ch 10 Eq 10.14, p. 10.20; 2019 Refinement Eq 10.14, p. 10.29 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_reg_constant','dimensionless','REG constant (Eq 10.15)','ipcc','ipcc2006_v4_ch10','Eq 10.15, p. 10.21','Milking_cows!D4','','IPCC 2006 Vol 4 Ch 10 Eq 10.15, p. 10.21; 2019 Refinement Eq 10.15, p. 10.30 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_reg_de_slope','10^-3 (% DE)-1','REG coefficient on digestible energy (Eq 10.15)','ipcc','ipcc2006_v4_ch10','Eq 10.15, p. 10.21','Milking_cows!D4','Stored as printed; the power of ten 10^-3 is applied on read (units.py)','IPCC 2006 Vol 4 Ch 10 Eq 10.15, p. 10.21; 2019 Refinement Eq 10.15, p. 10.30 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_reg_de_squared','10^-5 (% DE)-2','REG coefficient on digestible energy squared (Eq 10.15)','ipcc','ipcc2006_v4_ch10','Eq 10.15, p. 10.21','Milking_cows!D4','Stored as printed; the power of ten 10^-5 is applied on read (units.py)','IPCC 2006 Vol 4 Ch 10 Eq 10.15, p. 10.21; 2019 Refinement Eq 10.15, p. 10.30 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_reg_de_inverse','% DE','REG coefficient on 1 / digestible energy (Eq 10.15)','ipcc','ipcc2006_v4_ch10','Eq 10.15, p. 10.21','Milking_cows!D4','','IPCC 2006 Vol 4 Ch 10 Eq 10.15, p. 10.21; 2019 Refinement Eq 10.15, p. 10.30 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_metabolic_weight_exponent','dimensionless','exponent on live weight (Eq 10.3) and on relative weight (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.3, p. 10.15; Eq 10.6, p. 10.17','Milking_cows!H4, Steers!J4','','IPCC 2006 Vol 4 Ch 10 Eq 10.3 and 10.6, p. 10.15 and 10.17; 2019 Refinement p. 10.23 and 10.25 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_neg_coefficient','dimensionless','coefficient in net energy for growth (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6, p. 10.17','Steers!J4','','IPCC 2006 Vol 4 Ch 10 Eq 10.6, p. 10.17; 2019 Refinement Eq 10.6, p. 10.25 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_neg_gain_exponent','dimensionless','exponent on daily weight gain in net energy for growth (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6, p. 10.17','Steers!J4','','IPCC 2006 Vol 4 Ch 10 Eq 10.6, p. 10.17; 2019 Refinement Eq 10.6, p. 10.25 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nel_constant','MJ (kg milk)-1','net energy for lactation, constant (Eq 10.8)','ipcc','ipcc2006_v4_ch10','Eq 10.8, p. 10.18','Milking_cows!K4','NID 2026 uses another equation: 0.376 fat + 0.209 protein + 0.948 (p. 168); report D3','IPCC 2006 Vol 4 Ch 10 Eq 10.8, p. 10.18; 2019 Refinement Eq 10.8, p. 10.26 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nel_fat_slope','MJ (kg milk)-1 (% fat)-1','net energy for lactation, coefficient on milk fat (Eq 10.8)','ipcc','ipcc2006_v4_ch10','Eq 10.8, p. 10.18','Milking_cows!K4','As ef_nel_constant','IPCC 2006 Vol 4 Ch 10 Eq 10.8, p. 10.18; 2019 Refinement Eq 10.8, p. 10.26 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_urinary_energy_fraction','fraction of GE','UE, urinary energy in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42','Milking_cows!P4, X4','','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42; 2019 Refinement Eq 10.24, p. 10.65 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_ash_fraction','fraction of dry matter intake','ASH, ash content of manure in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42 (0.08 for cattle)','Milking_cows!P4, X4','The 2019 Refinement example, 0.06, is for sows','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42 (0.08 for cattle); 2019 Refinement p. 10.65 gives no new cattle value','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_vs_gross_energy_per_kg_dm','MJ (kg DM)-1','gross energy per kg dietary dry matter in volatile solids (Eq 10.24)','ipcc','ipcc2006_v4_ch10','Eq 10.24, p. 10.42','Milking_cows!P4, X4','N intake uses 18.8 (NID 2026 Eq 10.32, ef_nex_gross_energy_per_kg_dm)','IPCC 2006 Vol 4 Ch 10 Eq 10.24, p. 10.42; 2019 Refinement Eq 10.24, p. 10.65 (same value)','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_manure_b0','m3 CH4 (kg VS)-1','B0, maximum methane from manure (Eq 10.23), used for stored manure and for dung at pasture','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!R4, AJ4','0.10 is the IPCC value for buffalo (2006 Table 10A-6, 2019 Table 10.16A). Cattle: 0.24 dairy, 0.18 other, 0.19 for all dung at pasture (2019 Table 10.16A, Western Europe); CRT 2026 uses 0.24 and 0.18. Report D4, register F07','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.16A, p. 10.67; CRT 2026 Table3.B(a), 2020','2026-12-15','differs from inventory');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_pasture','fraction','MCF, dung deposited at pasture','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!R4','0.02 is the IPCC 2006 value for a warm climate (Table 10.17, p. 10.44; cool climate 0.01). Now 0.0047, to be used with B0 0.19. Report D5, register F08','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','superseded');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_tan_fraction_of_n','kg TAN (kg N)-1','ammoniacal N (TAN) as a share of N, at pasture, in the house, in the store and at spreading','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!T4, Z4, AF4, AY4','','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_p_per_n_excreted','kg P (kg N)-1','P excreted per kg N excreted (1.8 / 5)','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!W4, BE4','Written 1.8/5 in the workbook','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation_live_weight_energy','MJ (kg live weight)-1','energy in live weight sold, for milk / meat allocation','not_traced','none','','none','Not found in the Farm LCA workbook','Farm LCA workbook formulas searched, not found','2026-12-15','not traced');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation_milk_energy','MJ (kg milk)-1','energy in milk sold, for milk / meat allocation','not_traced','none','','none','Not found in the Farm LCA workbook','Farm LCA workbook formulas searched, not found','2026-12-15','not traced');
+INSERT INTO "column_metadata" VALUES('animal_features_database','ef_country','','country key','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','birth_weight','kg','birth weight','not_traced','none','','none','','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_bulls','kg','mature weight, bulls','not_traced','none','','none','','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_dairy_cows','kg','mature weight, dairy cows','not_traced','none','','none','NID 2026: dairy cow 535 kg (DAFM, p. 168)','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_suckler_cows','kg','mature weight, suckler cows','not_traced','none','','none','','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','dairy_cows_weight_gain','kg day-1','liveweight gain, dairy_cows','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','suckler_cows_weight_gain','kg day-1','liveweight gain, suckler_cows','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_f_weight_gain','kg day-1','liveweight gain, DxD_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_calves_m_weight_gain','kg day-1','liveweight gain, DxD_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_f_weight_gain','kg day-1','liveweight gain, DxB_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_calves_m_weight_gain','kg day-1','liveweight gain, DxB_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_f_weight_gain','kg day-1','liveweight gain, BxB_calves_f','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_calves_m_weight_gain','kg day-1','liveweight gain, BxB_calves_m','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxD_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxD_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxB_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, DxB_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_less_2_yr_weight_gain','kg day-1','liveweight gain, BxB_heifers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_less_2_yr_weight_gain','kg day-1','liveweight gain, BxB_steers_less_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxD_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxD_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxD_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxB_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','DxB_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, DxB_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_heifers_more_2_yr_weight_gain','kg day-1','liveweight gain, BxB_heifers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','BxB_steers_more_2_yr_weight_gain','kg day-1','liveweight gain, BxB_steers_more_2_yr','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','bulls_weight_gain','kg day-1','liveweight gain, bulls','not_traced','none','','none (Animals!W is a drop-down list)','Report Q5','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','milk_protein_percent','% of milk','milk protein content, default when the input has no milk_protein value (Eq 10.33)','inventory','nir2024_annex33','Table 3.3.J(ii) "Protein Content (%)", 2020 (sheet "3.3.J Energy metabolism", row 15)','none','Published as a fraction (0.03551998071359691); stored x 100. NID 2026 cites the CSO for milk protein (p. 366)','','','');
+INSERT INTO "column_metadata" VALUES('animal_features_database','milk_fat_percent','% of milk','milk fat content, in net energy for lactation (Eq 10.8)','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!K4','Inventory: 4.20% in 2020, 4.28% in 2022. Report D3, register F09','NIR 2024 Annex 3.3 Table 3.3.J(ii) "Fat Content (%)", sheet "3.3.J Energy metabolism", row 14','2026-12-15','differs from inventory');
+INSERT INTO "column_metadata" VALUES('grass_database','grass_genus','','grass type key','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('grass_database','forage_dry_matter_digestibility','% of DM','forage dry matter digestibility','row','','see row_sources','REFS!X-Y','','','','');
+INSERT INTO "column_metadata" VALUES('grass_database','crude_protein','% of DM','forage crude protein','row','','see row_sources','REFS!AA-AB','','','','');
+INSERT INTO "column_metadata" VALUES('grass_database','gross_energy','MJ (kg DM)-1','forage gross energy','row','','see row_sources','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_type','','feed type key','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_dry_matter_digestibility','%','dry matter digestibility; also used as the DM content in Energy.gross_energy_from_concentrate','row','','see row_sources','','Report Q11','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_digestible_energy','% of GE','digestible energy','row','','see row_sources','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_crude_protein','% of DM','crude protein','row','','see row_sources','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','gross_energy_mje_dry_matter','MJ (kg DM)-1','gross energy','row','','see row_sources','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_co2_e','kg CO2e kg-1','upstream emissions of the feed','row','','see row_sources','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_po4_e','kg PO4e kg-1','upstream eutrophication of the feed','row','','see row_sources','','','','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_type','','upstream input key','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_fu','','functional unit','row','','see row_sources','REFS!K','','','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_co2e','kg CO2e per FU','climate change','row','','see row_sources','REFS!L','','','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_po4e','kg PO4e per FU','eutrophication','row','','see row_sources','REFS!M','','','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_so2e','kg SO2e per FU','acidification','row','','see row_sources','REFS!N','','','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_mje','MJ per FU','primary energy','row','','see row_sources','REFS!O','','','','');
+INSERT INTO "column_metadata" VALUES('upstream_database','upstream_kg_sbe','kg Sb eq per FU','abiotic resource depletion','row','','see row_sources','REFS!P','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','method','','characterisation method','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','category','','impact category','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','flow','','emission (ammonia, nitrogen, phosphorus)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','compartment','','where it is emitted (air, water)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','location','','country the factor is for, or ''default'' where the method gives no country value','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','unit','','unit of the factor, per kg of the flow','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','value','','the characterisation factor (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','reference','','table, page or file of the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_cml','note','','note','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','method','','characterisation method','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','category','','impact category','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','flow','','emission (ammonia, nitrogen, phosphorus)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','compartment','','where it is emitted (air, water)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','location','','country the factor is for, or ''default'' where the method gives no country value','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','unit','','unit of the factor, per kg of the flow','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','value','','the characterisation factor (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','reference','','table, page or file of the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('characterisation_factors_ef31','note','','note','key','','','','','','','');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -280,9 +305,31 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_prp_n2o_cattle_dung"	REAL,
 	"ef_nex_dung_n_per_kg_dmi_dairy"	REAL,
 	"ef_nex_urine_share_diet_n_slope"	REAL,
-	"ef_nex_urine_share_intercept"	REAL
+	"ef_nex_urine_share_intercept"	REAL,
+	"ef_rem_constant"	REAL,
+	"ef_rem_de_slope"	REAL,
+	"ef_rem_de_squared"	REAL,
+	"ef_rem_de_inverse"	REAL,
+	"ef_reg_constant"	REAL,
+	"ef_reg_de_slope"	REAL,
+	"ef_reg_de_squared"	REAL,
+	"ef_reg_de_inverse"	REAL,
+	"ef_metabolic_weight_exponent"	REAL,
+	"ef_neg_coefficient"	REAL,
+	"ef_neg_gain_exponent"	REAL,
+	"ef_nel_constant"	REAL,
+	"ef_nel_fat_slope"	REAL,
+	"ef_vs_urinary_energy_fraction"	REAL,
+	"ef_vs_ash_fraction"	REAL,
+	"ef_vs_gross_energy_per_kg_dm"	REAL,
+	"ef_manure_b0"	REAL,
+	"ef_mcf_pasture"	REAL,
+	"ef_tan_fraction_of_n"	REAL,
+	"ef_p_per_n_excreted"	REAL,
+	"ef_allocation_live_weight_energy"	REAL,
+	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.065,0.065,0.065,0.065,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.17,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.1,0.02,0.6,0.36,12.36,2.5);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -414,8 +461,9 @@ INSERT INTO "row_sources" VALUES('upstream_database',42,'pig_slurry_per_kg_n_exc
 CREATE TABLE "sources" (
     "source_id" TEXT, "citation" TEXT, "edition" TEXT, "url" TEXT, "url_checked" TEXT, "note" TEXT
 );
-INSERT INTO "sources" VALUES('ipcc2006_v4_ch10','IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 4, Ch. 10: Emissions from livestock and manure management','2006','https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html','no','Table and equation numbers cited from the Farm LCA workbook REFS sheet and memory; to check against the PDF');
+INSERT INTO "sources" VALUES('ipcc2006_v4_ch10','IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 4, Ch. 10: Emissions from livestock and manure management','2006','https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html','no','Copy in .goblin-context/data/IPCC/2006/ (not in this repo). Equations 10.3, 10.6, 10.8, 10.14, 10.15, 10.21, 10.23 and 10.24 checked against it, 2026-12-15; references marked (to check) are not yet checked');
 INSERT INTO "sources" VALUES('ipcc2006_v4_ch11','IPCC (2006) 2006 IPCC Guidelines, Vol. 4, Ch. 11: N2O emissions from managed soils, and CO2 emissions from lime and urea application','2006','https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html','no','Table and equation numbers to check against the PDF');
+INSERT INTO "sources" VALUES('ipcc2019_v4_ch10','IPCC (2019) 2019 Refinement to the 2006 IPCC Guidelines, Vol. 4, Ch. 10: Emissions from livestock and manure management','2019','https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html','no','Copy in .goblin-context/data/IPCC/2019/ (not in this repo). The edition the constants are checked against, 2026-12-15');
 INSERT INTO "sources" VALUES('ipcc2019_v4_ch11','IPCC (2019) 2019 Refinement to the 2006 IPCC Guidelines, Vol. 4, Ch. 11','2019','https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html','no','Copy in .goblin-context/data/IPCC/2019/ (not in this repo); Tables 11.1 and 11.3 checked against it, 2026-12-13');
 INSERT INTO "sources" VALUES('crt2026','Ireland, Common Reporting Tables (CRT) 2026 submission, V1.0','IRL-CRT-2026-V1.0, 2020 workbook','','no','Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo)');
 INSERT INTO "sources" VALUES('nid2026','EPA (2026) Ireland''s National Inventory Document 2026','2026','','no','Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo); cited as printed page');

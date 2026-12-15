@@ -13,7 +13,7 @@ The build also regenerates `src/cattle_lca/database/cattle_database_transaction.
 | `schema.sql` | the five data tables the code reads, as defined in cattle_lca 0.3.1 (column types kept, so values read back identically) |
 | `country_values.csv` | `emissions_factors_database` and `animal_features_database`, long format: table, ef_country, column, value. Ireland only |
 | `grass.csv`, `concentrate.csv`, `upstream.csv` | `grass_database`, `concentrate_database`, `upstream_database`, one row per type |
-| `column_metadata.csv` | for every column: unit, description, status, source id, reference, the Farm LCA workbook cell, note |
+| `column_metadata.csv` | for every column: unit, description, status, source id, reference, the Farm LCA workbook cell, note, and the last check against the source (checked_against, checked_on, check_result) |
 | `row_sources.csv` | for every row of the three per-type tables: status, source id, reference, workbook cell, note |
 | `sources.csv` | the documents behind the source ids |
 
@@ -25,5 +25,13 @@ Status:
 - `not_traced`: no source or origin found yet (source id `none`);
 - `key`: an identifier;
 - `row`: the source is given per row in `row_sources.csv`.
+
+Check result (`check_result`; blank when a value has not been checked yet):
+- `current`: equals the latest edition of its source;
+- `superseded`: a newer edition gives another value (in the note);
+- `differs from inventory`: Ireland's inventory uses another value (in the note);
+- `not traced`: no primary source found yet.
+
+Unit conversions are not data: they are in `src/cattle_lca/resource_manager/units.py`, with the same record in `units.SOURCES`.
 
 Values were exported unchanged from `cattle_database.db` (cattle_lca 0.3.1, git 7522e34), without the `costa rica` rows. IPCC table and equation numbers marked "(to check)" have not yet been checked against the Guidelines.
