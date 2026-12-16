@@ -23,6 +23,9 @@ Feed table for volatile solids (O'Mara 2006), one row per feed and animal group,
 Enteric CH4 rates (Ym, IPCC 2019 Table 10.12), one row per animal group, milk level and diet, each with its own source:
 - ``methane_conversion_factors``: from ``data_sources/methane_conversion_factors.csv``.
 
+Direct N2O from stored manure, one row per store and cohort, each with its own source:
+- ``manure_storage_n2o_factors``: from ``data_sources/manure_storage_n2o_factors.csv``.
+
 Provenance tables:
 - ``column_metadata``: for every column of every data table, its unit, meaning, status, source id, reference
   (table, equation or page), the Farm LCA workbook cell it came from, a note, and the last check against the latest
@@ -66,7 +69,7 @@ SOURCES_DIR = os.path.join(ROOT, "data_sources")
 DB_DIR = os.path.join(ROOT, "src", "cattle_lca", "database")
 TEST_DATA = os.path.join(ROOT, "tests", "data")
 
-SCHEMA_VERSION = "4"
+SCHEMA_VERSION = "5"
 COUNTRY_TABLES = ["emissions_factors_database", "animal_features_database"]
 TYPE_TABLES = {  # table -> (source file, key column)
     "grass_database": ("grass.csv", "grass_genus"),
@@ -79,7 +82,8 @@ CF_TABLES = {  # table -> source file; one row per factor, provenance per row
 }
 VS_TABLES = {"volatile_solids_feeds": "volatile_solids_feeds.csv"}  # one row per feed and animal group
 YM_TABLES = {"methane_conversion_factors": "methane_conversion_factors.csv"}  # one row per group, milk level and diet
-ROW_SOURCED_TABLES = {**CF_TABLES, **VS_TABLES, **YM_TABLES}  # tables whose rows carry their own status and source
+STORAGE_N2O_TABLES = {"manure_storage_n2o_factors": "manure_storage_n2o_factors.csv"}  # one row per store and cohort
+ROW_SOURCED_TABLES = {**CF_TABLES, **VS_TABLES, **YM_TABLES, **STORAGE_N2O_TABLES}  # tables whose rows carry their own status and source
 DATA_TABLES = COUNTRY_TABLES + list(TYPE_TABLES)
 CHECK_RESULTS = {"current", "superseded", "differs from inventory", "not traced"}
 STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced", "key", "row"}

@@ -156,6 +156,16 @@ class DataManager:
         """
         return pd.read_sql("SELECT * FROM 'methane_conversion_factors' WHERE ef_country = '%s'" % self.ef_country, self.engine)
 
+    def manure_storage_n2o_factors_data(self):
+        """
+        Retrieves the direct N2O factors of stored manure, one row per manure store and cohort, each with its status
+        and source.
+
+        Returns:
+            pd.DataFrame: The factors of the country.
+        """
+        return pd.read_sql("SELECT * FROM 'manure_storage_n2o_factors' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+
     def volatile_solids_feeds_data(self):
         """
         Retrieves the feeds used for volatile solids (O'Mara 2006): gross energy, organic matter content and

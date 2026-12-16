@@ -32,20 +32,21 @@ CREATE TABLE "animal_features_database" (
 INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.5);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','4');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','0161668e6661ec21bbf8aa8b1cb6f0c3b84f53a72a53b23f18d3fce420665feb');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','069fff733f528232cba09021f4094b73f48c3ece78faac4c0f393cb13b4d4739');
+INSERT INTO "build_info" VALUES('schema_version','5');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','93d2a0ed128e1d5f716452909ca16fd9db3da32c973afd8aada7befdd21959b6');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','4c99d23d015e6bda9e0109a64b800abc0673e0075b479228def5b3d3d49b40e1');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','75f319ea44bbed78ae28bb415fb40832c3cd79d5d0ef1143576cd461eb42b63c');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','38a862447a46bd361b73d4a5d65d6baacf14039f0df92f73a3f8b911ebd87cc1');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','ce6364b7eb1ebccce5961c14ae130c24b6db36b929948c9ef1a53254ac2249fe');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
 INSERT INTO "build_info" VALUES('sha256:data_sources/volatile_solids_feeds.csv','a82fd583aa0bba0ac398f3cf240b85dbb26efb964b0159c57f2178cf2c06160d');
 INSERT INTO "build_info" VALUES('sha256:data_sources/methane_conversion_factors.csv','1adb1e696da85185889152b7afe893064dba24b535fc8a3f95384e54c79be1a5');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','6a5987886b913c09a9c80ad501d84289b397895360d1efbfe1bc8dd9d7ca3930');
+INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_n2o_factors.csv','842341bac9eec1b267ea6ee8e757e43b57d33eff36e107d2e541f124839b9726');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','2f078bafad50873a785d09d89de80555bfc7554b1b5a936eeeb541dfeefe13a5');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -105,17 +106,13 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nex_urine_
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_direct_n2o_emissions_soils','kg N2O-N (kg N)-1','EF1, direct N2O from manure N spread on land','ipcc','ipcc2019_v4_ch11','Table 11.1 (Updated), p. 11.13, other N inputs (animal manures, footnote 6), wet climate','REFS!B32','Workbook 0.01 (IPCC 2006 aggregate); CRT 2026 3.D.1.b.i IEF 0.00592','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_atmospheric_deposition_to_soils_and_water','kg N2O-N (kg NH3-N + NOx-N volatilised)-1','EF4','inventory','nid2026','Eq 11.9, p. 184','REFS!B37','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_from_leaching_and_runoff','kg N2O-N (kg N leached)-1','EF5','inventory','crt2026','Table3.D, 3.D.2.b IEF 0.011 (2020); IPCC 2019 Refinement Table 11.3','REFS!B39 (0.0075, IPCC 2006)','Departs from the workbook; matches the inventory and the 2019 Refinement','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_liquid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, liquid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F24','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_liquid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, liquid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F24','Also used, as a placeholder, for the stores pit storage, deep bedding and cattle_nid_default until the NH3 factors are reviewed (A2)','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_house_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in housing, solid manure','workbook','farm_lca_workbook','no source note in the workbook','REFS!F25','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_tank','kg NH3-N (kg TAN)-1','NH3 loss from TAN in tank storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F26','The code uses it only for ''biodigester''; tank storage uses ef_TAN_house_liquid (report C6)','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_TAN_storage_solid','kg NH3-N (kg TAN)-1','NH3 loss from TAN in solid storage','workbook','farm_lca_workbook','no source note in the workbook','REFS!F27','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, slurry tank, 6 months, cool temperate moist climate','ipcc','ipcc2019_v4_ch10','Table 10.17, p. 10.69; NID 2026 p. 176','REFS!AU2 (temperature 10 C, REFS!AO2)','Was 0.17 (IPCC 2006 Table 10.17, 10 C, no crust; Farm LCA workbook)','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, slurry tank, 6 months, cool temperate moist climate','ipcc','ipcc2019_v4_ch10','Table 10.17, p. 10.69; NID 2026 p. 176','REFS!AU2 (temperature 10 C, REFS!AO2)','Was 0.17 (IPCC 2006 Table 10.17, 10 C, no crust; Farm LCA workbook). Also used for pit storage, deep bedding and cattle_nid_default: NID 2026 p. 176 gives 21% for both','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_storage','fraction','MCF, solid storage','workbook','farm_lca_workbook','IPCC 2006 Table 10.17 row to check','REFS!AT2 0.1 (REFS!F21 holds 0.04)','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_anaerobic_digestion','fraction','MCF, anaerobic digestion','not_traced','none','','none (REFS!F22 holds 0)','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_liquid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank liquid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_solid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank solid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_solid','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, solid','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','REFS!F23','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_n2o_direct_storage_tank_anaerobic_digestion','kg N2O-N (kg N)-1','EF3, direct N2O from manure storage, tank anaerobic digestion','ipcc','ipcc2006_v4_ch10','Table 10.21 (to check)','','NID 2026: pit 0.002, deep bedding 0.01 (p. 176); report D8','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_daily_spreading_none','kg NH3-N (kg TAN)-1','NH3 loss, no spreading (0)','workbook','farm_lca_workbook','','REFS!B59','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_manure','kg NH3-N (kg TAN)-1','NH3 loss, solid manure spreading','workbook','uk_nh3_inventory','edition not traced','REFS!B63 (0.683), REFS!B45','DB 0.68; workbook 0.683 (finding F2); kept unchanged','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_broadcast','kg NH3-N (kg TAN)-1','NH3 loss, slurry broadcast','workbook','uk_nh3_inventory','edition not traced','REFS!B57 (0.324), REFS!B43','DB 0.342; workbook 0.324; trailing hose and injection are 0.324 x 0.7 and x 0.3 (report Q10); kept unchanged','','','');
@@ -251,6 +248,17 @@ INSERT INTO "column_metadata" VALUES('methane_conversion_factors','status','','p
 INSERT INTO "column_metadata" VALUES('methane_conversion_factors','source_id','','source of the row (sources table)','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('methane_conversion_factors','reference','','table or page of the source','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('methane_conversion_factors','note','','note','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','ef_country','','country','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','mm_storage','','manure store, as named in the input column mm_storage','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','cohort','','cohort, as named in the input column cohort; all where the factor is the same for every animal','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','ef_n2o_direct_storage','kg N2O-N (kg N excreted into the store)-1','EF3, direct N2O from stored manure (source per row; uncertainty a factor of 2)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','pit_share','fraction of stored N','share in a slatted pit (cattle_nid_default only; source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','deep_bedding_share','fraction of stored N','share in deep bedding (cattle_nid_default only; source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','is_selectable','','1: can be named in mm_storage; 0: listed for reference','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','reference','','table or page of the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_storage_n2o_factors','note','','note','key','','','','','','','');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -296,10 +304,6 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_mcf_liquid_tank"	INTEGER,
 	"ef_mcf_solid_storage"	INTEGER,
 	"ef_mcf_anaerobic_digestion"	INTEGER,
-	"ef_n2o_direct_storage_tank_liquid"	INTEGER,
-	"ef_n2o_direct_storage_tank_solid"	INTEGER,
-	"ef_n2o_direct_storage_solid"	INTEGER,
-	"ef_n2o_direct_storage_tank_anaerobic_digestion"	INTEGER,
 	"ef_daily_spreading_none"	INTEGER,
 	"ef_nh3_daily_spreading_manure"	INTEGER,
 	"ef_nh3_daily_spreading_broadcast"	INTEGER,
@@ -349,7 +353,7 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.21,0.1,0.0959,0.005,0,0.005,0,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.277,0.168,0.1,0.35,0.21,0.1,0.0959,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -388,6 +392,60 @@ INSERT INTO "grass_database" VALUES('Trifolium_repens',77.3,NULL,18.3);
 INSERT INTO "grass_database" VALUES('Urochoa',NULL,8.48,NULL);
 INSERT INTO "grass_database" VALUES('Vicia',NULL,23.27,18.5);
 INSERT INTO "grass_database" VALUES('irish_grass',70.0,18.5,18.5);
+CREATE TABLE "manure_storage_n2o_factors" (
+	"ef_country"	TEXT,
+	"mm_storage"	TEXT,
+	"cohort"	TEXT,
+	"ef_n2o_direct_storage"	REAL,
+	"pit_share"	REAL,
+	"deep_bedding_share"	REAL,
+	"is_selectable"	INTEGER,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','tank liquid','all',0.005,NULL,NULL,1,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Slurry tank with a natural crust. Same in IPCC 2006; Farm LCA workbook REFS!AQ34');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','tank solid','all',0.0,NULL,NULL,1,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Slurry tank without a natural crust, despite its name. Same in IPCC 2006; Farm LCA workbook REFS!AQ35');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','pit storage','all',0.002,NULL,NULL,1,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Slatted pit under the animals. Same in IPCC 2006; NID 2026 p. 176');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','deep bedding','all',0.01,NULL,NULL,1,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.92','Straw and manure left under the animals, not mixed. Same in IPCC 2006; NID 2026 p. 176');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','solid','all',0.01,NULL,NULL,1,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Solid storage: an uncovered heap. Was 0.005 (IPCC 2006; Farm LCA workbook REFS!AQ39)');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','biodigester','all',0.0006,NULL,NULL,1,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Anaerobic digestion, mainly from stored digestate. Was 0 (IPCC 2006)');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','slurry tank covered','all',0.005,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Liquid/slurry, cover. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','solid covered or compacted','all',0.01,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Solid storage, covered or compacted. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','solid with bulking agent','all',0.005,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Solid storage, bulking agent addition. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','solid with additives','all',0.005,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Solid storage, additives. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','dry lot','all',0.02,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Dry lot. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','anaerobic lagoon','all',0.0,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Uncovered anaerobic lagoon. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','deep bedding mixed','all',0.07,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.92','Cattle and swine deep bedding, active mixing. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','composting in vessel','all',0.006,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.92','Composting, in-vessel. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','composting static pile','all',0.01,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.92','Composting, static pile, forced aeration. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','composting intensive windrow','all',0.005,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.92','Composting, intensive windrow. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','composting passive windrow','all',0.005,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.92','Composting, passive windrow. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','aerobic treatment natural','all',0.01,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.93','Aerobic treatment, natural aeration. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','aerobic treatment forced','all',0.005,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.93','Aerobic treatment, forced aeration. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','daily spread','all',0.0,NULL,NULL,0,'ipcc','ipcc2019_v4_ch10','Table 10.21 (Updated), p. 10.91','Spread within 24 hours of excretion. Listed for reference; cannot be chosen until it has methane and ammonia factors');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','dairy_cows',0.002368,0.954,0.046,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: dairy cows');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','suckler_cows',0.0026688,0.9164,0.0836,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: suckler cows');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','bulls',0.00376,0.78,0.22,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: bulls');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxD_calves_m',0.0056,0.55,0.45,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle under 1 year, male and female together');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxD_calves_f',0.0056,0.55,0.45,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle under 1 year, male and female together');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxB_calves_m',0.0056,0.55,0.45,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle under 1 year, male and female together');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxB_calves_f',0.0056,0.55,0.45,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle under 1 year, male and female together');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','BxB_calves_m',0.0056,0.55,0.45,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle under 1 year, male and female together');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','BxB_calves_f',0.0056,0.55,0.45,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle under 1 year, male and female together');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxD_heifers_less_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxD_heifers_more_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxD_steers_less_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxD_steers_more_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxB_heifers_less_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxB_heifers_more_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxB_steers_less_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','DxB_steers_more_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','BxB_heifers_less_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','BxB_heifers_more_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','BxB_steers_less_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
+INSERT INTO "manure_storage_n2o_factors" VALUES('ireland','cattle_nid_default','BxB_steers_more_2_yr',0.0031264,0.8592,0.1408,1,'inventory','nid2026','Derived from Annex 3.3 Tables 3.3.A, 3.3.E and 3.3.D.1 (2020); factors p. 176','Not printed in the NID: pit share x 0.002 + deep bedding share x 0.01, shares weighted by N excreted. Inventory group: cattle over 1 year, in-calf heifers included');
 CREATE TABLE "methane_conversion_factors" (
 	"ef_country"	TEXT,
 	"animal_group"	TEXT,

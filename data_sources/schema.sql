@@ -26,10 +26,6 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_mcf_liquid_tank"	INTEGER,
 	"ef_mcf_solid_storage"	INTEGER,
 	"ef_mcf_anaerobic_digestion"	INTEGER,
-	"ef_n2o_direct_storage_tank_liquid"	INTEGER,
-	"ef_n2o_direct_storage_tank_solid"	INTEGER,
-	"ef_n2o_direct_storage_solid"	INTEGER,
-	"ef_n2o_direct_storage_tank_anaerobic_digestion"	INTEGER,
 	"ef_daily_spreading_none"	INTEGER,
 	"ef_nh3_daily_spreading_manure"	INTEGER,
 	"ef_nh3_daily_spreading_broadcast"	INTEGER,
@@ -189,6 +185,20 @@ CREATE TABLE "volatile_solids_feeds" (
 	"gross_energy"	REAL,
 	"organic_matter"	REAL,
 	"organic_matter_digestibility"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+
+CREATE TABLE "manure_storage_n2o_factors" (
+	"ef_country"	TEXT,
+	"mm_storage"	TEXT,
+	"cohort"	TEXT,
+	"ef_n2o_direct_storage"	REAL,
+	"pit_share"	REAL,
+	"deep_bedding_share"	REAL,
+	"is_selectable"	INTEGER,
 	"status"	TEXT,
 	"source_id"	TEXT,
 	"reference"	TEXT,

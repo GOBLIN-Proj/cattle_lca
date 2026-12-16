@@ -4,7 +4,7 @@
 
 ### Upgrading from 0.3.1
 - **No code change is needed downstream.** Every public class, method and signature that other packages call is unchanged. The input DataFrame columns are unchanged, apart from one new optional column (`milk_protein`, below).
-- **The national inventory takes priority over the Farm LCA workbook** (decided 2026-12-15). Where the two give different values or methods, the inventory (NID 2026) is followed. The workbook is kept where the inventory gives nothing, as for the CML eutrophication weights. Some values still come from the workbook or IPCC defaults and are being reviewed one by one, among them manure methane (*Known issues*), enteric Ym and N2O from stored manure.
+- **The national inventory takes priority over the Farm LCA workbook** (decided 2026-12-15). Where the two give different values or methods, the inventory (NID 2026) is followed. The workbook is kept where the inventory gives nothing, as for the CML eutrophication weights. Some values still come from the workbook or IPCC defaults and are being reviewed one by one, among them the ammonia factors, milk fat and feed quality (*Known issues*).
 - **Results change.** N excretion now follows the national inventory method (below). Every output that starts from N excreted falls by about 13% for the national 2020 herd:
   - N2O from pasture, storage and spreading;
   - NH3;
@@ -19,6 +19,10 @@
 - **Manure CH4 then rises, to the national inventory method** (volatile solids, B0 and MCF, below): `CH4_manure_management`, `Total_manure_ch4`, and the volatile solids and manure CH4 per head. National 2020 cattle 36.95 → 68.06 kt CH4. No code change is needed downstream, but **the hours indoors passed in should be the inventory's stored share of manure**; with the current livestock_generation hours a dairy cow comes out 32% above the inventory.
 - **Weight gains of young cattle are now those of livestock_generation** (below). Every feed-related output of young cattle changes, from −10% to +14% enteric CH4 per head; every national 2020 total changes by less than 0.5%. No code change is needed downstream.
 - **Enteric CH4 falls by 3.1%, and the dairy cow's rate now follows her milk yield** (IPCC 2019, below): `CH4_enteric_ch4`, `Enteric_CH4`. National 2020 cattle 456.6 → 442.5 kt CH4. No code change is needed downstream: the yield is the `daily_milk` (litres) already passed in.
+- **Direct N2O from stored manure: new factors by store, and new store names** (below). `Total_storage_N2O_direct`, `Total_storage_N2O`.
+  - A herd on `tank liquid` rises by 20%: national 2020 cattle 1.53 → 1.83 kt N2O. No code change is needed downstream.
+  - The input column `mm_storage` accepts three new names: `cattle_nid_default` (the national inventory's mix of stores; 1.20 kt for the same herd, inventory 0.99), `pit storage` and `deep bedding`. No new input column.
+  - grassland_production picks cattle by the exact text `tank liquid` and must change before a herd that passes through it uses the new names.
 - **Eutrophication from ammonia rises about 100-fold** (the Farm LCA workbook factors, below): `total_manure_NH3_EP`, `total_grazing_soils_NH3_and_LEACH_EP`, `total_grazing_soils_EP`, `total_fertiliser_soils_NH3_and_LEACH_EP`, `total_fertilser_soils_EP`. National 2020 cattle eutrophication 34.0 → 81.6 kt PO4e (×2.4). No code change is needed downstream.
 - **Eutrophication by EF 3.1 is available alongside CML.** New methods give the JRC Environmental Footprint 3.1 results: freshwater (kg P eq), marine (kg N eq) and terrestrial (mol N eq), for manure, grazing soils and fertiliser soils (below). The CML kg PO4e results are unchanged; a consumer can report either or both.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
@@ -43,9 +47,54 @@
 - **Removed:**
   - the fixed N retention fractions: the `*_n_retention` database columns, the `Animal_Features.get_*_n_retention()` getters, and the `"N_retention"` entry of `LCADataManager.cohorts_data`. No GOBLIN package uses them (checked 2026-12-10).
   - the four `ef_methane_conversion_factor_*` database columns and their `Emissions_Factors` getters, and the `"methane_conversion_factor"` entry of `LCADataManager.cohorts_data`, replaced by the table `methane_conversion_factors`. No GOBLIN package uses them (checked 2026-12-15).
+  - the four `ef_n2o_direct_storage_*` database columns and their `Emissions_Factors` getters, and the `LCADataManager.storage_N2O` dictionary, replaced by the table `manure_storage_n2o_factors`. `LCADataManager.get_storage_N2O` now takes the store and the cohort and returns the factor. No GOBLIN package uses them (checked 2026-12-16).
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Direct N2O from stored manure: one factor per store, from the input file, with a national inventory default (changes results).**
+  - **What it is.** Some of the N in dung and urine turns into N2O while the manure is stored. How much depends on the store: very little in a slatted pit, five times more in deep bedding (straw and manure left under the animals).
+  - **Before.** Four factors, IPCC 2006 values from the Farm LCA workbook, applied to the N left after ammonia was lost in the house.
+  - **Now.** The store named in `mm_storage` decides the factor. All factors are in a new table, `manure_storage_n2o_factors`, one row per store and cohort, each with its source. IPCC 2019 Refinement, Vol 4 Ch 10, Table 10.21, pp. 10.91-10.93, kg N2O-N per kg N:
+
+    | `mm_storage` | what it is | before | now |
+    |---|---|---|---|
+    | `tank liquid` | slurry tank with a natural crust | 0.005 | 0.005 |
+    | `tank solid` | slurry tank without a crust, despite its name | 0 | 0 |
+    | `pit storage` | slatted pit under the animals | new | 0.002 |
+    | `deep bedding` | straw and manure left under the animals, not mixed | new | 0.01 |
+    | `solid` | uncovered heap | 0.005 | 0.010 |
+    | `biodigester` | anaerobic digestion | 0 | 0.0006 |
+    | `cattle_nid_default` | the inventory's mix of pit and deep bedding | new | by cohort, below |
+
+    The other stores of the table that could hold cattle manure (covered tanks and heaps, dry lot, composting and so on) are listed for reference. They cannot be chosen until they have methane and ammonia factors.
+  - **`cattle_nid_default` is derived from the NID, not printed in it.** The inventory uses two stores: pit 0.002 and deep bedding 0.01 (NID 2026 p. 176). The factor is their average, weighted by the N in each in 2020 (Annex 3.3 Tables 3.3.A, 3.3.E, 3.3.D.1); 2024 is nearly the same.
+
+    | | pit | deep bedding | factor |
+    |---|---|---|---|
+    | dairy cows | 95.4% | 4.6% | 0.00237 |
+    | suckler cows | 91.6% | 8.4% | 0.00267 |
+    | bulls | 78.0% | 22.0% | 0.00376 |
+    | under 1 year | 55.0% | 45.0% | 0.00560 |
+    | over 1 year | 85.9% | 14.1% | 0.00313 |
+
+  - **The factor now applies to all N excreted indoors**, before any ammonia is lost, as in IPCC Eq 10.25 (2006 and 2019) and the inventory. It was applied to 83% of it.
+  - **New stores, methane and ammonia.** Methane 21%, as the inventory uses for both pit and deep bedding (NID 2026 p. 176). Ammonia: the slurry value, as a placeholder (*Known issues*).
+  - **One dairy cow, 2020:** 49.96 kg N excreted indoors. `tank liquid`: × 0.005 = 393 g N2O a year (327 before). `cattle_nid_default`: × 0.002368 = 186 g. The inventory has 132 g, with less N indoors.
+  - **National 2020 cattle, direct storage N2O:**
+
+    | kt N2O | before, `tank liquid` | now, `tank liquid` | now, `cattle_nid_default` | NID 2026 |
+    |---|---|---|---|---|
+    | dairy cows | 0.495 | 0.593 | 0.281 | 0.199 |
+    | suckler cows | 0.287 | 0.345 | 0.184 | 0.128 |
+    | bulls | 0.017 | 0.020 | 0.015 | 0.011 |
+    | under 1 year | 0.289 | 0.346 | 0.387 | 0.317 |
+    | over 1 year | 0.438 | 0.526 | 0.329 | 0.340 |
+    | **all cattle** | **1.526** | **1.830** | **1.196** | **0.994** |
+
+    The rest of the gap to the inventory is more N indoors here (232.9 against 191.0 kt): the hours indoors and the N excreted (*Known issues*).
+  - **Small knock-on:** slightly less N is left to spread, so spreading N2O falls by 0.12% and N and P leached by 0.04%. Methane, feed intake and indirect storage N2O do not change.
+  - **An unknown store name** now stops with an error that lists the names that can be used.
+  - Decision record: the review dossier F04 (owner, 2026-12-16). This commit.
 - **Enteric CH4 rate (Ym): IPCC 2019 values, by milk yield for dairy cows (changes results).**
   - **What it is.** Part of the energy in the feed is lost as methane when the animal digests it. Ym is that part. The better the feed and the higher the yield, the smaller it is.
   - **Before.** 6.5% for every animal (Farm LCA workbook, the IPCC 2006 value), whatever the milk yield.
@@ -354,6 +403,9 @@
 ### Known issues (found in the review, not yet changed)
 - The CML eutrophication weights (0.35, 0.42, 3.06 kg PO4e) are confirmed as CML by the Farm LCA workbook author, but the CML version and document are not held (status `workbook`).
 - Cattle housing and storage NH3 (70.8 kt NH3-N, 2020) is above the inventory's 47.7 kt for all animals (3.B.5). The NH3 factors come from the workbook and are still to be traced.
+- The stores `pit storage`, `deep bedding` and `cattle_nid_default` use the slurry NH3 value (0.277 of the ammoniacal N) as a placeholder, until the housing and storage NH3 factors are reviewed.
+- `cattle_nid_default` uses the 2020 shares of pit and deep bedding for every year.
+- N excreted indoors is 22% above the inventory (232.9 against 191.0 kt, 2020), from the current livestock_generation hours and the feed quality below; storage N2O is too high with it.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
 - Feed quality (grass crude protein 18.5%, digestibility 70%; concentrate crude protein 13.8%) is still to be traced, and the NID uses other values. It sets N intake, so N excreted and now the urine share at grass (diet 2.8-2.9% N; combined grazing factor 0.00892 against the NID's 0.0086). Under review (D7).
 - Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.02 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.

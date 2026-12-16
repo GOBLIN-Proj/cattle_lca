@@ -81,7 +81,9 @@ class AnimalCategory(DynamicData):
         t_outdoors (int): Average time spent outdoors per day, in hours (default: 24).
         t_indoors (int): Average time spent indoors per day, in hours (default: 0).
         t_stabled (int): Average time spent in stable conditions per day, in hours (default: 0).
-        mm_storage (str): Type of manure management storage system (default: 'solid').
+        mm_storage (str): Type of manure management storage system (default: 'solid'). One of 'tank liquid', 'tank solid',
+            'pit storage', 'deep bedding', 'solid', 'biodigester' or 'cattle_nid_default' (the national inventory's mix
+            of pit and deep bedding).
         daily_spreading (str): Type of manure spreading technique used daily (default: 'none').
         n_sold (int): Number of animals sold from this category (default: 0).
         n_bought (int): Number of animals bought into this category (default: 0).
@@ -604,16 +606,6 @@ class Emissions_Factors(object):
             ef_mcf_liquid_tank = row.get("ef_mcf_liquid_tank")
             ef_mcf_solid_storage = row.get("ef_mcf_solid_storage")
             ef_mcf_anaerobic_digestion = row.get("ef_mcf_anaerobic_digestion")
-            ef_n2o_direct_storage_tank_liquid = row.get(
-                "ef_n2o_direct_storage_tank_liquid"
-            )
-            ef_n2o_direct_storage_tank_solid = row.get(
-                "ef_n2o_direct_storage_tank_solid"
-            )
-            ef_n2o_direct_storage_solid = row.get("ef_n2o_direct_storage_solid")
-            ef_n2o_direct_storage_tank_anaerobic_digestion = row.get(
-                "ef_n2o_direct_storage_tank_anaerobic_digestion"
-            )
             ef_nh3_daily_spreading_none = row.get("ef_nh3_daily_spreading_none")
             ef_nh3_daily_spreading_manure = row.get("ef_nh3_daily_spreading_manure")
             ef_nh3_daily_spreading_broadcast = row.get(
@@ -698,10 +690,6 @@ class Emissions_Factors(object):
                 "ef_mcf_liquid_tank": ef_mcf_liquid_tank,
                 "ef_mcf_solid_storage": ef_mcf_solid_storage,
                 "ef_mcf_anaerobic_digestion": ef_mcf_anaerobic_digestion,
-                "ef_n2o_direct_storage_tank_liquid": ef_n2o_direct_storage_tank_liquid,
-                "ef_n2o_direct_storage_tank_solid": ef_n2o_direct_storage_tank_solid,
-                "ef_n2o_direct_storage_solid": ef_n2o_direct_storage_solid,
-                "ef_n2o_direct_storage_tank_anaerobic_digestion": ef_n2o_direct_storage_tank_anaerobic_digestion,
                 "ef_nh3_daily_spreading_none": ef_nh3_daily_spreading_none,
                 "ef_nh3_daily_spreading_manure": ef_nh3_daily_spreading_manure,
                 "ef_nh3_daily_spreading_broadcast": ef_nh3_daily_spreading_broadcast,
@@ -957,44 +945,6 @@ class Emissions_Factors(object):
             float: The emissions factor for MCF anaerobic digestion.
         """
         return self.emissions_factors.get("ef_mcf_anaerobic_digestion")
-
-    def get_ef_n2o_direct_storage_tank_liquid(self):
-        """
-        Get the emissions factor for N2O direct storage tank liquid.
-
-        Returns:
-            float: The emissions factor for N2O direct storage tank liquid.
-        """
-        return self.emissions_factors.get("ef_n2o_direct_storage_tank_liquid")
-
-    def get_ef_n2o_direct_storage_tank_solid(self):
-        """
-        Get the emissions factor for N2O direct storage tank solid.
-
-        Returns:
-            float: The emissions factor for N2O direct storage tank solid.
-        """
-        return self.emissions_factors.get("ef_n2o_direct_storage_tank_solid")
-
-    def get_ef_n2o_direct_storage_solid(self):
-        """
-        Get the emissions factor for N2O direct storage solid.
-
-        Returns:
-            float: The emissions factor for N2O direct storage solid.
-        """
-        return self.emissions_factors.get("ef_n2o_direct_storage_solid")
-
-    def get_ef_n2o_direct_storage_tank_anaerobic_digestion(self):
-        """
-        Get the emissions factor for N2O direct storage tank anaerobic digestion.
-        
-        Returns:
-            float: The emissions factor for N2O direct storage tank anaerobic digestion.
-        """
-        return self.emissions_factors.get(
-            "ef_n2o_direct_storage_tank_anaerobic_digestion"
-        )
 
     def get_ef_nh3_daily_spreading_none(self):
         """
@@ -2075,6 +2025,49 @@ class MethaneConversionFactors(object):
         if len(rows) != 1:
             raise KeyError(f"no single methane conversion factor for {animal_group}, {milk_level}, {diet}")
         return float(rows["methane_conversion_factor"].iloc[0])
+
+    def get_data(self):
+        """
+        Returns the DataFrame of factors.
+        """
+        return self.data_frame
+
+
+class ManureStorageN2OFactors(object):
+    """
+    Direct N2O from stored manure (EF3, kg N2O-N per kg N excreted into the store): one row per manure store and
+    cohort. IPCC 2019 Refinement, Vol 4 Ch 10, Table 10.21, and cattle_nid_default, derived from NID 2026.
+
+    Args:
+        data (pd.DataFrame): The manure_storage_n2o_factors table, one country.
+    """
+
+    def __init__(self, data):
+        self.data_frame = data
+
+    def get_factor(self, mm_storage, cohort):
+        """
+        Returns the factor of a manure store: the row of the cohort, or the row for all animals.
+
+        Raises:
+            KeyError: if the store cannot be chosen or has no row for the cohort.
+        """
+        d = self.data_frame
+        store = d[(d["mm_storage"] == mm_storage) & (d["is_selectable"] == 1)]
+        rows = store[store["cohort"] == cohort]
+        if rows.empty:
+            rows = store[store["cohort"] == "all"]
+        if len(rows) != 1:
+            raise KeyError(f"no single storage N2O factor for mm_storage '{mm_storage}', cohort '{cohort}'; "
+                           f"stores that can be used: {', '.join(self.get_stores())}")
+        return float(rows["ef_n2o_direct_storage"].iloc[0])
+
+    def get_stores(self):
+        """
+        Returns the manure stores that can be named in the input column mm_storage.
+        """
+        d = self.data_frame
+        return list(d[d["is_selectable"] == 1]["mm_storage"].unique())
 
     def get_data(self):
         """

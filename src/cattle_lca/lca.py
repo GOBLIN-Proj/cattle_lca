@@ -1126,7 +1126,8 @@ class StorageStage:
 
     def STORAGE_N2O_direct(self, animal):
         """
-        Calculates direct nitrous oxide (N2O) emissions from manure storage.
+        Calculates direct nitrous oxide (N2O) emissions from manure storage (kg N2O-N/head/year): all N excreted
+        indoors, before any NH3 is lost, x the factor of the store (IPCC 2019 Eq 10.25 and Table 10.21).
 
         Parameters:
         ----------
@@ -1138,7 +1139,9 @@ class StorageStage:
         float
             Direct N2O emissions from manure storage.
         """
-        return self.net_excretion_STORAGE(animal) * self.data_manager_class.get_storage_N2O(animal.mm_storage)()
+        return self.housing_class.net_excretion_HOUSED(animal) * self.data_manager_class.get_storage_N2O(
+            animal.mm_storage, animal.cohort
+        )
 
 
     def nh3_emissions_per_year_STORAGE(self, animal):
