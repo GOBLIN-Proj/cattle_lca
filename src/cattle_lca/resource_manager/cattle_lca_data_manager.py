@@ -34,7 +34,6 @@ class LCADataManager:
         milk_density (float): The average density of milk, critical for various calculations in LCA.
         fat (float): The average fat percentage in milk.
         storage_MCF (dict): Methane Conversion Factors (MCF) applicable to different storage scenarios.
-        daily_spreading (dict): Ammonia emissions factors for different manure spreading practices.
     
     Args:
         ef_country (str): A country identifier used to load specific datasets applicable to the given region.
@@ -423,14 +422,6 @@ class LCADataManager:
             "pit storage": self.loader_class.emissions_factors.get_ef_mcf_liquid_tank,
             "deep bedding": self.loader_class.emissions_factors.get_ef_mcf_liquid_tank,
             "cattle_nid_default": self.loader_class.emissions_factors.get_ef_mcf_liquid_tank,
-        }
-
-        self.daily_spreading = {
-            "none": self.loader_class.emissions_factors.get_ef_nh3_daily_spreading_none,
-            "manure": self.loader_class.emissions_factors.get_ef_nh3_daily_spreading_manure,
-            "broadcast": self.loader_class.emissions_factors.get_ef_nh3_daily_spreading_broadcast,
-            "injection": self.loader_class.emissions_factors.get_ef_nh3_daily_spreading_injection,
-            "trailing hose": self.loader_class.emissions_factors.get_ef_nh3_daily_spreading_traling_hose,
         }
 
 
@@ -926,17 +917,19 @@ class LCADataManager:
         """
         return self.loader_class.manure_storage_n2o_factors.get_factor(self._store(storage_type), cohort)
 
-    def get_daily_spreading(self, spreading_type):
+    def get_daily_spreading(self, spreading_type, cohort):
         """
-        Retrieves the emissions factor for daily spreading.
+        Retrieves the ammonia factor of a spreading method. Ireland Informative Inventory Report 2026, section 5.2.1.
+        The method 'cattle_nid_default' has its own factor for each cohort.
 
         Args:
-            spreading_type (str): The type of spreading (e.g., 'none', 'manure').
+            spreading_type (str): The type of spreading (e.g., 'broadcast', 'trailing shoe', 'cattle_nid_default').
+            cohort (str): The cohort name.
 
         Returns:
-            float: The emissions factor for the specified type of daily spreading.
+            float: kg NH3-N per kg ammoniacal N spread.
         """
-        return self.daily_spreading[spreading_type]
+        return self.loader_class.manure_spreading_nh3_factors.get_factor(spreading_type, cohort)
     
 
     def get_ef_urea(self):

@@ -32,13 +32,13 @@ CREATE TABLE "animal_features_database" (
 INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.5);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','6');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','c5f557649f456e96a2d2fee28f33dd4cd750d823bb91750ce41ea97a0997aedf');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','07b11d28b3d116f03524323f4925b7c17908a5648c294edef60b71b46ef2552e');
+INSERT INTO "build_info" VALUES('schema_version','7');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','3c7d2d2729d0ad0f556b8b85aee508435f5820300bb8334ef802b96646537901');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','1061e0c172ee679dfb0da0506e021d630b2866a7eaae61443cfaf0e741569d70');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','a0a8a37b9f6f4125c5fa0b7dccc5d72b423c336f73679028db11d831c862ac32');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','601851676eb99c9a22a0d5eecb2ceecdcb876cd35ebe85db8fde06bb338b9aae');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','561c14e11203fa04b9236529b3a768698341833d10cc42478e47c7aecfeb88ca');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
@@ -47,8 +47,9 @@ INSERT INTO "build_info" VALUES('sha256:data_sources/volatile_solids_feeds.csv',
 INSERT INTO "build_info" VALUES('sha256:data_sources/methane_conversion_factors.csv','1adb1e696da85185889152b7afe893064dba24b535fc8a3f95384e54c79be1a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_n2o_factors.csv','08ce60385245e1b9e1b5bf5759cc3aa86b3725d492754a9b3c935fc747bbee0a');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_nh3_factors.csv','04934f86acb842aa9c0ab8a052a553deda0edc82ca704f9243a534b30abd84c2');
+INSERT INTO "build_info" VALUES('sha256:data_sources/manure_spreading_nh3_factors.csv','8bca3d6b1b92f8179f565bc6f7be814dc1e27726460387c7be443339f33ab4d0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_store_names.csv','b5b75a8957c1e2453da2810a178a4d5c4073d0ce0605896cf304556ab8898fe9');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','65765dcb241d887bd8f188919e930be60d72b1e0551cb24294f1d141deb5a04e');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','501a865eca8ff51780a27c4b519c4bd0587a9d93cbfd3f3eee2a1f89d4c445cc');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -111,11 +112,6 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, slurry tank, 6 months, cool temperate moist climate','ipcc','ipcc2019_v4_ch10','Table 10.17, p. 10.69; NID 2026 p. 176','REFS!AU2 (temperature 10 C, REFS!AO2)','Was 0.17 (IPCC 2006 Table 10.17, 10 C, no crust; Farm LCA workbook). Also used for pit storage, deep bedding and cattle_nid_default: NID 2026 p. 176 gives 21% for both','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_storage','fraction','MCF, solid storage','workbook','farm_lca_workbook','IPCC 2006 Table 10.17 row to check','REFS!AT2 0.1 (REFS!F21 holds 0.04)','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_anaerobic_digestion','fraction','MCF, anaerobic digestion','not_traced','none','','none (REFS!F22 holds 0)','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_daily_spreading_none','kg NH3-N (kg TAN)-1','NH3 loss, no spreading (0)','workbook','farm_lca_workbook','','REFS!B59','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_manure','kg NH3-N (kg TAN)-1','NH3 loss, solid manure spreading','workbook','uk_nh3_inventory','edition not traced','REFS!B63 (0.683), REFS!B45','DB 0.68; workbook 0.683 (finding F2); kept unchanged','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_broadcast','kg NH3-N (kg TAN)-1','NH3 loss, slurry broadcast','workbook','uk_nh3_inventory','edition not traced','REFS!B57 (0.324), REFS!B43','DB 0.342; workbook 0.324; trailing hose and injection are 0.324 x 0.7 and x 0.3 (report Q10); kept unchanged','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_injection','kg NH3-N (kg TAN)-1','NH3 loss, slurry injection (broadcast x 0.3)','workbook','uk_nh3_inventory','edition not traced','REFS!B58 = B57 x 0.3','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_daily_spreading_trailing_hose','kg NH3-N (kg TAN)-1','NH3 loss, trailing hose (broadcast x 0.7)','workbook','uk_nh3_inventory','edition not traced','REFS!B60 = B57 x 0.7','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea','kg N2O-N (kg N)-1','EF1, urea','workbook','nir2019','page not traced','REFS!B30','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_and_nbpt','kg N2O-N (kg N)-1','EF1, urea + NBPT','workbook','nir2019','page not traced','REFS!B31','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea','workbook','uk_nh3_inventory','edition not traced','REFS!B40','Report Q6','','','');
@@ -271,6 +267,16 @@ INSERT INTO "column_metadata" VALUES('manure_storage_nh3_factors','note','','not
 INSERT INTO "column_metadata" VALUES('manure_store_names','old_name','','store name used before 0.4.0, still accepted in mm_storage with a DeprecationWarning','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('manure_store_names','new_name','','the name that replaces it; the factors are held under this name only','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('manure_store_names','note','','note','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','ef_country','','country','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','daily_spreading','','spreading method, as named in the input column daily_spreading','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','cohort','','cohort, as named in the input column cohort; all where no row names the cohort','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','ef_nh3_spreading','kg NH3-N (kg TAN)-1','NH3 lost when manure is spread, from the ammoniacal N in it (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','slurry_share','fraction of stored N','share spread as slurry (cattle_nid_default only; source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','solid_share','fraction of stored N','share spread as solid manure (cattle_nid_default only; source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','reference','','table or page of the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','note','','note','key','','','','','','','');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -312,11 +318,6 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_mcf_liquid_tank"	INTEGER,
 	"ef_mcf_solid_storage"	INTEGER,
 	"ef_mcf_anaerobic_digestion"	INTEGER,
-	"ef_daily_spreading_none"	INTEGER,
-	"ef_nh3_daily_spreading_manure"	INTEGER,
-	"ef_nh3_daily_spreading_broadcast"	INTEGER,
-	"ef_nh3_daily_spreading_injection"	INTEGER,
-	"ef_nh3_daily_spreading_trailing_hose"	INTEGER,
 	"ef_urea"	INTEGER,
 	"ef_urea_and_nbpt"	INTEGER,
 	"ef_fracGASF_urea_fertilisers_to_nh3_and_nox"	INTEGER,
@@ -361,7 +362,7 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0,0.68,0.342,0.0972,0.2268,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -400,6 +401,45 @@ INSERT INTO "grass_database" VALUES('Trifolium_repens',77.3,NULL,18.3);
 INSERT INTO "grass_database" VALUES('Urochoa',NULL,8.48,NULL);
 INSERT INTO "grass_database" VALUES('Vicia',NULL,23.27,18.5);
 INSERT INTO "grass_database" VALUES('irish_grass',70.0,18.5,18.5);
+CREATE TABLE "manure_spreading_nh3_factors" (
+	"ef_country"	TEXT,
+	"daily_spreading"	TEXT,
+	"cohort"	TEXT,
+	"ef_nh3_spreading"	REAL,
+	"slurry_share"	REAL,
+	"solid_share"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','none','all',0.0,NULL,NULL,'workbook','farm_lca_workbook','REFS!B59','No manure spread');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','manure','all',0.683,NULL,NULL,'inventory','iir2026','Section 5.2.1, p. 116; Annex E Table E.7','Solid manure. Was 0.68; Farm LCA workbook REFS!B63 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','broadcast','all',0.347503,NULL,NULL,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020)','Splashplate. Not printed in the report: the season factors weighted by when slurry is spread: grass, summer 38.8% x 0.48438 and other seasons 58.2% x 0.26082; arable, summer 1.2% x 0.35802 and other seasons 1.8% x 0.19278. Was 0.342; Farm LCA workbook REFS!B57 0.324');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','trailing hose','all',0.243252,NULL,NULL,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020)','Splashplate (row broadcast) less 30%, the reduction of Annex E Table E.5. Was 0.2268 (workbook REFS!B60)');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','trailing shoe','all',0.191127,NULL,NULL,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020)','Splashplate (row broadcast) less 45%, the reduction of Annex E Table E.5.');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','injection','all',0.104251,NULL,NULL,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020)','Splashplate (row broadcast) less 70%, the reduction of Annex E Table E.5. Was 0.0972 (workbook REFS!B58)');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','dairy_cows',0.308086,0.954,0.046,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','suckler_cows',0.322863,0.9164,0.0836,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','bulls',0.376467,0.78,0.22,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxD_calves_m',0.466855,0.55,0.45,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxD_calves_f',0.466855,0.55,0.45,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxB_calves_m',0.466855,0.55,0.45,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxB_calves_f',0.466855,0.55,0.45,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','BxB_calves_m',0.466855,0.55,0.45,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','BxB_calves_f',0.466855,0.55,0.45,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxD_heifers_less_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxD_heifers_more_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxD_steers_less_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxD_steers_more_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxB_heifers_less_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxB_heifers_more_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxB_steers_less_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','DxB_steers_more_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','BxB_heifers_less_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','BxB_heifers_more_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','BxB_steers_less_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
+INSERT INTO "manure_spreading_nh3_factors" VALUES('ireland','cattle_nid_default','BxB_steers_more_2_yr',0.345342,0.8592,0.1408,'inventory','iir2026','Derived from section 5.2.1, p. 116, and Annex E Tables E.5 and E.7 (2020); solid shares as in manure_storage_nh3_factors','Not printed in the report. Slurry share x the 2020 mix of methods (splashplate 61.8%, trailing hose 10.8%, trailing shoe 23.5%, injection 3.9%: 0.290009) + solid share x 0.683');
 CREATE TABLE "manure_storage_n2o_factors" (
 	"ef_country"	TEXT,
 	"mm_storage"	TEXT,

@@ -22,11 +22,6 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_mcf_liquid_tank"	INTEGER,
 	"ef_mcf_solid_storage"	INTEGER,
 	"ef_mcf_anaerobic_digestion"	INTEGER,
-	"ef_daily_spreading_none"	INTEGER,
-	"ef_nh3_daily_spreading_manure"	INTEGER,
-	"ef_nh3_daily_spreading_broadcast"	INTEGER,
-	"ef_nh3_daily_spreading_injection"	INTEGER,
-	"ef_nh3_daily_spreading_trailing_hose"	INTEGER,
 	"ef_urea"	INTEGER,
 	"ef_urea_and_nbpt"	INTEGER,
 	"ef_fracGASF_urea_fertilisers_to_nh3_and_nox"	INTEGER,
@@ -209,6 +204,19 @@ CREATE TABLE "manure_storage_nh3_factors" (
 	"ef_nh3_storage"	REAL,
 	"slurry_share"	REAL,
 	"deep_bedding_share"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+
+CREATE TABLE "manure_spreading_nh3_factors" (
+	"ef_country"	TEXT,
+	"daily_spreading"	TEXT,
+	"cohort"	TEXT,
+	"ef_nh3_spreading"	REAL,
+	"slurry_share"	REAL,
+	"solid_share"	REAL,
 	"status"	TEXT,
 	"source_id"	TEXT,
 	"reference"	TEXT,

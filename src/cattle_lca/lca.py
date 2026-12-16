@@ -1281,7 +1281,7 @@ class DailySpread:
         """
         nh4 = self.total_ammonia_nitrogen_nh4_SPREAD(animal)
 
-        return nh4 * self.data_manager_class.get_daily_spreading(animal.daily_spreading)()
+        return nh4 * self.data_manager_class.get_daily_spreading(animal.daily_spreading, animal.cohort)
 
 
     def leach_nitrogen_SPREAD(self, animal):

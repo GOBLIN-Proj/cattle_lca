@@ -86,7 +86,9 @@ class AnimalCategory(DynamicData):
             (slurry tank with a crust or cover), 'tank_liquid_uncovered', 'pit storage', 'deep bedding', 'solid', 'biodigester'
             or 'cattle_nid_default' (the national inventory's mix of pit and deep bedding). The old names 'tank liquid'
             (now 'tank_liquid_covered') and 'tank solid' (now 'tank_liquid_uncovered') still work in 0.4.0.
-        daily_spreading (str): Type of manure spreading technique used daily (default: 'none').
+        daily_spreading (str): Type of manure spreading technique used daily (default: 'none'). One of 'broadcast'
+            (splashplate), 'trailing hose', 'trailing shoe', 'injection', 'manure' (solid manure), 'none' or
+            'cattle_nid_default' (the national inventory's mix of methods, with solid manure from deep bedding).
         n_sold (int): Number of animals sold from this category (default: 0).
         n_bought (int): Number of animals bought into this category (default: 0).
 
@@ -604,17 +606,6 @@ class Emissions_Factors(object):
             ef_mcf_liquid_tank = row.get("ef_mcf_liquid_tank")
             ef_mcf_solid_storage = row.get("ef_mcf_solid_storage")
             ef_mcf_anaerobic_digestion = row.get("ef_mcf_anaerobic_digestion")
-            ef_nh3_daily_spreading_none = row.get("ef_nh3_daily_spreading_none")
-            ef_nh3_daily_spreading_manure = row.get("ef_nh3_daily_spreading_manure")
-            ef_nh3_daily_spreading_broadcast = row.get(
-                "ef_nh3_daily_spreading_broadcast"
-            )
-            ef_nh3_daily_spreading_injection = row.get(
-                "ef_nh3_daily_spreading_injection"
-            )
-            ef_nh3_daily_spreading_traling_hose = row.get(
-                "ef_nh3_daily_spreading_trailing_hose"
-            )
             ef_urea = row.get("ef_urea")
             ef_urea_and_nbpt = row.get("ef_urea_and_nbpt")
             ef_fracGASF_urea_fertilisers_to_nh3_and_nox = row.get(
@@ -684,11 +675,6 @@ class Emissions_Factors(object):
                 "ef_mcf_liquid_tank": ef_mcf_liquid_tank,
                 "ef_mcf_solid_storage": ef_mcf_solid_storage,
                 "ef_mcf_anaerobic_digestion": ef_mcf_anaerobic_digestion,
-                "ef_nh3_daily_spreading_none": ef_nh3_daily_spreading_none,
-                "ef_nh3_daily_spreading_manure": ef_nh3_daily_spreading_manure,
-                "ef_nh3_daily_spreading_broadcast": ef_nh3_daily_spreading_broadcast,
-                "ef_nh3_daily_spreading_injection": ef_nh3_daily_spreading_injection,
-                "ef_nh3_daily_spreading_traling_hose": ef_nh3_daily_spreading_traling_hose,
                 "ef_urea": ef_urea,
                 "ef_urea_and_nbpt": ef_urea_and_nbpt,
                 "ef_fracGASF_urea_fertilisers_to_nh3_and_nox": ef_fracGASF_urea_fertilisers_to_nh3_and_nox,
@@ -903,51 +889,6 @@ class Emissions_Factors(object):
             float: The emissions factor for MCF anaerobic digestion.
         """
         return self.emissions_factors.get("ef_mcf_anaerobic_digestion")
-
-    def get_ef_nh3_daily_spreading_none(self):
-        """
-        Get the emissions factor for NH3 daily spreading none.
-
-        Returns:
-            float: The emissions factor for NH3 daily spreading none.
-        """
-        return self.emissions_factors.get("ef_nh3_daily_spreading_none")
-
-    def get_ef_nh3_daily_spreading_manure(self):
-        """
-        Get the emissions factor for NH3 daily spreading manure.
-
-        Returns:
-            float: The emissions factor for NH3 daily spreading manure.
-        """
-        return self.emissions_factors.get("ef_nh3_daily_spreading_manure")
-
-    def get_ef_nh3_daily_spreading_broadcast(self):
-        """
-        Get the emissions factor for NH3 daily spreading broadcast.
-
-        Returns:
-            float: The emissions factor for NH3 daily spreading broadcast.
-        """
-        return self.emissions_factors.get("ef_nh3_daily_spreading_broadcast")
-
-    def get_ef_nh3_daily_spreading_injection(self):
-        """
-        Get the emissions factor for NH3 daily spreading injection.
-
-        Returns:
-            float: The emissions factor for NH3 daily spreading injection.
-        """
-        return self.emissions_factors.get("ef_nh3_daily_spreading_injection")
-
-    def get_ef_nh3_daily_spreading_traling_hose(self):
-        """
-        Get the emissions factor for NH3 daily spreading trailing hose.
-
-        Returns:
-            float: The emissions factor for NH3 daily spreading trailing hose.
-        """
-        return self.emissions_factors.get("ef_nh3_daily_spreading_traling_hose")
 
     def get_ef_urea(self):
         """
@@ -1993,7 +1934,7 @@ class MethaneConversionFactors(object):
 
 class FactorsByCohort(object):
     """
-    A table of factors with one row per name (a manure store) and cohort. The row of the cohort is used; where there
+    A table of factors with one row per name (a manure store or a spreading method) and cohort. The row of the cohort is used; where there
     is none, the row for all animals.
 
     Args:
@@ -2086,6 +2027,21 @@ class ManureStorageNH3Factors(FactorsByCohort):
         Returns the manure stores that can be named in the input column mm_storage.
         """
         return self.get_names()
+
+
+class ManureSpreadingNH3Factors(FactorsByCohort):
+    """
+    Ammonia lost when manure is spread (kg NH3-N per kg ammoniacal N): one row per spreading method and cohort.
+    Ireland Informative Inventory Report 2026, section 5.2.1 and Annex E.
+    """
+
+    name_column = "daily_spreading"
+
+    def get_factor(self, daily_spreading, cohort):
+        """
+        Returns the factor of a spreading method for a cohort.
+        """
+        return self._value("ef_nh3_spreading", daily_spreading, cohort)
 
 
 class ManureStoreNames(object):

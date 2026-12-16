@@ -29,6 +29,9 @@ Direct N2O from stored manure, one row per store and cohort, each with its own s
 Ammonia from the house and the store, one row per store and cohort, each with its own source:
 - ``manure_storage_nh3_factors``: from ``data_sources/manure_storage_nh3_factors.csv``.
 
+Ammonia from spreading, one row per method and cohort, each with its own source:
+- ``manure_spreading_nh3_factors``: from ``data_sources/manure_spreading_nh3_factors.csv``.
+
 Old names of manure stores and the names that replace them (names only, no factors):
 - ``manure_store_names``: from ``data_sources/manure_store_names.csv``.
 
@@ -75,7 +78,7 @@ SOURCES_DIR = os.path.join(ROOT, "data_sources")
 DB_DIR = os.path.join(ROOT, "src", "cattle_lca", "database")
 TEST_DATA = os.path.join(ROOT, "tests", "data")
 
-SCHEMA_VERSION = "6"
+SCHEMA_VERSION = "7"
 COUNTRY_TABLES = ["emissions_factors_database", "animal_features_database"]
 TYPE_TABLES = {  # table -> (source file, key column)
     "grass_database": ("grass.csv", "grass_genus"),
@@ -89,7 +92,10 @@ CF_TABLES = {  # table -> source file; one row per factor, provenance per row
 VS_TABLES = {"volatile_solids_feeds": "volatile_solids_feeds.csv"}  # one row per feed and animal group
 YM_TABLES = {"methane_conversion_factors": "methane_conversion_factors.csv"}  # one row per group, milk level and diet
 STORAGE_N2O_TABLES = {"manure_storage_n2o_factors": "manure_storage_n2o_factors.csv"}  # one row per store and cohort
-MANURE_NH3_TABLES = {"manure_storage_nh3_factors": "manure_storage_nh3_factors.csv"}  # one row per store and cohort
+MANURE_NH3_TABLES = {  # one row per store or spreading method, and cohort
+    "manure_storage_nh3_factors": "manure_storage_nh3_factors.csv",
+    "manure_spreading_nh3_factors": "manure_spreading_nh3_factors.csv",
+}
 ROW_SOURCED_TABLES = {**CF_TABLES, **VS_TABLES, **YM_TABLES, **STORAGE_N2O_TABLES, **MANURE_NH3_TABLES}  # tables whose rows carry their own status and source
 NAME_TABLES = {"manure_store_names": "manure_store_names.csv"}  # old name -> new name, no values
 DATA_TABLES = COUNTRY_TABLES + list(TYPE_TABLES)
