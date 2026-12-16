@@ -53,7 +53,7 @@ class DatabaseBuildTestCase(unittest.TestCase):
             self.assertEqual(a.read(), b.read())
 
     def test_committed_database_equals_a_fresh_build(self):
-        tables = B.DATA_TABLES + list(B.ROW_SOURCED_TABLES) + ["column_metadata", "row_sources", "sources", "build_info"]
+        tables = B.DATA_TABLES + list(B.ROW_SOURCED_TABLES) + list(B.NAME_TABLES) + ["column_metadata", "row_sources", "sources", "build_info"]
         self.assertEqual(_dump(COMMITTED, tables), _dump(self.built, tables))
 
     def test_every_column_has_provenance(self):

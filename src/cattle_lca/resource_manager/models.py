@@ -29,6 +29,7 @@ The classes mainly serve as containers for the data loaded from external sources
 """
 import pandas
 import copy
+import warnings
 
 
 class DynamicData(object):
@@ -81,9 +82,10 @@ class AnimalCategory(DynamicData):
         t_outdoors (int): Average time spent outdoors per day, in hours (default: 24).
         t_indoors (int): Average time spent indoors per day, in hours (default: 0).
         t_stabled (int): Average time spent in stable conditions per day, in hours (default: 0).
-        mm_storage (str): Type of manure management storage system (default: 'solid'). One of 'tank liquid', 'tank solid',
-            'pit storage', 'deep bedding', 'solid', 'biodigester' or 'cattle_nid_default' (the national inventory's mix
-            of pit and deep bedding).
+        mm_storage (str): Type of manure management storage system (default: 'solid'). One of 'tank_liquid_covered'
+            (slurry tank with a crust or cover), 'tank_liquid_uncovered', 'pit storage', 'deep bedding', 'solid', 'biodigester'
+            or 'cattle_nid_default' (the national inventory's mix of pit and deep bedding). The old names 'tank liquid'
+            (now 'tank_liquid_covered') and 'tank solid' (now 'tank_liquid_uncovered') still work in 0.4.0.
         daily_spreading (str): Type of manure spreading technique used daily (default: 'none').
         n_sold (int): Number of animals sold from this category (default: 0).
         n_bought (int): Number of animals bought into this category (default: 0).
@@ -599,10 +601,6 @@ class Emissions_Factors(object):
             ef_indirect_n2o_from_leaching_and_runoff = row.get(
                 "ef_indirect_n2o_from_leaching_and_runoff"
             )
-            ef_TAN_house_liquid = row.get("ef_TAN_house_liquid")
-            ef_TAN_house_solid = row.get("ef_TAN_house_solid")
-            ef_TAN_storage_tank = row.get("ef_TAN_storage_tank")
-            ef_TAN_storage_solid = row.get("ef_TAN_storage_solid")
             ef_mcf_liquid_tank = row.get("ef_mcf_liquid_tank")
             ef_mcf_solid_storage = row.get("ef_mcf_solid_storage")
             ef_mcf_anaerobic_digestion = row.get("ef_mcf_anaerobic_digestion")
@@ -683,10 +681,6 @@ class Emissions_Factors(object):
                 "ef_direct_n2o_emissions_soils": ef_direct_n2o_emissions_soils,
                 "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water": ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,
                 "ef_indirect_n2o_from_leaching_and_runoff": ef_indirect_n2o_from_leaching_and_runoff,
-                "ef_TAN_house_liquid": ef_TAN_house_liquid,
-                "ef_TAN_house_solid": ef_TAN_house_solid,
-                "ef_TAN_storage_tank": ef_TAN_storage_tank,
-                "ef_TAN_storage_solid": ef_TAN_storage_solid,
                 "ef_mcf_liquid_tank": ef_mcf_liquid_tank,
                 "ef_mcf_solid_storage": ef_mcf_solid_storage,
                 "ef_mcf_anaerobic_digestion": ef_mcf_anaerobic_digestion,
@@ -882,42 +876,6 @@ class Emissions_Factors(object):
             float: The emissions factor for indirect N2O from leaching and runoff.
         """
         return self.emissions_factors.get("ef_indirect_n2o_from_leaching_and_runoff")
-
-    def get_ef_TAN_house_liquid(self):
-        """
-        Get the emissions factor for TAN house liquid storage housing stage.
-
-        Returns:
-            float: The emissions factor for TAN house liquid storage housing stage.
-        """
-        return self.emissions_factors.get("ef_TAN_house_liquid")
-
-    def get_ef_TAN_house_solid(self):
-        """
-        Get the emissions factor for TAN house solid storage housing stage.
-
-        Returns:
-            float: The emissions factor for TAN house solid storage housing stage.
-        """
-        return self.emissions_factors.get("ef_TAN_house_solid")
-
-    def get_ef_TAN_storage_tank(self):
-        """
-        Get the emissions factor for TAN storage tank.
-
-        Returns:
-            float: The emissions factor for TAN storage tank.
-        """
-        return self.emissions_factors.get("ef_TAN_storage_tank")
-
-    def get_ef_TAN_storage_solid(self):
-        """
-        Get the emissions factor for TAN storage solid.
-
-        Returns:
-            float: The emissions factor for TAN storage solid.
-        """
-        return self.emissions_factors.get("ef_TAN_storage_solid")
 
     def get_ef_mcf_liquid_tank(self):
         """
@@ -2033,47 +1991,124 @@ class MethaneConversionFactors(object):
         return self.data_frame
 
 
-class ManureStorageN2OFactors(object):
+class FactorsByCohort(object):
     """
-    Direct N2O from stored manure (EF3, kg N2O-N per kg N excreted into the store): one row per manure store and
-    cohort. IPCC 2019 Refinement, Vol 4 Ch 10, Table 10.21, and cattle_nid_default, derived from NID 2026.
+    A table of factors with one row per name (a manure store) and cohort. The row of the cohort is used; where there
+    is none, the row for all animals.
 
     Args:
-        data (pd.DataFrame): The manure_storage_n2o_factors table, one country.
+        data (pd.DataFrame): The table, one country.
     """
+
+    name_column = "mm_storage"
 
     def __init__(self, data):
         self.data_frame = data
 
-    def get_factor(self, mm_storage, cohort):
+    def _usable(self):
         """
-        Returns the factor of a manure store: the row of the cohort, or the row for all animals.
+        Returns the rows that can be named in the input file.
+        """
+        return self.data_frame
+
+    def _value(self, column, name, cohort):
+        """
+        Returns one factor.
 
         Raises:
-            KeyError: if the store cannot be chosen or has no row for the cohort.
+            KeyError: if the name cannot be used or has no row for the cohort.
         """
-        d = self.data_frame
-        store = d[(d["mm_storage"] == mm_storage) & (d["is_selectable"] == 1)]
-        rows = store[store["cohort"] == cohort]
+        d = self._usable()
+        named = d[d[self.name_column] == name]
+        rows = named[named["cohort"] == cohort]
         if rows.empty:
-            rows = store[store["cohort"] == "all"]
+            rows = named[named["cohort"] == "all"]
         if len(rows) != 1:
-            raise KeyError(f"no single storage N2O factor for mm_storage '{mm_storage}', cohort '{cohort}'; "
-                           f"stores that can be used: {', '.join(self.get_stores())}")
-        return float(rows["ef_n2o_direct_storage"].iloc[0])
+            raise KeyError(f"no single {column} for {self.name_column} '{name}', cohort '{cohort}'; "
+                           f"names that can be used: {', '.join(self.get_names())}")
+        return float(rows[column].iloc[0])
 
-    def get_stores(self):
+    def get_names(self):
         """
-        Returns the manure stores that can be named in the input column mm_storage.
+        Returns the names that can be used in the input file.
         """
-        d = self.data_frame
-        return list(d[d["is_selectable"] == 1]["mm_storage"].unique())
+        return list(self._usable()[self.name_column].unique())
 
     def get_data(self):
         """
         Returns the DataFrame of factors.
         """
         return self.data_frame
+
+
+class ManureStorageN2OFactors(FactorsByCohort):
+    """
+    Direct N2O from stored manure (EF3, kg N2O-N per kg N excreted into the store): one row per manure store and
+    cohort. IPCC 2019 Refinement, Vol 4 Ch 10, Table 10.21, and cattle_nid_default, derived from NID 2026.
+    """
+
+    def _usable(self):
+        return self.data_frame[self.data_frame["is_selectable"] == 1]
+
+    def get_factor(self, mm_storage, cohort):
+        """
+        Returns the factor of a manure store for a cohort.
+        """
+        return self._value("ef_n2o_direct_storage", mm_storage, cohort)
+
+    def get_stores(self):
+        """
+        Returns the manure stores that can be named in the input column mm_storage.
+        """
+        return self.get_names()
+
+
+class ManureStorageNH3Factors(FactorsByCohort):
+    """
+    Ammonia lost in the house and in the store (kg NH3-N per kg ammoniacal N): one row per manure store and cohort.
+    Ireland Informative Inventory Report 2026, section 5.2.1 and Annex E.
+    """
+
+    def get_housing_factor(self, mm_storage, cohort):
+        """
+        Returns the share of the ammoniacal N excreted in the house that is lost there as NH3.
+        """
+        return self._value("ef_nh3_housing", mm_storage, cohort)
+
+    def get_storage_factor(self, mm_storage, cohort):
+        """
+        Returns the share of the ammoniacal N entering the store that is lost there as NH3.
+        """
+        return self._value("ef_nh3_storage", mm_storage, cohort)
+
+    def get_stores(self):
+        """
+        Returns the manure stores that can be named in the input column mm_storage.
+        """
+        return self.get_names()
+
+
+class ManureStoreNames(object):
+    """
+    Names of manure stores used before 0.4.0 and the names that replace them.
+
+    Args:
+        data (pd.DataFrame): The manure_store_names table.
+    """
+
+    def __init__(self, data):
+        self.new_names = dict(zip(data["old_name"], data["new_name"]))
+
+    def get_current_name(self, mm_storage):
+        """
+        Returns the current name of a store. An old name gives a DeprecationWarning; any other name is returned as it is.
+        """
+        if mm_storage not in self.new_names:
+            return mm_storage
+        new = self.new_names[mm_storage]
+        warnings.warn(f"mm_storage '{mm_storage}' is deprecated since cattle_lca 0.4.0; use '{new}'",
+                      DeprecationWarning, stacklevel=3)
+        return new
 
 
 class VolatileSolidsFeeds(object):

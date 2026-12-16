@@ -17,6 +17,8 @@ from cattle_lca.resource_manager.models import (
     VolatileSolidsFeeds,
     MethaneConversionFactors,
     ManureStorageN2OFactors,
+    ManureStorageNH3Factors,
+    ManureStoreNames,
 )
 
 
@@ -63,6 +65,8 @@ class Loader:
         self.volatile_solids_feeds = VolatileSolidsFeeds(self.dataframes.volatile_solids_feeds_data())
         self.methane_conversion_factors = MethaneConversionFactors(self.dataframes.methane_conversion_factors_data())
         self.manure_storage_n2o_factors = ManureStorageN2OFactors(self.dataframes.manure_storage_n2o_factors_data())
+        self.manure_storage_nh3_factors = ManureStorageNH3Factors(self.dataframes.manure_storage_nh3_factors_data())
+        self.manure_store_names = ManureStoreNames(self.dataframes.manure_store_names_data())
 
 
     def get_grass(self):

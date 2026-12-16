@@ -1,11 +1,10 @@
 ef_country,mm_storage,cohort,ef_n2o_direct_storage,pit_share,deep_bedding_share,is_selectable,status,source_id,reference,note
-ireland,tank liquid,all,0.005,,,1,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91",Slurry tank with a natural crust. Same in IPCC 2006; Farm LCA workbook REFS!AQ34
-ireland,tank solid,all,0.0,,,1,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91","Slurry tank without a natural crust, despite its name. Same in IPCC 2006; Farm LCA workbook REFS!AQ35"
+ireland,tank_liquid_covered,all,0.005,,,1,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91",Slurry tank with a natural crust or a cover: the table gives both 0.005. Was named tank liquid. Same in IPCC 2006; Farm LCA workbook REFS!AQ34
+ireland,tank_liquid_uncovered,all,0.0,,,1,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91",Slurry tank with neither crust nor cover. Was named tank solid. Same in IPCC 2006; Farm LCA workbook REFS!AQ35
 ireland,pit storage,all,0.002,,,1,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91",Slatted pit under the animals. Same in IPCC 2006; NID 2026 p. 176
 ireland,deep bedding,all,0.01,,,1,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.92","Straw and manure left under the animals, not mixed. Same in IPCC 2006; NID 2026 p. 176"
 ireland,solid,all,0.01,,,1,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91",Solid storage: an uncovered heap. Was 0.005 (IPCC 2006; Farm LCA workbook REFS!AQ39)
 ireland,biodigester,all,0.0006,,,1,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91","Anaerobic digestion, mainly from stored digestate. Was 0 (IPCC 2006)"
-ireland,slurry tank covered,all,0.005,,,0,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91","Liquid/slurry, cover. Listed for reference; cannot be chosen until it has methane and ammonia factors"
 ireland,solid covered or compacted,all,0.01,,,0,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91","Solid storage, covered or compacted. Listed for reference; cannot be chosen until it has methane and ammonia factors"
 ireland,solid with bulking agent,all,0.005,,,0,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91","Solid storage, bulking agent addition. Listed for reference; cannot be chosen until it has methane and ammonia factors"
 ireland,solid with additives,all,0.005,,,0,ipcc,ipcc2019_v4_ch10,"Table 10.21 (Updated), p. 10.91","Solid storage, additives. Listed for reference; cannot be chosen until it has methane and ammonia factors"

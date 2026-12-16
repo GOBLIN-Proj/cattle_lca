@@ -33,7 +33,6 @@ class LCADataManager:
         grazing_type (dict): Emissions factors associated with different types of grazing environments.
         milk_density (float): The average density of milk, critical for various calculations in LCA.
         fat (float): The average fat percentage in milk.
-        storage_TAN (dict): Total Ammonia Nitrogen (TAN) factors for different manure storage types.
         storage_MCF (dict): Methane Conversion Factors (MCF) applicable to different storage scenarios.
         daily_spreading (dict): Ammonia emissions factors for different manure spreading practices.
     
@@ -415,20 +414,9 @@ class LCADataManager:
         self.fat = self.loader_class.animal_features.get_milk_fat_percent()  # %
 
 
-        self.storage_TAN = {
-            "tank solid": self.loader_class.emissions_factors.get_ef_TAN_house_liquid,
-            "tank liquid": self.loader_class.emissions_factors.get_ef_TAN_house_liquid,
-            "solid": self.loader_class.emissions_factors.get_ef_TAN_house_solid,
-            "biodigester": self.loader_class.emissions_factors.get_ef_TAN_storage_tank,
-            # placeholder: the slurry value, until the NH3 factors are reviewed
-            "pit storage": self.loader_class.emissions_factors.get_ef_TAN_house_liquid,
-            "deep bedding": self.loader_class.emissions_factors.get_ef_TAN_house_liquid,
-            "cattle_nid_default": self.loader_class.emissions_factors.get_ef_TAN_house_liquid,
-        }
-
         self.storage_MCF = {
-            "tank solid": self.loader_class.emissions_factors.get_ef_mcf_liquid_tank,
-            "tank liquid": self.loader_class.emissions_factors.get_ef_mcf_liquid_tank,
+            "tank_liquid_covered": self.loader_class.emissions_factors.get_ef_mcf_liquid_tank,
+            "tank_liquid_uncovered": self.loader_class.emissions_factors.get_ef_mcf_liquid_tank,
             "solid": self.loader_class.emissions_factors.get_ef_mcf_solid_storage,
             "biodigester": self.loader_class.emissions_factors.get_ef_mcf_anaerobic_digestion,
             # 21% for pit and deep bedding alike (NID 2026 p. 176)
@@ -876,37 +864,53 @@ class LCADataManager:
         """
         return self.loader_class.concentrates.get_con_digestible_energy(con_type)
     
-    def _storage_getter(self, getters, storage_type):
+    def _store(self, storage_type):
         """
-        Looks up a manure store, with an error that lists the stores that can be used.
+        Returns the current name of a manure store; an old name gives a DeprecationWarning.
         """
-        if storage_type not in getters:
-            raise KeyError(f"unknown mm_storage '{storage_type}'; stores that can be used: {', '.join(getters)}")
-        return getters[storage_type]
+        return self.loader_class.manure_store_names.get_current_name(storage_type)
 
-    def get_storage_TAN(self, storage_type):
+    def get_housing_NH3(self, storage_type, cohort):
         """
-        Retrieves the emissions factor for TAN storage.
+        Retrieves the ammonia factor of the house, for the manure store it goes with (a slurry house or a house on
+        straw). Ireland Informative Inventory Report 2026, section 5.2.1.
 
         Args:
-            storage_type (str): The type of storage (e.g., 'tank liquid', 'solid').
+            storage_type (str): The type of storage (e.g., 'tank_liquid_covered', 'cattle_nid_default').
+            cohort (str): The cohort name.
 
         Returns:
-            callable: Getter of the emissions factor for the specified type of TAN storage.
+            float: kg NH3-N per kg ammoniacal N excreted in the house.
         """
-        return self._storage_getter(self.storage_TAN, storage_type)
+        return self.loader_class.manure_storage_nh3_factors.get_housing_factor(self._store(storage_type), cohort)
+
+    def get_storage_NH3(self, storage_type, cohort):
+        """
+        Retrieves the ammonia factor of a manure store. Ireland Informative Inventory Report 2026, section 5.2.1.
+
+        Args:
+            storage_type (str): The type of storage (e.g., 'tank_liquid_covered', 'cattle_nid_default').
+            cohort (str): The cohort name.
+
+        Returns:
+            float: kg NH3-N per kg ammoniacal N entering the store.
+        """
+        return self.loader_class.manure_storage_nh3_factors.get_storage_factor(self._store(storage_type), cohort)
 
     def get_storage_MCF(self, storage_type):
         """
         Retrieves the emissions factor for MCF storage.
 
         Args:
-            storage_type (str): The type of storage (e.g., 'tank liquid', 'solid').
+            storage_type (str): The type of storage (e.g., 'tank_liquid_covered', 'solid').
 
         Returns:
             callable: Getter of the emissions factor for the specified type of MCF storage.
         """
-        return self._storage_getter(self.storage_MCF, storage_type)
+        store = self._store(storage_type)
+        if store not in self.storage_MCF:
+            raise KeyError(f"unknown mm_storage '{storage_type}'; stores that can be used: {', '.join(self.storage_MCF)}")
+        return self.storage_MCF[store]
 
     def get_storage_N2O(self, storage_type, cohort):
         """
@@ -914,13 +918,13 @@ class LCADataManager:
         into it. The store 'cattle_nid_default' has its own factor for each cohort.
 
         Args:
-            storage_type (str): The type of storage (e.g., 'tank liquid', 'cattle_nid_default').
+            storage_type (str): The type of storage (e.g., 'tank_liquid_covered', 'cattle_nid_default').
             cohort (str): The cohort name.
 
         Returns:
             float: kg N2O-N per kg N excreted into the store.
         """
-        return self.loader_class.manure_storage_n2o_factors.get_factor(storage_type, cohort)
+        return self.loader_class.manure_storage_n2o_factors.get_factor(self._store(storage_type), cohort)
 
     def get_daily_spreading(self, spreading_type):
         """

@@ -19,10 +19,6 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_direct_n2o_emissions_soils"	INTEGER,
 	"ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"	INTEGER,
 	"ef_indirect_n2o_from_leaching_and_runoff"	INTEGER,
-	"ef_TAN_house_liquid"	INTEGER,
-	"ef_TAN_house_solid"	INTEGER,
-	"ef_TAN_storage_tank"	INTEGER,
-	"ef_TAN_storage_solid"	INTEGER,
 	"ef_mcf_liquid_tank"	INTEGER,
 	"ef_mcf_solid_storage"	INTEGER,
 	"ef_mcf_anaerobic_digestion"	INTEGER,
@@ -202,5 +198,25 @@ CREATE TABLE "manure_storage_n2o_factors" (
 	"status"	TEXT,
 	"source_id"	TEXT,
 	"reference"	TEXT,
+	"note"	TEXT
+);
+
+CREATE TABLE "manure_storage_nh3_factors" (
+	"ef_country"	TEXT,
+	"mm_storage"	TEXT,
+	"cohort"	TEXT,
+	"ef_nh3_housing"	REAL,
+	"ef_nh3_storage"	REAL,
+	"slurry_share"	REAL,
+	"deep_bedding_share"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+
+CREATE TABLE "manure_store_names" (
+	"old_name"	TEXT,
+	"new_name"	TEXT,
 	"note"	TEXT
 );

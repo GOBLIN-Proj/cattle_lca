@@ -1003,7 +1003,7 @@ class HousingStage:
 
         return (
             self.total_ammonia_nitrogen_nh4_HOUSED(animal)
-            * self.data_manager_class.get_storage_TAN(animal.mm_storage)()
+            * self.data_manager_class.get_housing_NH3(animal.mm_storage, animal.cohort)
         )
 
     def HOUSING_N2O_indirect(self, animal):
@@ -1160,7 +1160,7 @@ class StorageStage:
         """
         return (
             self.total_ammonia_nitrogen_nh4_STORAGE(animal)
-            * self.data_manager_class.get_storage_TAN(animal.mm_storage)()
+            * self.data_manager_class.get_storage_NH3(animal.mm_storage, animal.cohort)
         )
 
     def STORAGE_N2O_indirect(self, animal):

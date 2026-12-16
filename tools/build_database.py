@@ -26,6 +26,12 @@ Enteric CH4 rates (Ym, IPCC 2019 Table 10.12), one row per animal group, milk le
 Direct N2O from stored manure, one row per store and cohort, each with its own source:
 - ``manure_storage_n2o_factors``: from ``data_sources/manure_storage_n2o_factors.csv``.
 
+Ammonia from the house and the store, one row per store and cohort, each with its own source:
+- ``manure_storage_nh3_factors``: from ``data_sources/manure_storage_nh3_factors.csv``.
+
+Old names of manure stores and the names that replace them (names only, no factors):
+- ``manure_store_names``: from ``data_sources/manure_store_names.csv``.
+
 Provenance tables:
 - ``column_metadata``: for every column of every data table, its unit, meaning, status, source id, reference
   (table, equation or page), the Farm LCA workbook cell it came from, a note, and the last check against the latest
@@ -69,7 +75,7 @@ SOURCES_DIR = os.path.join(ROOT, "data_sources")
 DB_DIR = os.path.join(ROOT, "src", "cattle_lca", "database")
 TEST_DATA = os.path.join(ROOT, "tests", "data")
 
-SCHEMA_VERSION = "5"
+SCHEMA_VERSION = "6"
 COUNTRY_TABLES = ["emissions_factors_database", "animal_features_database"]
 TYPE_TABLES = {  # table -> (source file, key column)
     "grass_database": ("grass.csv", "grass_genus"),
@@ -83,13 +89,15 @@ CF_TABLES = {  # table -> source file; one row per factor, provenance per row
 VS_TABLES = {"volatile_solids_feeds": "volatile_solids_feeds.csv"}  # one row per feed and animal group
 YM_TABLES = {"methane_conversion_factors": "methane_conversion_factors.csv"}  # one row per group, milk level and diet
 STORAGE_N2O_TABLES = {"manure_storage_n2o_factors": "manure_storage_n2o_factors.csv"}  # one row per store and cohort
-ROW_SOURCED_TABLES = {**CF_TABLES, **VS_TABLES, **YM_TABLES, **STORAGE_N2O_TABLES}  # tables whose rows carry their own status and source
+MANURE_NH3_TABLES = {"manure_storage_nh3_factors": "manure_storage_nh3_factors.csv"}  # one row per store and cohort
+ROW_SOURCED_TABLES = {**CF_TABLES, **VS_TABLES, **YM_TABLES, **STORAGE_N2O_TABLES, **MANURE_NH3_TABLES}  # tables whose rows carry their own status and source
+NAME_TABLES = {"manure_store_names": "manure_store_names.csv"}  # old name -> new name, no values
 DATA_TABLES = COUNTRY_TABLES + list(TYPE_TABLES)
 CHECK_RESULTS = {"current", "superseded", "differs from inventory", "not traced"}
 STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced", "key", "row"}
 ROW_STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced"}
 INPUT_FILES = ["schema.sql", "country_values.csv", "grass.csv", "concentrate.csv", "upstream.csv",
-               "column_metadata.csv", "row_sources.csv", "sources.csv"] + list(ROW_SOURCED_TABLES.values())
+               "column_metadata.csv", "row_sources.csv", "sources.csv"] + list({**ROW_SOURCED_TABLES, **NAME_TABLES}.values())
 
 PROVENANCE_SCHEMA = """
 CREATE TABLE "column_metadata" (
@@ -159,7 +167,7 @@ def _check(con, meta, row_sources, sources):
         check = (m["checked_against"], m["checked_on"], m["check_result"])
         if any(check) and not (all(check) and m["check_result"] in CHECK_RESULTS):
             raise ValueError(f"column_metadata: incomplete or unknown check {check} for {key}")
-    for table in DATA_TABLES + list(ROW_SOURCED_TABLES):
+    for table in DATA_TABLES + list(ROW_SOURCED_TABLES) + list(NAME_TABLES):
         cols = set(_columns(con, table))
         documented = {c for t, c in seen if t == table}
         if cols != documented:
@@ -216,7 +224,7 @@ def build(db_path):
                 con.execute(f'INSERT INTO "{table}" VALUES ({",".join("?" * len(cols))})',
                             [_value(r[c]) for c in cols])
 
-        for table, fn in ROW_SOURCED_TABLES.items():
+        for table, fn in {**ROW_SOURCED_TABLES, **NAME_TABLES}.items():
             cols = _columns(con, table)
             for r in _read_csv(fn):
                 if list(r) != cols:
@@ -254,7 +262,7 @@ def write_copies(db_path):
         dump = "\n".join(con.iterdump()) + "\n"
         with open(os.path.join(DB_DIR, "cattle_database_transaction.sql"), "w", newline="", encoding="utf-8") as fh:
             fh.write(dump.replace("\r\n", "\n").replace("\n", "\r\n"))
-        for table in DATA_TABLES + list(ROW_SOURCED_TABLES):
+        for table in DATA_TABLES + list(ROW_SOURCED_TABLES) + list(NAME_TABLES):
             cur = con.execute(f'SELECT * FROM "{table}" ORDER BY rowid')
             buf = io.StringIO()
             w = csv.writer(buf, lineterminator="\r\n")

@@ -20,11 +20,11 @@ from cattle_lca.resource_manager.models import load_livestock_data
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 TABLE_10_21 = {  # stores that can be named in the input file
-    "tank liquid": 0.005, "tank solid": 0, "pit storage": 0.002, "deep bedding": 0.01, "solid": 0.010,
+    "tank_liquid_covered": 0.005, "tank_liquid_uncovered": 0, "pit storage": 0.002, "deep bedding": 0.01, "solid": 0.010,
     "biodigester": 0.0006,
 }
 LISTED_ONLY = {  # in the table for reference: no methane and ammonia factors yet
-    "slurry tank covered": 0.005, "solid covered or compacted": 0.01, "solid with bulking agent": 0.005,
+    "solid covered or compacted": 0.01, "solid with bulking agent": 0.005,
     "solid with additives": 0.005, "dry lot": 0.02, "anaerobic lagoon": 0, "deep bedding mixed": 0.07,
     "composting in vessel": 0.006, "composting static pile": 0.010, "composting intensive windrow": 0.005,
     "composting passive windrow": 0.005, "aerobic treatment natural": 0.01, "aerobic treatment forced": 0.005,
@@ -108,7 +108,7 @@ class ManureStorageN2OFactorsTestCase(unittest.TestCase):
 
     def test_dairy_cow(self):
         """49.96 kg N excreted indoors: x 0.005 = 393 g N2O in a slurry tank, x 0.002368 = 186 g by the NID mix."""
-        for store, grams in (("tank liquid", 393), (NID_DEFAULT, 186), ("pit storage", 157)):
+        for store, grams in (("tank_liquid_covered", 393), (NID_DEFAULT, 186), ("pit storage", 157)):
             cow = self._cattle(store)["dairy_cows"]
             self.assertAlmostEqual(self.housing.net_excretion_HOUSED(cow), 49.96, delta=0.01)
             self.assertAlmostEqual(self.storage.STORAGE_N2O_direct(cow) * 44 / 28 * 1000, grams, delta=1)
@@ -117,7 +117,7 @@ class ManureStorageN2OFactorsTestCase(unittest.TestCase):
         selectable = {r["mm_storage"] for r in self.rows if r["is_selectable"] == 1}
         self.assertEqual(selectable, set(TABLE_10_21) | {NID_DEFAULT})
         self.assertEqual(selectable, set(self.dm.storage_MCF))
-        self.assertEqual(selectable, set(self.dm.storage_TAN))
+        self.assertEqual(selectable, set(self.dm.loader_class.manure_storage_nh3_factors.get_stores()))
         for store in selectable:
             with self.subTest(store=store):
                 herd = self._collection(store)
@@ -131,14 +131,14 @@ class ManureStorageN2OFactorsTestCase(unittest.TestCase):
             self.assertEqual(self.dm.get_storage_MCF(store)(), 0.21)
 
     def test_unknown_or_listed_only_store_stops_with_a_clear_error(self):
-        for store in ["slurry lagoon", "Tank liquid"] + sorted(LISTED_ONLY):
+        for store in ["slurry lagoon", "Tank liquid", "slurry tank covered"] + sorted(LISTED_ONLY):
             for get in (lambda s: self.dm.get_storage_N2O(s, "dairy_cows"), self.dm.get_storage_MCF,
-                        self.dm.get_storage_TAN):
+                        lambda s: self.dm.get_storage_NH3(s, "dairy_cows")):
                 with self.subTest(store=store):
                     with self.assertRaises(KeyError) as e:
                         get(store)
                     self.assertIn(store, str(e.exception))
-                    self.assertIn("tank liquid", str(e.exception), "the message lists the stores that can be used")
+                    self.assertIn("tank_liquid_covered", str(e.exception), "the message lists the stores that can be used")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3 @@
+old_name,new_name,note
+tank liquid,tank_liquid_covered,Renamed in 0.4.0; the old name is to be removed in the next release
+tank solid,tank_liquid_uncovered,Renamed in 0.4.0; the old name is to be removed in the next release. It never meant solid manure

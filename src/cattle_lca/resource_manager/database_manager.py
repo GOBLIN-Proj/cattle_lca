@@ -166,6 +166,25 @@ class DataManager:
         """
         return pd.read_sql("SELECT * FROM 'manure_storage_n2o_factors' WHERE ef_country = '%s'" % self.ef_country, self.engine)
 
+    def manure_storage_nh3_factors_data(self):
+        """
+        Retrieves the ammonia factors of the house and the store, one row per manure store and cohort, each with its
+        status and source.
+
+        Returns:
+            pd.DataFrame: The factors of the country.
+        """
+        return pd.read_sql("SELECT * FROM 'manure_storage_nh3_factors' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+
+    def manure_store_names_data(self):
+        """
+        Retrieves the old names of manure stores and the names that replace them.
+
+        Returns:
+            pd.DataFrame: One row per old name.
+        """
+        return pd.read_sql("SELECT * FROM 'manure_store_names'", self.engine)
+
     def volatile_solids_feeds_data(self):
         """
         Retrieves the feeds used for volatile solids (O'Mara 2006): gross energy, organic matter content and

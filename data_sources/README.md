@@ -17,6 +17,8 @@ The build also regenerates `src/cattle_lca/database/cattle_database_transaction.
 | `volatile_solids_feeds.csv` | `volatile_solids_feeds`: the feeds used for volatile solids (O'Mara 2006), one row per feed and animal group, each with its own status and source |
 | `methane_conversion_factors.csv` | `methane_conversion_factors`: every value of IPCC 2019 Table 10.12 (Ym, the share of feed energy lost as enteric CH4), one row per animal group, milk level and diet. `is_default` marks the value used unless another diet is asked for |
 | `manure_storage_n2o_factors.csv` | `manure_storage_n2o_factors`: direct N2O from stored manure, one row per store (`mm_storage`) and cohort; `all` where every animal has the same factor. Every store of IPCC 2019 Table 10.21 that could hold cattle manure; `is_selectable` marks those that can be named in the input. `cattle_nid_default` is the inventory's mix of pit and deep bedding, with the shares it is worked out from |
+| `manure_storage_nh3_factors.csv` | `manure_storage_nh3_factors`: ammonia lost in the house and in the store, one row per store and cohort, as a share of the ammoniacal N. The row of the cohort is used, otherwise the row `all` |
+| `manure_store_names.csv` | `manure_store_names`: store names used before 0.4.0 and the names that replace them. Names only, no factors |
 | `row_sources.csv` | for every row of the three per-type tables: status, source id, reference, workbook cell, note |
 | `sources.csv` | the documents behind the source ids |
 
