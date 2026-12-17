@@ -230,3 +230,21 @@ CREATE TABLE "manure_store_names" (
 	"new_name"	TEXT,
 	"note"	TEXT
 );
+
+CREATE TABLE "feed_nutrition" (
+	"ef_country"	TEXT,
+	"feed"	TEXT,
+	"feed_group"	TEXT,
+	"crude_protein"	REAL,
+	"ufl"	REAL,
+	"ufv"	REAL,
+	"pdi"	REAL,
+	"neutral_detergent_fibre"	REAL,
+	"is_silage"	INTEGER,
+	"is_default_silage"	INTEGER,
+	"grazed_as_forage"	TEXT,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);

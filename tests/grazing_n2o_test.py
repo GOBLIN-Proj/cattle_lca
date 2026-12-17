@@ -59,7 +59,7 @@ class GrazingN2OTestCase(unittest.TestCase):
             with self.subTest(cohort=key):
                 share = self.grazing.urine_n_share(a)
                 self.assertClose(share, self._expected_urine_share(a))
-                self.assertTrue(0.5 < share < 0.8, share)   # 0.64-0.67 for the 2020 herd
+                self.assertTrue(0.5 < share < 0.8, share)   # 0.56-0.63 for the 2020 herd
 
     def test_direct_n2o_every_cohort(self):
         for key, a in self.cattle:
@@ -72,7 +72,7 @@ class GrazingN2OTestCase(unittest.TestCase):
         a = self.herd.dairy_cows
         n = self.grazing.net_excretion_GRAZING(a)
         u = self.grazing.urine_n_share(a)
-        self.assertAlmostEqual(u, 0.644, places=3)
+        self.assertAlmostEqual(u, 0.565, places=3)
         self.assertAlmostEqual(self.grazing.PRP_N2O_direct(a), n * (u * 0.012 + (1 - u) * 0.0031), places=12)
 
     def test_more_protein_more_urine(self):

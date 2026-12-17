@@ -34,24 +34,25 @@ CREATE TABLE "animal_features_database" (
 INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.2,4.20005062680810059e+00,3.6);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','7');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','84794f108eecf392ba08b193a6870c17545239cbe3d7104ff85b96ad8878c2a5');
+INSERT INTO "build_info" VALUES('schema_version','8');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','411f38fa622805135b5327ebdd0ac88b2343daf254ded21c7647ec5679026d92');
 INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','fea5e7229b3af134890177ce6ba2a85b4be6656dd26b9f0c9959015fd2d956d9');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','be792783a956c98e31603f02fd5a5327b96b203f405502f9008f30cd92a30aa2');
-INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c1b20a8c5eafa9ddd28690769626d946e79442f269dee6b491599d700b20134');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','561c14e11203fa04b9236529b3a768698341833d10cc42478e47c7aecfeb88ca');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','1c607859d071151da4ec7cb7cfe7b88ec846d712bd9c6bdad7c745a6ae148406');
+INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','0d9330b36fb91b8c0ea81013d63fea10264db971b2e9274b17a26f15e2e8eddd');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','2f191794ee087c4a15d575021cf862c57143347fa32f86b61c587424c4ce3d2c');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
 INSERT INTO "build_info" VALUES('sha256:data_sources/volatile_solids_feeds.csv','a82fd583aa0bba0ac398f3cf240b85dbb26efb964b0159c57f2178cf2c06160d');
+INSERT INTO "build_info" VALUES('sha256:data_sources/feed_nutrition.csv','245f3a97638612f8f446e415dba34ce1e5ba7b31b55a2fe86712988028e5bae1');
 INSERT INTO "build_info" VALUES('sha256:data_sources/methane_conversion_factors.csv','1adb1e696da85185889152b7afe893064dba24b535fc8a3f95384e54c79be1a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_n2o_factors.csv','08ce60385245e1b9e1b5bf5759cc3aa86b3725d492754a9b3c935fc747bbee0a');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_nh3_factors.csv','04934f86acb842aa9c0ab8a052a553deda0edc82ca704f9243a534b30abd84c2');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_spreading_nh3_factors.csv','8bca3d6b1b92f8179f565bc6f7be814dc1e27726460387c7be443339f33ab4d0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_store_names.csv','b5b75a8957c1e2453da2810a178a4d5c4073d0ce0605896cf304556ab8898fe9');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','501a865eca8ff51780a27c4b519c4bd0587a9d93cbfd3f3eee2a1f89d4c445cc');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','17c1d7614c361bbd57be85b09c69e3bbbae94149e347e978b126f4dfe167cdda');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -281,6 +282,21 @@ INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','status','',
 INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','source_id','','source of the row (sources table)','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','reference','','table or page of the source','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('manure_spreading_nh3_factors','note','','note','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','ef_country','','country','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','feed','','feed; the silages are the names accepted in the input column silage','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','feed_group','','forage (Teagasc: forages, roots and wet by-product feeds) or concentrate_ingredient','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','crude_protein','% of DM','crude protein (source per row)','row','','','','Read for grazed_grass and the silages only, in N intake (Eq 10.32). The other feeds are held for later use; con_type reads concentrate_database','Teagasc PDF, pp. 1-2 (text and page image)','2026-12-17','current');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','ufl','UFL (kg DM)-1','feed energy for milk (source per row)','row','','','','Not used in the calculations','Teagasc PDF, pp. 1-2 (text and page image)','2026-12-17','current');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','ufv','UFV (kg DM)-1','feed energy for intensive beef (source per row)','row','','','','Not used in the calculations. Blank where Teagasc gives none','Teagasc PDF, pp. 1-2 (text and page image)','2026-12-17','current');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','pdi','g (kg DM)-1','absorbed protein (source per row)','row','','','','Not used in the calculations','Teagasc PDF, pp. 1-2 (text and page image)','2026-12-17','current');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','neutral_detergent_fibre','% of DM','neutral detergent fibre (source per row)','row','','','','Not used in the calculations','Teagasc PDF, pp. 1-2 (text and page image)','2026-12-17','current');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','is_silage','','1 where the feed can be named in the input column silage','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','is_default_silage','','1 for the silage used when the input is missing or blank','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','grazed_as_forage','','the forage type (input column forage) that is grazed as this feed','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','reference','','page and name of the feed in the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('feed_nutrition','note','','note','key','','','','','','','');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -367,6 +383,49 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_allocation_milk_energy"	REAL
 );
 INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
+CREATE TABLE "feed_nutrition" (
+	"ef_country"	TEXT,
+	"feed"	TEXT,
+	"feed_group"	TEXT,
+	"crude_protein"	REAL,
+	"ufl"	REAL,
+	"ufv"	REAL,
+	"pdi"	REAL,
+	"neutral_detergent_fibre"	REAL,
+	"is_silage"	INTEGER,
+	"is_default_silage"	INTEGER,
+	"grazed_as_forage"	TEXT,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "feed_nutrition" VALUES('ireland','grazed_grass','forage',18.0,1.03,1.01,103.0,35.0,0,0,'irish_grass','literature','teagasc_feeds','p. 1, Grazed grass (good quality)','Read for the forage irish_grass, time outdoors');
+INSERT INTO "feed_nutrition" VALUES('ireland','grass_white_clover','forage',19.0,1.05,NULL,105.0,32.0,0,0,NULL,'literature','teagasc_feeds','p. 1, Grass-white clover','No UFV given');
+INSERT INTO "feed_nutrition" VALUES('ireland','good_grass_silage','forage',14.0,0.86,0.83,77.0,45.0,1,0,NULL,'literature','teagasc_feeds','p. 1, Good Grass Silage (74 DMD+)',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','average_grass_silage','forage',12.0,0.76,0.71,66.0,50.0,1,1,NULL,'literature','teagasc_feeds','p. 1, Average Grass Silage (66-68 DMD)','Default silage, time indoors (owner, 2026-12-17). Check: 12.4% is the mean of Irish silages ensiled in 2011, at 70.3% DMD');
+INSERT INTO "feed_nutrition" VALUES('ireland','maize_silage','forage',8.0,0.88,0.82,70.0,41.0,1,0,NULL,'literature','teagasc_feeds','p. 1, Maize Silage',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','red_clover_silage','forage',15.0,0.85,0.81,82.0,40.0,1,0,NULL,'literature','teagasc_feeds','p. 1, Red Clover Silage',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','whole_crop_wheat_silage','forage',9.0,0.8,0.75,76.0,55.0,1,0,NULL,'literature','teagasc_feeds','p. 1, Fermented Whole Crop Wheat Silage',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','hay','forage',10.0,0.68,0.6,75.0,66.0,0,0,NULL,'literature','teagasc_feeds','p. 1, Hay (good quality)',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','barley_straw','forage',4.0,0.45,0.35,46.0,80.0,0,0,NULL,'literature','teagasc_feeds','p. 1, Barley Straw',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','brewers_grains','forage',25.0,0.92,0.84,189.0,53.0,0,0,NULL,'literature','teagasc_feeds','p. 1, Brewers Grains',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','fodder_beet','forage',8.0,1.12,1.14,88.0,15.0,0,0,NULL,'literature','teagasc_feeds','p. 1, Fodder Beet',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','potatoes','forage',11.0,1.2,1.22,103.0,16.0,0,0,NULL,'literature','teagasc_feeds','p. 1, Potatoes',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','barley','concentrate_ingredient',11.0,1.16,1.15,103.0,17.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Barley',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','feed_wheat','concentrate_ingredient',11.0,1.16,1.15,107.0,9.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Feed Wheat',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','feed_oats','concentrate_ingredient',11.0,1.03,1.15,85.0,34.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Feed Oats',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','cereal_rye','concentrate_ingredient',11.0,1.02,NULL,101.0,14.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Cereal Rye','No UFV given');
+INSERT INTO "feed_nutrition" VALUES('ireland','field_beans','concentrate_ingredient',28.0,1.18,1.18,102.0,20.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Field Beans',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','maize_meal','concentrate_ingredient',10.0,1.22,1.21,120.0,13.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Maize Meal',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','soybean_meal','concentrate_ingredient',55.0,1.18,1.17,270.0,6.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Soybean Meal',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','rapeseed_meal','concentrate_ingredient',39.0,1.05,0.98,151.0,38.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Rapeseed Meal',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','distillers_grains','concentrate_ingredient',29.0,1.16,1.13,134.0,34.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Distillers'' Grains',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','maize_gluten','concentrate_ingredient',23.0,1.04,0.98,125.0,47.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Maize Gluten',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','beet_pulp','concentrate_ingredient',10.0,1.14,1.04,110.0,55.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Beet Pulp',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','soya_hulls','concentrate_ingredient',11.0,1.05,1.01,105.0,70.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Soya Hulls',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','palm_kernel','concentrate_ingredient',16.0,0.95,0.85,140.0,80.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Palm Kernel',NULL);
+INSERT INTO "feed_nutrition" VALUES('ireland','wheat_feed','concentrate_ingredient',18.0,0.87,0.8,90.0,43.0,0,0,NULL,'literature','teagasc_feeds','p. 2, Wheat-Feed (pollard)',NULL);
 CREATE TABLE "grass_database" (
 	"grass_genus"	TEXT,
 	"forage_dry_matter_digestibility"	REAL,
@@ -615,7 +674,7 @@ INSERT INTO "row_sources" VALUES('grass_database',28,'Trifolium','workbook','far
 INSERT INTO "row_sources" VALUES('grass_database',29,'Trifolium_repens','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
 INSERT INTO "row_sources" VALUES('grass_database',30,'Urochoa','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
 INSERT INTO "row_sources" VALUES('grass_database',31,'Vicia','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
-INSERT INTO "row_sources" VALUES('grass_database',32,'irish_grass','not_traced','none','','none','No Irish grass row in the workbook; NID 2026 text: grazed grass DMD 80%, silage 70% (report D7)');
+INSERT INTO "row_sources" VALUES('grass_database',32,'irish_grass','not_traced','none','','none','No Irish grass row in the workbook; NID 2026 text: grazed grass DMD 80%, silage 70% (report D7). Crude protein 18.5% not used since 0.4.0: grazed grass and silage are read from feed_nutrition (Teagasc); it still counts in the forage average');
 INSERT INTO "row_sources" VALUES('concentrate_database',1,'concentrate','workbook','ahdb_beef_ration','DE 85 (REFS!C49), CP 13.8 (REFS!C50); GE 18.45 is the IPCC default energy density; con_po4_e = REFS!M20','REFS!C49, C50, M20','DMD 90 has no workbook origin (the workbook uses 0.85 as the DM fraction, Q11); con_co2_e 0.577 vs REFS!L20 0.56 (finding F3)');
 INSERT INTO "row_sources" VALUES('concentrate_database',2,'Soybean','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
 INSERT INTO "row_sources" VALUES('concentrate_database',3,'Maize','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
@@ -693,6 +752,7 @@ INSERT INTO "sources" VALUES('omara2006','O''Mara, F. (2006) Climate Change: Dev
 INSERT INTO "sources" VALUES('henn2023','Henn, D., Humphreys, J., Duffy, C., Gibbons, J., Styles, D. (2023) Improved representation of cattle herd dynamics for bio-physical modelling of pathways to a climate neutral land sector. Agricultural Systems 212, 103772','2023','https://doi.org/10.1016/j.agsy.2023.103772','no','The COHORTS herd model, behind the livestock_generation herd numbers, weights and gains. Yearly gains 2006-2020 supplied by the author, 2026-12-15. Copy of the paper in .goblin-context/data/papers/ (not in this repo)');
 INSERT INTO "sources" VALUES('iir2026','Rahman, N. et al. (2026) Ireland Informative Inventory Report 2026. Air pollutant emissions in Ireland 1990-2024. EPA, Johnstown Castle, Wexford; with its Annex E (workbook Annex-E-IE-IIR-2026.xlsx)','2026','https://www.epa.ie/publications/monitoring--assessment/climate-change/air-emissions/IIR-2026-Ireland_final.pdf','yes','The ammonia inventory NID 2026 cites (p. 185). Its manure factors are those of the UK NARSES model (Misselbrook and Gilhespy, 2023). Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo); cited as printed page');
 INSERT INTO "sources" VALUES('none','No source or origin found yet','','','','status not_traced');
+INSERT INTO "sources" VALUES('teagasc_feeds','Teagasc (2026) Nutritional Characteristics of Feed Ingredients for Ruminants. 2 pages','2026 (PDF dated 2026-09-14)','https://teagasc.ie/wp-content/uploads/Nutritional-Characteristics-of-Feed-Ingredients-for-Ruminants.pdf','2026-12-17','A short guide for Irish ruminant diets; it gives no references of its own. All values on a dry matter basis. SHA-256 of the PDF read: e773b11577e4853e14e815fec914e550361e97c858755cb659576455a7ff8cbd');
 CREATE TABLE "upstream_database" (
 	"upstream_type"	TEXT,
 	"upstream_fu"	TEXT,

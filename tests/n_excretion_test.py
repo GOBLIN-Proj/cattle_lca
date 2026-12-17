@@ -21,6 +21,7 @@ COHORTS = ["dairy_cows", "DxD_steers_less_2_yr", "bulls"]
 
 GE_PER_KG_DM = 18.8            # NID 2026 Eq 10.32
 PROTEIN_TO_N = 6.25            # NID 2026 Eq 10.32 / 10.33
+GRAZED_GRASS_PROTEIN, AVERAGE_SILAGE_PROTEIN = 18.0, 12.0  # % of dry matter, Teagasc; forage outdoors and indoors
 MILK_PROTEIN_TO_N = 6.38       # NID 2026 Eq 10.33
 GAIN_A, GAIN_B = 268.0, 7.03   # NID 2026 Eq 10.33 (NRC 1996 Eq 3-8)
 MILK_PROTEIN_2020 = 3.551998071359691  # %, NIR 2024 Annex 3.3 Table 3.3.J(ii), 2020
@@ -39,7 +40,8 @@ def _expected(animal, milk_protein_pct):
     e = Energy("ireland")
     dm = e.data_manager_class
     cp_c = dm.get_concentrate_crude_protein(animal.con_type)
-    cp_g = dm.get_grass_crude_protein(animal.forage)
+    indoors = (animal.t_indoors + animal.t_stabled) / 24
+    cp_g = GRAZED_GRASS_PROTEIN * (1 - indoors) + AVERAGE_SILAGE_PROTEIN * indoors
     ge_c = e.gross_energy_from_concentrate(animal)
     ge_g = e.gross_energy_from_grass(animal)
     n_intake = (ge_c * 365 / GE_PER_KG_DM) * (cp_c / 100 / PROTEIN_TO_N) + \

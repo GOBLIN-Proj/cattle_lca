@@ -78,6 +78,9 @@ class AnimalCategory(DynamicData):
             Not set by default: when missing or blank, the database default is used (dairy or suckler cows).
         weight (float): Average weight per animal, in kilograms (default: 0.0).
         forage (str): Type of forage consumed by the animals (default: 'average').
+        silage (str, optional): Silage eaten indoors, for its protein only: 'average_grass_silage', 'good_grass_silage',
+            'maize_silage', 'red_clover_silage' or 'whole_crop_wheat_silage'. Not set by default: when missing or blank,
+            'irish_grass' takes average grass silage indoors, and any other forage keeps its own protein all year.
         grazing (str): Type of grazing condition (default: 'pasture').
         con_type (str): Type of concentrate feed provided (default: 'concentrate').
         con_amount (float): Amount of concentrate feed provided per day, in kilograms (default: 0.0).
@@ -2089,6 +2092,63 @@ class ManureStoreNames(object):
         warnings.warn(f"mm_storage '{mm_storage}' is deprecated since cattle_lca 0.4.0; use '{new}'",
                       DeprecationWarning, stacklevel=3)
         return new
+
+
+class FeedNutrition(object):
+    """
+    Feeds used in Ireland (Teagasc, Nutritional Characteristics of Feed Ingredients for Ruminants): protein, energy and
+    fibre on a dry matter basis, one row per feed.
+
+    Args:
+        data (pd.DataFrame): The feed_nutrition table, one country.
+    """
+
+    def __init__(self, data):
+        self.data_frame = data
+
+    def get_silages(self):
+        """
+        Returns the silages that can be named in the input column silage.
+        """
+        d = self.data_frame
+        return list(d[d["is_silage"] == 1]["feed"])
+
+    def get_default_silage(self):
+        """
+        Returns the silage used when the input column silage is missing or blank.
+        """
+        d = self.data_frame
+        return d[d["is_default_silage"] == 1]["feed"].iloc[0]
+
+    def get_silage_crude_protein(self, silage):
+        """
+        Returns the crude protein of a silage, % of dry matter.
+
+        Raises:
+            KeyError: if it is not one of the silages of the table.
+        """
+        if silage not in self.get_silages():
+            raise KeyError(f"no silage '{silage}'; names that can be used: {', '.join(self.get_silages())}")
+        return self._crude_protein(silage)
+
+    def get_grazed_crude_protein(self, forage):
+        """
+        Returns the crude protein (% of dry matter) of the feed grazed as a forage type, or None when the table has no
+        feed for that type.
+        """
+        d = self.data_frame
+        feeds = d[d["grazed_as_forage"] == forage]["feed"]
+        return None if feeds.empty else self._crude_protein(feeds.iloc[0])
+
+    def _crude_protein(self, feed):
+        d = self.data_frame
+        return float(d[d["feed"] == feed]["crude_protein"].iloc[0])
+
+    def get_data(self):
+        """
+        Returns the DataFrame of feeds.
+        """
+        return self.data_frame
 
 
 class VolatileSolidsFeeds(object):

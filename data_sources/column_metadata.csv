@@ -190,3 +190,18 @@ manure_spreading_nh3_factors,status,,provenance status of the row,key,,,,,,,
 manure_spreading_nh3_factors,source_id,,source of the row (sources table),key,,,,,,,
 manure_spreading_nh3_factors,reference,,table or page of the source,key,,,,,,,
 manure_spreading_nh3_factors,note,,note,key,,,,,,,
+feed_nutrition,ef_country,,country,key,,,,,,,
+feed_nutrition,feed,,feed; the silages are the names accepted in the input column silage,key,,,,,,,
+feed_nutrition,feed_group,,"forage (Teagasc: forages, roots and wet by-product feeds) or concentrate_ingredient",key,,,,,,,
+feed_nutrition,crude_protein,% of DM,crude protein (source per row),row,,,,"Read for grazed_grass and the silages only, in N intake (Eq 10.32). The other feeds are held for later use; con_type reads concentrate_database","Teagasc PDF, pp. 1-2 (text and page image)",2026-12-17,current
+feed_nutrition,ufl,UFL (kg DM)-1,feed energy for milk (source per row),row,,,,Not used in the calculations,"Teagasc PDF, pp. 1-2 (text and page image)",2026-12-17,current
+feed_nutrition,ufv,UFV (kg DM)-1,feed energy for intensive beef (source per row),row,,,,Not used in the calculations. Blank where Teagasc gives none,"Teagasc PDF, pp. 1-2 (text and page image)",2026-12-17,current
+feed_nutrition,pdi,g (kg DM)-1,absorbed protein (source per row),row,,,,Not used in the calculations,"Teagasc PDF, pp. 1-2 (text and page image)",2026-12-17,current
+feed_nutrition,neutral_detergent_fibre,% of DM,neutral detergent fibre (source per row),row,,,,Not used in the calculations,"Teagasc PDF, pp. 1-2 (text and page image)",2026-12-17,current
+feed_nutrition,is_silage,,1 where the feed can be named in the input column silage,key,,,,,,,
+feed_nutrition,is_default_silage,,1 for the silage used when the input is missing or blank,key,,,,,,,
+feed_nutrition,grazed_as_forage,,the forage type (input column forage) that is grazed as this feed,key,,,,,,,
+feed_nutrition,status,,provenance status of the row,key,,,,,,,
+feed_nutrition,source_id,,source of the row (sources table),key,,,,,,,
+feed_nutrition,reference,,page and name of the feed in the source,key,,,,,,,
+feed_nutrition,note,,note,key,,,,,,,

@@ -14,6 +14,7 @@ from cattle_lca.resource_manager.models import (
     Upstream,
     Emissions_Factors,
     CharacterisationFactors,
+    FeedNutrition,
     VolatileSolidsFeeds,
     MethaneConversionFactors,
     ManureStorageN2OFactors,
@@ -64,6 +65,7 @@ class Loader:
             self.dataframes.characterisation_factors_data("ef31")
         )
         self.volatile_solids_feeds = VolatileSolidsFeeds(self.dataframes.volatile_solids_feeds_data())
+        self.feed_nutrition = FeedNutrition(self.dataframes.feed_nutrition_data())
         self.methane_conversion_factors = MethaneConversionFactors(self.dataframes.methane_conversion_factors_data())
         self.manure_storage_n2o_factors = ManureStorageN2OFactors(self.dataframes.manure_storage_n2o_factors_data())
         self.manure_storage_nh3_factors = ManureStorageNH3Factors(self.dataframes.manure_storage_nh3_factors_data())

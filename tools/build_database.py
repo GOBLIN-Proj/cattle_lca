@@ -20,6 +20,10 @@ factors, owner 2026-12-14), one row per factor, each row with its own status and
 Feed table for volatile solids (O'Mara 2006), one row per feed and animal group, each with its own status and source:
 - ``volatile_solids_feeds``: from ``data_sources/volatile_solids_feeds.csv``.
 
+Feeds used in Ireland (Teagasc), protein, energy and fibre, one row per feed, each with its own source. Kept apart from
+``grass_database`` and ``concentrate_database``, whose averages and production factors must not move:
+- ``feed_nutrition``: from ``data_sources/feed_nutrition.csv``.
+
 Enteric CH4 rates (Ym, IPCC 2019 Table 10.12), one row per animal group, milk level and diet, each with its own source:
 - ``methane_conversion_factors``: from ``data_sources/methane_conversion_factors.csv``.
 
@@ -78,7 +82,7 @@ SOURCES_DIR = os.path.join(ROOT, "data_sources")
 DB_DIR = os.path.join(ROOT, "src", "cattle_lca", "database")
 TEST_DATA = os.path.join(ROOT, "tests", "data")
 
-SCHEMA_VERSION = "7"
+SCHEMA_VERSION = "8"
 COUNTRY_TABLES = ["emissions_factors_database", "animal_features_database"]
 TYPE_TABLES = {  # table -> (source file, key column)
     "grass_database": ("grass.csv", "grass_genus"),
@@ -90,13 +94,14 @@ CF_TABLES = {  # table -> source file; one row per factor, provenance per row
     "characterisation_factors_ef31": "characterisation_factors_ef31.csv",
 }
 VS_TABLES = {"volatile_solids_feeds": "volatile_solids_feeds.csv"}  # one row per feed and animal group
+FEED_TABLES = {"feed_nutrition": "feed_nutrition.csv"}  # one row per feed
 YM_TABLES = {"methane_conversion_factors": "methane_conversion_factors.csv"}  # one row per group, milk level and diet
 STORAGE_N2O_TABLES = {"manure_storage_n2o_factors": "manure_storage_n2o_factors.csv"}  # one row per store and cohort
 MANURE_NH3_TABLES = {  # one row per store or spreading method, and cohort
     "manure_storage_nh3_factors": "manure_storage_nh3_factors.csv",
     "manure_spreading_nh3_factors": "manure_spreading_nh3_factors.csv",
 }
-ROW_SOURCED_TABLES = {**CF_TABLES, **VS_TABLES, **YM_TABLES, **STORAGE_N2O_TABLES, **MANURE_NH3_TABLES}  # tables whose rows carry their own status and source
+ROW_SOURCED_TABLES = {**CF_TABLES, **VS_TABLES, **FEED_TABLES, **YM_TABLES, **STORAGE_N2O_TABLES, **MANURE_NH3_TABLES}  # tables whose rows carry their own status and source
 NAME_TABLES = {"manure_store_names": "manure_store_names.csv"}  # old name -> new name, no values
 DATA_TABLES = COUNTRY_TABLES + list(TYPE_TABLES)
 CHECK_RESULTS = {"current", "superseded", "differs from inventory", "not traced"}

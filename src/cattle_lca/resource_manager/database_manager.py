@@ -205,6 +205,16 @@ class DataManager:
         """
         return pd.read_sql("SELECT * FROM 'volatile_solids_feeds' WHERE ef_country = '%s'" % self.ef_country, self.engine)
 
+    def feed_nutrition_data(self):
+        """
+        Retrieves the feeds used in Ireland (Teagasc): protein, energy and fibre, one row per feed, each with its
+        status and source.
+
+        Returns:
+            pd.DataFrame: The feeds of the country.
+        """
+        return pd.read_sql("SELECT * FROM 'feed_nutrition' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+
     def concentrate_data(self, index=None):
         """
         Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.

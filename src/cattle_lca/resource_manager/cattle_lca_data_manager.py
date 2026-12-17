@@ -827,15 +827,40 @@ class LCADataManager:
 
     def get_grass_crude_protein(self, forage):
         """
-        Retrieves the crude protein content of a forage type.
+        Retrieves the crude protein content of a forage type as it is grazed. irish_grass is Teagasc's grazed grass
+        (table feed_nutrition); every other type has its own value in grass_database.
 
         Args:
             forage (str): The type of forage.
 
         Returns:
-            float: The crude protein content of the specified forage type.
+            float: The crude protein content of the specified forage type, % of dry matter.
         """
-        return self.loader_class.grass.get_crude_protein(forage)
+        grazed = self.loader_class.feed_nutrition.get_grazed_crude_protein(forage)
+        return self.loader_class.grass.get_crude_protein(forage) if grazed is None else grazed
+
+
+    def get_indoor_forage_crude_protein(self, forage, silage=None):
+        """
+        Retrieves the crude protein content of the forage eaten indoors: the silage named; otherwise the default silage
+        for irish_grass, and the forage's own protein for every other type.
+
+        Args:
+            forage (str): The type of forage.
+            silage (str): The silage eaten indoors (optional).
+
+        Returns:
+            float: The crude protein content of the forage eaten indoors, % of dry matter.
+
+        Raises:
+            KeyError: if the silage named is not in the table feed_nutrition.
+        """
+        feeds = self.loader_class.feed_nutrition
+        if silage is None:
+            if feeds.get_grazed_crude_protein(forage) is None:
+                return self.get_grass_crude_protein(forage)
+            silage = feeds.get_default_silage()
+        return feeds.get_silage_crude_protein(silage)
 
 
     def get_concentrate_crude_protein(self, con_type):

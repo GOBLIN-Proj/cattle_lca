@@ -22,6 +22,8 @@ import copy
 import math
 import warnings
 
+import pandas as pd
+
 
 def _deprecated(old, new):
     warnings.warn(f"{old} is deprecated since cattle_lca 0.4.0; use {new}", DeprecationWarning, stacklevel=3)
@@ -399,10 +401,25 @@ class Energy:
         value = self._optional_input(animal, "milk_protein")
         return self.data_manager_class.get_milk_protein_percent(animal.cohort) if value is None else value
 
+    def _forage_crude_protein(self, animal):
+        """
+        Crude protein of the forage over the year (% of dry matter): the forage as grazed for the share of time outdoors,
+        silage for the share of time indoors, the split volatile solids use. The silage is the animal's silage input; when
+        it is missing or blank, the default silage for irish_grass, and no change indoors for any other forage.
+        """
+        silage = getattr(animal, "silage", None)
+        if pd.isna(silage) or not str(silage).strip():
+            silage = None
+        dm = self.data_manager_class
+        indoors = (animal.t_indoors + animal.t_stabled) / units.HOURS_PER_DAY
+        return dm.get_grass_crude_protein(animal.forage) * (1 - indoors) + dm.get_indoor_forage_crude_protein(
+            animal.forage, silage) * indoors
+
     def n_intake_per_year(self, animal):
         """
         Calculates annual N intake per head (kg N/head/year), NID 2026 Annex 3.3.E, Eq 10.32:
-        GE x 365 / (GE per kg DM) x CP% / 100 / 6.25, for the concentrate and grass parts of the diet.
+        GE x 365 / (GE per kg DM) x CP% / 100 / 6.25, for the concentrate and forage parts of the diet. The forage is
+        grazed grass outdoors and silage indoors.
 
         Parameters:
         ----------
@@ -418,7 +435,7 @@ class Energy:
         ge_per_kg_dm = dm.get_nex_gross_energy_per_kg_dm()
         protein_to_n = dm.get_nex_protein_to_n()
         CP = dm.get_concentrate_crude_protein(animal.con_type)
-        FCP = dm.get_grass_crude_protein(animal.forage)
+        FCP = self._forage_crude_protein(animal)
         GEC = self.gross_energy_from_concentrate(animal)
         GEG = self.gross_energy_from_grass(animal)
         return ((GEC * units.DAYS_PER_YEAR) / ge_per_kg_dm) * ((CP / 100) / protein_to_n) + (
