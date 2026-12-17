@@ -72,7 +72,7 @@ class GrazingN2OTestCase(unittest.TestCase):
         a = self.herd.dairy_cows
         n = self.grazing.net_excretion_GRAZING(a)
         u = self.grazing.urine_n_share(a)
-        self.assertAlmostEqual(u, 0.639, places=3)
+        self.assertAlmostEqual(u, 0.644, places=3)
         self.assertAlmostEqual(self.grazing.PRP_N2O_direct(a), n * (u * 0.012 + (1 - u) * 0.0031), places=12)
 
     def test_more_protein_more_urine(self):

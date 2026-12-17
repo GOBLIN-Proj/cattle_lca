@@ -94,8 +94,10 @@ CREATE TABLE "animal_features_database" (
 	"BxB_heifers_more_2_yr_weight_gain"	REAL,
 	"BxB_steers_more_2_yr_weight_gain"	REAL,
 	"bulls_weight_gain"	REAL,
-	"milk_protein_percent"	REAL,
-	"milk_fat_percent"	REAL
+	"milk_protein_percent_dairy_cows"	REAL,
+	"milk_protein_percent_suckler_cows"	REAL,
+	"milk_fat_percent_dairy_cows"	REAL,
+	"milk_fat_percent_suckler_cows"	REAL
 );
 
 CREATE TABLE "grass_database" (

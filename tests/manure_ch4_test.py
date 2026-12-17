@@ -52,11 +52,11 @@ class ManureCH4TestCase(unittest.TestCase):
         self.assertAlmostEqual(total / expected, 1, places=12)
 
     def test_dairy_cow_with_the_inventory_stored_share(self):
-        """32.6% of a dairy cow's manure is stored (NID 2026 Annex 3.3 Table 3.3.D.1, 2020): 13.4 kg CH4 a year, NID 13.63."""
+        """32.6% of a dairy cow's manure is stored (NID 2026 Annex 3.3 Table 3.3.D.1, 2020): 14.0 kg CH4 a year, NID 13.63."""
         df = self.df[self.df.cohort == "dairy_cows"].copy()
         df["t_stabled"], df["t_indoors"], df["t_outdoors"] = 0.0, 24 * 0.326, 24 * (1 - 0.326)
         a = list(load_livestock_data(df).values())[0]["animals"].dairy_cows
-        self.assertAlmostEqual(self.storage.CH4_STORAGE(a) + self.grazing.ch4_emissions_for_grazing(a), 13.43, delta=0.05)
+        self.assertAlmostEqual(self.storage.CH4_STORAGE(a) + self.grazing.ch4_emissions_for_grazing(a), 14.03, delta=0.05)
 
     def test_factors_and_feeds_have_sources(self):
         con = sqlite3.connect(os.path.join(get_local_dir(), DATABASE_FILE))

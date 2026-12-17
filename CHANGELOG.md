@@ -3,8 +3,8 @@
 ## [0.4.0] - unreleased (branch `0.4.0`)
 
 ### Upgrading from 0.3.1
-- **No code change is needed downstream.** Every public class, method and signature that other packages call is unchanged. The input DataFrame columns are unchanged, apart from one new optional column (`milk_protein`, below).
-- **The national inventory takes priority over the Farm LCA workbook** (decided 2026-12-15). Where the two give different values or methods, the inventory (NID 2026) is followed. The workbook is kept where the inventory gives nothing, as for the CML eutrophication weights. Some values still come from the workbook or IPCC defaults and are being reviewed one by one, among them milk fat, feed quality and the ammonia from urea fertiliser (*Known issues*).
+- **No code change is needed downstream.** Every public class, method and signature that other packages call is unchanged. The input DataFrame columns are unchanged, apart from two new optional columns (`milk_fat` and `milk_protein`, below).
+- **The national inventory takes priority over the Farm LCA workbook** (decided 2026-12-15). Where the two give different values or methods, the inventory (NID 2026) is followed. The workbook is kept where the inventory gives nothing, as for the CML eutrophication weights. Some values still come from the workbook or IPCC defaults and are being reviewed one by one, among them feed quality and the ammonia from urea fertiliser (*Known issues*).
 - **Results change.** N excretion now follows the national inventory method (below). Every output that starts from N excreted falls by about 13% for the national 2020 herd:
   - N2O from pasture, storage and spreading;
   - NH3;
@@ -49,7 +49,10 @@
 - **New methods** `ClimateChangeTotals.Total_storage_N2O_direct` and `Total_storage_N2O_indirect`, whose sum is `Total_storage_N2O` (unchanged). A consumer can use them to report indirect manure management N2O (inventory 3.B.5) apart from direct (3.B.1).
 - **Grazing N2O: urine and dung get their own factors** (below): `N2O_total_PRP_N2O_direct` +1.4% for the national 2020 herd (3.91 → 3.97 kt N2O). New method `GrazingStage.urine_n_share`. No code change is needed downstream.
 - **New methods** `ClimateChangeTotals.Total_N2O_Spreading_direct` and `Total_N2O_Spreading_indirect`, whose sum is `Total_N2O_Spreading`. A consumer can use them to report the indirect part as indirect.
-- **New optional input column `milk_protein`** (% of milk) on the animal DataFrame. It is used for the N in milk. When the column is missing or a value is blank, the database default applies (3.55%, Ireland 2020).
+- **Milk fat: new optional input column `milk_fat`** (% of milk), and new defaults (below). Where the column is missing or blank: dairy cows 4.20% (was fixed at 3.5%), suckler cows 3.6%.
+  - National 2020 cattle: enteric CH4 +1.7%, manure CH4 +1.8%, N excreted and what follows from it +2.0%, grass eaten +2.0%. No code change is needed downstream.
+  - grassland_production reads the grass eaten and the N to the field, so it is to be checked with this version.
+- **Optional input column `milk_protein`** (% of milk) on the animal DataFrame. It is used for the N in milk. Where the column is missing or blank, the default applies: dairy cows 3.55% (Ireland 2020), suckler cows 3.2%.
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
 - **Removed:**
   - the fixed N retention fractions: the `*_n_retention` database columns, the `Animal_Features.get_*_n_retention()` getters, and the `"N_retention"` entry of `LCADataManager.cohorts_data`. No GOBLIN package uses them (checked 2026-12-10).
@@ -57,9 +60,46 @@
   - the four `ef_n2o_direct_storage_*` database columns and their `Emissions_Factors` getters, and the `LCADataManager.storage_N2O` dictionary, replaced by the table `manure_storage_n2o_factors`. `LCADataManager.get_storage_N2O` now takes the store and the cohort and returns the factor. No GOBLIN package uses them (checked 2026-12-16).
   - the four `ef_TAN_*` database columns and their `Emissions_Factors` getters, the `LCADataManager.storage_TAN` dictionary and `LCADataManager.get_storage_TAN`, replaced by the table `manure_storage_nh3_factors` and by `get_housing_NH3` and `get_storage_NH3`. No GOBLIN package uses them (checked 2026-12-16).
   - the five `ef_*daily_spreading_*` database columns and their `Emissions_Factors` getters, and the `LCADataManager.daily_spreading` dictionary, replaced by the table `manure_spreading_nh3_factors`. `LCADataManager.get_daily_spreading` now takes the method and the cohort and returns the factor. No GOBLIN package uses them (checked 2026-12-16).
+  - `LCADataManager.get_fat` and its `fat` attribute, replaced by `get_milk_fat_percent(cohort)`. No GOBLIN package uses them (checked 2026-12-17).
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Milk fat is an optional input, with a default for each type of cow; suckler cows get their own milk protein (changes results).**
+  - **What happens.** Richer milk costs the cow more energy, so she eats more grass. She then gives off more methane and excretes more N, because the N in her milk depends on its protein, not its fat.
+  - **Before.** Milk fat was 3.5% for every cow (Farm LCA workbook `Milking_cows!K4`, no source), and no input could change it. Milk protein was an optional input, with the dairy default (3.55%) for suckler cows too.
+  - **Now.** Two optional columns, `milk_fat` and `milk_protein` (% of milk). Where one is missing or blank, the default is:
+
+    | | fat | protein | source |
+    |---|---|---|---|
+    | dairy cows | 4.20% (was 3.5%) | 3.55% (unchanged) | Ireland 2020, Annex 3.3 Table 3.3.J (ii) of NID 2026 |
+    | suckler cows | 3.6% (was 3.5%) | 3.2% (was 3.55%) | O'Mara (2006), section 3.1, the method NID 2026 cites |
+
+  - **Formula, unchanged:** energy for milk = kg milk × (1.47 + 0.40 × fat %), IPCC Eq 10.8 (2006 and 2019). NID 2026 p. 168 has another equation, part of the French energy system, which has its own maintenance and activity terms. It is not used here, so as not to mix two systems.
+  - **Why two inputs.** Dairy fat and protein rose together from 1990, but since 2019 fat has gone from 4.17 to 4.36% while protein has stayed at 3.5%. They are not tied to each other by a formula.
+  - **Worked case: dairy cow**, 2020, 14.953 litres a day:
+
+    | | before | now | inventory 2020 |
+    |---|---|---|---|
+    | energy per kg milk, MJ | 2.87 | 3.15 | 3.27 (its own equation) |
+    | feed energy, MJ a day | 267.7 | 279.4 | 273.1 |
+    | grass, kg DM a day | 10.76 | 11.39 | |
+    | enteric CH4, kg a year | 110.6 | 115.4 | 119.9 |
+    | N excreted, kg a year | 115.2 | 121.9 | 108.5 |
+
+  - **National 2020 cattle:**
+
+    | | before | now | inventory 2020 |
+    |---|---|---|---|
+    | enteric CH4, kt | 442.5 | 449.9 (+1.7%) | 432.1 |
+    | manure CH4, kt | 68.3 | 69.6 (+1.8%) | 53.4 |
+    | N excreted, kt | 516.2 | 526.7 (+2.0%) | 449.9 |
+    | N2O, pasture, storage and spreading, kt | 10.44 | 10.66 (+2.1%) | |
+    | NH3-N, house and store, kt | 44.5 | 45.4 (+2.0%) | |
+    | grass eaten, Mt DM | 17.78 | 18.13 (+2.0%) | |
+    | N to the field, kt | 187.1 | 190.8 (+2.0%) | |
+
+    The dairy cow's enteric CH4 comes closer to the inventory; her N excreted, and the national totals, move away from it. Her N intake was already too high with the present feed quality (*Known issues*, next to be reviewed).
+  - **Decision record:** the review dossier D3 (owner, 2026-12-17). This commit.
 - **Ammonia from spreading: the national ammonia inventory's factors, with trailing shoe and a national default (changes results).**
   - **What it is.** When manure is spread, part of its ammoniacal N escapes before it enters the soil. A splashplate throws slurry over the grass and loses most; a trailing shoe or an injector puts it at or in the soil and loses less.
   - **Before.** Factors of the Farm LCA workbook. Splashplate was 0.342 here and 0.324 in the workbook, while trailing hose and injection followed the workbook's 0.324.
@@ -453,6 +493,8 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **Milk content test** (`tests/milk_content_test.py`): the fat and protein defaults of each type of cow and their sources, the two inputs, blank inputs, and that fat moves the feed while protein moves only the N in milk.
+- **Methods** `LCADataManager.get_milk_fat_percent(cohort)` and `get_milk_protein_percent(cohort)`.
 - **Database table `manure_spreading_nh3_factors`**: ammonia lost by each spreading method, by cohort, each row with its source; the spreading methods `trailing shoe` and `cattle_nid_default`.
 - **Spreading ammonia test** (`tests/manure_spreading_nh3_factors_test.py`): every method and cohort with the inventory's factors, seasons and mix of methods written out, the dairy-cow case, and `none`.
 - **Database tables `manure_storage_nh3_factors`** (ammonia of the house and the store, by store and cohort, each row with its source) and **`manure_store_names`** (old store names and the names that replace them); `LCADataManager.get_housing_NH3(store, cohort)` and `get_storage_NH3(store, cohort)`.
@@ -490,18 +532,17 @@
 - `biodigester`: ammonia 0.1 for both house and store (Farm LCA workbook). The house value should be that of a slurry house (0.277). Its methane factor, 0.0959, is that of a leaky, low-quality digester with a gastight digestate store (IPCC 2019 Table 10.17, p. 10.69); a good plant is 0.01. Digestion is to be reviewed as a whole; no herd file uses it.
 - Urea fertiliser loses 45% of its N as ammonia here and protected urea 9.7% (Farm LCA workbook). The inventory has 16% (195 g NH3 per kg N) and 3.5% (41.9 g; IIR 2026 Annex E, Table E.8). Next to be reviewed (Q6).
 - `cattle_nid_default` uses the 2020 shares of pit, deep bedding and covered slurry for every year, and the 2020 spreading methods. By 2024 only 30% of cattle slurry was spread by splashplate and 50% by trailing shoe; on that mix spreading would lose 35.5 kt NH3-N instead of 39.5. Scenarios can name the method themselves.
-- N excreted indoors is 22% above the inventory (232.9 against 191.0 kt, 2020), from the current livestock_generation hours and the feed quality below; storage N2O is too high with it.
+- N excreted indoors is 24% above the inventory (237.5 against 191.0 kt, 2020), from the current livestock_generation hours and the feed quality below; storage N2O is too high with it.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
 - Feed quality (grass crude protein 18.5%, digestibility 70%; concentrate crude protein 13.8%) is still to be traced, and the NID uses other values. It sets N intake, so N excreted and now the urine share at grass (diet 2.8-2.9% N; combined grazing factor 0.00892 against the NID's 0.0086). Under review (D7).
-- Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.02 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.
+- Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.83 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.
 - Manure CH4 of young cattle stays above NID 2026 even then (2020: 33.8 against 23.9 kt; under 1 year 11.6 against 8.2, over 1 year 22.1 against 15.7). Two causes: they eat more here (over 1 year 13% more), and their feed is less digestible here: about 72% by O'Mara's beef feeds, against about 77% implied by the inventory's figures. With the digestibilities of NID 2026 p. 176 (silage 70%, grazed grass 80%, concentrate 80%) the difference over 1 year would fall from 41% to 24%, but dairy cows would go from 1% to 9% below the inventory. Kept as it is.
 - The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 32.6 here; of a female calf 31.8, 23.0, 29.8 here. All cattle, enteric: 443 kt here, 450 (NIR 2024), 432 (NID 2026).
 - Part of the growth of cattle over 2 years gets no feed. Their gain is spread over a full year (Henn et al. 2023), but the herd numbers are also already reduced for the part of the year they are present, so the part year counts twice in the feed for growth. A DxD steer slaughtered at about 820 days (2020) gains about 65 kg in its third year and is fed for about 16 kg. The average weights are right. Feeding the 1-2 year gain instead would raise national 2020 enteric CH4 by 6.6 kt (442.5 → 449.1; NID 2026 432.1), all of it in cattle over 1 year, already 13% above the inventory. Kept as it is, to be looked at with the feed of young cattle as a whole.
 - The enteric CH4 rate of dairy cows changes in steps, as printed by the IPCC: a cow that passes 5,000 kg milk a year drops 3.1% in CH4 at once, and one that passes 8,500 kg drops 4.8%. A scenario that crosses a limit shows the jump.
-- Enteric CH4 of a dairy cow is 8% below NID 2026 (110.6 against 119.9 kg, 2020), although her feed energy is only 2% below. The inventory also describes the equation of Yan et al. (2000) for dairy cows, and its published figures work out at a higher rate than the 6.3% it states. With all cattle 2.4% above the inventory, cows 6% too low offset part of young cattle 15% too high.
+- Enteric CH4 of a dairy cow is 4% below NID 2026 (115.4 against 119.9 kg, 2020), although her feed energy is 2% above. The inventory also describes the equation of Yan et al. (2000) for dairy cows, and its published figures work out at a higher rate than the 6.3% it states. With all cattle 4.1% above the inventory, cows 3% too low offset part of young cattle 15% too high.
 - O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
 - The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
-- Milk fat is fixed at 3.5%. The inventory has 4.20% for 2020 (NIR 2024 Annex 3.3 Table 3.3.J(ii)). Under review (D3).
 - No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5), P leached (0.03) and milk density (1.033), all from the Farm LCA workbook; and the allocation energies 12.36 and 2.5 MJ/kg, which are not in the workbook either.
 - Database values that differ from the Farm LCA workbook:
   - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);

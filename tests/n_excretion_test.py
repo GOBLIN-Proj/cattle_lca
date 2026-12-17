@@ -110,7 +110,7 @@ class NExcretionDatabaseTestCase(unittest.TestCase):
             ("emissions_factors_database", "ef_nex_milk_protein_to_n"): (MILK_PROTEIN_TO_N, "nid2026"),
             ("emissions_factors_database", "ef_nex_gain_protein_intercept"): (GAIN_A, "nid2026"),
             ("emissions_factors_database", "ef_nex_gain_protein_neg_slope"): (GAIN_B, "nid2026"),
-            ("animal_features_database", "milk_protein_percent"): (MILK_PROTEIN_2020, "nir2024_annex33"),
+            ("animal_features_database", "milk_protein_percent_dairy_cows"): (MILK_PROTEIN_2020, "nir2024_annex33"),
         }
         for (table, col), (value, source) in expected.items():
             with self.subTest(column=col):

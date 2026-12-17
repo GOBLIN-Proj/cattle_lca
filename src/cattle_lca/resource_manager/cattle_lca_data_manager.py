@@ -32,7 +32,6 @@ class LCADataManager:
         cohorts_data (dict): A comprehensive dictionary containing various parameters for different cattle cohorts.
         grazing_type (dict): Emissions factors associated with different types of grazing environments.
         milk_density (float): The average density of milk, critical for various calculations in LCA.
-        fat (float): The average fat percentage in milk.
         storage_MCF (dict): Methane Conversion Factors (MCF) applicable to different storage scenarios.
     
     Args:
@@ -410,8 +409,6 @@ class LCADataManager:
 
         self.milk_density = units.MILK_KG_PER_LITRE  # kg/l
 
-        self.fat = self.loader_class.animal_features.get_milk_fat_percent()  # %
-
 
         self.storage_MCF = {
             "tank_liquid_covered": self.loader_class.emissions_factors.get_ef_mcf_liquid_tank,
@@ -482,14 +479,35 @@ class LCADataManager:
         return self.milk_density
     
 
-    def get_milk_protein_percent(self):
+    def get_milk_protein_percent(self, cohort):
         """
         Retrieves the default milk protein content, used when an animal has no milk_protein input.
 
+        Args:
+            cohort (str): The cohort. Suckler cows have their own value; any other cohort gets the dairy value.
+
         Returns:
-            float: Milk protein content (% of milk); NIR 2024 Annex 3.3 Table 3.3.J(ii), 2020.
+            float: Milk protein content (% of milk). Dairy: Annex 3.3 Table 3.3.J (ii), 2020; suckler: O'Mara (2006).
         """
-        return self.loader_class.animal_features.get_milk_protein_percent()
+        features = self.loader_class.animal_features
+        if cohort == "suckler_cows":
+            return features.get_milk_protein_percent_suckler_cows()
+        return features.get_milk_protein_percent_dairy_cows()
+
+    def get_milk_fat_percent(self, cohort):
+        """
+        Retrieves the default milk fat content, used when an animal has no milk_fat input.
+
+        Args:
+            cohort (str): The cohort. Suckler cows have their own value; any other cohort gets the dairy value.
+
+        Returns:
+            float: Milk fat content (% of milk). Dairy: NID 2026 Annex 3.3 Table 3.3.J (ii), 2020; suckler: O'Mara (2006).
+        """
+        features = self.loader_class.animal_features
+        if cohort == "suckler_cows":
+            return features.get_milk_fat_percent_suckler_cows()
+        return features.get_milk_fat_percent_dairy_cows()
 
     def get_prp_n2o_cattle_urine(self):
         """
@@ -754,16 +772,6 @@ class LCADataManager:
             float: MJ per kg milk.
         """
         return self.loader_class.emissions_factors.get_ef_allocation_milk_energy()
-
-    def get_fat(self):
-        """
-        Retrieves the fat content of milk.
-
-        Returns:
-            float: The fat content of milk as a percentage.
-        """
-        return self.fat
-    
 
     def get_concentrate_digestibility(self, con_type):
         """

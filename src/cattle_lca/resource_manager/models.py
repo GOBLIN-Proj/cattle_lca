@@ -72,8 +72,10 @@ class AnimalCategory(DynamicData):
     Default Attributes (and their default values):
         pop (int): Population count of the animals in this category (default: 0).
         daily_milk (float): Average daily milk production per animal, in litres (default: 0.0).
-        milk_protein (float, optional): Milk protein content, % of milk. Not set by default: when missing or blank,
-            the database default (milk_protein_percent) is used for N retention.
+        milk_fat (float, optional): Milk fat content, % of milk. It sets the energy needed for milk, so the feed eaten.
+            Not set by default: when missing or blank, the database default is used (dairy or suckler cows).
+        milk_protein (float, optional): Milk protein content, % of milk. It sets the N that leaves in the milk.
+            Not set by default: when missing or blank, the database default is used (dairy or suckler cows).
         weight (float): Average weight per animal, in kilograms (default: 0.0).
         forage (str): Type of forage consumed by the animals (default: 'average').
         grazing (str): Type of grazing condition (default: 'pasture').
@@ -240,8 +242,10 @@ class Animal_Features(object):
                 "BxB_steers_more_2_yr_weight_gain"
             )
             bulls_weight_gain = row.get("bulls_weight_gain")
-            milk_protein_percent = row.get("milk_protein_percent")
-            milk_fat_percent = row.get("milk_fat_percent")
+            milk_protein_percent_dairy_cows = row.get("milk_protein_percent_dairy_cows")
+            milk_protein_percent_suckler_cows = row.get("milk_protein_percent_suckler_cows")
+            milk_fat_percent_dairy_cows = row.get("milk_fat_percent_dairy_cows")
+            milk_fat_percent_suckler_cows = row.get("milk_fat_percent_suckler_cows")
 
             self.animal_features = {
                 "birth_weight": birth_weight,
@@ -269,8 +273,10 @@ class Animal_Features(object):
                 "BxB_heifers_more_2_yr_weight_gain": BxB_heifers_more_2_yr_weight_gain,
                 "BxB_steers_more_2_yr_weight_gain": BxB_steers_more_2_yr_weight_gain,
                 "bulls_weight_gain": bulls_weight_gain,
-                "milk_protein_percent": milk_protein_percent,
-                "milk_fat_percent": milk_fat_percent,
+                "milk_protein_percent_dairy_cows": milk_protein_percent_dairy_cows,
+                "milk_protein_percent_suckler_cows": milk_protein_percent_suckler_cows,
+                "milk_fat_percent_dairy_cows": milk_fat_percent_dairy_cows,
+                "milk_fat_percent_suckler_cows": milk_fat_percent_suckler_cows,
             }
 
     def get_birth_weight(self):
@@ -498,23 +504,41 @@ class Animal_Features(object):
         """
         return self.animal_features.get("bulls_weight_gain")
 
-    def get_milk_protein_percent(self):
+    def get_milk_protein_percent_dairy_cows(self):
         """
-        Get the default milk protein content, used when an animal has no milk_protein input.
+        Get the default milk protein content of dairy cows, used when an animal has no milk_protein input.
 
         Returns:
             float: Milk protein content (% of milk).
         """
-        return self.animal_features.get("milk_protein_percent")
+        return self.animal_features.get("milk_protein_percent_dairy_cows")
 
-    def get_milk_fat_percent(self):
+    def get_milk_protein_percent_suckler_cows(self):
         """
-        Milk fat content, in net energy for lactation (Eq 10.8) (% of milk).
+        Get the default milk protein content of suckler cows, used when an animal has no milk_protein input.
 
         Returns:
-            float: The value.
+            float: Milk protein content (% of milk).
         """
-        return self.animal_features.get("milk_fat_percent")
+        return self.animal_features.get("milk_protein_percent_suckler_cows")
+
+    def get_milk_fat_percent_dairy_cows(self):
+        """
+        Get the default milk fat content of dairy cows, used when an animal has no milk_fat input.
+
+        Returns:
+            float: Milk fat content (% of milk).
+        """
+        return self.animal_features.get("milk_fat_percent_dairy_cows")
+
+    def get_milk_fat_percent_suckler_cows(self):
+        """
+        Get the default milk fat content of suckler cows, used when an animal has no milk_fat input.
+
+        Returns:
+            float: Milk fat content (% of milk).
+        """
+        return self.animal_features.get("milk_fat_percent_suckler_cows")
 
     def get_data(self):
         """

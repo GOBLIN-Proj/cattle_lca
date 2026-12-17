@@ -29,6 +29,7 @@ EF, AF = "emissions_factors_database", "animal_features_database"
 B0 = [("GrazingStage", "ch4_emissions_for_grazing"), ("StorageStage", "CH4_STORAGE")]
 REM, REG = [("Energy", "ratio_of_net_energy_maintenance")], [("Energy", "ratio_of_net_energy_growth")]
 NEG, NEL = [("Energy", "net_energy_for_weight_gain")], [("Energy", "net_energy_for_lactation")]
+NRET = [("Energy", "n_retention_per_year")]
 MOVED = {
     (EF, "ef_rem_constant"): (1.123, REM),
     (EF, "ef_rem_de_slope"): (4.092, REM),
@@ -57,7 +58,10 @@ MOVED = {
         ("GrazingStage", "PLeach_GRAZING"), ("DailySpread", "leach_phospherous_SPREAD")]),
     (EF, "ef_allocation_live_weight_energy"): (12.36, []),
     (EF, "ef_allocation_milk_energy"): (2.5, []),
-    (AF, "milk_fat_percent"): (3.5, NEL),
+    (AF, "milk_fat_percent_dairy_cows"): (4.200050626808101, NEL),
+    (AF, "milk_fat_percent_suckler_cows"): (3.6, NEL),
+    (AF, "milk_protein_percent_dairy_cows"): (3.551998071359691, NRET),
+    (AF, "milk_protein_percent_suckler_cows"): (3.2, NRET),
     # already in the database, but read only for fertiliser until this change
     (EF, "ef_frac_leach_runoff"): (0.1, [
         ("GrazingStage", "Nleach_GRAZING"), ("DailySpread", "leach_nitrogen_SPREAD")]),
@@ -151,6 +155,8 @@ class ValuesReachTheCalculationTestCase(unittest.TestCase):
                     # dairy cows give milk; steers gain weight and have the B0 of other cattle
                     steer = method == "net_energy_for_weight_gain" or column == "ef_manure_b0_other_cattle"
                     animal = herd.DxD_steers_less_2_yr if steer else herd.dairy_cows
+                    if column.endswith("_suckler_cows"):
+                        animal = herd.suckler_cows
                     before = getattr(getattr(L, cls)("ireland"), method)(animal)
                     with self._changed(table, column):
                         after = getattr(getattr(L, cls)("ireland"), method)(animal)

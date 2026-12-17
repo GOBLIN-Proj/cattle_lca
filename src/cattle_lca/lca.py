@@ -206,10 +206,11 @@ class Energy:
 
         Notes:
         -----
-        Factors in milk density and fat content to compute the required energy for milk production.
+        IPCC Eq 10.8: milk kg x (1.47 + 0.40 x fat %). Fat is the animal's milk_fat input, or the database default for
+        its type of cow when the input is missing or blank.
         """
         milk = animal.daily_milk * self.data_manager_class.get_milk_density()
-        fat = self.data_manager_class.get_fat()
+        fat = self._milk_fat_percent(animal)
         constant, fat_slope = self.data_manager_class.get_nel_coefficients()
         return milk * (constant + fat_slope * fat)
 
@@ -369,18 +370,34 @@ class Energy:
             total += energy / energy_per_kg * organic_matter * (1 - digestibility)
         return total
 
-    def _milk_protein_percent(self, animal):
+    @staticmethod
+    def _optional_input(animal, name):
         """
-        Milk protein content (% of milk) for an animal: its milk_protein input, or the database default
-        (milk_protein_percent) when the input is missing or blank.
+        An optional numeric input of an animal, or None when it is missing or blank.
         """
-        value = getattr(animal, "milk_protein", None)
+        value = getattr(animal, name, None)
         try:
             if value is not None and not math.isnan(float(value)):
                 return float(value)
         except (TypeError, ValueError):
             pass
-        return self.data_manager_class.get_milk_protein_percent()
+        return None
+
+    def _milk_fat_percent(self, animal):
+        """
+        Milk fat content (% of milk) for an animal: its milk_fat input, or the database default for its type of cow
+        when the input is missing or blank.
+        """
+        value = self._optional_input(animal, "milk_fat")
+        return self.data_manager_class.get_milk_fat_percent(animal.cohort) if value is None else value
+
+    def _milk_protein_percent(self, animal):
+        """
+        Milk protein content (% of milk) for an animal: its milk_protein input, or the database default for its type
+        of cow when the input is missing or blank.
+        """
+        value = self._optional_input(animal, "milk_protein")
+        return self.data_manager_class.get_milk_protein_percent(animal.cohort) if value is None else value
 
     def n_intake_per_year(self, animal):
         """
