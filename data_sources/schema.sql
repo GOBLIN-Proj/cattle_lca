@@ -231,6 +231,18 @@ CREATE TABLE "manure_store_names" (
 	"note"	TEXT
 );
 
+CREATE TABLE "p_excretion_by_cohort" (
+	"ef_country"	TEXT,
+	"cohort"	TEXT,
+	"milk_yield_min"	REAL,
+	"milk_yield_max"	REAL,
+	"p_excreted"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+
 CREATE TABLE "concentrate_by_cohort" (
 	"ef_country"	TEXT,
 	"cohort"	TEXT,

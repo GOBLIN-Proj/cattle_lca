@@ -58,7 +58,7 @@ emissions_factors_database,ef_manure_b0_dairy_cows,m3 CH4 (kg VS)-1,"B0, maximum
 emissions_factors_database,ef_manure_b0_other_cattle,m3 CH4 (kg VS)-1,"B0, maximum methane from manure (Eq 10.23), all other cattle; stored manure and dung at pasture",ipcc,ipcc2019_v4_ch10,"Table 10.16A, p. 10.67 (Western Europe)","Milking_cows!R4, AJ4","Was 0.10 for all cattle (Farm LCA workbook, no source; the IPCC value for buffalo). One B0 for stored manure and pasture, as O'Mara (2006, PDF pp. 15, 22) and the inventory","IPCC 2019 Refinement Vol 4 Ch 10 Table 10.16A, p. 10.67; CRT 2026 Table3.B(a)",2026-12-15,current
 emissions_factors_database,ef_mcf_pasture,fraction,"MCF, dung deposited at pasture",ipcc,ipcc2019_v4_ch10,"Table 10.17, p. 10.69; NID 2026 p. 176",Milking_cows!R4,Was 0.02 (Farm LCA workbook; the IPCC 2006 value for a warm climate). IPCC pairs 0.0047 with B0 0.19 for all animals; the inventory uses each animal's own B0,"IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176",2026-12-15,current
 emissions_factors_database,ef_tan_fraction_of_n,kg TAN (kg N)-1,"ammoniacal N (TAN) as a share of N, at pasture, in the house, in the store and at spreading",workbook,farm_lca_workbook,no source note in the workbook,"Milking_cows!T4, Z4, AF4, AY4",,"Farm LCA workbook; NID 2026 text searched, no value given",2026-12-15,not traced
-emissions_factors_database,ef_p_per_n_excreted,kg P (kg N)-1,P excreted per kg N excreted (1.8 / 5),workbook,farm_lca_workbook,no source note in the workbook,"Milking_cows!W4, BE4",Written 1.8/5 in the workbook,"Farm LCA workbook; NID 2026 text searched, no value given",2026-12-15,not traced
+emissions_factors_database,ef_p_per_n_excreted,kg P2O5 (kg N)-1,P2O5 per kg N in cattle slurry (1.8 / 5); not used since 0.4.0,workbook,farm_lca_workbook,no source note in the workbook,"Milking_cows!W4, BE4","Written 1.8/5 in the workbook and used as P until 0.4.0 (a bug: P was 2.3 times too high). It is P2O5: S.I. 605/2017 Table 7, cattle slurry 5.0 kg N and 0.8 kg P (= 1.83 kg P2O5) per m3. Not used since 0.4.0: P excreted comes from p_excretion_by_cohort. Kept for the record","S.I. 605/2017, Schedule 2 Table 7",2026-12-18,superseded
 emissions_factors_database,ef_allocation_live_weight_energy,MJ (kg live weight)-1,"energy in live weight sold, for milk / meat allocation",not_traced,none,,none,Not found in the Farm LCA workbook,"Farm LCA workbook formulas searched, not found",2026-12-15,not traced
 emissions_factors_database,ef_allocation_milk_energy,MJ (kg milk)-1,"energy in milk sold, for milk / meat allocation",not_traced,none,,none,Not found in the Farm LCA workbook,"Farm LCA workbook formulas searched, not found",2026-12-15,not traced
 animal_features_database,ef_country,,country key,key,,,,,,,
@@ -215,3 +215,12 @@ concentrate_by_cohort,status,,provenance status of the row,key,,,,,,,
 concentrate_by_cohort,source_id,,source of the row (sources table),key,,,,,,,
 concentrate_by_cohort,reference,,"table, year and basis in the source",key,,,,,,,
 concentrate_by_cohort,note,,note,key,,,,,,,
+p_excretion_by_cohort,ef_country,,country,key,,,,,,,
+p_excretion_by_cohort,cohort,,cattle cohort,key,,,,,,,
+p_excretion_by_cohort,milk_yield_min,kg milk year-1,dairy band: lowest milk yield of the band (blank: none),key,,,,,,,
+p_excretion_by_cohort,milk_yield_max,kg milk year-1,"dairy band: highest milk yield of the band (blank: none). On a boundary the band 4,500-6,500 applies",key,,,,,,,
+p_excretion_by_cohort,p_excreted,kg P head-1 year-1,phosphorus excreted (elemental P) per head per year (source per row),row,,,,"Replaces N excreted x 1.8/5 since 0.4.0 (that ratio is P2O5 per N, but was used as P). Split between pasture and the field by time outdoors and indoors; P is not lost in the house or store","S.I. 42/2025 PDF, Table 6 (text)",2026-12-18,current
+p_excretion_by_cohort,status,,provenance status of the row,key,,,,,,,
+p_excretion_by_cohort,source_id,,source of the row (sources table),key,,,,,,,
+p_excretion_by_cohort,reference,,"article, table and line of the source",key,,,,,,,
+p_excretion_by_cohort,note,,note,key,,,,,,,

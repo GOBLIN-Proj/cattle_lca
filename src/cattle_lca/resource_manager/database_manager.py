@@ -215,6 +215,16 @@ class DataManager:
         """
         return pd.read_sql("SELECT * FROM 'feed_nutrition' WHERE ef_country = '%s'" % self.ef_country, self.engine)
 
+    def p_excretion_by_cohort_data(self):
+        """
+        Retrieves the phosphorus excreted per head per year by cattle cohort (dairy cows by milk band), each row with
+        its status and source.
+
+        Returns:
+            pd.DataFrame: The P excretion rates of the country.
+        """
+        return pd.read_sql("SELECT * FROM 'p_excretion_by_cohort' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+
     def concentrate_by_cohort_data(self):
         """
         Retrieves the concentrate each cattle cohort eats (dairy or beef) and its crude protein, one row per cohort,

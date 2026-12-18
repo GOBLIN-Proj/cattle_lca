@@ -54,8 +54,7 @@ MOVED = {
     (EF, "ef_tan_fraction_of_n"): (0.6, [
         ("GrazingStage", "nh3_emissions_per_year_GRAZING"), ("HousingStage", "total_ammonia_nitrogen_nh4_HOUSED"),
         ("StorageStage", "total_ammonia_nitrogen_nh4_STORAGE"), ("DailySpread", "total_ammonia_nitrogen_nh4_SPREAD")]),
-    (EF, "ef_p_per_n_excreted"): (1.8 / 5, [
-        ("GrazingStage", "PLeach_GRAZING"), ("DailySpread", "leach_phospherous_SPREAD")]),
+    (EF, "ef_p_per_n_excreted"): (1.8 / 5, []),  # P2O5 per N, not used since 0.4.0 (phosphorus_excretion_test)
     (EF, "ef_allocation_live_weight_energy"): (12.36, []),
     (EF, "ef_allocation_milk_energy"): (2.5, []),
     (AF, "milk_fat_percent_dairy_cows"): (4.200050626808101, NEL),

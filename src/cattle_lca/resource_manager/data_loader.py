@@ -16,6 +16,7 @@ from cattle_lca.resource_manager.models import (
     CharacterisationFactors,
     FeedNutrition,
     ConcentrateByCohort,
+    PExcretionByCohort,
     VolatileSolidsFeeds,
     MethaneConversionFactors,
     ManureStorageN2OFactors,
@@ -68,6 +69,7 @@ class Loader:
         self.volatile_solids_feeds = VolatileSolidsFeeds(self.dataframes.volatile_solids_feeds_data())
         self.feed_nutrition = FeedNutrition(self.dataframes.feed_nutrition_data())
         self.concentrate_by_cohort = ConcentrateByCohort(self.dataframes.concentrate_by_cohort_data())
+        self.p_excretion_by_cohort = PExcretionByCohort(self.dataframes.p_excretion_by_cohort_data())
         self.methane_conversion_factors = MethaneConversionFactors(self.dataframes.methane_conversion_factors_data())
         self.manure_storage_n2o_factors = ManureStorageN2OFactors(self.dataframes.manure_storage_n2o_factors_data())
         self.manure_storage_nh3_factors = ManureStorageNH3Factors(self.dataframes.manure_storage_nh3_factors_data())

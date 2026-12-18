@@ -2180,6 +2180,46 @@ class ConcentrateByCohort(object):
         return self.data_frame
 
 
+class PExcretionByCohort(object):
+    """
+    Phosphorus excreted per head per year by cattle cohort (elemental P), from the Nitrates Regulations, Schedule 2
+    Table 6 (S.I. 42/2025). Dairy cows have one row per milk band.
+
+    Args:
+        data (pd.DataFrame): The p_excretion_by_cohort table, one country.
+    """
+
+    def __init__(self, data):
+        self.data_frame = data
+
+    def get_p_excreted(self, cohort, milk_kg_per_year=None):
+        """
+        Returns kg P excreted per head per year. For a cohort with milk bands, the band of milk_kg_per_year; on a
+        boundary (4,500 or 6,500 kg) the band with both limits applies, as in the statute.
+
+        Raises:
+            KeyError: if the table has no row for the cohort, or no band for the milk yield.
+        """
+        d = self.data_frame
+        rows = d[d["cohort"] == cohort]
+        if rows.empty:
+            raise KeyError(f"no P excretion rate for cohort '{cohort}'")
+        if len(rows) == 1:
+            return float(rows["p_excreted"].iloc[0])
+        low, high = rows["milk_yield_min"], rows["milk_yield_max"]
+        match = rows[(low.isna() | (milk_kg_per_year >= low)) & (high.isna() | (milk_kg_per_year <= high))]
+        if match.empty:
+            raise KeyError(f"no P excretion band for cohort '{cohort}' at {milk_kg_per_year} kg milk a year")
+        closed = match[match["milk_yield_min"].notna() & match["milk_yield_max"].notna()]
+        return float((closed if not closed.empty else match)["p_excreted"].iloc[0])
+
+    def get_data(self):
+        """
+        Returns the DataFrame of rates.
+        """
+        return self.data_frame
+
+
 class VolatileSolidsFeeds(object):
     """
     The feeds used for volatile solids (O'Mara 2006): gross energy (MJ per kg dry matter), organic matter content and

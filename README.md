@@ -240,6 +240,8 @@ if __name__ == "__main__":
 
 **Concentrate:** with `con_type` `concentrate`, each cohort eats dairy or beef concentrate (table `concentrate_by_cohort`): dairy cows, dairy-bred heifers and heifer calves 17.9% protein of dry matter (the inventory's 16.1% as fed), every other cohort 16.8% (IGFA, beef rations, 15.1% as fed). Any other `con_type` keeps its own protein.
 
+**Phosphorus:** P excreted is the statutory rate per animal, kg P a year, from the Nitrates Regulations (S.I. 42/2025, Schedule 2 Table 6; table `p_excretion_by_cohort`). Dairy cows are banded by milk yield (12, 13.6 or 15.8 kg P), suckler cows and cattle over 2 years 10, cattle under 2 years 8 (female) or 9 (male), calves 2.9. It is split between pasture and the field by time outdoors and indoors; 3% leaches.
+
 **Database:** `src/cattle_lca/database/cattle_database_<version>.db` is built by `tools/build_database.py` from `data_sources/`, and records a source for every value (see `data_sources/README.md`).
 
 ## License

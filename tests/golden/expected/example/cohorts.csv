@@ -9,6 +9,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_f,Energy,net_energy_for_maintenance,15.501259366172825
 2018,BxB_calves_f,Energy,net_energy_for_pregnancy,0.0
 2018,BxB_calves_f,Energy,net_energy_for_weight_gain,7.429245234649109
+2018,BxB_calves_f,Energy,p_excretion_per_year,2.9
 2018,BxB_calves_f,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,BxB_calves_f,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_calves_f,Energy,total_gross_energy,80.89840903076616
@@ -17,7 +18,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_f,GrassFeed,dry_matter_from_grass,3.1372853033098376
 2018,BxB_calves_f,GrassFeed,gross_amount_from_con_in_percent,0.4252567234503042
 2018,BxB_calves_f,GrazingStage,Nleach_GRAZING,0.9291695344974014
-2018,BxB_calves_f,GrazingStage,PLeach_GRAZING,0.10035030972571933
+2018,BxB_calves_f,GrazingStage,PLeach_GRAZING,0.028801369861375003
 2018,BxB_calves_f,GrazingStage,PRP_N2O_direct,0.07685119727715771
 2018,BxB_calves_f,GrazingStage,PRP_N2O_indirect,0.014903879333338315
 2018,BxB_calves_f,GrazingStage,ch4_emissions_for_grazing,0.07772673996861029
@@ -41,7 +42,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_f,DailySpread,SPREAD_N2O_direct,0.0905100931453816
 2018,BxB_calves_f,DailySpread,SPREAD_N2O_indirect,0.06062705753427265
 2018,BxB_calves_f,DailySpread,leach_nitrogen_SPREAD,1.5085015524230267
-2018,BxB_calves_f,DailySpread,leach_phospherous_SPREAD,0.16291816766168687
+2018,BxB_calves_f,DailySpread,leach_phospherous_SPREAD,0.058198630135
 2018,BxB_calves_f,DailySpread,net_excretion_SPREAD,15.085015524230267
 2018,BxB_calves_f,DailySpread,nh3_emissions_per_year_SPREAD,3.1452528898299543
 2018,BxB_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,9.05100931453816
@@ -60,6 +61,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_m,Energy,net_energy_for_maintenance,15.742944403388636
 2018,BxB_calves_m,Energy,net_energy_for_pregnancy,0.0
 2018,BxB_calves_m,Energy,net_energy_for_weight_gain,6.861736548790533
+2018,BxB_calves_m,Energy,p_excretion_per_year,2.9
 2018,BxB_calves_m,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,BxB_calves_m,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_calves_m,Energy,total_gross_energy,79.22471834407466
@@ -68,7 +70,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_m,GrassFeed,dry_matter_from_grass,3.047366672259847
 2018,BxB_calves_m,GrassFeed,gross_amount_from_con_in_percent,0.416458673822146
 2018,BxB_calves_m,GrazingStage,Nleach_GRAZING,0.7937568479781443
-2018,BxB_calves_m,GrazingStage,PLeach_GRAZING,0.08572573958163958
+2018,BxB_calves_m,GrazingStage,PLeach_GRAZING,0.028801369861375003
 2018,BxB_calves_m,GrazingStage,PRP_N2O_direct,0.06567015400496515
 2018,BxB_calves_m,GrazingStage,PRP_N2O_indirect,0.012731859841569434
 2018,BxB_calves_m,GrazingStage,ch4_emissions_for_grazing,0.07601759364672547
@@ -92,7 +94,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_m,DailySpread,SPREAD_N2O_direct,0.0773195887057867
 2018,BxB_calves_m,DailySpread,SPREAD_N2O_indirect,0.051791562577032026
 2018,BxB_calves_m,DailySpread,leach_nitrogen_SPREAD,1.2886598117631118
-2018,BxB_calves_m,DailySpread,leach_phospherous_SPREAD,0.13917525967041605
+2018,BxB_calves_m,DailySpread,leach_phospherous_SPREAD,0.058198630135
 2018,BxB_calves_m,DailySpread,net_excretion_SPREAD,12.886598117631117
 2018,BxB_calves_m,DailySpread,nh3_emissions_per_year_SPREAD,2.6868789034026994
 2018,BxB_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,7.731958870578669
@@ -111,6 +113,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_less_2_yr,Energy,net_energy_for_maintenance,29.462247451026787
 2018,BxB_heifers_less_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,BxB_heifers_less_2_yr,Energy,net_energy_for_weight_gain,14.1202889589244
+2018,BxB_heifers_less_2_yr,Energy,p_excretion_per_year,8.0
 2018,BxB_heifers_less_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,BxB_heifers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_heifers_less_2_yr,Energy,total_gross_energy,153.75840691112006
@@ -119,7 +122,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_less_2_yr,GrassFeed,dry_matter_from_grass,8.311265238438923
 2018,BxB_heifers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.8082581241009885
 2018,BxB_heifers_less_2_yr,GrazingStage,Nleach_GRAZING,3.1474969592833104
-2018,BxB_heifers_less_2_yr,GrazingStage,PLeach_GRAZING,0.33992967160259746
+2018,BxB_heifers_less_2_yr,GrazingStage,PLeach_GRAZING,0.1156164384
 2018,BxB_heifers_less_2_yr,GrazingStage,PRP_N2O_direct,0.2623319141789235
 2018,BxB_heifers_less_2_yr,GrazingStage,PRP_N2O_indirect,0.0504858512269043
 2018,BxB_heifers_less_2_yr,GrazingStage,ch4_emissions_for_grazing,0.21519409668609965
@@ -143,7 +146,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.16323419910306824
 2018,BxB_heifers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.10934039328284144
 2018,BxB_heifers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.7205699850511373
-2018,BxB_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.2938215583855228
+2018,BxB_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.12438356159999998
 2018,BxB_heifers_less_2_yr,DailySpread,net_excretion_SPREAD,27.205699850511373
 2018,BxB_heifers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,5.6724373890913515
 2018,BxB_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,16.32341991030682
@@ -162,6 +165,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_more_2_yr,Energy,net_energy_for_maintenance,10.477053203107504
 2018,BxB_heifers_more_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,BxB_heifers_more_2_yr,Energy,net_energy_for_weight_gain,0.7451874320179981
+2018,BxB_heifers_more_2_yr,Energy,p_excretion_per_year,10.0
 2018,BxB_heifers_more_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,BxB_heifers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_heifers_more_2_yr,Energy,total_gross_energy,36.3116498955495
@@ -170,7 +174,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_more_2_yr,GrassFeed,dry_matter_from_grass,1.962791886245919
 2018,BxB_heifers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.19087857774537148
 2018,BxB_heifers_more_2_yr,GrazingStage,Nleach_GRAZING,0.7894070725850101
-2018,BxB_heifers_more_2_yr,GrazingStage,PLeach_GRAZING,0.08525596383918108
+2018,BxB_heifers_more_2_yr,GrazingStage,PLeach_GRAZING,0.1547945205
 2018,BxB_heifers_more_2_yr,GrazingStage,PRP_N2O_direct,0.06611029580844073
 2018,BxB_heifers_more_2_yr,GrazingStage,PRP_N2O_indirect,0.012662089444263561
 2018,BxB_heifers_more_2_yr,GrazingStage,ch4_emissions_for_grazing,0.053669084393731234
@@ -194,7 +198,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.035696929956030625
 2018,BxB_heifers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.023911143509320325
 2018,BxB_heifers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.5949488326005103
-2018,BxB_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.06425447392085512
+2018,BxB_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.14520547949999998
 2018,BxB_heifers_more_2_yr,DailySpread,net_excretion_SPREAD,5.9494883260051035
 2018,BxB_heifers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,1.240479025051051
 2018,BxB_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,3.569692995603062
@@ -213,6 +217,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_less_2_yr,Energy,net_energy_for_maintenance,33.01558022932534
 2018,BxB_steers_less_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,BxB_steers_less_2_yr,Energy,net_energy_for_weight_gain,14.390206033524747
+2018,BxB_steers_less_2_yr,Energy,p_excretion_per_year,9.0
 2018,BxB_steers_less_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,BxB_steers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_steers_less_2_yr,Energy,total_gross_energy,166.14744850851957
@@ -221,7 +226,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_less_2_yr,GrassFeed,dry_matter_from_grass,8.98094316262268
 2018,BxB_steers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.8733833014625851
 2018,BxB_steers_less_2_yr,GrazingStage,Nleach_GRAZING,3.2781033447443786
-2018,BxB_steers_less_2_yr,GrazingStage,PLeach_GRAZING,0.3540351612323928
+2018,BxB_steers_less_2_yr,GrazingStage,PLeach_GRAZING,0.1300684932
 2018,BxB_steers_less_2_yr,GrazingStage,PRP_N2O_direct,0.27321746023193505
 2018,BxB_steers_less_2_yr,GrazingStage,PRP_N2O_indirect,0.052580777649699824
 2018,BxB_steers_less_2_yr,GrazingStage,ch4_emissions_for_grazing,0.23253330218983523
@@ -245,7 +250,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.170007654011612
 2018,BxB_steers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.11387750761092494
 2018,BxB_steers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.833460900193533
-2018,BxB_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.3060137772209015
+2018,BxB_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.13993150679999997
 2018,BxB_steers_less_2_yr,DailySpread,net_excretion_SPREAD,28.33460900193533
 2018,BxB_steers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,5.907816979199719
 2018,BxB_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,17.000765401161196
@@ -264,6 +269,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_more_2_yr,Energy,net_energy_for_maintenance,14.645192732312482
 2018,BxB_steers_more_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,BxB_steers_more_2_yr,Energy,net_energy_for_weight_gain,0.790358938105526
+2018,BxB_steers_more_2_yr,Energy,p_excretion_per_year,10.0
 2018,BxB_steers_more_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,BxB_steers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,BxB_steers_more_2_yr,Energy,total_gross_energy,49.678386648685034
@@ -272,7 +278,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_more_2_yr,GrassFeed,dry_matter_from_grass,2.685318197226218
 2018,BxB_steers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.2611431817464144
 2018,BxB_steers_more_2_yr,GrazingStage,Nleach_GRAZING,1.8647212331405918
-2018,BxB_steers_more_2_yr,GrazingStage,PLeach_GRAZING,0.20138989317918388
+2018,BxB_steers_more_2_yr,GrazingStage,PLeach_GRAZING,0.234246575375
 2018,BxB_steers_more_2_yr,GrazingStage,PRP_N2O_direct,0.1619408574134369
 2018,BxB_steers_more_2_yr,GrazingStage,PRP_N2O_indirect,0.02991012857957509
 2018,BxB_steers_more_2_yr,GrazingStage,ch4_emissions_for_grazing,0.09887954775756028
@@ -296,7 +302,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.025232569315187296
 2018,BxB_steers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.016901721989747414
 2018,BxB_steers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.42054282191978826
-2018,BxB_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.04541862476733712
+2018,BxB_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.0657534246625
 2018,BxB_steers_more_2_yr,DailySpread,net_excretion_SPREAD,4.2054282191978825
 2018,BxB_steers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,0.876839353473553
 2018,BxB_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.523256931518729
@@ -315,6 +321,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_f,Energy,net_energy_for_maintenance,11.434805546394095
 2018,DxB_calves_f,Energy,net_energy_for_pregnancy,0.0
 2018,DxB_calves_f,Energy,net_energy_for_weight_gain,4.946573753327978
+2018,DxB_calves_f,Energy,p_excretion_per_year,2.9
 2018,DxB_calves_f,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxB_calves_f,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_calves_f,Energy,total_gross_energy,57.38376986143615
@@ -323,7 +330,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_f,GrassFeed,dry_matter_from_grass,1.8766027945439419
 2018,DxB_calves_f,GrassFeed,gross_amount_from_con_in_percent,0.301647884585964
 2018,DxB_calves_f,GrazingStage,Nleach_GRAZING,0.6038458794645328
-2018,DxB_calves_f,GrazingStage,PLeach_GRAZING,0.06521535498216953
+2018,DxB_calves_f,GrazingStage,PLeach_GRAZING,0.028801369861375003
 2018,DxB_calves_f,GrazingStage,PRP_N2O_direct,0.05022241287753355
 2018,DxB_calves_f,GrazingStage,PRP_N2O_indirect,0.009685687906611106
 2018,DxB_calves_f,GrazingStage,ch4_emissions_for_grazing,0.053713964270995805
@@ -347,7 +354,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_f,DailySpread,SPREAD_N2O_direct,0.05882042487042238
 2018,DxB_calves_f,DailySpread,SPREAD_N2O_indirect,0.03940012830482238
 2018,DxB_calves_f,DailySpread,leach_nitrogen_SPREAD,0.9803404145070398
-2018,DxB_calves_f,DailySpread,leach_phospherous_SPREAD,0.10587676476676029
+2018,DxB_calves_f,DailySpread,leach_phospherous_SPREAD,0.058198630135
 2018,DxB_calves_f,DailySpread,net_excretion_SPREAD,9.803404145070397
 2018,DxB_calves_f,DailySpread,nh3_emissions_per_year_SPREAD,2.044027410374639
 2018,DxB_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,5.882042487042238
@@ -366,6 +373,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_m,Energy,net_energy_for_maintenance,11.568632908717596
 2018,DxB_calves_m,Energy,net_energy_for_pregnancy,0.0
 2018,DxB_calves_m,Energy,net_energy_for_weight_gain,3.9359635589800175
+2018,DxB_calves_m,Energy,p_excretion_per_year,2.9
 2018,DxB_calves_m,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxB_calves_m,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_calves_m,Energy,total_gross_energy,53.46605515846598
@@ -374,7 +382,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_m,GrassFeed,dry_matter_from_grass,1.6673510798539917
 2018,DxB_calves_m,GrassFeed,gross_amount_from_con_in_percent,0.281053727816273
 2018,DxB_calves_m,GrazingStage,Nleach_GRAZING,0.481948218279623
-2018,DxB_calves_m,GrazingStage,PLeach_GRAZING,0.05205040757419928
+2018,DxB_calves_m,GrazingStage,PLeach_GRAZING,0.028801369861375003
 2018,DxB_calves_m,GrazingStage,PRP_N2O_direct,0.04014012576353823
 2018,DxB_calves_m,GrazingStage,PRP_N2O_indirect,0.007730449421205153
 2018,DxB_calves_m,GrazingStage,ch4_emissions_for_grazing,0.04971325629788045
@@ -398,7 +406,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_m,DailySpread,SPREAD_N2O_direct,0.046946414522011405
 2018,DxB_calves_m,DailySpread,SPREAD_N2O_indirect,0.0314464705022683
 2018,DxB_calves_m,DailySpread,leach_nitrogen_SPREAD,0.7824402420335235
-2018,DxB_calves_m,DailySpread,leach_phospherous_SPREAD,0.08450354613962052
+2018,DxB_calves_m,DailySpread,leach_phospherous_SPREAD,0.058198630135
 2018,DxB_calves_m,DailySpread,net_excretion_SPREAD,7.824402420335234
 2018,DxB_calves_m,DailySpread,nh3_emissions_per_year_SPREAD,1.631401988564253
 2018,DxB_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,4.69464145220114
@@ -417,6 +425,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_less_2_yr,Energy,net_energy_for_maintenance,25.86588190983155
 2018,DxB_heifers_less_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,DxB_heifers_less_2_yr,Energy,net_energy_for_weight_gain,11.18930199929821
+2018,DxB_heifers_less_2_yr,Energy,p_excretion_per_year,8.0
 2018,DxB_heifers_less_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxB_heifers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_heifers_less_2_yr,Energy,total_gross_energy,129.8038526982139
@@ -425,7 +434,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_less_2_yr,GrassFeed,dry_matter_from_grass,7.016424470173724
 2018,DxB_heifers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.6823367943945038
 2018,DxB_heifers_less_2_yr,GrazingStage,Nleach_GRAZING,2.623611415052681
-2018,DxB_heifers_less_2_yr,GrazingStage,PLeach_GRAZING,0.28335003282568955
+2018,DxB_heifers_less_2_yr,GrazingStage,PLeach_GRAZING,0.1156164384
 2018,DxB_heifers_less_2_yr,GrazingStage,PRP_N2O_direct,0.21866804431454034
 2018,DxB_heifers_less_2_yr,GrazingStage,PRP_N2O_indirect,0.042082727097445
 2018,DxB_heifers_less_2_yr,GrazingStage,ch4_emissions_for_grazing,0.18166826379720716
@@ -449,7 +458,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.13606466142267795
 2018,DxB_heifers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.09114121718120174
 2018,DxB_heifers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.2677443570446325
-2018,DxB_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.2449163905608203
+2018,DxB_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.12438356159999998
 2018,DxB_heifers_less_2_yr,DailySpread,net_excretion_SPREAD,22.677443570446325
 2018,DxB_heifers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,4.728287803836485
 2018,DxB_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,13.606466142267795
@@ -468,6 +477,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_more_2_yr,Energy,net_energy_for_maintenance,9.778906319623978
 2018,DxB_heifers_more_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,DxB_heifers_more_2_yr,Energy,net_energy_for_weight_gain,0.3670055133244751
+2018,DxB_heifers_more_2_yr,Energy,p_excretion_per_year,10.0
 2018,DxB_heifers_more_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxB_heifers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_heifers_more_2_yr,Energy,total_gross_energy,32.48094863505102
@@ -476,7 +486,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_more_2_yr,GrassFeed,dry_matter_from_grass,1.7557269532460011
 2018,DxB_heifers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.1707418224485275
 2018,DxB_heifers_more_2_yr,GrazingStage,Nleach_GRAZING,0.781267848005941
-2018,DxB_heifers_more_2_yr,GrazingStage,PLeach_GRAZING,0.0843769275846416
+2018,DxB_heifers_more_2_yr,GrazingStage,PLeach_GRAZING,0.16232876712499997
 2018,DxB_heifers_more_2_yr,GrazingStage,PRP_N2O_direct,0.06565816228465839
 2018,DxB_heifers_more_2_yr,GrazingStage,PRP_N2O_indirect,0.012531536282015292
 2018,DxB_heifers_more_2_yr,GrazingStage,ch4_emissions_for_grazing,0.049818297670927984
@@ -500,7 +510,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.0319411166782538
 2018,DxB_heifers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.021395358807673716
 2018,DxB_heifers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.5323519446375633
-2018,DxB_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.05749401002085683
+2018,DxB_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.137671232875
 2018,DxB_heifers_more_2_yr,DailySpread,net_excretion_SPREAD,5.323519446375633
 2018,DxB_heifers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,1.1099633869043228
 2018,DxB_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,3.1941116678253794
@@ -519,6 +529,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_less_2_yr,Energy,net_energy_for_maintenance,32.73267861429423
 2018,DxB_steers_less_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,DxB_steers_less_2_yr,Energy,net_energy_for_weight_gain,11.13654752728671
+2018,DxB_steers_less_2_yr,Energy,p_excretion_per_year,9.0
 2018,DxB_steers_less_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxB_steers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_steers_less_2_yr,Energy,total_gross_energy,151.27865272286485
@@ -527,7 +538,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_less_2_yr,GrassFeed,dry_matter_from_grass,8.177224471506207
 2018,DxB_steers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.7952228598270207
 2018,DxB_steers_less_2_yr,GrazingStage,Nleach_GRAZING,3.0256896832711733
-2018,DxB_steers_less_2_yr,GrazingStage,PLeach_GRAZING,0.32677448579328666
+2018,DxB_steers_less_2_yr,GrazingStage,PLeach_GRAZING,0.1300684932
 2018,DxB_steers_less_2_yr,GrazingStage,PRP_N2O_direct,0.2521797404705618
 2018,DxB_steers_less_2_yr,GrazingStage,PRP_N2O_indirect,0.048532062519669614
 2018,DxB_steers_less_2_yr,GrazingStage,ch4_emissions_for_grazing,0.21172353222549356
@@ -551,7 +562,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.15691708000748858
 2018,DxB_steers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.10510894981008545
 2018,DxB_steers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.615284666791476
-2018,DxB_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.2824507440134794
+2018,DxB_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.13993150679999997
 2018,DxB_steers_less_2_yr,DailySpread,net_excretion_SPREAD,26.152846667914762
 2018,DxB_steers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,5.45291560538423
 2018,DxB_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,15.691708000748857
@@ -570,6 +581,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_more_2_yr,Energy,net_energy_for_maintenance,12.361130687502772
 2018,DxB_steers_more_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,DxB_steers_more_2_yr,Energy,net_energy_for_weight_gain,0.9865405156845035
+2018,DxB_steers_more_2_yr,Energy,p_excretion_per_year,10.0
 2018,DxB_steers_more_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxB_steers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxB_steers_more_2_yr,Energy,total_gross_energy,43.30259919684763
@@ -578,7 +590,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_more_2_yr,GrassFeed,dry_matter_from_grass,2.3406810376674394
 2018,DxB_steers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.2276277330043656
 2018,DxB_steers_more_2_yr,GrazingStage,Nleach_GRAZING,1.5396583277416347
-2018,DxB_steers_more_2_yr,GrazingStage,PLeach_GRAZING,0.16628309939609653
+2018,DxB_steers_more_2_yr,GrazingStage,PLeach_GRAZING,0.234246575375
 2018,DxB_steers_more_2_yr,GrazingStage,PRP_N2O_direct,0.13371091897649887
 2018,DxB_steers_more_2_yr,GrazingStage,PRP_N2O_indirect,0.02469611957697582
 2018,DxB_steers_more_2_yr,GrazingStage,ch4_emissions_for_grazing,0.08618922058783328
@@ -602,7 +614,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.020833964233364352
 2018,DxB_steers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.01395537121163167
 2018,DxB_steers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.34723273722273923
-2018,DxB_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.03750113562005583
+2018,DxB_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.0657534246625
 2018,DxB_steers_more_2_yr,DailySpread,net_excretion_SPREAD,3.472327372227392
 2018,DxB_steers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,0.7239865072986813
 2018,DxB_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.0833964233364353
@@ -621,6 +633,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_f,Energy,net_energy_for_maintenance,13.772098821933648
 2018,DxD_calves_f,Energy,net_energy_for_pregnancy,0.0
 2018,DxD_calves_f,Energy,net_energy_for_weight_gain,5.0698292278601835
+2018,DxD_calves_f,Energy,p_excretion_per_year,2.9
 2018,DxD_calves_f,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxD_calves_f,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_calves_f,Energy,total_gross_energy,65.29979437222129
@@ -629,7 +642,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_f,GrassFeed,dry_matter_from_grass,2.3002458157793586
 2018,DxD_calves_f,GrassFeed,gross_amount_from_con_in_percent,0.3432598604769675
 2018,DxD_calves_f,GrazingStage,Nleach_GRAZING,0.7951562037550273
-2018,DxD_calves_f,GrazingStage,PLeach_GRAZING,0.08587687000554294
+2018,DxD_calves_f,GrazingStage,PLeach_GRAZING,0.028801369861375003
 2018,DxD_calves_f,GrazingStage,PRP_N2O_direct,0.06641446451666147
 2018,DxD_calves_f,GrazingStage,PRP_N2O_indirect,0.012754305508230635
 2018,DxD_calves_f,GrazingStage,ch4_emissions_for_grazing,0.061797682657039735
@@ -653,7 +666,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_f,DailySpread,SPREAD_N2O_direct,0.07745589948332172
 2018,DxD_calves_f,DailySpread,SPREAD_N2O_indirect,0.05188286865202284
 2018,DxD_calves_f,DailySpread,leach_nitrogen_SPREAD,1.2909316580553623
-2018,DxD_calves_f,DailySpread,leach_phospherous_SPREAD,0.1394206190699791
+2018,DxD_calves_f,DailySpread,leach_phospherous_SPREAD,0.058198630135
 2018,DxD_calves_f,DailySpread,net_excretion_SPREAD,12.909316580553622
 2018,DxD_calves_f,DailySpread,nh3_emissions_per_year_SPREAD,2.6916157438152752
 2018,DxD_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,7.745589948332173
@@ -672,6 +685,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_m,Energy,net_energy_for_maintenance,11.834755120399638
 2018,DxD_calves_m,Energy,net_energy_for_pregnancy,0.0
 2018,DxD_calves_m,Energy,net_energy_for_weight_gain,3.8501694812656946
+2018,DxD_calves_m,Energy,p_excretion_per_year,2.9
 2018,DxD_calves_m,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxD_calves_m,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_calves_m,Energy,total_gross_energy,53.93859812498299
@@ -680,7 +694,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_m,GrassFeed,dry_matter_from_grass,1.69257316829856
 2018,DxD_calves_m,GrassFeed,gross_amount_from_con_in_percent,0.28353773307716873
 2018,DxD_calves_m,GrazingStage,Nleach_GRAZING,0.5031227837127104
-2018,DxD_calves_m,GrazingStage,PLeach_GRAZING,0.054337260640972704
+2018,DxD_calves_m,GrazingStage,PLeach_GRAZING,0.028801369861375003
 2018,DxD_calves_m,GrazingStage,PRP_N2O_direct,0.04189618764079666
 2018,DxD_calves_m,GrazingStage,PRP_N2O_indirect,0.008070089450751874
 2018,DxD_calves_m,GrazingStage,ch4_emissions_for_grazing,0.05019580966307341
@@ -704,7 +718,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_m,DailySpread,SPREAD_N2O_direct,0.04900902184877701
 2018,DxD_calves_m,DailySpread,SPREAD_N2O_indirect,0.03282808230626423
 2018,DxD_calves_m,DailySpread,leach_nitrogen_SPREAD,0.8168170308129501
-2018,DxD_calves_m,DailySpread,leach_phospherous_SPREAD,0.0882162393277986
+2018,DxD_calves_m,DailySpread,leach_phospherous_SPREAD,0.058198630135
 2018,DxD_calves_m,DailySpread,net_excretion_SPREAD,8.1681703081295
 2018,DxD_calves_m,DailySpread,nh3_emissions_per_year_SPREAD,1.7030782119515555
 2018,DxD_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,4.9009021848777
@@ -723,6 +737,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_less_2_yr,Energy,net_energy_for_maintenance,28.577512868124728
 2018,DxD_heifers_less_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,DxD_heifers_less_2_yr,Energy,net_energy_for_weight_gain,10.520045773097872
+2018,DxD_heifers_less_2_yr,Energy,p_excretion_per_year,8.0
 2018,DxD_heifers_less_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxD_heifers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_heifers_less_2_yr,Energy,total_gross_energy,135.499006947733
@@ -731,7 +746,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_less_2_yr,GrassFeed,dry_matter_from_grass,7.324270645823405
 2018,DxD_heifers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.7122743749317615
 2018,DxD_heifers_less_2_yr,GrazingStage,Nleach_GRAZING,2.820216170982137
-2018,DxD_heifers_less_2_yr,GrazingStage,PLeach_GRAZING,0.30458334646607077
+2018,DxD_heifers_less_2_yr,GrazingStage,PLeach_GRAZING,0.1156164384
 2018,DxD_heifers_less_2_yr,GrazingStage,PRP_N2O_direct,0.23505430381751952
 2018,DxD_heifers_less_2_yr,GrazingStage,PRP_N2O_indirect,0.04523626738255347
 2018,DxD_heifers_less_2_yr,GrazingStage,ch4_emissions_for_grazing,0.18963897316415382
@@ -755,7 +770,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.14626089680881363
 2018,DxD_heifers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.09797103834153692
 2018,DxD_heifers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.437681613480227
-2018,DxD_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.2632696142558645
+2018,DxD_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.12438356159999998
 2018,DxD_heifers_less_2_yr,DailySpread,net_excretion_SPREAD,24.37681613480227
 2018,DxD_heifers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,5.0826100423753156
 2018,DxD_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,14.62608968088136
@@ -774,6 +789,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_more_2_yr,Energy,net_energy_for_maintenance,11.829307034798404
 2018,DxD_heifers_more_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,DxD_heifers_more_2_yr,Energy,net_energy_for_weight_gain,1.9531801993523985
+2018,DxD_heifers_more_2_yr,Energy,p_excretion_per_year,10.0
 2018,DxD_heifers_more_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxD_heifers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_heifers_more_2_yr,Energy,total_gross_energy,45.77365492548283
@@ -782,7 +798,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_more_2_yr,GrassFeed,dry_matter_from_grass,2.4742516175936666
 2018,DxD_heifers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.240617272294599
 2018,DxD_heifers_more_2_yr,GrazingStage,Nleach_GRAZING,0.99625234161616
-2018,DxD_heifers_more_2_yr,GrazingStage,PLeach_GRAZING,0.10759525289454527
+2018,DxD_heifers_more_2_yr,GrazingStage,PLeach_GRAZING,0.16232876712499997
 2018,DxD_heifers_more_2_yr,GrazingStage,PRP_N2O_direct,0.08372557259236829
 2018,DxD_heifers_more_2_yr,GrazingStage,PRP_N2O_indirect,0.015979887559523204
 2018,DxD_heifers_more_2_yr,GrazingStage,ch4_emissions_for_grazing,0.07020624896722512
@@ -806,7 +822,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.04073047721823482
 2018,DxD_heifers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.02728280239135194
 2018,DxD_heifers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.6788412869705804
-2018,DxD_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.07331485899282267
+2018,DxD_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.137671232875
 2018,DxD_heifers_more_2_yr,DailySpread,net_excretion_SPREAD,6.7884128697058035
 2018,DxD_heifers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,1.4153963024768255
 2018,DxD_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,4.073047721823482
@@ -825,6 +841,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_less_2_yr,Energy,net_energy_for_maintenance,32.16441126650118
 2018,DxD_steers_less_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,DxD_steers_less_2_yr,Energy,net_energy_for_weight_gain,10.463962573057408
+2018,DxD_steers_less_2_yr,Energy,p_excretion_per_year,9.0
 2018,DxD_steers_less_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxD_steers_less_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_steers_less_2_yr,Energy,total_gross_energy,146.59392911645628
@@ -833,7 +850,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_less_2_yr,GrassFeed,dry_matter_from_grass,7.923996168457096
 2018,DxD_steers_less_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.7705967857793352
 2018,DxD_steers_less_2_yr,GrazingStage,Nleach_GRAZING,2.9306178546446997
-2018,DxD_steers_less_2_yr,GrazingStage,PLeach_GRAZING,0.31650672830162746
+2018,DxD_steers_less_2_yr,GrazingStage,PLeach_GRAZING,0.1300684932
 2018,DxD_steers_less_2_yr,GrazingStage,PRP_N2O_direct,0.2442558647335214
 2018,DxD_steers_less_2_yr,GrazingStage,PRP_N2O_indirect,0.04700711038850097
 2018,DxD_steers_less_2_yr,GrazingStage,ch4_emissions_for_grazing,0.2051669810426506
@@ -857,7 +874,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.1519865037420105
 2018,DxD_steers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.10180626476650576
 2018,DxD_steers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.533108395700175
-2018,DxD_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.27357570673561893
+2018,DxD_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.13993150679999997
 2018,DxD_steers_less_2_yr,DailySpread,net_excretion_SPREAD,25.331083957001752
 2018,DxD_steers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,5.281576600985988
 2018,DxD_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,15.198650374201051
@@ -876,6 +893,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_more_2_yr,Energy,net_energy_for_maintenance,13.137029627089623
 2018,DxD_steers_more_2_yr,Energy,net_energy_for_pregnancy,0.0
 2018,DxD_steers_more_2_yr,Energy,net_energy_for_weight_gain,0.7647088442110193
+2018,DxD_steers_more_2_yr,Energy,p_excretion_per_year,10.0
 2018,DxD_steers_more_2_yr,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,DxD_steers_more_2_yr,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,DxD_steers_more_2_yr,Energy,total_gross_energy,44.8019152239654
@@ -884,7 +902,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_more_2_yr,GrassFeed,dry_matter_from_grass,2.421725147241373
 2018,DxD_steers_more_2_yr,GrassFeed,gross_amount_from_con_in_percent,0.23550915154828467
 2018,DxD_steers_more_2_yr,GrazingStage,Nleach_GRAZING,1.6543281847637106
-2018,DxD_steers_more_2_yr,GrazingStage,PLeach_GRAZING,0.1786674439544807
+2018,DxD_steers_more_2_yr,GrazingStage,PLeach_GRAZING,0.234246575375
 2018,DxD_steers_more_2_yr,GrazingStage,PRP_N2O_direct,0.1436693699425748
 2018,DxD_steers_more_2_yr,GrazingStage,PRP_N2O_indirect,0.026535424083609913
 2018,DxD_steers_more_2_yr,GrazingStage,ch4_emissions_for_grazing,0.08917344976088339
@@ -908,7 +926,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.022385625180989757
 2018,DxD_steers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.014994731953358733
 2018,DxD_steers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.37309375301649594
-2018,DxD_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.040294125325781555
+2018,DxD_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.0657534246625
 2018,DxD_steers_more_2_yr,DailySpread,net_excretion_SPREAD,3.7309375301649594
 2018,DxD_steers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,0.7779071907269484
 2018,DxD_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.2385625180989757
@@ -927,6 +945,7 @@ farm_id,cohort,class,method,value
 2018,bulls,Energy,net_energy_for_maintenance,54.242081199684705
 2018,bulls,Energy,net_energy_for_pregnancy,0.0
 2018,bulls,Energy,net_energy_for_weight_gain,0.0
+2018,bulls,Energy,p_excretion_per_year,10.0
 2018,bulls,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,bulls,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,bulls,Energy,total_gross_energy,171.42320195419808
@@ -935,7 +954,7 @@ farm_id,cohort,class,method,value
 2018,bulls,GrassFeed,dry_matter_from_grass,8.4453777639104
 2018,bulls,GrassFeed,gross_amount_from_con_in_percent,0.9011162278689334
 2018,bulls,GrazingStage,Nleach_GRAZING,3.850830662840561
-2018,bulls,GrazingStage,PLeach_GRAZING,0.4158897115867805
+2018,bulls,GrazingStage,PLeach_GRAZING,0.144520548
 2018,bulls,GrazingStage,PRP_N2O_direct,0.32186044630228167
 2018,bulls,GrazingStage,PRP_N2O_indirect,0.06176732383196259
 2018,bulls,GrazingStage,ch4_emissions_for_grazing,0.23620555612184668
@@ -959,7 +978,7 @@ farm_id,cohort,class,method,value
 2018,bulls,DailySpread,SPREAD_N2O_direct,0.19971020377838478
 2018,bulls,DailySpread,SPREAD_N2O_indirect,0.1337733902804106
 2018,bulls,DailySpread,leach_nitrogen_SPREAD,3.328503396306413
-2018,bulls,DailySpread,leach_phospherous_SPREAD,0.3594783668010926
+2018,bulls,DailySpread,leach_phospherous_SPREAD,0.155479452
 2018,bulls,DailySpread,net_excretion_SPREAD,33.28503396306413
 2018,bulls,DailySpread,nh3_emissions_per_year_SPREAD,6.939989494360005
 2018,bulls,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,19.971020377838478
@@ -978,6 +997,7 @@ farm_id,cohort,class,method,value
 2018,dairy_cows,Energy,net_energy_for_maintenance,43.119529304790944
 2018,dairy_cows,Energy,net_energy_for_pregnancy,4.3119529304790944
 2018,dairy_cows,Energy,net_energy_for_weight_gain,0.0
+2018,dairy_cows,Energy,p_excretion_per_year,13.6
 2018,dairy_cows,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,dairy_cows,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,dairy_cows,Energy,total_gross_energy,279.34785080634003
@@ -986,7 +1006,7 @@ farm_id,cohort,class,method,value
 2018,dairy_cows,GrassFeed,dry_matter_from_grass,11.391408134979539
 2018,dairy_cows,GrassFeed,gross_amount_from_con_in_percent,1.4684411369772463
 2018,dairy_cows,GrazingStage,Nleach_GRAZING,6.006716210183941
-2018,dairy_cows,GrazingStage,PLeach_GRAZING,0.6487253506998655
+2018,dairy_cows,GrazingStage,PLeach_GRAZING,0.2310136987
 2018,dairy_cows,GrazingStage,PRP_N2O_direct,0.5021617691631302
 2018,dairy_cows,GrazingStage,PRP_N2O_indirect,0.09634772801135041
 2018,dairy_cows,GrazingStage,ch4_emissions_for_grazing,0.5343568963032665
@@ -1010,7 +1030,7 @@ farm_id,cohort,class,method,value
 2018,dairy_cows,DailySpread,SPREAD_N2O_direct,0.22184082199094812
 2018,dairy_cows,DailySpread,SPREAD_N2O_indirect,0.14859730899505577
 2018,dairy_cows,DailySpread,leach_nitrogen_SPREAD,3.697347033182469
-2018,dairy_cows,DailySpread,leach_phospherous_SPREAD,0.39931347958370655
+2018,dairy_cows,DailySpread,leach_phospherous_SPREAD,0.1769863013
 2018,dairy_cows,DailySpread,net_excretion_SPREAD,36.973470331824686
 2018,dairy_cows,DailySpread,nh3_emissions_per_year_SPREAD,7.709035116432044
 2018,dairy_cows,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,22.18408219909481
@@ -1029,6 +1049,7 @@ farm_id,cohort,class,method,value
 2018,suckler_cows,Energy,net_energy_for_maintenance,46.7951390883106
 2018,suckler_cows,Energy,net_energy_for_pregnancy,4.67951390883106
 2018,suckler_cows,Energy,net_energy_for_weight_gain,0.0
+2018,suckler_cows,Energy,p_excretion_per_year,10.0
 2018,suckler_cows,Energy,ratio_of_net_energy_growth,0.33260628571428574
 2018,suckler_cows,Energy,ratio_of_net_energy_maintenance,0.5288768571428573
 2018,suckler_cows,Energy,total_gross_energy,171.9849758068056
@@ -1037,7 +1058,7 @@ farm_id,cohort,class,method,value
 2018,suckler_cows,GrassFeed,dry_matter_from_grass,8.241237311414423
 2018,suckler_cows,GrassFeed,gross_amount_from_con_in_percent,0.9040692909852807
 2018,suckler_cows,GrazingStage,Nleach_GRAZING,4.019111554210326
-2018,suckler_cows,GrazingStage,PLeach_GRAZING,0.4340640478547152
+2018,suckler_cows,GrazingStage,PLeach_GRAZING,0.15342465749999998
 2018,suckler_cows,GrazingStage,PRP_N2O_direct,0.3374768320549804
 2018,suckler_cows,GrazingStage,PRP_N2O_indirect,0.06446654932953363
 2018,suckler_cows,GrazingStage,ch4_emissions_for_grazing,0.26017699383090065
@@ -1061,7 +1082,7 @@ farm_id,cohort,class,method,value
 2018,suckler_cows,DailySpread,SPREAD_N2O_direct,0.1850965174878085
 2018,suckler_cows,DailySpread,SPREAD_N2O_indirect,0.12398459470262385
 2018,suckler_cows,DailySpread,leach_nitrogen_SPREAD,3.084941958130142
-2018,suckler_cows,DailySpread,leach_phospherous_SPREAD,0.3331737314780553
+2018,suckler_cows,DailySpread,leach_phospherous_SPREAD,0.14657534249999998
 2018,suckler_cows,DailySpread,net_excretion_SPREAD,30.84941958130142
 2018,suckler_cows,DailySpread,nh3_emissions_per_year_SPREAD,6.432159511656592
 2018,suckler_cows,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,18.50965174878085

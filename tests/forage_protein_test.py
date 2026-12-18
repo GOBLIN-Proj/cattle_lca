@@ -128,7 +128,8 @@ class ForageProteinTestCase(unittest.TestCase):
         self.assertAlmostEqual(LCADataManager("ireland").get_grass_crude_protein("average"), 13.56, 2)
 
 
-# every total that follows from the N (and P) excreted; nothing else may move with the protein of the forage
+# every total that follows from the N excreted; nothing else may move with the protein of the feed. P leached does not:
+# since 0.4.0 P excreted is a statutory rate per animal (phosphorus_excretion_test)
 MOVES_WITH_PROTEIN = {
     ("AirQualityTotals", "total_grazing_soils_NH3_AQ"),
     ("AirQualityTotals", "total_manure_NH3_AQ"),
@@ -140,15 +141,11 @@ MOVES_WITH_PROTEIN = {
     ("ClimateChangeTotals", "Total_storage_N2O"),
     ("ClimateChangeTotals", "Total_storage_N2O_direct"),
     ("ClimateChangeTotals", "Total_storage_N2O_indirect"),
-    ("EutrophicationTotals", "grazing_soils_P_LEACH_EP"),
-    ("EutrophicationTotals", "grazing_soils_P_LEACH_PO4e_cml"),
     ("EutrophicationTotals", "total_grazing_soils_EP"),
     ("EutrophicationTotals", "total_grazing_soils_NH3_and_LEACH_EP"),
     ("EutrophicationTotals", "total_grazing_soils_NH3_and_LEACH_PO4e_cml"),
     ("EutrophicationTotals", "total_grazing_soils_N_leach"),
     ("EutrophicationTotals", "total_grazing_soils_PO4e_cml"),
-    ("EutrophicationTotals", "total_grazing_soils_P_leach"),
-    ("EutrophicationTotals", "total_grazing_soils_eutrophication_freshwater_ef31"),
     ("EutrophicationTotals", "total_grazing_soils_eutrophication_marine_ef31"),
     ("EutrophicationTotals", "total_grazing_soils_eutrophication_terrestrial_ef31"),
     ("EutrophicationTotals", "total_manure_NH3_EP"),

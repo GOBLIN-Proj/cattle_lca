@@ -748,10 +748,11 @@ class LCADataManager:
 
     def get_p_per_n_excreted(self):
         """
-        Retrieves the P excreted per kg N excreted.
+        Retrieves the workbook's 1.8/5 per kg N excreted. It is kg P2O5 per kg N (S.I. 605/2017, Schedule 2 Table 7),
+        not P; not used since 0.4.0 (see get_p_excreted_per_head).
 
         Returns:
-            float: kg P per kg N.
+            float: kg P2O5 per kg N.
         """
         return self.loader_class.emissions_factors.get_ef_p_per_n_excreted()
 
@@ -1117,6 +1118,20 @@ class LCADataManager:
         """
         return float(self.loader_class.emissions_factors.get_ef_lime_co2())
     
+
+    def get_p_excreted_per_head(self, cohort, milk_kg_per_year=None):
+        """
+        Retrieves the phosphorus excreted per head per year (kg P), from the Nitrates Regulations, Schedule 2 Table 6
+        (S.I. 42/2025; table p_excretion_by_cohort). Dairy cows by band of milk yield.
+
+        Args:
+            cohort (str): The cohort.
+            milk_kg_per_year (float): Milk yield, kg a year (dairy cows).
+
+        Returns:
+            float: kg P per head per year.
+        """
+        return self.loader_class.p_excretion_by_cohort.get_p_excreted(cohort, milk_kg_per_year)
 
     def get_frac_p_leach(self):
         """

@@ -34,26 +34,27 @@ CREATE TABLE "animal_features_database" (
 INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.2,4.20005062680810059e+00,3.6);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','9');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','ed6a310ad5dd65a9851112a7657878e092fc48368d6edd1fab4af9b3517ab7ed');
+INSERT INTO "build_info" VALUES('schema_version','10');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','7fd26eb551c7cfabcea837f05b1db49ad1a44d7603f913be274dfe2a7b5211c2');
 INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','fea5e7229b3af134890177ce6ba2a85b4be6656dd26b9f0c9959015fd2d956d9');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','f5e072e33b641ccf02c2c961f108c279d7603fb1c0916a1c05eb47109d796181');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','d18f7157459f608b7e49788d69f21381c4e985b150e38f1a75c002cc4a479e9d');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','5c8211eb3aff281fac8778854d839174aa4c6d0755a7429f2371a3ec39fbfa09');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','d42140b74d33161c69aa934459523a04d2b47c38c1c8031e2d16f0a32bc0f261');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','9ad6662fa714328e540f40f1d7be44c0c11805258e1156542990fcd25c210758');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
 INSERT INTO "build_info" VALUES('sha256:data_sources/volatile_solids_feeds.csv','a82fd583aa0bba0ac398f3cf240b85dbb26efb964b0159c57f2178cf2c06160d');
 INSERT INTO "build_info" VALUES('sha256:data_sources/feed_nutrition.csv','245f3a97638612f8f446e415dba34ce1e5ba7b31b55a2fe86712988028e5bae1');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate_by_cohort.csv','5e7366665170e5339622a1c292825caf70bd475e842db710156b69a74eea80d5');
+INSERT INTO "build_info" VALUES('sha256:data_sources/p_excretion_by_cohort.csv','657d31bc731b8e8b4cd44e3eee7e62bd8292f65dcdd7edd3487eac1420cc901d');
 INSERT INTO "build_info" VALUES('sha256:data_sources/methane_conversion_factors.csv','1adb1e696da85185889152b7afe893064dba24b535fc8a3f95384e54c79be1a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_n2o_factors.csv','08ce60385245e1b9e1b5bf5759cc3aa86b3725d492754a9b3c935fc747bbee0a');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_nh3_factors.csv','04934f86acb842aa9c0ab8a052a553deda0edc82ca704f9243a534b30abd84c2');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_spreading_nh3_factors.csv','8bca3d6b1b92f8179f565bc6f7be814dc1e27726460387c7be443339f33ab4d0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_store_names.csv','b5b75a8957c1e2453da2810a178a4d5c4073d0ce0605896cf304556ab8898fe9');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','6f7d7d0d653f88af844965f0dd1228bdd9c8b6f7a56cfb5999c5f437cc2d14fe');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','916e341daf94cc58f02b6f4866b274e38c36d0eaa8d3b82ba7df3dc24a23af8e');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -151,7 +152,7 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_manure_b0_
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_manure_b0_other_cattle','m3 CH4 (kg VS)-1','B0, maximum methane from manure (Eq 10.23), all other cattle; stored manure and dung at pasture','ipcc','ipcc2019_v4_ch10','Table 10.16A, p. 10.67 (Western Europe)','Milking_cows!R4, AJ4','Was 0.10 for all cattle (Farm LCA workbook, no source; the IPCC value for buffalo). One B0 for stored manure and pasture, as O''Mara (2006, PDF pp. 15, 22) and the inventory','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.16A, p. 10.67; CRT 2026 Table3.B(a)','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_pasture','fraction','MCF, dung deposited at pasture','ipcc','ipcc2019_v4_ch10','Table 10.17, p. 10.69; NID 2026 p. 176','Milking_cows!R4','Was 0.02 (Farm LCA workbook; the IPCC 2006 value for a warm climate). IPCC pairs 0.0047 with B0 0.19 for all animals; the inventory uses each animal''s own B0','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_tan_fraction_of_n','kg TAN (kg N)-1','ammoniacal N (TAN) as a share of N, at pasture, in the house, in the store and at spreading','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!T4, Z4, AF4, AY4','','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_p_per_n_excreted','kg P (kg N)-1','P excreted per kg N excreted (1.8 / 5)','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!W4, BE4','Written 1.8/5 in the workbook','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_p_per_n_excreted','kg P2O5 (kg N)-1','P2O5 per kg N in cattle slurry (1.8 / 5); not used since 0.4.0','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!W4, BE4','Written 1.8/5 in the workbook and used as P until 0.4.0 (a bug: P was 2.3 times too high). It is P2O5: S.I. 605/2017 Table 7, cattle slurry 5.0 kg N and 0.8 kg P (= 1.83 kg P2O5) per m3. Not used since 0.4.0: P excreted comes from p_excretion_by_cohort. Kept for the record','S.I. 605/2017, Schedule 2 Table 7','2026-12-18','superseded');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation_live_weight_energy','MJ (kg live weight)-1','energy in live weight sold, for milk / meat allocation','not_traced','none','','none','Not found in the Farm LCA workbook','Farm LCA workbook formulas searched, not found','2026-12-15','not traced');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation_milk_energy','MJ (kg milk)-1','energy in milk sold, for milk / meat allocation','not_traced','none','','none','Not found in the Farm LCA workbook','Farm LCA workbook formulas searched, not found','2026-12-15','not traced');
 INSERT INTO "column_metadata" VALUES('animal_features_database','ef_country','','country key','key','','','','','','','');
@@ -308,6 +309,15 @@ INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','status','','proven
 INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','source_id','','source of the row (sources table)','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','reference','','table, year and basis in the source','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','note','','note','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','ef_country','','country','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','cohort','','cattle cohort','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','milk_yield_min','kg milk year-1','dairy band: lowest milk yield of the band (blank: none)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','milk_yield_max','kg milk year-1','dairy band: highest milk yield of the band (blank: none). On a boundary the band 4,500-6,500 applies','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','p_excreted','kg P head-1 year-1','phosphorus excreted (elemental P) per head per year (source per row)','row','','','','Replaces N excreted x 1.8/5 since 0.4.0 (that ratio is P2O5 per N, but was used as P). Split between pasture and the field by time outdoors and indoors; P is not lost in the house or store','S.I. 42/2025 PDF, Table 6 (text)','2026-12-18','current');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','reference','','article, table and line of the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('p_excretion_by_cohort','note','','note','key','','','','','','','');
 CREATE TABLE "concentrate_by_cohort" (
 	"ef_country"	TEXT,
 	"cohort"	TEXT,
@@ -683,6 +693,40 @@ INSERT INTO "methane_conversion_factors" VALUES('ireland','other_cattle','any','
 INSERT INTO "methane_conversion_factors" VALUES('ireland','other_cattle','any','low_quality_forage',NULL,NULL,'62 or less',NULL,0.07,0,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','Over 75% forage, low quality. Not used unless asked for');
 INSERT INTO "methane_conversion_factors" VALUES('ireland','other_cattle','any','feedlot',NULL,NULL,'72 or more',NULL,0.04,0,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','0 to 15% forage, all grains but steam-flaked corn. Not used unless asked for');
 INSERT INTO "methane_conversion_factors" VALUES('ireland','other_cattle','any','feedlot_steam_flaked_corn',NULL,NULL,'75 or more',NULL,0.03,0,'ipcc','ipcc2019_v4_ch10','Table 10.12 (Updated), p. 10.46','0 to 10% forage. Not used unless asked for');
+CREATE TABLE "p_excretion_by_cohort" (
+	"ef_country"	TEXT,
+	"cohort"	TEXT,
+	"milk_yield_min"	REAL,
+	"milk_yield_max"	REAL,
+	"p_excreted"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','dairy_cows',NULL,4500.0,12.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Dairy cow band 1 (<4,500 kg milk yield per annum)','Band from the cow''s milk input (daily_milk x milk density x 365)');
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','dairy_cows',4500.0,6500.0,13.6,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Dairy cow band 2 (4,500 - 6,500 kg milk yield per annum)','Applies at exactly 4,500 and 6,500 kg, as in the statute');
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','dairy_cows',6500.0,NULL,15.8,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Dairy cow band 3 (>6,500 kg milk yield per annum)',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','suckler_cows',NULL,NULL,10.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Suckler cow',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','bulls',NULL,NULL,10.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle > 2 years (no line for bulls; owner, 2026-12-18)',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxD_calves_m',NULL,NULL,2.9,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxD_calves_f',NULL,NULL,2.9,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxB_calves_m',NULL,NULL,2.9,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxB_calves_f',NULL,NULL,2.9,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','BxB_calves_m',NULL,NULL,2.9,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','BxB_calves_f',NULL,NULL,2.9,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxD_heifers_less_2_yr',NULL,NULL,8.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle (female 1-2 years old)',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxD_steers_less_2_yr',NULL,NULL,9.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle (male 1-2 years old)',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxD_heifers_more_2_yr',NULL,NULL,10.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle > 2 years',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxD_steers_more_2_yr',NULL,NULL,10.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle > 2 years',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxB_heifers_less_2_yr',NULL,NULL,8.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle (female 1-2 years old)',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxB_steers_less_2_yr',NULL,NULL,9.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle (male 1-2 years old)',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxB_heifers_more_2_yr',NULL,NULL,10.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle > 2 years',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','DxB_steers_more_2_yr',NULL,NULL,10.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle > 2 years',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','BxB_heifers_less_2_yr',NULL,NULL,8.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle (female 1-2 years old)',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','BxB_steers_less_2_yr',NULL,NULL,9.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle (male 1-2 years old)',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','BxB_heifers_more_2_yr',NULL,NULL,10.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle > 2 years',NULL);
+INSERT INTO "p_excretion_by_cohort" VALUES('ireland','BxB_steers_more_2_yr',NULL,NULL,10.0,'literature','si_42_2025','Article 10, Schedule 2 Table 6: Cattle > 2 years',NULL);
 CREATE TABLE "row_sources" (
     "table_name" TEXT, "row_number" INTEGER, "row_key" TEXT, "status" TEXT,
     "source_id" TEXT, "reference" TEXT, "workbook_cell" TEXT, "note" TEXT
@@ -799,6 +843,8 @@ INSERT INTO "sources" VALUES('none','No source or origin found yet','','','','st
 INSERT INTO "sources" VALUES('teagasc_feeds','Teagasc (2026) Nutritional Characteristics of Feed Ingredients for Ruminants. 2 pages','2026 (PDF dated 2026-09-14)','https://teagasc.ie/wp-content/uploads/Nutritional-Characteristics-of-Feed-Ingredients-for-Ruminants.pdf','2026-12-17','A short guide for Irish ruminant diets; it gives no references of its own. All values on a dry matter basis. SHA-256 of the PDF read: e773b11577e4853e14e815fec914e550361e97c858755cb659576455a7ff8cbd');
 INSERT INTO "sources" VALUES('teagasc_concentrate_protein','Teagasc (2023) DAFM request for information to inform policy development and responses to stakeholder queries, October 2023: the impact of reducing the maximum crude protein content of concentrates fed to dairy cows','2023 (PDF dated 2024-10-21)','https://teagasc.ie/wp-content/uploads/uploads/media/website/publications/2023/The-impact-of-reducing-the-maximum-crude-protein-content-of-concentrates-fed-to-dairy-cows-.pdf','2026-12-17','Gives the basis of the DAFM industry survey NID 2026 cites for concentrate protein (p. 165): dairy compound feed 16.6% (2015), 16.5% (2017), 16.3% (2019) on a fresh weight basis, pp. 1-2, the same figures as the inventory; converted there at 90% dry matter');
 INSERT INTO "sources" VALUES('igfa_ration_protein','Irish Grain and Feed Association (IGFA): Sustainability, average crude protein of dairy and beef rations','web page, figures for 2023 and 2024','https://igfa.ie/sustainability/','2026-12-17','Dairy rations 16.1%, beef rations 15.1% crude protein, as fed (the industry''s figures). Used for beef concentrate');
+INSERT INTO "sources" VALUES('si_42_2025','S.I. No. 42 of 2025, European Union (Good Agricultural Practice for Protection of Waters) (Amendment) Regulations 2025','made 2025','https://www.irishstatutebook.ie/eli/2025/si/42/made/en/pdf','2026-12-18','Article 10 substitutes Schedule 2 Table 6 (Annual nutrient excretion rates for livestock) of S.I. 113/2022, the Nitrates Regulations. Used for kg P per head per year');
+INSERT INTO "sources" VALUES('si_605_2017','S.I. No. 605 of 2017, European Union (Good Agricultural Practice for Protection of Waters) Regulations 2017','made 2017','https://www.irishstatutebook.ie/eli/2017/si/605/made/en/pdf','2026-12-18','Schedule 2 Table 7: cattle slurry 5.0 kg N and 0.8 kg P per m3. 0.8 kg P = 1.83 kg P2O5, so the workbook''s 1.8 per 5 kg N is P2O5 per N');
 CREATE TABLE "upstream_database" (
 	"upstream_type"	TEXT,
 	"upstream_fu"	TEXT,

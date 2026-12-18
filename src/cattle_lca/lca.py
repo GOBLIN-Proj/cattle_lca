@@ -454,6 +454,26 @@ class Energy:
             (GEG * units.DAYS_PER_YEAR) / ge_per_kg_dm
         ) * ((FCP / 100) / protein_to_n)
 
+    def p_excretion_per_year(self, animal):
+        """
+        Phosphorus excreted per head per year (kg P), from the Nitrates Regulations, Schedule 2 Table 6 (S.I. 42/2025).
+        Dairy cows by band of milk yield: daily milk x milk density x 365. Until 0.4.0 this was N excreted x 1.8/5,
+        which is P2O5 per N (S.I. 605/2017, Schedule 2 Table 7) but was used as P.
+
+        Parameters:
+        ----------
+        animal : object
+            The animal (cohort).
+
+        Returns:
+        -------
+        float
+            kg P per head per year.
+        """
+        dm = self.data_manager_class
+        milk_kg = animal.daily_milk * dm.get_milk_density() * units.DAYS_PER_YEAR
+        return dm.get_p_excreted_per_head(animal.cohort, milk_kg)
+
     def n_retention_per_year(self, animal):
         """
         Calculates annual N retained per head (kg N/head/year) in milk and weight gain, NID 2026 Annex 3.3.E, Eq 10.33:
@@ -833,8 +853,8 @@ class GrazingStage:
         float
             The amount of phosphorus leached from pasture due to grazing.
         """
-        p_excreted = self.net_excretion_GRAZING(animal) * self.data_manager_class.get_p_per_n_excreted()
-        return p_excreted * self.data_manager_class.get_frac_p_leach()
+        p_to_pasture = self.energy_class.p_excretion_per_year(animal) * self.percent_outdoors(animal)
+        return p_to_pasture * self.data_manager_class.get_frac_p_leach()
 
     # direct and indirect (from leaching) N20 from PRP
 
@@ -1354,8 +1374,9 @@ class DailySpread:
         Returns:
             float: Amount of phosphorus leached per year from daily spreading.
         """
-        p_excreted = self.net_excretion_SPREAD(animal) * self.data_manager_class.get_p_per_n_excreted()
-        return p_excreted * self.data_manager_class.get_frac_p_leach()
+        housing = self.storage_class.housing_class
+        p_to_field = housing.energy_class.p_excretion_per_year(animal) * housing.percent_indoors(animal)
+        return p_to_field * self.data_manager_class.get_frac_p_leach()
 
     def SPREAD_N2O_indirect(self, animal):
         """
