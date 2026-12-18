@@ -215,6 +215,16 @@ class DataManager:
         """
         return pd.read_sql("SELECT * FROM 'feed_nutrition' WHERE ef_country = '%s'" % self.ef_country, self.engine)
 
+    def concentrate_by_cohort_data(self):
+        """
+        Retrieves the concentrate each cattle cohort eats (dairy or beef) and its crude protein, one row per cohort,
+        each with its status and source.
+
+        Returns:
+            pd.DataFrame: The concentrate of each cohort of the country.
+        """
+        return pd.read_sql("SELECT * FROM 'concentrate_by_cohort' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+
     def concentrate_data(self, index=None):
         """
         Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.

@@ -16,6 +16,13 @@ from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import Energy, GrazingStage, HousingStage
 from cattle_lca.resource_manager.models import load_livestock_data
 
+DAIRY_CONCENTRATE = {"dairy_cows", "DxD_heifers_less_2_yr", "DxD_heifers_more_2_yr", "DxD_calves_f"}
+
+
+def concentrate_protein(animal):
+    """Concentrate protein, % of dry matter: dairy 17.9, beef 16.8 (concentrate_protein_test; owner 2026-12-18)."""
+    return 17.9 if animal.cohort in DAIRY_CONCENTRATE else 16.8
+
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 COHORTS = ["dairy_cows", "DxD_steers_less_2_yr", "bulls"]
 
@@ -39,7 +46,7 @@ def _herd(milk_protein=None):
 def _expected(animal, milk_protein_pct):
     e = Energy("ireland")
     dm = e.data_manager_class
-    cp_c = dm.get_concentrate_crude_protein(animal.con_type)
+    cp_c = concentrate_protein(animal)
     indoors = (animal.t_indoors + animal.t_stabled) / 24
     cp_g = GRAZED_GRASS_PROTEIN * (1 - indoors) + AVERAGE_SILAGE_PROTEIN * indoors
     ge_c = e.gross_energy_from_concentrate(animal)

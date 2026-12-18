@@ -415,6 +415,18 @@ class Energy:
         return dm.get_grass_crude_protein(animal.forage) * (1 - indoors) + dm.get_indoor_forage_crude_protein(
             animal.forage, silage) * indoors
 
+    def _concentrate_crude_protein(self, animal):
+        """
+        Crude protein of the concentrate (% of dry matter). For con_type 'concentrate', that of the cohort's concentrate,
+        dairy or beef; for any other con_type, or a cohort without a row, its row in the concentrate table.
+        """
+        dm = self.data_manager_class
+        if animal.con_type == "concentrate":
+            value = dm.get_concentrate_crude_protein_by_cohort(animal.cohort)
+            if value is not None:
+                return value
+        return dm.get_concentrate_crude_protein(animal.con_type)
+
     def n_intake_per_year(self, animal):
         """
         Calculates annual N intake per head (kg N/head/year), NID 2026 Annex 3.3.E, Eq 10.32:
@@ -434,7 +446,7 @@ class Energy:
         dm = self.data_manager_class
         ge_per_kg_dm = dm.get_nex_gross_energy_per_kg_dm()
         protein_to_n = dm.get_nex_protein_to_n()
-        CP = dm.get_concentrate_crude_protein(animal.con_type)
+        CP = self._concentrate_crude_protein(animal)
         FCP = self._forage_crude_protein(animal)
         GEC = self.gross_energy_from_concentrate(animal)
         GEG = self.gross_energy_from_grass(animal)

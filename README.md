@@ -238,6 +238,8 @@ if __name__ == "__main__":
 
 **Silage:** the animal data can carry an optional column, `silage`, the silage eaten indoors: `average_grass_silage` (12% protein, the default when missing or blank), `good_grass_silage` (14%), `maize_silage` (8%), `red_clover_silage` (15%) or `whole_crop_wheat_silage` (9%). It sets the protein of the forage for the share of time indoors, and so the N excreted; outdoors, `irish_grass` is grazed grass (18%). Any other `forage` keeps its own protein all year unless a silage is named. Values: Teagasc, *Nutritional Characteristics of Feed Ingredients for Ruminants* (2026).
 
+**Concentrate:** with `con_type` `concentrate`, each cohort eats dairy or beef concentrate (table `concentrate_by_cohort`): dairy cows, dairy-bred heifers and heifer calves 17.9% protein of dry matter (the inventory's 16.1% as fed), every other cohort 16.8% (IGFA, beef rations, 15.1% as fed). Any other `con_type` keeps its own protein.
+
 **Database:** `src/cattle_lca/database/cattle_database_<version>.db` is built by `tools/build_database.py` from `data_sources/`, and records a source for every value (see `data_sources/README.md`).
 
 ## License

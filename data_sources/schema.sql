@@ -231,6 +231,19 @@ CREATE TABLE "manure_store_names" (
 	"note"	TEXT
 );
 
+CREATE TABLE "concentrate_by_cohort" (
+	"ef_country"	TEXT,
+	"cohort"	TEXT,
+	"concentrate"	TEXT,
+	"crude_protein_as_fed"	REAL,
+	"dry_matter_share"	REAL,
+	"crude_protein"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+
 CREATE TABLE "feed_nutrition" (
 	"ef_country"	TEXT,
 	"feed"	TEXT,

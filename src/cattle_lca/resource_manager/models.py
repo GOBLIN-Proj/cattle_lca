@@ -82,7 +82,8 @@ class AnimalCategory(DynamicData):
             'maize_silage', 'red_clover_silage' or 'whole_crop_wheat_silage'. Not set by default: when missing or blank,
             'irish_grass' takes average grass silage indoors, and any other forage keeps its own protein all year.
         grazing (str): Type of grazing condition (default: 'pasture').
-        con_type (str): Type of concentrate feed provided (default: 'concentrate').
+        con_type (str): Type of concentrate feed provided (default: 'concentrate'). For 'concentrate', the protein is
+            that of the cohort's concentrate, dairy or beef (table concentrate_by_cohort).
         con_amount (float): Amount of concentrate feed provided per day, in kilograms (default: 0.0).
         t_outdoors (int): Average time spent outdoors per day, in hours (default: 24).
         t_indoors (int): Average time spent indoors per day, in hours (default: 0).
@@ -2147,6 +2148,34 @@ class FeedNutrition(object):
     def get_data(self):
         """
         Returns the DataFrame of feeds.
+        """
+        return self.data_frame
+
+
+class ConcentrateByCohort(object):
+    """
+    The concentrate each cattle cohort eats when its input con_type is 'concentrate': dairy or beef, with its crude
+    protein on a dry matter basis, one row per cohort.
+
+    Args:
+        data (pd.DataFrame): The concentrate_by_cohort table, one country.
+    """
+
+    def __init__(self, data):
+        self.data_frame = data
+
+    def get_crude_protein(self, cohort):
+        """
+        Returns the crude protein (% of dry matter) of the concentrate of a cohort, or None when the table has no row
+        for it.
+        """
+        d = self.data_frame
+        rows = d[d["cohort"] == cohort]["crude_protein"]
+        return None if rows.empty else float(rows.iloc[0])
+
+    def get_data(self):
+        """
+        Returns the DataFrame of cohorts.
         """
         return self.data_frame
 

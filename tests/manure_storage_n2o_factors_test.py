@@ -107,10 +107,10 @@ class ManureStorageN2OFactorsTestCase(unittest.TestCase):
                                        self.housing.net_excretion_HOUSED(a) * factor, places=12)
 
     def test_dairy_cow(self):
-        """43.27 kg N excreted indoors: x 0.005 = 340 g N2O in a slurry tank, x 0.002368 = 161 g by the NID mix."""
-        for store, grams in (("tank_liquid_covered", 340), (NID_DEFAULT, 161), ("pit storage", 136)):
+        """46.02 kg N excreted indoors: x 0.005 = 362 g N2O in a slurry tank, x 0.002368 = 171 g by the NID mix."""
+        for store, grams in (("tank_liquid_covered", 362), (NID_DEFAULT, 171), ("pit storage", 145)):
             cow = self._cattle(store)["dairy_cows"]
-            self.assertAlmostEqual(self.housing.net_excretion_HOUSED(cow), 43.27, delta=0.01)
+            self.assertAlmostEqual(self.housing.net_excretion_HOUSED(cow), 46.02, delta=0.01)
             self.assertAlmostEqual(self.storage.STORAGE_N2O_direct(cow) * 44 / 28 * 1000, grams, delta=1)
 
     def test_every_store_that_can_be_chosen_runs_through_to_spreading(self):

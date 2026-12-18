@@ -874,6 +874,21 @@ class LCADataManager:
             float: The crude protein content of the specified concentrate type.
         """
         return self.loader_class.concentrates.get_con_crude_protein(con_type)
+
+
+    def get_concentrate_crude_protein_by_cohort(self, cohort):
+        """
+        Retrieves the crude protein of the concentrate a cattle cohort eats when its input con_type is 'concentrate':
+        dairy concentrate for dairy cows and dairy-bred heifers, beef concentrate for every other cohort (table
+        concentrate_by_cohort).
+
+        Args:
+            cohort (str): The cohort.
+
+        Returns:
+            float: The crude protein, % of dry matter, or None when the table has no row for the cohort.
+        """
+        return self.loader_class.concentrate_by_cohort.get_crude_protein(cohort)
     
 
     def get_concentrate_digestable_energy(self, con_type):

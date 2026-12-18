@@ -56,6 +56,7 @@
 - **Forage protein: grazed grass outdoors, silage indoors, and a new optional input column `silage`** (below). A herd on `irish_grass` excretes less N: national 2020 cattle 526.7 → 430.8 kt N (−18%), and with it N2O, NH3, N and P leaching and eutrophication (−17 to −23%).
   - Methane, the grass eaten, and the CO2e and PO4e of producing the concentrate do not change. No code change is needed downstream.
   - `DailySpread.net_excretion_SPREAD` falls by 19% (190.8 → 153.8 kt N). grassland_production reads it as organic fertiliser, so it is to be checked with this version.
+- **Concentrate protein by type of animal: dairy 17.9%, beef 16.8% of dry matter, was 13.8% for all** (below): national 2020 cattle 430.8 → 445.1 kt N excreted (+3.3%), N to the field 153.8 → 159.5 kt. Methane, the grass eaten and the production of the concentrate do not change. No change is needed downstream: herds that send `con_type = "concentrate"`, as every consumer does, get the concentrate of each cohort.
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
 - **Removed:**
   - the fixed N retention fractions: the `*_n_retention` database columns, the `Animal_Features.get_*_n_retention()` getters, and the `"N_retention"` entry of `LCADataManager.cohorts_data`. No GOBLIN package uses them (checked 2026-12-10).
@@ -67,6 +68,39 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Concentrate protein: dairy and beef concentrate, by type of animal (changes results).**
+  - **What happens.** Richer concentrate brings in more N. The animal keeps the same N in milk and growth, so all of the extra is excreted. It eats the same amount of feed.
+  - **Before.** 13.8% for every animal, from the Farm LCA workbook (`REFS!C50`, "12% protein comp, AHDB Beef Ration Calc"): a low-protein beef ration.
+  - **Now.** Each cohort eats dairy or beef concentrate (new table `concentrate_by_cohort`, owner 2026-12-18):
+
+    | concentrate | eaten by | protein as fed | of dry matter | source |
+    |---|---|---|---|---|
+    | dairy | dairy cows, dairy-bred heifers (both ages) and heifer calves | 16.1% | 17.9% | NID 2026 Annex 3.3, Table 3.3.J (i), 2020 |
+    | beef | every other cohort, dairy-bred bull calves included (they go to beef) | 15.1% | 16.8% | IGFA, beef rations, 2023 and 2024 ([igfa.ie/sustainability](https://igfa.ie/sustainability/)) |
+
+  - **As fed, so divided by 0.90.** The code works in dry matter and takes 90% of the feed as dry matter, so the protein is converted with the same 90%. The inventory's figure comes from an industry survey of compound feeds by the Department of Agriculture, Food and the Marine (NID 2026, p. 165). Teagasc (October 2023, pp. 1-2) gives that survey's dairy figures "on a fresh weight basis": 16.6% (2015), 16.5% (2017) and 16.3% (2019), the same as the inventory's, and converts them at 90% dry matter too. IGFA gives its figures as fed.
+  - **Where this differs from the inventory, on purpose.** The inventory uses the dairy figure for all cattle. Beef rations hold less protein, so beef cattle here eat less N than in the inventory: 1.4 kt N a year nationally.
+  - **Which name does what.** `con_type = "concentrate"`, the name every consumer sends, now means "the concentrate of this cohort". Any other name (`Soybean`, `Maize`, ...) keeps its own row in the concentrate table. The `concentrate` row itself keeps 13.8% for its other uses, so the table's `average` row does not move; its protein is no longer read for cattle.
+  - **Compared with the workbook** (2026-12-17). Its own diets use 15.8% (`Feed!G3`, a mix of 14% and 18% rations), multiplied by dry matter without converting. If that is a label figure, as it appears to be, it is 17.5 to 18.5% of dry matter.
+  - **Worked case: dairy cow**, 2020, eating 965 kg of concentrate dry matter a year: 21.3 → 27.6 kg N eaten in concentrate, so **99.8 → 106.1 kg N excreted** (inventory 108.5). A suckler cow, on beef concentrate: 77.2 → 78.5 kg.
+  - **National 2020 cattle:**
+
+    | | before | now | inventory 2020 |
+    |---|---|---|---|
+    | N excreted, kt | 430.8 | 445.1 (+3.3%) | 449.9 |
+    | of which indoors, kt | 191.5 | 198.5 (+3.7%) | 191.0 |
+    | N to the field, kt | 153.8 | 159.5 (+3.7%) | |
+    | N2O, pasture, storage and spreading, kt | 8.47 | 8.80 (+3.8%) | |
+    | NH3-N, house and store, kt | 36.6 | 38.0 (+3.7%) | 39.3 |
+    | NH3-N, pasture and spreading, kt | 40.7 | 42.1 (+3.5%) | |
+    | P leached from pasture, kt | 4.25 | 4.39 (+3.3%) | |
+    | enteric CH4, kt | 449.9 | 449.9 | 432.1 |
+    | manure CH4, kt | 69.6 | 69.6 | 53.4 |
+    | grass eaten, Mt DM | 18.13 | 18.13 | |
+    | CO2e of producing the concentrate, kt | 1,561 | 1,561 | |
+
+  - **N excreted is now 1.1% below the inventory**, but not for every animal: dairy cows are 3.6 kt below it. Other cattle excrete 7% more N per animal (53.5 against 50.0 kg), offset by 7% fewer animals.
+  - **Decision record:** the review dossier A2 (owner, 2026-12-17 and 2026-12-18). This commit.
 - **Forage protein: grazed grass outdoors and silage indoors, from Teagasc's feed guide (changes results).**
   - **What happens.** Silage holds less protein than grazed grass, because it is cut later and more mature. An animal eating silage in the house takes in less N, so it excretes less. It eats the same amount of feed as before.
   - **Before.** All forage had 18.5% crude protein all year, with no source, as if the animal grazed every day of the year.
@@ -113,14 +147,14 @@
     | grass eaten, Mt DM | 18.13 | 18.13 | |
     | CO2e of producing the concentrate, kt | 1,561 | 1,561 | |
 
-  - **Why N excreted is now 4% below the inventory** (430.8 against 449.9 kt, 19.1 kt short; it was 17% above). Two thirds of it is the dairy cow:
+  - **Why N excreted was 4% below the inventory after this change** (430.8 against 449.9 kt, 19.1 kt short; it was 17% above). Two thirds of it is the dairy cow:
 
     | 2020 | here | inventory (CRT 2026, Table 3.B(b)) | difference, kt N |
     |---|---|---|---|
     | dairy cows | 1.512 M × 99.8 kg = 150.8 kt | 1.512 M × 108.5 kg = 164.0 kt | −13.2 |
     | other cattle | 5.322 M × 52.6 kg = 280.0 kt | 5.713 M × 50.0 kg = 285.9 kt | −5.9 |
 
-    - **Dairy cow, 8.7 kg short.** Same number of cows, so the difference is per animal. Her concentrate has too little protein (13.8% here, 16.1% in the inventory): +3.5 kg if corrected, or +6.3 kg if the 16.1% is of the feed as fed, at 90% dry matter. She is also indoors for too long (43.4% of the time, 32.6% in the inventory), so she eats too much silage and too little grass: +4.6 kg if corrected, in livestock_generation.
+    - **Dairy cow, 8.7 kg short.** Same number of cows, so the difference is per animal. Her concentrate has too little protein (13.8% here, 16.1% in the inventory): +3.5 kg if corrected, or +6.3 kg if the 16.1% is of the feed as fed, at 90% dry matter (it is: see *Concentrate protein* above). She is also indoors for too long (43.4% of the time, 32.6% in the inventory), so she eats too much silage and too little grass: +4.6 kg if corrected, in livestock_generation.
     - **Other cattle, two differences that offset each other.** There are 7% fewer of them here, because the herd counts standing animals over a whole year (Henn et al. 2023) and the inventory uses the June count: −19.6 kt. Each one excretes 5% more: +13.7 kt. The small national gap therefore hides a larger one per animal.
     - The default silage (12%) was chosen from its sources, not to close this gap. `good_grass_silage` would give 457.8 kt, 2% above the inventory.
   - **Direct N2O at pasture falls more (−22.7%)**, because the urine share of the N falls with the protein of the diet (dairy cow 0.644 → 0.565), and urine gives off more N2O than dung.
@@ -555,6 +589,8 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Added
+- **Concentrate protein test** (`tests/concentrate_protein_test.py`): every cattle cohort has its concentrate, the protein as fed converted with the dry matter share the code uses, the sources, the dairy and suckler cow, other concentrate names keeping their own protein, the concentrate table and its average unchanged, and that the production of the concentrate, the feed eaten and methane stay exactly the same.
+- **Table `concentrate_by_cohort`** (`data_sources/concentrate_by_cohort.csv`): the concentrate of each cattle cohort, with the protein as fed, the dry matter share and the protein of dry matter, each row with its source.
 - **Database table `feed_nutrition`**: all 26 feeds of Teagasc's guide (12 forages, 14 concentrate ingredients), with protein, UFL, UFV, PDI and fibre on a dry matter basis, each row with its source. Only the protein of grazed grass and of the silages is read so far. It is kept apart from the grass and concentrate tables, so that their averages and the production factors of the concentrate do not move. Database schema version 8.
 - **Method** `LCADataManager.get_indoor_forage_crude_protein(forage, silage)`; `get_grass_crude_protein("irish_grass")` now returns 18.0, from `feed_nutrition`.
 - **Forage protein test** (`tests/forage_protein_test.py`): every silage, blank and unknown names, other forages, the dairy cow, all 26 feeds written out, and that only what follows from N excreted moves: methane, feed eaten and the production of the concentrate stay exactly the same.
@@ -597,13 +633,15 @@
 - `biodigester`: ammonia 0.1 for both house and store (Farm LCA workbook). The house value should be that of a slurry house (0.277). Its methane factor, 0.0959, is that of a leaky, low-quality digester with a gastight digestate store (IPCC 2019 Table 10.17, p. 10.69); a good plant is 0.01. Digestion is to be reviewed as a whole; no herd file uses it.
 - Urea fertiliser loses 45% of its N as ammonia here and protected urea 9.7% (Farm LCA workbook). The inventory has 16% (195 g NH3 per kg N) and 3.5% (41.9 g; IIR 2026 Annex E, Table E.8). Next to be reviewed (Q6).
 - `cattle_nid_default` uses the 2020 shares of pit, deep bedding and covered slurry for every year, and the 2020 spreading methods. By 2024 only 30% of cattle slurry was spread by splashplate and 50% by trailing shoe; on that mix spreading would lose 35.5 kt NH3-N instead of 39.5. Scenarios can name the method themselves.
-- Time indoors is higher here than in the inventory (a dairy cow 43.4% against 32.6%), from the current livestock_generation hours. She therefore gets too much silage and too little grazed grass. National N excreted indoors matches the inventory (191.5 against 191.0 kt, 2020) only because N excreted per animal is too low at the same time.
-- National N excreted is 4% below the inventory (2020), but this is the net of a dairy cow 8% too low, other cattle 5% too high per animal, and 7% fewer other cattle (see *Forage protein* above). Judge it per animal, not on the total.
+- **Hours indoors (livestock_generation) are to be reviewed** (owner, 2026-12-17). A dairy cow is indoors 43.4% of the time here and 32.6% in the inventory (2020, share of manure stored), so she gets too much silage and too little grazed grass: about 4.6 kg N a year. Young males of 1-2 years go the other way (23.1 against 51.9%). National N excreted indoors is 4% above the inventory (198.5 against 191.0 kt).
+- National N excreted is 1.1% below the inventory (2020), but this is a net figure: the dairy cow is 2% too low, other cattle are 7% too high per animal, and there are 7% fewer of them here (standing animals over a year against the June count). Judge it per animal, not on the total.
+- Concentrate protein is the figure of 2020 (dairy) or 2023-24 (beef) for every year; as fed, dairy was 16.6% in 2015 and 16.1% in 2024. The NID does not say whether it converts its figure to dry matter in its own calculation.
+- The CO2e and PO4e of producing the concentrate (0.577 and 0.00708 kg per kg) are the same for dairy and beef concentrate and unchanged. A feed with more protein can have another footprint, and the source of these two values is still to be confirmed.
 - Silage is taken to be all the forage eaten indoors and none of that eaten outdoors. The inventory's diets have less silage than the time indoors suggests (dairy cow 27.6% of forage energy, 2020; IIR 2026 Annex E, Table E.6).
 - The N excreted by an animal is split between house and pasture by time, at the protein of its whole year's diet, although the grass eaten outdoors holds more protein than silage.
 - The 18.5% protein of `irish_grass` in `grass_database` is no longer read for that forage, but still counts in the `average` forage.
 - The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
-- Feed quality: the digestibility of the forage (70%) and the protein of the concentrate (13.8%; inventory 16.1%) are still to be reviewed (D7). Protein sets N intake, so N excreted and the urine share at grass (combined grazing factor now 0.00834 against the NID's 0.0086).
+- Feed quality: the digestibility of the forage (70%) is still to be reviewed (D7). The combined N2O factor of grazing is now 0.00844, against the NID's 0.0086.
 - Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.83 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.
 - Manure CH4 of young cattle stays above NID 2026 even then (2020: 33.8 against 23.9 kt; under 1 year 11.6 against 8.2, over 1 year 22.1 against 15.7). Two causes: they eat more here (over 1 year 13% more), and their feed is less digestible here: about 72% by O'Mara's beef feeds, against about 77% implied by the inventory's figures. With the digestibilities of NID 2026 p. 176 (silage 70%, grazed grass 80%, concentrate 80%) the difference over 1 year would fall from 41% to 24%, but dairy cows would go from 1% to 9% below the inventory. Kept as it is.
 - The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 32.6 here; of a female calf 31.8, 23.0, 29.8 here. All cattle, enteric: 443 kt here, 450 (NIR 2024), 432 (NID 2026).

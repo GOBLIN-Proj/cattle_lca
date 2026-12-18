@@ -25,8 +25,14 @@ INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inp
 GRAZED = 18.0
 SILAGES = {"average_grass_silage": 12.0, "good_grass_silage": 14.0, "maize_silage": 8.0, "red_clover_silage": 15.0,
            "whole_crop_wheat_silage": 9.0}
-CONCENTRATE = "concentrate"
+
 GE_PER_KG_DM, PROTEIN_TO_N = 18.8, 6.25
+DAIRY_CONCENTRATE = {"dairy_cows", "DxD_heifers_less_2_yr", "DxD_heifers_more_2_yr", "DxD_calves_f"}
+
+
+def concentrate_protein(animal):
+    """Concentrate protein, % of dry matter: dairy 17.9, beef 16.8 (concentrate_protein_test; owner 2026-12-18)."""
+    return 17.9 if animal.cohort in DAIRY_CONCENTRATE else 16.8
 COHORTS = ["dairy_cows", "suckler_cows", "bulls", "DxD_calves_f", "DxB_heifers_less_2_yr", "BxB_steers_more_2_yr"]
 
 # Teagasc, Nutritional Characteristics of Feed Ingredients for Ruminants: protein %, UFL, UFV, PDI g/kg, NDF %
@@ -66,7 +72,7 @@ class ForageProteinTestCase(unittest.TestCase):
         forage = e.gross_energy_from_grass(animal) * 365 / GE_PER_KG_DM
         concentrate = e.gross_energy_from_concentrate(animal) * 365 / GE_PER_KG_DM
         protein = forage * (1 - share) * outdoors + forage * share * indoors \
-            + concentrate * e.data_manager_class.get_concentrate_crude_protein(animal.con_type)
+            + concentrate * concentrate_protein(animal)
         return protein / 100 / PROTEIN_TO_N
 
     def _check(self, herd, outdoors, indoors):
@@ -113,9 +119,9 @@ class ForageProteinTestCase(unittest.TestCase):
         self._check(housed, 0, SILAGES["average_grass_silage"])
 
     def test_worked_dairy_cow_2020(self):
-        self.assertAlmostEqual(self.energy.n_excretion_per_year(_herd().dairy_cows), 99.76, 2)
+        self.assertAlmostEqual(self.energy.n_excretion_per_year(_herd().dairy_cows), 106.09, 2)
         good = _herd(silage="good_grass_silage").dairy_cows
-        self.assertAlmostEqual(self.energy.n_excretion_per_year(good), 105.95, 2)
+        self.assertAlmostEqual(self.energy.n_excretion_per_year(good), 112.28, 2)
 
     def test_the_average_forage_did_not_move(self):
         # the mean of grass_database, the default forage: the Teagasc feeds are not in it

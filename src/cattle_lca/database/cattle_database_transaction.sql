@@ -34,25 +34,26 @@ CREATE TABLE "animal_features_database" (
 INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.2,4.20005062680810059e+00,3.6);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','8');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','411f38fa622805135b5327ebdd0ac88b2343daf254ded21c7647ec5679026d92');
+INSERT INTO "build_info" VALUES('schema_version','9');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','ed6a310ad5dd65a9851112a7657878e092fc48368d6edd1fab4af9b3517ab7ed');
 INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','fea5e7229b3af134890177ce6ba2a85b4be6656dd26b9f0c9959015fd2d956d9');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','7b70a4d36252aad431bd96db91d6b7a9bbd1c7022d0fe267051ab0ac20cda6e6');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','1c607859d071151da4ec7cb7cfe7b88ec846d712bd9c6bdad7c745a6ae148406');
-INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','0d9330b36fb91b8c0ea81013d63fea10264db971b2e9274b17a26f15e2e8eddd');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','2f191794ee087c4a15d575021cf862c57143347fa32f86b61c587424c4ce3d2c');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','f5e072e33b641ccf02c2c961f108c279d7603fb1c0916a1c05eb47109d796181');
+INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','5c8211eb3aff281fac8778854d839174aa4c6d0755a7429f2371a3ec39fbfa09');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','d42140b74d33161c69aa934459523a04d2b47c38c1c8031e2d16f0a32bc0f261');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
 INSERT INTO "build_info" VALUES('sha256:data_sources/volatile_solids_feeds.csv','a82fd583aa0bba0ac398f3cf240b85dbb26efb964b0159c57f2178cf2c06160d');
 INSERT INTO "build_info" VALUES('sha256:data_sources/feed_nutrition.csv','245f3a97638612f8f446e415dba34ce1e5ba7b31b55a2fe86712988028e5bae1');
+INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate_by_cohort.csv','5e7366665170e5339622a1c292825caf70bd475e842db710156b69a74eea80d5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/methane_conversion_factors.csv','1adb1e696da85185889152b7afe893064dba24b535fc8a3f95384e54c79be1a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_n2o_factors.csv','08ce60385245e1b9e1b5bf5759cc3aa86b3725d492754a9b3c935fc747bbee0a');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_nh3_factors.csv','04934f86acb842aa9c0ab8a052a553deda0edc82ca704f9243a534b30abd84c2');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_spreading_nh3_factors.csv','8bca3d6b1b92f8179f565bc6f7be814dc1e27726460387c7be443339f33ab4d0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_store_names.csv','b5b75a8957c1e2453da2810a178a4d5c4073d0ce0605896cf304556ab8898fe9');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','17c1d7614c361bbd57be85b09c69e3bbbae94149e347e978b126f4dfe167cdda');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','6f7d7d0d653f88af844965f0dd1228bdd9c8b6f7a56cfb5999c5f437cc2d14fe');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -190,7 +191,7 @@ INSERT INTO "column_metadata" VALUES('grass_database','gross_energy','MJ (kg DM)
 INSERT INTO "column_metadata" VALUES('concentrate_database','con_type','','feed type key','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('concentrate_database','con_dry_matter_digestibility','%','dry matter digestibility; also used as the DM content in Energy.gross_energy_from_concentrate','row','','see row_sources','','Report Q11','','','');
 INSERT INTO "column_metadata" VALUES('concentrate_database','con_digestible_energy','% of GE','digestible energy','row','','see row_sources','','','','','');
-INSERT INTO "column_metadata" VALUES('concentrate_database','con_crude_protein','% of DM','crude protein','row','','see row_sources','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_database','con_crude_protein','% of DM','crude protein','row','','see row_sources','','Of dry matter. For cattle with con_type ''concentrate'' the protein comes from concentrate_by_cohort since 0.4.0; this column is read for every other con_type','','','');
 INSERT INTO "column_metadata" VALUES('concentrate_database','gross_energy_mje_dry_matter','MJ (kg DM)-1','gross energy','row','','see row_sources','','','','','');
 INSERT INTO "column_metadata" VALUES('concentrate_database','con_co2_e','kg CO2e kg-1','upstream emissions of the feed','row','','see row_sources','','','','','');
 INSERT INTO "column_metadata" VALUES('concentrate_database','con_po4_e','kg PO4e kg-1','upstream eutrophication of the feed','row','','see row_sources','','','','','');
@@ -297,6 +298,49 @@ INSERT INTO "column_metadata" VALUES('feed_nutrition','status','','provenance st
 INSERT INTO "column_metadata" VALUES('feed_nutrition','source_id','','source of the row (sources table)','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('feed_nutrition','reference','','page and name of the feed in the source','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('feed_nutrition','note','','note','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','ef_country','','country','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','cohort','','cattle cohort','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','concentrate','','dairy_concentrate or beef_concentrate: the concentrate the cohort eats when the input con_type is ''concentrate''','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','crude_protein_as_fed','% of feed as fed','crude protein as the source gives it (source per row)','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','dry_matter_share','fraction','dry matter of the concentrate, used to turn the protein as fed into % of dry matter; the same as con_dry_matter_digestibility of ''concentrate'' (90), which turns kg fed into dry matter','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','crude_protein','% of DM','crude protein of dry matter = crude_protein_as_fed / dry_matter_share, rounded to 0.1; read in N intake (Eq 10.32) when con_type is ''concentrate''','row','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','status','','provenance status of the row','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','source_id','','source of the row (sources table)','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','reference','','table, year and basis in the source','key','','','','','','','');
+INSERT INTO "column_metadata" VALUES('concentrate_by_cohort','note','','note','key','','','','','','','');
+CREATE TABLE "concentrate_by_cohort" (
+	"ef_country"	TEXT,
+	"cohort"	TEXT,
+	"concentrate"	TEXT,
+	"crude_protein_as_fed"	REAL,
+	"dry_matter_share"	REAL,
+	"crude_protein"	REAL,
+	"status"	TEXT,
+	"source_id"	TEXT,
+	"reference"	TEXT,
+	"note"	TEXT
+);
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','dairy_cows','dairy_concentrate',16.1,0.9,17.9,'inventory','nid2026','Annex 3.3 Table 3.3.J (i), concentrate crude protein, 2020; as fed (teagasc_concentrate_protein, pp. 1-2)','Dairy cows and dairy-bred replacement heifers (owner, 2026-12-18). The inventory uses this figure for all cattle');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','suckler_cows','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','bulls','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxD_calves_m','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxD_calves_f','dairy_concentrate',16.1,0.9,17.9,'inventory','nid2026','Annex 3.3 Table 3.3.J (i), concentrate crude protein, 2020; as fed (teagasc_concentrate_protein, pp. 1-2)','Dairy cows and dairy-bred replacement heifers (owner, 2026-12-18). The inventory uses this figure for all cattle');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxB_calves_m','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxB_calves_f','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','BxB_calves_m','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','BxB_calves_f','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxD_heifers_less_2_yr','dairy_concentrate',16.1,0.9,17.9,'inventory','nid2026','Annex 3.3 Table 3.3.J (i), concentrate crude protein, 2020; as fed (teagasc_concentrate_protein, pp. 1-2)','Dairy cows and dairy-bred replacement heifers (owner, 2026-12-18). The inventory uses this figure for all cattle');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxD_heifers_more_2_yr','dairy_concentrate',16.1,0.9,17.9,'inventory','nid2026','Annex 3.3 Table 3.3.J (i), concentrate crude protein, 2020; as fed (teagasc_concentrate_protein, pp. 1-2)','Dairy cows and dairy-bred replacement heifers (owner, 2026-12-18). The inventory uses this figure for all cattle');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxD_steers_less_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxD_steers_more_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxB_heifers_less_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxB_heifers_more_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxB_steers_less_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','DxB_steers_more_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','BxB_heifers_less_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','BxB_heifers_more_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','BxB_steers_less_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
+INSERT INTO "concentrate_by_cohort" VALUES('ireland','BxB_steers_more_2_yr','beef_concentrate',15.1,0.9,16.8,'literature','igfa_ration_protein','Average crude protein of beef rations, as fed, 2023 and 2024','Beef cattle, dairy-bred bull calves included: they go to beef (owner, 2026-12-18). Differs from the inventory, which uses the dairy figure for all cattle; no beef figure for 2020');
 CREATE TABLE "concentrate_database" (
 	"con_type"	TEXT,
 	"con_dry_matter_digestibility"	REAL,
@@ -675,7 +719,7 @@ INSERT INTO "row_sources" VALUES('grass_database',29,'Trifolium_repens','workboo
 INSERT INTO "row_sources" VALUES('grass_database',30,'Urochoa','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
 INSERT INTO "row_sources" VALUES('grass_database',31,'Vicia','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
 INSERT INTO "row_sources" VALUES('grass_database',32,'irish_grass','not_traced','none','','none','No Irish grass row in the workbook; NID 2026 text: grazed grass DMD 80%, silage 70% (report D7). Crude protein 18.5% not used since 0.4.0: grazed grass and silage are read from feed_nutrition (Teagasc); it still counts in the forage average');
-INSERT INTO "row_sources" VALUES('concentrate_database',1,'concentrate','workbook','ahdb_beef_ration','DE 85 (REFS!C49), CP 13.8 (REFS!C50); GE 18.45 is the IPCC default energy density; con_po4_e = REFS!M20','REFS!C49, C50, M20','DMD 90 has no workbook origin (the workbook uses 0.85 as the DM fraction, Q11); con_co2_e 0.577 vs REFS!L20 0.56 (finding F3)');
+INSERT INTO "row_sources" VALUES('concentrate_database',1,'concentrate','workbook','ahdb_beef_ration','DE 85 (REFS!C49), CP 13.8 (REFS!C50); GE 18.45 is the IPCC default energy density; con_po4_e = REFS!M20','REFS!C49, C50, M20','CP 13.8 is not read for cattle since 0.4.0 when con_type is ''concentrate'': protein by cohort from concentrate_by_cohort (dairy 17.9, beef 16.8). Kept so the table''s average does not move. DMD 90 has no workbook origin (the workbook uses 0.85 as the DM fraction, Q11); con_co2_e 0.577 vs REFS!L20 0.56 (finding F3)');
 INSERT INTO "row_sources" VALUES('concentrate_database',2,'Soybean','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
 INSERT INTO "row_sources" VALUES('concentrate_database',3,'Maize','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
 INSERT INTO "row_sources" VALUES('concentrate_database',4,'Polinaza','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
@@ -753,6 +797,8 @@ INSERT INTO "sources" VALUES('henn2023','Henn, D., Humphreys, J., Duffy, C., Gib
 INSERT INTO "sources" VALUES('iir2026','Rahman, N. et al. (2026) Ireland Informative Inventory Report 2026. Air pollutant emissions in Ireland 1990-2024. EPA, Johnstown Castle, Wexford; with its Annex E (workbook Annex-E-IE-IIR-2026.xlsx)','2026','https://www.epa.ie/publications/monitoring--assessment/climate-change/air-emissions/IIR-2026-Ireland_final.pdf','yes','The ammonia inventory NID 2026 cites (p. 185). Its manure factors are those of the UK NARSES model (Misselbrook and Gilhespy, 2023). Copy in .goblin-context/data/inventory/national-inventory-2026/ (not in this repo); cited as printed page');
 INSERT INTO "sources" VALUES('none','No source or origin found yet','','','','status not_traced');
 INSERT INTO "sources" VALUES('teagasc_feeds','Teagasc (2026) Nutritional Characteristics of Feed Ingredients for Ruminants. 2 pages','2026 (PDF dated 2026-09-14)','https://teagasc.ie/wp-content/uploads/Nutritional-Characteristics-of-Feed-Ingredients-for-Ruminants.pdf','2026-12-17','A short guide for Irish ruminant diets; it gives no references of its own. All values on a dry matter basis. SHA-256 of the PDF read: e773b11577e4853e14e815fec914e550361e97c858755cb659576455a7ff8cbd');
+INSERT INTO "sources" VALUES('teagasc_concentrate_protein','Teagasc (2023) DAFM request for information to inform policy development and responses to stakeholder queries, October 2023: the impact of reducing the maximum crude protein content of concentrates fed to dairy cows','2023 (PDF dated 2024-10-21)','https://teagasc.ie/wp-content/uploads/uploads/media/website/publications/2023/The-impact-of-reducing-the-maximum-crude-protein-content-of-concentrates-fed-to-dairy-cows-.pdf','2026-12-17','Gives the basis of the DAFM industry survey NID 2026 cites for concentrate protein (p. 165): dairy compound feed 16.6% (2015), 16.5% (2017), 16.3% (2019) on a fresh weight basis, pp. 1-2, the same figures as the inventory; converted there at 90% dry matter');
+INSERT INTO "sources" VALUES('igfa_ration_protein','Irish Grain and Feed Association (IGFA): Sustainability, average crude protein of dairy and beef rations','web page, figures for 2023 and 2024','https://igfa.ie/sustainability/','2026-12-17','Dairy rations 16.1%, beef rations 15.1% crude protein, as fed (the industry''s figures). Used for beef concentrate');
 CREATE TABLE "upstream_database" (
 	"upstream_type"	TEXT,
 	"upstream_fu"	TEXT,
