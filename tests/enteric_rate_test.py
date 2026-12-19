@@ -69,8 +69,8 @@ class EntericRateTestCase(unittest.TestCase):
                         self.assertAlmostEqual(self._rate(animal), 0.063, places=12)
 
     def test_dairy_cow_2020(self):
-        """14.953 litres a day = 5,638 kg a year: 279.4 MJ a day x 365 x 0.063 / 55.65 = 115.4 kg CH4."""
-        self.assertAlmostEqual(self.totals.Enteric_CH4(self._herd()["dairy_cows"]), 115.43, delta=0.05)
+        """14.953 litres a day = 5,638 kg a year: 272.6 MJ a day x 365 x 0.063 / 55.65 = 112.7 kg CH4 (115.4 before dossier G2)."""
+        self.assertAlmostEqual(self.totals.Enteric_CH4(self._herd()["dairy_cows"]), 112.66, delta=0.05)
 
     def test_other_diets_are_read_only_when_asked_for(self):
         get = self.dm.get_methane_conversion_factor

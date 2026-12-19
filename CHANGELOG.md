@@ -58,6 +58,7 @@
   - `DailySpread.net_excretion_SPREAD` falls by 19% (190.8 → 153.8 kt N). grassland_production reads it as organic fertiliser, so it is to be checked with this version.
 - **Concentrate protein by type of animal: dairy 17.9%, beef 16.8% of dry matter, was 13.8% for all** (below): national 2020 cattle 430.8 → 445.1 kt N excreted (+3.3%), N to the field 153.8 → 159.5 kt. Methane, the grass eaten and the production of the concentrate do not change. No change is needed downstream: herds that send `con_type = "concentrate"`, as every consumer does, get the concentrate of each cohort.
 - **P leached from animals falls by 62% (bug fixed, below).** P excreted was N × 1.8/5, a ratio of **P2O5** to N, used as elemental **P**. It is now the statutory P excreted per animal. This changes `total_grazing_soils_EP` / `total_grazing_soils_PO4e_cml`, which goblin_lite and geo_goblin_py report as eutrophication from *soils*: national 2020 cattle 48.4 → 40.1 kt PO4e (−17%). Their cattle eutrophication total (manure + soils from animals) falls 64.5 → 56.3 kt PO4e (−12.8%). Nothing else changes: no N, NH3, N2O or CH4 output moves. No code change is needed downstream.
+- **One figure for the grass an animal eats (bug fixed, below).** The grass behind enteric CH4 and N, and the grass `GrassFeed.dry_matter_from_grass` sends to grassland_production, were worked out by two different formulas. They are now one energy balance, the Farm LCA workbook's. National 2020 cattle: grass eaten 18.13 → 18.86 Mt DM (+4.0%, as grassland_production reads it), enteric CH4 449.9 → 443.0 kt (−1.5%), manure CH4 69.6 → 68.4 kt, N excreted 445.1 → 440.4 kt (−1.0%). No code change is needed downstream. grassland_production's 2020 grassland area hardly moves (its utilisation rate absorbs the change: dairy 0.766 → 0.816), so it is to be checked with this version. `Energy.total_gross_energy` is now concentrate plus grass from the same balance (dairy cow 279.3 → 272.6 MJ a day). `LCADataManager.get_concentrate_digestable_energy` (misspelt) still works with a `DeprecationWarning`; use `get_concentrate_digestible_energy`.
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
 - **Removed:**
   - the fixed N retention fractions: the `*_n_retention` database columns, the `Animal_Features.get_*_n_retention()` getters, and the `"N_retention"` entry of `LCADataManager.cohorts_data`. No GOBLIN package uses them (checked 2026-12-10).
@@ -590,6 +591,42 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Fixed
+- **One energy balance for grass and concentrate (bug; changes results).**
+  - **What was wrong.** The package worked out the grass an animal eats twice, by two formulas that disagreed.
+    - Behind enteric CH4, N and volatile solids (`Energy.gross_energy_from_grass`): grass GE = digestible energy required ÷ forage digestibility (70%) − concentrate GE. This takes away the concentrate's *gross* energy, as if the concentrate were no more digestible than grass.
+    - Sent to grassland_production (`GrassFeed.dry_matter_from_grass`): a diet digestibility averaged from the concentrate's **dry matter content** (90%, read as if it were a digestibility) and the forage's 70%.
+    - For the national dairy cow the two gave 12.41 and 11.39 kg grass dry matter a day.
+  - **Now: the Farm LCA workbook's balance** (`Milking_cows!M4`, `N4`), which is also the inventory's principle: the concentrate is fixed and the forage makes up the rest (NID 2026 p. 167).
+    - concentrate GE = kg fed × dry matter × 18.45 MJ per kg dry matter;
+    - grass GE = (digestible energy required − concentrate GE × concentrate digestibility) ÷ forage digestibility;
+    - grass dry matter = grass GE ÷ 18.5 MJ per kg (`GrassFeed.dry_matter_from_grass`), so CH4, N and grassland_production use the same grass;
+    - `Energy.total_gross_energy` = concentrate GE + grass GE (it was the requirement ÷ forage digestibility);
+    - `GrassFeed.gross_amount_from_con_in_percent` reads the concentrate's digestibility, not its dry matter (no GOBLIN package calls it).
+  - **Factors** (row `concentrate` of `concentrate_database`):
+
+    | | before | now | source |
+    |---|---|---|---|
+    | dry matter, % as fed (`con_dry_matter_digestibility`, a dry matter content despite its name) | 90 | **85** | Farm LCA workbook, typed into `Milking_cows!M4` and `Feed!D15` with no note; primary source pending, probably the AHDB ration of the DE and CP rows (not found in Feedipedia, checked 2026-12-19: barley 87.1, maize grain 86.3, wheat 87.0, oats 87.9). The 90 had no origin. |
+    | digestibility, % of GE (`con_digestible_energy`) | 85 (not read) | **80** | NID 2026 p. 175, concentrates 80% (O'Mara 2006: organic matter digestibility 0.782 for cows, 0.79 for other cattle). The workbook's 85 (REFS!C49, AHDB Beef Ration Calculator) is replaced: the inventory takes priority. |
+    | concentrate protein by cohort, % of dry matter (`concentrate_by_cohort`) | dairy 17.9, beef 16.8 | **dairy 18.9, beef 17.8** | the same 16.1% and 15.1% as fed, on 0.85 dry matter, so the N in a kg fed does not change |
+
+  - **Worked case: dairy cow, 2020**, 2.99 kg concentrate fed a day, 195.5 MJ of digestible energy needed.
+    - Concentrate: 2.99 × 0.85 = 2.54 kg dry matter × 18.45 = 46.9 MJ GE (was 49.7 at 90%), of which 80% is digestible: 37.5 MJ.
+    - Grass: (195.5 − 37.5) ÷ 0.70 = 225.7 MJ = **12.20 kg dry matter a day** for CH4, N and grassland_production alike (was 12.41 behind CH4 and N, 11.39 sent to grassland_production).
+    - Gross energy 272.6 MJ a day (was 279.3; inventory 273.1, NID 2026 Annex 3.3 Table 3.3.J (iii)). Enteric CH4 115.4 → 112.7 kg (inventory 119.9). N excreted 106.1 → 104.1 kg (inventory 108.5).
+  - **National 2020 cattle:**
+
+    | | before | now | inventory 2020 |
+    |---|---|---|---|
+    | grass eaten, Mt DM (`dry_matter_from_grass` × head × 365) | 18.13 | 18.86 | |
+    | enteric CH4, kt | 449.9 | 443.0 | 432.1 (CRT 2026) |
+    | manure CH4, kt | 69.56 | 68.40 | 53.38 (CRT 2026) |
+    | N excreted, kt | 445.1 | 440.4 | 449.9 (CRT 2026) |
+    | N to pasture, kt | 246.5 | 244.2 | 258.9 (CRT 2026) |
+
+    Every N2O, NH3 and N eutrophication total falls by 0.8 to 1.2%. The CO2e and PO4e of producing the concentrate are per kg fed and do not change.
+  - **grassland_production** (its own national example, 2020 herd; run in a scratch environment, read only): grassland area 2020 3,926,655 → 3,925,066 ha (3,910,393 with cattle_lca 0.3.1). Its utilisation rate is grass required ÷ grass grown by the farm-survey herd in the calibration year, so more grass per head raises the rate, not the area: dairy 0.766 → 0.816 (0.731 with 0.3.1), beef 0.604 → 0.619. In its 2050 scenarios the rate is held, so area follows the grass eaten.
+  - **Decision record:** the review dossier G2 (owner, 2026-12-19). This commit.
 - **Phosphorus excreted: P2O5 was counted as P (bug; changes results).**
   - **What was wrong.** P excreted was N excreted × 1.8/5 (= 0.36), from the Farm LCA workbook (`Milking_cows!W4`, `BE4`, no source note). 1.8 kg per 5 kg N is the **P2O5** content of cattle slurry: S.I. 605/2017, Schedule 2 Table 7, gives 5.0 kg N and 0.8 kg P per m³, and 0.8 kg P = 1.83 kg P2O5. But the workbook and the package both treated the result as **elemental P**. The workbook heads it "kg P leach", sums it as P (`Goblin!I4`) and multiplies it by 3.06, the P → PO4 factor (`TOTAL!Q4`). The package documents it as kg P, multiplies it by 3.06 for CML kg PO4e and by 1.0 for EF 3.1 kg P eq. So P was about 2.3 times too high for that reason alone.
   - **A second, smaller error.** P reaching the field was worked out from the N left after storage losses. P is not lost to air in the house or store, so all P excreted indoors reaches the field.
@@ -624,6 +661,8 @@
   - **Decision record:** the review dossier A2, *Phosphorus* (owner, 2026-12-18). This commit.
 
 ### Added
+- **Energy balance test** (`tests/concentrate_energy_test.py`): the concentrate's values and sources, protein on the same dry matter, the balance for every cohort, the two grass figures equal, the worked dairy cow, and the share of concentrate reading the digestibility.
+- **Methods** `LCADataManager.get_concentrate_dry_matter(con_type)` and `get_concentrate_digestible_energy(con_type)`. `get_concentrate_digestibility` keeps returning the dry matter content (its old meaning in the code).
 - **Phosphorus test** (`tests/phosphorus_excretion_test.py`): the statutory rate for every cohort, the dairy cow's milk bands and their boundaries, the worked dairy cow, P not moving with the diet, the old ratio kept but not used, and that only the 6 P totals move nationally.
 - **`Energy.p_excretion_per_year(animal)`**: kg P excreted per head per year (statutory rate). **Table `p_excretion_by_cohort`** (`data_sources/p_excretion_by_cohort.csv`), each row with its source.
 - **Concentrate protein test** (`tests/concentrate_protein_test.py`): every cattle cohort has its concentrate, the protein as fed converted with the dry matter share the code uses, the sources, the dairy and suckler cow, other concentrate names keeping their own protein, the concentrate table and its average unchanged, and that the production of the concentrate, the feed eaten and methane stay exactly the same.
@@ -687,7 +726,7 @@
 - The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 32.6 here; of a female calf 31.8, 23.0, 29.8 here. All cattle, enteric: 443 kt here, 450 (NIR 2024), 432 (NID 2026).
 - Part of the growth of cattle over 2 years gets no feed. Their gain is spread over a full year (Henn et al. 2023), but the herd numbers are also already reduced for the part of the year they are present, so the part year counts twice in the feed for growth. A DxD steer slaughtered at about 820 days (2020) gains about 65 kg in its third year and is fed for about 16 kg. The average weights are right. Feeding the 1-2 year gain instead would raise national 2020 enteric CH4 by 6.6 kt (442.5 → 449.1; NID 2026 432.1), all of it in cattle over 1 year, already 13% above the inventory. Kept as it is, to be looked at with the feed of young cattle as a whole.
 - The enteric CH4 rate of dairy cows changes in steps, as printed by the IPCC: a cow that passes 5,000 kg milk a year drops 3.1% in CH4 at once, and one that passes 8,500 kg drops 4.8%. A scenario that crosses a limit shows the jump.
-- Enteric CH4 of a dairy cow is 4% below NID 2026 (115.4 against 119.9 kg, 2020), although her feed energy is 2% above. The inventory also describes the equation of Yan et al. (2000) for dairy cows, and its published figures work out at a higher rate than the 6.3% it states. With all cattle 4.1% above the inventory, cows 3% too low offset part of young cattle 15% too high.
+- Enteric CH4 of a dairy cow is 6% below NID 2026 (112.7 against 119.9 kg, 2020), although her feed energy is about the same (272.6 against 273.1 MJ a day). The inventory also describes the equation of Yan et al. (2000) for dairy cows, and its published figures work out at a higher rate than the 6.3% it states. With all cattle 4.1% above the inventory, cows 3% too low offset part of young cattle 15% too high.
 - O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
 - The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
 - No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5), P leached (0.03) and milk density (1.033), all from the Farm LCA workbook; and the allocation energies 12.36 and 2.5 MJ/kg, which are not in the workbook either.
@@ -696,4 +735,6 @@
   - concentrate upstream CO2e 0.577 (0.56);
   - electricity upstream CO2e 0.01028 kg/kWh (0.3548, ecoinvent 3.9);
   - two upstream rows share the name `natual_gas_heat_more_than_100kw_condensing_modulating`.
+- The concentrate's dry matter (0.85) comes from the Farm LCA workbook with no source; asked of its author (2026-12-19).
+- N eaten in concentrate counts its dry matter as GE ÷ 18.8 MJ (NID Eq 10.32), its GE uses 18.45 MJ per kg: concentrate N is about 1.9% below kg dry matter × protein.
 - `tests/emissions_calculation_test.py` calls `upstream_and_inputs_and_fuel_co2()` without its `total_lime_fert` argument, and errors (as in 0.3.1).

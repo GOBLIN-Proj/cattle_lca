@@ -20,8 +20,9 @@ DAIRY_CONCENTRATE = {"dairy_cows", "DxD_heifers_less_2_yr", "DxD_heifers_more_2_
 
 
 def concentrate_protein(animal):
-    """Concentrate protein, % of dry matter: dairy 17.9, beef 16.8 (concentrate_protein_test; owner 2026-12-18)."""
-    return 17.9 if animal.cohort in DAIRY_CONCENTRATE else 16.8
+    """Concentrate protein, % of dry matter: dairy 18.9, beef 17.8 (concentrate_protein_test; owner 2026-12-18; on 0.85
+    dry matter since dossier G2, 2026-12-19)."""
+    return 18.9 if animal.cohort in DAIRY_CONCENTRATE else 17.8
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 COHORTS = ["dairy_cows", "DxD_steers_less_2_yr", "bulls"]

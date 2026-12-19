@@ -31,8 +31,9 @@ DAIRY_CONCENTRATE = {"dairy_cows", "DxD_heifers_less_2_yr", "DxD_heifers_more_2_
 
 
 def concentrate_protein(animal):
-    """Concentrate protein, % of dry matter: dairy 17.9, beef 16.8 (concentrate_protein_test; owner 2026-12-18)."""
-    return 17.9 if animal.cohort in DAIRY_CONCENTRATE else 16.8
+    """Concentrate protein, % of dry matter: dairy 18.9, beef 17.8 (concentrate_protein_test; owner 2026-12-18; on 0.85
+    dry matter since dossier G2, 2026-12-19)."""
+    return 18.9 if animal.cohort in DAIRY_CONCENTRATE else 17.8
 COHORTS = ["dairy_cows", "suckler_cows", "bulls", "DxD_calves_f", "DxB_heifers_less_2_yr", "BxB_steers_more_2_yr"]
 
 # Teagasc, Nutritional Characteristics of Feed Ingredients for Ruminants: protein %, UFL, UFV, PDI g/kg, NDF %
@@ -119,9 +120,9 @@ class ForageProteinTestCase(unittest.TestCase):
         self._check(housed, 0, SILAGES["average_grass_silage"])
 
     def test_worked_dairy_cow_2020(self):
-        self.assertAlmostEqual(self.energy.n_excretion_per_year(_herd().dairy_cows), 106.09, 2)
+        self.assertAlmostEqual(self.energy.n_excretion_per_year(_herd().dairy_cows), 104.12, 2)
         good = _herd(silage="good_grass_silage").dairy_cows
-        self.assertAlmostEqual(self.energy.n_excretion_per_year(good), 112.28, 2)
+        self.assertAlmostEqual(self.energy.n_excretion_per_year(good), 110.21, 2)
 
     def test_the_average_forage_did_not_move(self):
         # the mean of grass_database, the default forage: the Teagasc feeds are not in it

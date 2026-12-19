@@ -8,6 +8,8 @@ animal characteristics, and other environmental impact parameters specific to va
 and management practices (e.g., feeding, manure management). This centralized management supports the calculation and analysis of environmental 
 impacts associated with different livestock management strategies.
 """
+import warnings
+
 from cattle_lca.resource_manager import units
 from cattle_lca.resource_manager.data_loader import Loader
 
@@ -774,17 +776,25 @@ class LCADataManager:
         """
         return self.loader_class.emissions_factors.get_ef_allocation_milk_energy()
 
-    def get_concentrate_digestibility(self, con_type):
+    def get_concentrate_dry_matter(self, con_type):
         """
-        Retrieves the dry matter digestibility of a concentrate type.
+        Retrieves the dry matter content of a concentrate type, % as fed (database column
+        ``con_dry_matter_digestibility``, which holds dry matter content despite its name).
 
         Args:
             con_type (str): The type of concentrate.
 
         Returns:
-            float: The dry matter digestibility of the specified concentrate type.
+            float: The dry matter content, % as fed.
         """
         return self.loader_class.concentrates.get_con_dry_matter_digestibility(con_type)
+
+    def get_concentrate_digestibility(self, con_type):
+        """
+        Former name of :meth:`get_concentrate_dry_matter`, kept: it returns the dry matter content (% as fed), not a
+        digestibility. For the digestibility use :meth:`get_concentrate_digestible_energy`.
+        """
+        return self.get_concentrate_dry_matter(con_type)
     
 
     def get_con_dry_matter_gross_energy(self, con_type):
@@ -892,17 +902,23 @@ class LCADataManager:
         return self.loader_class.concentrate_by_cohort.get_crude_protein(cohort)
     
 
-    def get_concentrate_digestable_energy(self, con_type):
+    def get_concentrate_digestible_energy(self, con_type):
         """
-        Retrieves the digestible energy proprotion of gross energy available of a concentrate type.
+        Retrieves the digestible share of the gross energy of a concentrate type (%).
 
         Args:
             con_type (str): The type of concentrate.
 
         Returns:
-            float: The digestible energy proportion of the specified concentrate type.
+            float: The digestible energy, % of gross energy.
         """
         return self.loader_class.concentrates.get_con_digestible_energy(con_type)
+
+    def get_concentrate_digestable_energy(self, con_type):
+        """Deprecated misspelling of :meth:`get_concentrate_digestible_energy`, kept for one release."""
+        warnings.warn("get_concentrate_digestable_energy is deprecated since cattle_lca 0.4.0; use "
+                      "get_concentrate_digestible_energy", DeprecationWarning, stacklevel=2)
+        return self.get_concentrate_digestible_energy(con_type)
     
     def _store(self, storage_type):
         """

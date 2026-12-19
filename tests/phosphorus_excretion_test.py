@@ -124,10 +124,11 @@ class NationalTestCase(unittest.TestCase):
         self.assertEqual(moved, P_OUTPUTS)
 
     def test_p_leached_and_po4e(self):
-        """P leached 4.39 -> 1.69 kt; as PO4e (CML) 13.42 -> 5.16 kt; animal soils 48.38 -> 40.12 kt PO4e."""
-        for name, before, now in (("total_grazing_soils_P_leach", 4.385, 1.685),
-                                  ("grazing_soils_P_LEACH_PO4e_cml", 13.419, 5.157),
-                                  ("total_grazing_soils_PO4e_cml", 48.379, 40.118)):
+        """P leached 4.34 -> 1.69 kt; as PO4e (CML) 13.28 -> 5.16 kt; animal soils 47.86 -> 39.74 kt PO4e. The old rule moved
+        with N, so its figures are those at dossier G2 (4.39, 13.42, 48.38 when cbce1d2 was committed)."""
+        for name, before, now in (("total_grazing_soils_P_leach", 4.340, 1.685),
+                                  ("grazing_soils_P_LEACH_PO4e_cml", 13.280, 5.157),
+                                  ("total_grazing_soils_PO4e_cml", 47.863, 39.740)):
             self.assertAlmostEqual(self._total(self.before, name), before, 3, name)
             self.assertAlmostEqual(self._total(self.now, name), now, 3, name)
 

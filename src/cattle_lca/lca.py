@@ -259,9 +259,9 @@ class Energy:
 
         Notes:
         -----
-        Accounts for the digestibility and energy content of the concentrate feed type consumed.
+        kg fed x dry matter content (% as fed) x gross energy per kg dry matter (workbook Milking_cows!M4).
         """
-        dm = self.data_manager_class.get_concentrate_digestibility(
+        dm = self.data_manager_class.get_concentrate_dry_matter(
             animal.con_type
         )
         mj = self.data_manager_class.get_con_dry_matter_gross_energy(
@@ -287,11 +287,14 @@ class Energy:
 
         Notes:
         -----
-        The calculation considers digestible energy from forage, energy for maintenance, activity, lactation, pregnancy, 
-        weight gain, and subtracts the energy intake from concentrates.
+        One energy balance (workbook Milking_cows!N4; dossier G2): the digestible energy the animal needs, less the
+        digestible energy of the concentrate (its gross energy x its digestibility), divided by the forage's
+        digestibility. The concentrate is fixed and the forage makes up the rest (NID 2026 p. 167).
+        GrassFeed.dry_matter_from_grass gives the same grass in kg dry matter.
         """
 
         DMD = self.data_manager_class.get_forage_digestibility(animal.forage)
+        DEC = self.data_manager_class.get_concentrate_digestible_energy(animal.con_type)
 
         REM = self.ratio_of_net_energy_maintenance(animal)
         REG = self.ratio_of_net_energy_growth(animal)
@@ -302,7 +305,9 @@ class Energy:
         NEG = self.net_energy_for_weight_gain(animal)
         con = self.gross_energy_from_concentrate(animal)
 
-        return ((((NEM + NEA + NEL + NEP) / REM) + (NEG / REG)) / (DMD / 100.0)) - con
+        digestible_energy_required = ((NEM + NEA + NEL + NEP) / REM) + (NEG / REG)
+
+        return (digestible_energy_required - con * DEC / 100.0) / (DMD / 100.0)
 
     def total_gross_energy(self, animal):
         """
@@ -321,20 +326,11 @@ class Energy:
 
         Notes:
         -----
-        This method aggregates the net energy for maintenance, activity, lactation, pregnancy, and weight gain against 
-        the backdrop of the animal's diet digestibility and respective energy ratios for maintenance and growth.
+        Concentrate plus grass from the one energy balance (Energy.gross_energy_from_grass; workbook Milking_cows!M4 + N4;
+        dossier G2). Until 0.4.0 this was the requirement divided by the forage's digestibility alone, as if the
+        concentrate were no more digestible than grass.
         """
-        DMD = self.data_manager_class.get_forage_digestibility(animal.forage)
-
-        REM = self.ratio_of_net_energy_maintenance(animal)
-        REG = self.ratio_of_net_energy_growth(animal)
-        NEM = self.net_energy_for_maintenance(animal)
-        NEA = self.net_energy_for_activity(animal)
-        NEL = self.net_energy_for_lactation(animal)
-        NEP = self.net_energy_for_pregnancy(animal)
-        NEG = self.net_energy_for_weight_gain(animal)
-
-        return (((NEM + NEA + NEL + NEP) / REM) + (NEG / REG)) / (DMD / 100.0)
+        return self.gross_energy_from_concentrate(animal) + self.gross_energy_from_grass(animal)
 
     def volatile_solids_per_day(self, animal):
         """
@@ -560,40 +556,17 @@ class GrassFeed:
         Returns:
         -------
         float
-            The total dry matter intake from grasses, after adjusting for the energy provided by concentrates and accounting for different physiological energy needs.
+            The grass eaten, kg dry matter per head per day.
 
         Notes:
         -----
-        The calculation considers net energy for maintenance, activity, lactation, pregnancy, weight gain, and the digestible energy from forage. This method ensures a more accurate estimation of the actual dry matter intake from grass for the specified animal.
+        The gross energy of the grass from the one energy balance (Energy.gross_energy_from_grass, workbook
+        Milking_cows!N4) divided by the gross energy of a kg of grass dry matter, so the grass behind enteric CH4 and N
+        and the grass returned here are the same (dossier G2).
         """
-
-        DMD = self.data_manager_class.get_forage_digestibility(animal.forage)
-
-        REM = self.energy_class.ratio_of_net_energy_maintenance(animal)
-        REG = self.energy_class.ratio_of_net_energy_growth(animal)
-        NEM = self.energy_class.net_energy_for_maintenance(animal)
-        NEA = self.energy_class.net_energy_for_activity(animal)
-        NEL = self.energy_class.net_energy_for_lactation(animal)
-        NEP = self.energy_class.net_energy_for_pregnancy(animal)
-        NEG = self.energy_class.net_energy_for_weight_gain(animal)
-        con = self.energy_class.gross_energy_from_concentrate(animal)
         GE = self.data_manager_class.get_grass_dry_matter_gross_energy(animal.forage)
-        dm = self.data_manager_class.get_concentrate_digestibility(
-            animal.con_type
-        )
 
-        share_con = con / (
-            ((NEM + NEA + NEL + NEP) / REM) + (NEG / REG)
-        )  # proportion that is concentrate
-
-        DMD_average = share_con * dm + (1 - share_con) * DMD
-
-        return (
-            (
-                (((NEM + NEA + NEL + NEP) / REM) + (NEG / REG)) / (DMD_average / 100.0)
-                - con
-            )
-        ) / GE
+        return self.energy_class.gross_energy_from_grass(animal) / GE
 
     ##REMI ADDED Functions
     def gross_amount_from_con_in_percent(self, animal, share_in_percent):
@@ -623,7 +596,7 @@ class GrassFeed:
         NEL = self.energy_class.net_energy_for_lactation(animal)
         NEP = self.energy_class.net_energy_for_pregnancy(animal)
         NEG = self.energy_class.net_energy_for_weight_gain(animal)
-        dm = self.data_manager_class.get_concentrate_digestibility(
+        dm = self.data_manager_class.get_concentrate_digestible_energy(
             animal.con_type
         )
         DMD = self.data_manager_class.get_forage_digestibility(animal.forage)
