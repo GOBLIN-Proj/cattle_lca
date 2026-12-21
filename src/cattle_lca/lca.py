@@ -1409,21 +1409,22 @@ class FertiliserInputs:
 
     def urea_NH3(self, total_urea, total_urea_abated):
         """
-        Estimates the amount of NH3 volatilized from both standard and abated urea applications.
+        Estimates the N lost as NH3 from urea and protected (abated) urea.
 
         Parameters:
-            total_urea (float): Total amount of urea applied (kg).
-            total_urea_abated (float): Total amount of abated urea applied (kg).
+            total_urea (float): Urea N applied (kg N).
+            total_urea_abated (float): Protected urea N applied (kg N).
 
         Returns:
-            float: Total NH3 emissions (kg).
+            float: NH3-N (kg).
+
+        Notes:
+            N applied x the share lost as NH3 (IIR 2026 Annex E Table E.8: urea 195, stabilised urea 41.925 g NH3 per
+            kg N, converted on read; dossier Q6). NH3 only; NOx is not counted (NID 2026 p. 185). Until 0.4.0: 0.45 and
+            0.09675, the UK ammonia model's EFmax for urea (Farm LCA workbook REFS!B40-B41).
         """
-        ef_urea = (
-            self.data_manager_class.get_ef_urea_to_nh3_and_nox()
-        )
-        ef_urea_abated = (
-            self.data_manager_class.get_ef_urea_abated_to_nh3_and_nox()
-        )
+        ef_urea = self.data_manager_class.get_ef_fracGASF_urea()
+        ef_urea_abated = self.data_manager_class.get_ef_fracGASF_urea_abated()
 
         return (total_urea * ef_urea) + (total_urea_abated * ef_urea_abated)
 
@@ -1552,9 +1553,7 @@ class FertiliserInputs:
         Returns:
             float: Total NH3 emissions from nitrogen fertiliser application (kg).
         """
-        ef = (
-            self.data_manager_class.get_ef_AN_fertiliser_to_nh3_and_nox()
-        )
+        ef = self.data_manager_class.get_ef_fracGASF_AN_fertiliser()  # IIR 2026 Table E.8, 24 g NH3 per kg N (Q6)
         return total_n_fert * ef
 
     def n_fertiliser_nleach(self, total_n_fert):

@@ -35,14 +35,14 @@ INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','10');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','7fd26eb551c7cfabcea837f05b1db49ad1a44d7603f913be274dfe2a7b5211c2');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','fea5e7229b3af134890177ce6ba2a85b4be6656dd26b9f0c9959015fd2d956d9');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','ad21bb6718a1f2aa1e13459b06e1a5bf9556fd7812489f2f943f844549def574');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','a7e0020862cfe08239c128cf13bb4206a93512e9e112757babec5dc4b29314c0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','87d145ab7fca31583c438ebb000ff03c01bf145fd61b337a4d5fcd8f4af22d3e');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','527e8df31b6c72cd4f25ac044ebe9f9e966d29f30681f2bca5c6fa5d47cbc975');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','a36b52b5854e14fd17b55fdb5a0d1ffa635d40d8a725a4d10cbfd9a57fd75137');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','805bb66d333fac73e0a7bced8f66176cfa64a62a2da66bf926d4afc2259bbaf0');
-INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','9ad6662fa714328e540f40f1d7be44c0c11805258e1156542990fcd25c210758');
+INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','383aa62ec0300fa4d1891f2279278f00eeeef827484f7d450e6a5de638ac54d3');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
 INSERT INTO "build_info" VALUES('sha256:data_sources/volatile_solids_feeds.csv','a82fd583aa0bba0ac398f3cf240b85dbb26efb964b0159c57f2178cf2c06160d');
@@ -119,11 +119,11 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_anaerobic_digestion','fraction','MCF, anaerobic digestion','not_traced','none','','none (REFS!F22 holds 0)','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea','kg N2O-N (kg N)-1','EF1, urea','workbook','nir2019','page not traced','REFS!B30','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_and_nbpt','kg N2O-N (kg N)-1','EF1, urea + NBPT','workbook','nir2019','page not traced','REFS!B31','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea','workbook','uk_nh3_inventory','edition not traced','REFS!B40','Report Q6','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_urea_and_nbpt_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, urea + NBPT (urea x 0.215)','literature','forrestal2016','0.45 x 0.215','REFS!B41','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_urea','g NH3 (kg N)-1','NH3 from urea, as printed; read as FracGASF (IPCC 2019 Eq. 11.9), kg NH3-N per kg N (/ 1000 x 14/17, units.py). NH3 only: NOx is not counted (NID 2026 p. 185, negligible)','inventory','iir2026','Annex E Table E.8, Urea (Inventory Guidebook 2023), every year 1990-2024; the inventory NID 2026 p. 185 names for FracGASF','REFS!B40','Since 0.4.0 (dossier Q6, owner 2026-12-21); was ef_fracGASF_urea_fertilisers_to_nh3_and_nox = 0.45 kg NH3-N per kg N, the EFmax of the UK ammonia model (Misselbrook et al. 2016 report, Table A11), a ceiling before its rate, rain and temperature modifiers','IIR 2026 Annex E Table E.8','2026-12-21','current');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_urea_and_nbpt','g NH3 (kg N)-1','NH3 from protected (stabilised) urea, as printed; read as FracGASF (IPCC 2019 Eq. 11.9), kg NH3-N per kg N (/ 1000 x 14/17, units.py). NH3 only','inventory','iir2026','Annex E Table E.8, Stabilised urea products (CS), every year 1990-2024','REFS!B41','Since 0.4.0 (dossier Q6); = urea 195 x 0.215 (Forrestal et al. 2016), the same ratio as the workbook. Was ef_fracGASF_urea_and_nbpt_to_nh3_and_nox = 0.45 x 0.215 = 0.09675','IIR 2026 Annex E Table E.8','2026-12-21','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_frac_leach_runoff','kg N (kg N)-1','FracLEACH-(H)','inventory','crt2026','Table3.D, FracLEACH 0.1 (2020)','REFS!B46','Read for fertiliser, grazing and spreading','CRT 2026 Table3.D, FracLEACH-(H), 2020','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_ammonium_nitrate','kg N2O-N (kg N)-1','EF1, CAN / AN','workbook','nir2019','page not traced','REFS!B29','CRT 2026 3.D.1.a IEF 0.0121 (2020)','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox','kg (NH3-N + NOx-N) (kg N)-1','FracGASF, ammonium fertilisers','workbook','uk_nh3_inventory','edition not traced','REFS!B42','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_nh3_ammonium_fertilisers','g NH3 (kg N)-1','NH3 from CAN and other non-urea N fertiliser, as printed; read as FracGASF (IPCC 2019 Eq. 11.9), kg NH3-N per kg N (/ 1000 x 14/17, units.py). NH3 only','inventory','iir2026','Annex E Table E.8, CAN, ammonium nitrate, NPK, NK and NP mixtures (Inventory Guidebook 2023; IIR s. 5.3.1 pp. 119-120 for the mixtures), every year 1990-2024','REFS!B42','Since 0.4.0 (dossier Q6); was ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox = 0.02 (workbook, "UK NIR NH3"). Ammonium sulphate and other straight N (84 g, about 1% of fertiliser N in 2020) are not separated: the package takes one total_n_fert','IIR 2026 Annex E Table E.8','2026-12-21','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','Frac_P_Leach','kg P (kg P)-1','fraction of P lost by leaching','workbook','farm_lca_workbook','no source note in the workbook','REFS!B47','Also applied to N fertiliser (report Q7)','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_co2','t C (t urea)-1','EF, urea CO2 (Eq 11.13)','ipcc','ipcc2006_v4_ch11','Eq 11.13 (to check)','none','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_lime_co2','t C (t limestone)-1','EF, limestone CO2 (Eq 11.12)','ipcc','ipcc2006_v4_ch11','Eq 11.12 (to check)','none','','','','');
@@ -394,11 +394,11 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_mcf_anaerobic_digestion"	INTEGER,
 	"ef_urea"	INTEGER,
 	"ef_urea_and_nbpt"	INTEGER,
-	"ef_fracGASF_urea_fertilisers_to_nh3_and_nox"	INTEGER,
-	"ef_fracGASF_urea_and_nbpt_to_nh3_and_nox"	INTEGER,
+	"ef_nh3_urea"	REAL,
+	"ef_nh3_urea_and_nbpt"	REAL,
 	"ef_frac_leach_runoff"	INTEGER,
 	"ef_ammonium_nitrate"	INTEGER,
-	"ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox"	INTEGER,
+	"ef_nh3_ammonium_fertilisers"	REAL,
 	"Frac_P_Leach"	INTEGER,
 	"ef_urea_co2"	INTEGER,
 	"ef_lime_co2"	INTEGER,
@@ -436,7 +436,7 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,0.45,0.09675,0.1,0.014,0.02,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,195.0,41.925,0.1,0.014,24.0,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
 CREATE TABLE "feed_nutrition" (
 	"ef_country"	TEXT,
 	"feed"	TEXT,
@@ -829,7 +829,7 @@ INSERT INTO "sources" VALUES('nid2026','EPA (2026) Ireland''s National Inventory
 INSERT INTO "sources" VALUES('nir2024_annex33','EPA (2024) Ireland''s National Inventory Report 2024, Annex 3.3 (workbook "Annex 3.3 Ireland NIR 2024.xlsx")','2024','','no','Copy in .goblin-context/data/inventory/NIR/NIR_2024/ (not in this repo)');
 INSERT INTO "sources" VALUES('nir2019','EPA (2019) Ireland''s National Inventory Report 2019','2019','','no','Cited only through the Farm LCA workbook note "2019 NIR"; table and page not yet traced');
 INSERT INTO "sources" VALUES('nir2021','EPA (2021) Ireland''s National Inventory Report 2021','2021','','no','Cited only through the Farm LCA workbook note "2021 NIR"; table and page not yet traced');
-INSERT INTO "sources" VALUES('uk_nh3_inventory','UK ammonia emissions inventory ("UK NIR NH3" in the Farm LCA workbook)','edition not yet traced','','no','Cited only through the Farm LCA workbook; edition, table and page not yet traced');
+INSERT INTO "sources" VALUES('uk_nh3_inventory','UK ammonia emissions inventory ("UK NIR NH3" in the Farm LCA workbook)','edition not yet traced','','no','Cited only through the Farm LCA workbook; edition, table and page not yet traced. Its urea 0.45 (REFS!B40, used until 0.4.0) is the urea EFmax of Table A11 in Misselbrook et al., Inventory of Ammonia Emissions from UK Agriculture 2015 (Rothamsted for Defra, October 2016), the ceiling before rate, rain and temperature modifiers (Misselbrook, Sutton and Scholefield 2004, Soil Use and Management 20, 365-372); the UK FracGASF is 0.026-0.043 (UK NID 2026, p. 387)');
 INSERT INTO "sources" VALUES('forrestal2016','Forrestal, P.J. et al. (2016) Ammonia emissions from urea, stabilised urea and calcium ammonium nitrate: insights into loss abatement in temperate grassland. Soil Use and Management 32 (S1), 92-100','2016','https://t-stor.teagasc.ie/bitstream/handle/11019/1036/','no','Workbook REFS!E41: urea + NBPT FracGASF = 0.45 x 0.215');
 INSERT INTO "sources" VALUES('ahdb_beef_ration','AHDB Beef Ration Calculator, 12% protein compound ("12% protein comp, AHDB Beef Ration Calc" in the Farm LCA workbook)','version not yet traced','','no','Cited only through the Farm LCA workbook');
 INSERT INTO "sources" VALUES('ecoinvent39','ecoinvent v3.9 (electricity, RER market average, per the Farm LCA workbook REFS!J16)','3.9','','no','Only the electricity row names it; edition of the other upstream rows not yet traced');

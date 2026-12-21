@@ -1017,24 +1017,47 @@ class LCADataManager:
         return self.loader_class.emissions_factors.get_ef_urea_and_nbpt()
     
 
-    def get_ef_urea_to_nh3_and_nox(self):
+    @staticmethod
+    def _nh3_n_per_kg_n(g_nh3_per_kg_n):
+        """kg NH3-N per kg N from a factor printed as g NH3 per kg N (IIR 2026 Annex E Table E.8)."""
+        return g_nh3_per_kg_n / units.G_PER_KG / units.NH3_N_TO_NH3
+
+    def get_ef_fracGASF_urea(self):
         """
-        Retrieves the emissions factor for urea to NH3 and NOx.
+        Retrieves FracGASF for urea (IPCC 2019 Eq. 11.9), the share of urea N lost as NH3: kg NH3-N per kg N
+        applied (IIR 2026 Annex E Table E.8, 195 g NH3 per kg N, converted on read). NH3 only; NOx is not counted
+        (NID 2026 p. 185).
+
+        Before 0.4.0: ``get_ef_urea_to_nh3_and_nox`` (0.45, the UK model's maximum).
 
         Returns:
-            float: The emissions factor for urea to NH3 and NOx.
+            float: kg NH3-N (kg N)-1.
         """
-        return self.loader_class.emissions_factors.get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox()
-    
+        return self._nh3_n_per_kg_n(self.loader_class.emissions_factors.get_ef_nh3_urea())
+
+    def get_ef_fracGASF_urea_abated(self):
+        """
+        Retrieves FracGASF for protected (stabilised) urea (IPCC 2019 Eq. 11.9), the share of its N lost as NH3:
+        kg NH3-N per kg N applied (IIR 2026 Annex E Table E.8, 41.925 g NH3 per kg N, converted on read). NH3 only.
+
+        Before 0.4.0: ``get_ef_urea_abated_to_nh3_and_nox`` (0.09675).
+
+        Returns:
+            float: kg NH3-N (kg N)-1.
+        """
+        return self._nh3_n_per_kg_n(self.loader_class.emissions_factors.get_ef_nh3_urea_and_nbpt())
+
+    def get_ef_urea_to_nh3_and_nox(self):
+        """Deprecated name (0.4.0) of :meth:`get_ef_fracGASF_urea`, kept for one release. NOx is not counted."""
+        warnings.warn("get_ef_urea_to_nh3_and_nox is deprecated since cattle_lca 0.4.0; use get_ef_fracGASF_urea "
+                      "(NH3 only)", DeprecationWarning, stacklevel=2)
+        return self.get_ef_fracGASF_urea()
 
     def get_ef_urea_abated_to_nh3_and_nox(self):
-        """
-        Retrieves the emissions factor for abated urea to NH3 and NOx.
-
-        Returns:
-            float: The emissions factor for abated urea to NH3 and NOx.
-        """
-        return self.loader_class.emissions_factors.get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox()
+        """Deprecated name (0.4.0) of :meth:`get_ef_fracGASF_urea_abated`, kept for one release. NOx is not counted."""
+        warnings.warn("get_ef_urea_abated_to_nh3_and_nox is deprecated since cattle_lca 0.4.0; use "
+                      "get_ef_fracGASF_urea_abated (NH3 only)", DeprecationWarning, stacklevel=2)
+        return self.get_ef_fracGASF_urea_abated()
 
 
     def get_ef_fration_leach_runoff(self):
@@ -1169,14 +1192,23 @@ class LCADataManager:
         return self.loader_class.emissions_factors.get_ef_ammonium_nitrate()
     
 
-    def get_ef_AN_fertiliser_to_nh3_and_nox(self):
+    def get_ef_fracGASF_AN_fertiliser(self):
         """
-        Retrieves the emissions factor for ammonium nitrate fertiliser to NH3 and NOx.
+        Retrieves FracGASF for CAN and other non-urea fertiliser (IPCC 2019 Eq. 11.9), the share of their N lost as
+        NH3: kg NH3-N per kg N applied (IIR 2026 Annex E Table E.8, 24 g NH3 per kg N, converted on read). NH3 only.
+
+        Before 0.4.0: ``get_ef_AN_fertiliser_to_nh3_and_nox`` (0.02).
 
         Returns:
-            float: The emissions factor for ammonium nitrate fertiliser to NH3 and NOx.
+            float: kg NH3-N (kg N)-1.
         """
-        return self.loader_class.emissions_factors.get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox()
+        return self._nh3_n_per_kg_n(self.loader_class.emissions_factors.get_ef_nh3_ammonium_fertilisers())
+
+    def get_ef_AN_fertiliser_to_nh3_and_nox(self):
+        """Deprecated name (0.4.0) of :meth:`get_ef_fracGASF_AN_fertiliser`, kept for one release. NOx is not counted."""
+        warnings.warn("get_ef_AN_fertiliser_to_nh3_and_nox is deprecated since cattle_lca 0.4.0; use "
+                      "get_ef_fracGASF_AN_fertiliser (NH3 only)", DeprecationWarning, stacklevel=2)
+        return self.get_ef_fracGASF_AN_fertiliser()
     
 
     def get_upstream_diesel_co2e_indirect(self):

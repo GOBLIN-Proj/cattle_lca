@@ -31,6 +31,8 @@ import pandas
 import copy
 import warnings
 
+from cattle_lca.resource_manager import units
+
 
 class DynamicData(object):
     """
@@ -636,17 +638,11 @@ class Emissions_Factors(object):
             ef_mcf_anaerobic_digestion = row.get("ef_mcf_anaerobic_digestion")
             ef_urea = row.get("ef_urea")
             ef_urea_and_nbpt = row.get("ef_urea_and_nbpt")
-            ef_fracGASF_urea_fertilisers_to_nh3_and_nox = row.get(
-                "ef_fracGASF_urea_fertilisers_to_nh3_and_nox"
-            )
-            ef_fracGASF_urea_and_nbpt_to_nh3_and_nox = row.get(
-                "ef_fracGASF_urea_and_nbpt_to_nh3_and_nox"
-            )
+            ef_nh3_urea = row.get("ef_nh3_urea")
+            ef_nh3_urea_and_nbpt = row.get("ef_nh3_urea_and_nbpt")
             ef_frac_leach_runoff = row.get("ef_frac_leach_runoff")
             ef_ammonium_nitrate = row.get("ef_ammonium_nitrate")
-            ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox = row.get(
-                "ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox"
-            )
+            ef_nh3_ammonium_fertilisers = row.get("ef_nh3_ammonium_fertilisers")
             Frac_P_Leach = row.get("Frac_P_Leach")
             ef_urea_co2 = row.get("ef_urea_co2")
             ef_lime_co2 = row.get("ef_lime_co2")
@@ -705,11 +701,11 @@ class Emissions_Factors(object):
                 "ef_mcf_anaerobic_digestion": ef_mcf_anaerobic_digestion,
                 "ef_urea": ef_urea,
                 "ef_urea_and_nbpt": ef_urea_and_nbpt,
-                "ef_fracGASF_urea_fertilisers_to_nh3_and_nox": ef_fracGASF_urea_fertilisers_to_nh3_and_nox,
-                "ef_fracGASF_urea_and_nbpt_to_nh3_and_nox": ef_fracGASF_urea_and_nbpt_to_nh3_and_nox,
+                "ef_nh3_urea": ef_nh3_urea,
+                "ef_nh3_urea_and_nbpt": ef_nh3_urea_and_nbpt,
                 "ef_frac_leach_runoff": ef_frac_leach_runoff,
                 "ef_ammonium_nitrate": ef_ammonium_nitrate,
-                "ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox": ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox,
+                "ef_nh3_ammonium_fertilisers": ef_nh3_ammonium_fertilisers,
                 "ef_Frac_P_Leach": Frac_P_Leach,
                 "ef_urea_co2":ef_urea_co2,
                 "ef_lime_co2":ef_lime_co2,
@@ -936,23 +932,46 @@ class Emissions_Factors(object):
         """
         return self.emissions_factors.get("ef_urea_and_nbpt")
 
-    def get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox(self):
+    def get_ef_nh3_urea(self):
         """
-        Get the emissions factor for urea fertilisers to NH3 and NOx.
+        Get the NH3 lost from urea, as printed: g NH3 per kg N applied (IIR 2026 Annex E Table E.8). NH3 only.
+
+        Before 0.4.0: ``get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox`` (0.45 kg N per kg N).
 
         Returns:
-            float: The emissions factor for urea fertilisers to NH3 and NOx.
+            float: g NH3 (kg N)-1.
         """
-        return self.emissions_factors.get("ef_fracGASF_urea_fertilisers_to_nh3_and_nox")
+        return self.emissions_factors.get("ef_nh3_urea")
+
+    def get_ef_nh3_urea_and_nbpt(self):
+        """
+        Get the NH3 lost from protected (stabilised) urea, as printed: g NH3 per kg N applied (IIR 2026 Annex E
+        Table E.8). NH3 only.
+
+        Before 0.4.0: ``get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox`` (0.09675 kg N per kg N).
+
+        Returns:
+            float: g NH3 (kg N)-1.
+        """
+        return self.emissions_factors.get("ef_nh3_urea_and_nbpt")
+
+    @staticmethod
+    def _deprecated_nh3_fraction(old, new, printed):
+        """kg NH3-N per kg N from a value printed as g NH3 per kg N, for the getters renamed in 0.4.0."""
+        warnings.warn(f"{old} is deprecated since cattle_lca 0.4.0 (NH3 only, no NOx); use {new}, which gives "
+                      "g NH3 per kg N as printed", DeprecationWarning, stacklevel=3)
+        return printed / units.G_PER_KG / units.NH3_N_TO_NH3
+
+    def get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox(self):
+        """Deprecated (0.4.0): kg NH3-N per kg N from urea. Use :meth:`get_ef_nh3_urea` (g NH3 per kg N)."""
+        return self._deprecated_nh3_fraction(
+            "get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox", "get_ef_nh3_urea", self.get_ef_nh3_urea())
 
     def get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox(self):
-        """
-        Get the emissions factor for urea and NBPT to NH3 and NOx.
-
-        Returns:
-            float: The emissions factor for urea and NBPT to NH3 and NOx.
-        """
-        return self.emissions_factors.get("ef_fracGASF_urea_and_nbpt_to_nh3_and_nox")
+        """Deprecated (0.4.0): kg NH3-N per kg N from protected urea. Use :meth:`get_ef_nh3_urea_and_nbpt`."""
+        return self._deprecated_nh3_fraction(
+            "get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox", "get_ef_nh3_urea_and_nbpt",
+            self.get_ef_nh3_urea_and_nbpt())
 
     def get_ef_frac_leach_runoff(self):
         """
@@ -972,16 +991,23 @@ class Emissions_Factors(object):
         """
         return self.emissions_factors.get("ef_ammonium_nitrate")
 
-    def get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox(self):
+    def get_ef_nh3_ammonium_fertilisers(self):
         """
-        Get the emissions factor for ammonium fertilisers to NH3 and NOx.
+        Get the NH3 lost from CAN and other non-urea N fertiliser, as printed: g NH3 per kg N applied (IIR 2026
+        Annex E Table E.8). NH3 only.
+
+        Before 0.4.0: ``get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox`` (0.02 kg N per kg N).
 
         Returns:
-            float: The emissions factor for ammonium fertilisers to NH3 and NOx.
+            float: g NH3 (kg N)-1.
         """
-        return self.emissions_factors.get(
-            "ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox"
-        )
+        return self.emissions_factors.get("ef_nh3_ammonium_fertilisers")
+
+    def get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox(self):
+        """Deprecated (0.4.0): kg NH3-N per kg N from CAN. Use :meth:`get_ef_nh3_ammonium_fertilisers`."""
+        return self._deprecated_nh3_fraction(
+            "get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox", "get_ef_nh3_ammonium_fertilisers",
+            self.get_ef_nh3_ammonium_fertilisers())
 
     def get_ef_Frac_P_Leach(self):
         """

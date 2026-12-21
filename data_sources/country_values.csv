@@ -19,11 +19,11 @@ emissions_factors_database,ireland,ef_mcf_solid_storage,0.1
 emissions_factors_database,ireland,ef_mcf_anaerobic_digestion,0.0959
 emissions_factors_database,ireland,ef_urea,0.0025
 emissions_factors_database,ireland,ef_urea_and_nbpt,0.004
-emissions_factors_database,ireland,ef_fracGASF_urea_fertilisers_to_nh3_and_nox,0.45
-emissions_factors_database,ireland,ef_fracGASF_urea_and_nbpt_to_nh3_and_nox,0.09675
+emissions_factors_database,ireland,ef_nh3_urea,195
+emissions_factors_database,ireland,ef_nh3_urea_and_nbpt,41.925
 emissions_factors_database,ireland,ef_frac_leach_runoff,0.1
 emissions_factors_database,ireland,ef_ammonium_nitrate,0.014
-emissions_factors_database,ireland,ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox,0.02
+emissions_factors_database,ireland,ef_nh3_ammonium_fertilisers,24
 emissions_factors_database,ireland,Frac_P_Leach,0.03
 emissions_factors_database,ireland,ef_urea_co2,0.2
 emissions_factors_database,ireland,ef_lime_co2,0.12

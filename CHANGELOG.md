@@ -32,6 +32,24 @@
   - The input column `daily_spreading` accepts two new names: `trailing shoe` and `cattle_nid_default`. No new input column. livestock_generation writes `broadcast` for every animal, although only 62% of cattle slurry was spread that way in 2020.
 - **Eutrophication from ammonia rises about 100-fold** (the Farm LCA workbook factors, below): `total_manure_NH3_EP`, `total_grazing_soils_NH3_and_LEACH_EP`, `total_grazing_soils_EP`, `total_fertiliser_soils_NH3_and_LEACH_EP`, `total_fertilser_soils_EP`. National 2020 cattle eutrophication 34.0 → 81.6 kt PO4e (×2.4). No code change is needed downstream.
 - **Eutrophication by EF 3.1 is available alongside CML.** New methods give the JRC Environmental Footprint 3.1 results: freshwater (kg P eq), marine (kg N eq) and terrestrial (mol N eq), for manure, grazing soils and fertiliser soils (below). The CML kg PO4e results are unchanged; a consumer can report either or both.
+- **Ammonia from fertiliser halves (below), and its database columns and getters are renamed.** `total_fertiliser_soils_NH3_AQ` about -50% for a typical mix of urea and CAN (urea alone -64%), with the fertiliser indirect N2O and eutrophication. Same methods and arguments; no code change is needed downstream. The columns now hold the values as printed in the inventory, g NH3 per kg N, so they no longer say FracGASF; the data-manager getters return the converted value, a true FracGASF (IPCC 2019 Eq. 11.9), and say so. The old names said NOx; the new values are NH3 only, as in the inventory (NID 2026 p. 185). Each new column's metadata note and each new getter's docstring gives its 0.3.1 name.
+
+  | What | 0.3.1 column (kg N per kg N) | 0.4.0 column (g NH3 per kg N, as printed) |
+  |---|---|---|
+  | Urea | `ef_fracGASF_urea_fertilisers_to_nh3_and_nox` = 0.45 | `ef_nh3_urea` = 195 |
+  | Protected urea (NBPT) | `ef_fracGASF_urea_and_nbpt_to_nh3_and_nox` = 0.09675 | `ef_nh3_urea_and_nbpt` = 41.925 |
+  | CAN and other non-urea N | `ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox` = 0.02 | `ef_nh3_ammonium_fertilisers` = 24 |
+
+  | Where | 0.3.1 getter (works in 0.4.0 with a `DeprecationWarning`, removed in the next release) | 0.4.0 getter | Returns |
+  |---|---|---|---|
+  | `LCADataManager` | `get_ef_urea_to_nh3_and_nox` | `get_ef_fracGASF_urea` | kg NH3-N per kg N (0.1606) |
+  | `LCADataManager` | `get_ef_urea_abated_to_nh3_and_nox` | `get_ef_fracGASF_urea_abated` | kg NH3-N per kg N (0.0345) |
+  | `LCADataManager` | `get_ef_AN_fertiliser_to_nh3_and_nox` | `get_ef_fracGASF_AN_fertiliser` | kg NH3-N per kg N (0.0198) |
+  | `Emissions_Factors` | `get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox` | `get_ef_nh3_urea` | g NH3 per kg N, as printed (195) |
+  | `Emissions_Factors` | `get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox` | `get_ef_nh3_urea_and_nbpt` | as printed (41.925) |
+  | `Emissions_Factors` | `get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox` | `get_ef_nh3_ammonium_fertilisers` | as printed (24) |
+
+  The old `Emissions_Factors` getters return the converted fraction, as they did in 0.3.1.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
 
   | 0.3.1 name | 0.4.0 name |
@@ -70,6 +88,13 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Ammonia from fertiliser: the inventory's factors for urea, protected urea and CAN (changes results).**
+  - **What happens.** Urea spread on grass is turned into ammonium by the urease enzyme; in warm, dry weather part of that N leaves as ammonia before rain washes it in. Protected urea carries a urease inhibitor (NBPT) and loses less. The ammonia counts three times: as air pollution, as indirect N2O when it lands again (× EF4 0.014), and as eutrophication.
+  - **Before.** Urea lost 45% of its N as ammonia, protected urea 9.675% (45% × 0.215), CAN and other N 2% (Farm LCA workbook `REFS!B40`-`B42`, "UK NIR NH3"). The 45% is the *maximum* of the UK ammonia model (Misselbrook et al., Inventory of Ammonia Emissions from UK Agriculture 2015, Defra 2016, Table A11; model of Misselbrook, Sutton and Scholefield 2004): the UK scales it down by the rate of each dressing, the chance of rain within five days and the temperature of the month, and reaches 45% only for a dressing of 150 kg N/ha or more with no rain for five days in a month 5 °C above the annual mean. The UK's own result is 0.026-0.043 of all fertiliser N (UK NID 2026, p. 387). The workbook applied the maximum to every dressing.
+  - **After.** Ireland's ammonia inventory, the one NID 2026 p. 185 names for fertiliser volatilisation: IIR 2026 Annex E Table E.8, urea 195, stabilised urea 41.925 (= 195 × 0.215, the same Forrestal et al. 2016 ratio), CAN, ammonium nitrate and NPK 24 g NH3 per kg N. The database holds them as printed; the code converts on read (÷ 1000 × 14/17, `units.py`): 16.06%, 3.45% and 1.98% of N as NH3-N.
+  - **Worked case.** 100 kg of N spread as urea: 45 kg NH3-N before, 16.1 after; indirect N2O-N 0.63 → 0.22 kg. As protected urea: 9.7 → 3.5 kg NH3-N. As CAN: 2.0 → 1.98.
+  - **National 2020, on the inventory's own fertiliser N** (IIR 2026 Annex E Table E.4, 379,509 t N): ammonia N 28,034 → 13,989 t; inventory 14,145 t (-1.1%: ammonium sulphate and other straight N, about 1% of the N, have 84 g in the inventory and cannot be separated here). Share of fertiliser N lost as ammonia 0.074 → 0.037 (CRT 2026: 0.0373). Indirect N2O from it -309 t N2O. No animal result moves.
+  - Dossier Q6.
 - **Forage digestibility, 70%: kept, and recorded as a calibrated value (no change in results).**
   - **What it is.** One digestibility for all forage, all year: 70% of gross energy (`grass_database`, `irish_grass`; Farm LCA workbook `Fields!C10`, `E10`, typed in with no source). It stands for grazed grass and silage together over the season. It is used with the IPCC equations for the share of digestible energy available for maintenance and growth (REM, REG; IPCC 2006 Eq 10.14, 10.15), which stay as printed. The row's status is now `workbook`, with this note (was `not_traced`).
   - **Why a calibration.** The inventory works out feed by INRA's energy system (NID 2026 p. 168), which gets less net energy from each MJ of digestible energy than the IPCC equations: about 0.51 against 0.54 for a dairy cow in 2020. At the inventory's own diet digestibility (75.4%) our cow would eat 6% less than the inventory's. The lower 70% makes up for it.
@@ -668,6 +693,7 @@
   - **Decision record:** the review dossier A2, *Phosphorus* (owner, 2026-12-18). This commit.
 
 ### Added
+- **Fertiliser ammonia test** (`tests/urea_nh3_test.py`): the three values as printed, their unit and source, the old columns gone and named in the notes and docstrings, the conversion to FracGASF, protected urea = urea × 0.215, the worked case, the old getters warning and converting, and the national 2020 total within 2% of the inventory.
 - **Energy balance test** (`tests/concentrate_energy_test.py`): the concentrate's values and sources, protein on the same dry matter, the balance for every cohort, the two grass figures equal, the worked dairy cow, and the share of concentrate reading the digestibility.
 - **Methods** `LCADataManager.get_concentrate_dry_matter(con_type)` and `get_concentrate_digestible_energy(con_type)`. `get_concentrate_digestibility` keeps returning the dry matter content (its old meaning in the code).
 - **Phosphorus test** (`tests/phosphorus_excretion_test.py`): the statutory rate for every cohort, the dairy cow's milk bands and their boundaries, the worked dairy cow, P not moving with the diet, the old ratio kept but not used, and that only the 6 P totals move nationally.
@@ -717,7 +743,7 @@
 - The CML eutrophication weights (0.35, 0.42, 3.06 kg PO4e) are confirmed as CML by the Farm LCA workbook author, but the CML version and document are not held (status `workbook`).
 - Ammonia: the ammoniacal N is set back to 60% of the N left at each step. The inventory carries it forward from step to step, adds 10% of the organic N in slurry stores, and counts the dairy cows' collecting yards (0.225 of the ammoniacal N there). None of this is done here.
 - `biodigester`: ammonia 0.1 for both house and store (Farm LCA workbook). The house value should be that of a slurry house (0.277). Its methane factor, 0.0959, is that of a leaky, low-quality digester with a gastight digestate store (IPCC 2019 Table 10.17, p. 10.69); a good plant is 0.01. Digestion is to be reviewed as a whole; no herd file uses it.
-- Urea fertiliser loses 45% of its N as ammonia here and protected urea 9.7% (Farm LCA workbook). The inventory has 16% (195 g NH3 per kg N) and 3.5% (41.9 g; IIR 2026 Annex E, Table E.8). Next to be reviewed (Q6).
+- Fertiliser other than urea is one figure (`total_n_fert`) at the CAN factor, 24 g NH3 per kg N. The inventory gives ammonium sulphate and other straight N 84 g; about 1% of fertiliser N in 2020, so national fertiliser ammonia is 1.1% below the inventory.
 - `cattle_nid_default` uses the 2020 shares of pit, deep bedding and covered slurry for every year, and the 2020 spreading methods. By 2024 only 30% of cattle slurry was spread by splashplate and 50% by trailing shoe; on that mix spreading would lose 35.5 kt NH3-N instead of 39.5. Scenarios can name the method themselves.
 - **Hours indoors (livestock_generation) are to be reviewed** (owner, 2026-12-17). A dairy cow is indoors 43.4% of the time here and 32.6% in the inventory (2020, share of manure stored), so she gets too much silage and too little grazed grass: about 4.6 kg N a year. Young males of 1-2 years go the other way (23.1 against 51.9%). National N excreted indoors is 4% above the inventory (198.5 against 191.0 kt).
 - National N excreted is 1.1% below the inventory (2020), but this is a net figure: the dairy cow is 2% too low, other cattle are 7% too high per animal, and there are 7% fewer of them here (standing animals over a year against the June count). Judge it per animal, not on the total.
