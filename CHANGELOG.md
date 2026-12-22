@@ -50,6 +50,7 @@
   | `Emissions_Factors` | `get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox` | `get_ef_nh3_ammonium_fertilisers` | as printed (24) |
 
   The old `Emissions_Factors` getters return the converted fraction, as they did in 0.3.1.
+- **P lost to water from fertiliser falls: urea and CAN are no longer counted as phosphorus** (below). `total_fertiliser_soils_P_leach`, `fertiliser_soils_P_LEACH_PO4e_cml`, `total_fertiliser_soils_PO4e_cml` (= `total_fertilser_soils_EP`) and the fertiliser EF 3.1 freshwater result. National 2020: 13.3 → 1.9 kt P. Same methods and arguments; no code change is needed downstream. `FertiliserInputs.urea_P_leach` and `n_fertiliser_P_leach` now return 0 with a `DeprecationWarning`, and will be removed in the next release.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
 
   | 0.3.1 name | 0.4.0 name |
@@ -692,7 +693,26 @@
   - **The old ratio** stays in the database (`ef_p_per_n_excreted`, now labelled kg P2O5 per kg N, check result *superseded*) and is no longer read.
   - **Decision record:** the review dossier A2, *Phosphorus* (owner, 2026-12-18). This commit.
 
+- **P lost to water from fertiliser: nitrogen was counted as phosphorus (bug; changes results).**
+  - **What happens physically.** Phosphorus reaches rivers and lakes from fertiliser P (superphosphate, and the P in compound NPK and PK products) washed off or drained from the field. Urea and CAN contain no phosphorus. The P in compound fertilisers is in `total_p_fert`; their N is in the non-urea N.
+  - **What was wrong.** `total_fertiliser_soils_P_leach` added three parts, each × 0.03 (`Frac_P_Leach`): urea N (`urea_P_leach`), non-urea N (`n_fertiliser_P_leach`) and fertiliser P (`p_fertiliser_P_leach`). So 3% of the nitrogen spread was counted as phosphorus lost to water. The Farm LCA workbook applies 0.03 (`REFS!B47`) to fertiliser P only, in its one formula that reads it (`Farm!O4`); urea and AN N have their own N leaching there.
+  - **Now.** kg P leached from fertiliser = `total_p_fert` × 0.03. The method keeps its four arguments, so callers do not change; the three N arguments are no longer used. `urea_P_leach` and `n_fertiliser_P_leach` return 0 and give a `DeprecationWarning`. The 0.03 is unchanged.
+  - **Worked case:** 100 kg N as urea and 10 kg P. Before: 100 × 0.03 + 10 × 0.03 = **3.3 kg P** leached, × 3.06 = 10.1 kg PO4e. Now: 10 × 0.03 = **0.3 kg P**, 0.92 kg PO4e.
+  - **National 2020** (grassland_production's 2020 fertiliser for all grassland: urea N 68,625 t, other N 310,894 t, P 62,440 t):
+
+    | | before | after |
+    |---|---|---|
+    | P leached from fertiliser, kt P (`total_fertiliser_soils_P_leach`; = EF 3.1 freshwater, kt P eq) | 13.26 (urea 2.06, other N 9.33, P 1.87) | 1.87 |
+    | the same as kg PO4e, CML, kt (`fertiliser_soils_P_LEACH_PO4e_cml`) | 40.57 | 5.73 |
+    | fertiliser NH3, N leached, N2O; everything from animals | | unchanged |
+
+    The national inventory covers greenhouse gases only and gives no P figure. For scale, P leached from cattle on pasture and in spread manure is 1.69 kt.
+  - **Golden tests** (the README example's fertiliser, used by both input sets): P leached 692.1 → 48.5 t P; fertiliser soils eutrophication 3,432 → 1,462 t PO4e (−57%).
+  - **Downstream** (read only; no code change needed). goblin_lite and geo_goblin_py call `total_fertilser_soils_EP`; their soils eutrophication from fertiliser falls. No consumer calls `urea_P_leach` or `n_fertiliser_P_leach`. sheep_lca and crop_lca have the same error in their own code (noted for their reviews).
+  - **Decision record:** the review dossier Q7 (owner, 2026-12-22). This commit.
+
 ### Added
+- **Fertiliser P leaching test** (`tests/fertiliser_p_leach_test.py`): the worked case; urea, protected urea and other N give no P; P leached = fertiliser P × 0.03; the two old methods warn and return 0; the totals do not warn.
 - **Fertiliser ammonia test** (`tests/urea_nh3_test.py`): the three values as printed, their unit and source, the old columns gone and named in the notes and docstrings, the conversion to FracGASF, protected urea = urea × 0.215, the worked case, the old getters warning and converting, and the national 2020 total within 2% of the inventory.
 - **Energy balance test** (`tests/concentrate_energy_test.py`): the concentrate's values and sources, protein on the same dry matter, the balance for every cohort, the two grass figures equal, the worked dairy cow, and the share of concentrate reading the digestibility.
 - **Methods** `LCADataManager.get_concentrate_dry_matter(con_type)` and `get_concentrate_digestible_energy(con_type)`. `get_concentrate_digestibility` keeps returning the dry matter content (its old meaning in the code).
@@ -737,7 +757,7 @@
 - **N excretion test** (`tests/n_excretion_test.py`): the NID method with its numbers written out, the milk protein input and its default, and the database factors with their sources.
 
 ### Known issues (found in the review, not yet changed)
-- **The share of P that leaches, 3% (`Frac_P_Leach`),** is from the Farm LCA workbook (`REFS!B47`) with no source. It is applied to P from animals and from fertiliser.
+- **The share of P that leaches, 3% (`Frac_P_Leach`),** is from the Farm LCA workbook (`REFS!B47`). Its author gives it as an expert judgement by P. Withers, first used in the paper the farm model started from (GCB Bioenergy, doi:10.1111/gcbb.12189); the paper has not yet been checked. It is applied to P from animals and from fertiliser.
 - **Fertiliser P may have a unit mismatch.** `total_p_fert` (from grassland_production) is leached as P, while the production footprint of triple superphosphate in the database is per kg P2O5. Which one grassland_production sends is still to be traced.
 - **sheep_lca has the same P2O5-as-P error** (`lca.py:583, 1000`), noted for its review. Sheep's statutory rates are in the same table.
 - The CML eutrophication weights (0.35, 0.42, 3.06 kg PO4e) are confirmed as CML by the Farm LCA workbook author, but the CML version and document are not held (status `workbook`).

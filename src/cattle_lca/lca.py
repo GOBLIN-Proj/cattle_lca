@@ -1500,34 +1500,39 @@ class FertiliserInputs:
 
     def urea_P_leach(self, total_urea, total_urea_abated):
         """
-        Calculates the amount of phosphorus leached from urea and abated urea application.
+        Deprecated since 0.4.0: urea contains no phosphorus, so it leaches none. Returns 0.
+
+        Until 0.4.0 this returned (urea N + protected urea N) x Frac_P_Leach, counting nitrogen as phosphorus
+        (dossier Q7). P leached from fertiliser is p_fertiliser_P_leach. To be removed after 0.4.x.
 
         Parameters:
             total_urea (float): Total amount of urea applied (kg).
             total_urea_abated (float): Total amount of abated urea applied (kg).
 
         Returns:
-            float: Total phosphorus leached (kg).
+            float: 0.0 (kg P).
         """
-        frac_leach = self.data_manager_class.get_frac_p_leach()
-
-        return (total_urea + total_urea_abated) * frac_leach
+        _deprecated("urea_P_leach", "p_fertiliser_P_leach (urea contains no phosphorus; this returns 0)")
+        return 0.0
 
     # Nitrogen Fertiliser Emissions
 
     def n_fertiliser_P_leach(self, total_n_fert):
         """
-        Calculates the amount of phosphorus leached due to the application of nitrogen fertilisers.
+        Deprecated since 0.4.0: nitrogen is not phosphorus. Returns 0.
+
+        Until 0.4.0 this returned non-urea fertiliser N x Frac_P_Leach, counting nitrogen as phosphorus (dossier Q7).
+        CAN contains no phosphorus; the P in compound fertilisers is in total_p_fert, leached by p_fertiliser_P_leach.
+        To be removed after 0.4.x.
 
         Parameters:
             total_n_fert (float): Total amount of nitrogen fertiliser applied (kg).
 
         Returns:
-            float: Total phosphorus leached due to nitrogen fertiliser application (kg).
+            float: 0.0 (kg P).
         """
-        frac_leach = self.data_manager_class.get_frac_p_leach()
-
-        return total_n_fert * frac_leach
+        _deprecated("n_fertiliser_P_leach", "p_fertiliser_P_leach (nitrogen fertiliser N is not phosphorus; this returns 0)")
+        return 0.0
 
     def n_fertiliser_direct(self, total_n_fert):
         """
@@ -2804,19 +2809,20 @@ class EutrophicationTotals:
     def total_fertiliser_soils_P_leach(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
         """
         P leached after fertiliser application, kg P per year (raw emission, no weight):
-        urea_P_leach + n_fertiliser_P_leach + p_fertiliser_P_leach.
+        p_fertiliser_P_leach(total_p_fert) = total_p_fert x Frac_P_Leach.
+
+        Only fertiliser P leaches P. Urea and CAN contain no phosphorus, and the P in compound fertilisers is in
+        total_p_fert. Until 0.4.0 urea and non-urea N were also multiplied by Frac_P_Leach and added (dossier Q7).
+        The N arguments are kept so that callers do not change.
 
         Parameters:
-            total_urea, total_urea_abated, total_n_fert, total_p_fert: amounts of fertiliser applied.
+            total_urea, total_urea_abated, total_n_fert: kg N applied (not used here).
+            total_p_fert: kg P applied as fertiliser.
 
         Returns:
             float: kg P per year.
         """
-        return (
-            self.fertiliser_class.urea_P_leach(total_urea, total_urea_abated)
-            + self.fertiliser_class.n_fertiliser_P_leach(total_n_fert)
-            + self.fertiliser_class.p_fertiliser_P_leach(total_p_fert)
-        )
+        return self.fertiliser_class.p_fertiliser_P_leach(total_p_fert)
 
     def grazing_soils_P_LEACH_PO4e_cml(self, animal):
         """

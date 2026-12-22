@@ -5,7 +5,7 @@ Herd level (sum over cattle cohorts x population):
     total_grazing_soils_P_leach = DailySpread.leach_phospherous_SPREAD + GrazingStage.PLeach_GRAZING    (kg P)
 Fertiliser:
     total_fertiliser_soils_N_leach = urea_nleach + n_fertiliser_nleach                                  (kg N)
-    total_fertiliser_soils_P_leach = urea_P_leach + n_fertiliser_P_leach + p_fertiliser_P_leach         (kg P)
+    total_fertiliser_soils_P_leach = p_fertiliser_P_leach (fertiliser P only, dossier Q7)               (kg P)
 NH3-N is in AirQualityTotals (total_manure_NH3_AQ, total_grazing_soils_NH3_AQ, total_fertiliser_soils_NH3_AQ).
 Each weighted eutrophication result is raw emission x weight; the weights are tested in eutrophication_test.py.
 """
@@ -50,8 +50,7 @@ class RawEmissionsTestCase(unittest.TestCase):
         self.assertClose(self.ep.total_fertiliser_soils_N_leach(UREA, UREA_ABATED, N_FERT),
                          f.urea_nleach(UREA, UREA_ABATED) + f.n_fertiliser_nleach(N_FERT))
         self.assertClose(self.ep.total_fertiliser_soils_P_leach(UREA, UREA_ABATED, N_FERT, P_FERT),
-                         f.urea_P_leach(UREA, UREA_ABATED) + f.n_fertiliser_P_leach(N_FERT)
-                         + f.p_fertiliser_P_leach(P_FERT))
+                         f.p_fertiliser_P_leach(P_FERT))
 
     def test_weighted_results_are_raw_times_weight(self):
         dm = self.ep.data_manager_class
