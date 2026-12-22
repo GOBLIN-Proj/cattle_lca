@@ -52,6 +52,7 @@
   The old `Emissions_Factors` getters return the converted fraction, as they did in 0.3.1.
 - **P lost to water from fertiliser falls: urea and CAN are no longer counted as phosphorus** (below). `total_fertiliser_soils_P_leach`, `fertiliser_soils_P_LEACH_PO4e_cml`, `total_fertiliser_soils_PO4e_cml` (= `total_fertilser_soils_EP`) and the fertiliser EF 3.1 freshwater result. National 2020: 13.3 → 1.9 kt P. Same methods and arguments; no code change is needed downstream. `FertiliserInputs.urea_P_leach` and `n_fertiliser_P_leach` now return 0 with a `DeprecationWarning`, and will be removed in the next release.
 - **Fertiliser P and K are kg of elemental P and K** (below). Pass `total_p_fert` and `total_k_fert` as elemental P and K, as in the national fertiliser statistics (CSO, from DAFM), not as P2O5 and K2O. The footprint of making the fertiliser (`Upstream.fert_upstream_CO2`, `fert_upstream_EP` and the two `upstream_and_inputs_and_fuel_*` totals) now converts them to the oxide first, so it rises: national 2020 fertiliser upstream CO2e +7.1%, PO4e +65%. P lost to water does not change. Same methods and arguments; no code change is needed downstream.
+- **The upstream eutrophication total is now PO4e only, and electricity has the European market footprint** (below). `EutrophicationTotals.upstream_and_inputs_and_fuel_po4` falls by more than 99% for a typical fertiliser mix, because it no longer adds CO2e. Electricity rises from 0.0103 to 0.355 kg CO2e per kWh, so `ClimateChangeTotals.upstream_and_inputs_and_fuel_co2` rises wherever `elec_kwh` is not zero. Same methods and arguments; no code change is needed downstream.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
 
   | 0.3.1 name | 0.4.0 name |
@@ -731,8 +732,28 @@
   - **Golden tests** (the README example's fertiliser): `fert_upstream_CO2` 84,754 → 89,364 t CO2e (+5.4%); `fert_upstream_EP` 166.1 → 261.2 t PO4e (+57%). Nothing else changes.
   - **Downstream** (read only; no code change needed). No consumer calls `fert_upstream_*` or `upstream_and_inputs_and_fuel_*`. grassland_production's 2020 figure of 62,440 t P has no recorded source and is above the national 44,259 t; noted for its review. sheep_lca has the same upstream methods and is to copy this change (owner, 2026-12-22).
   - **Decision record:** the review dossier Q7b (owner, 2026-12-22). This commit.
+- **Upstream eutrophication: CO2e was added into a PO4e total; electricity takes the European market average (bug; changes results).**
+  - **What happens physically.** Making fertiliser, generating electricity and refining diesel each release greenhouse gases (counted in kg CO2e) and substances that over-fertilise water (counted in kg PO4e). They are two separate footprints and cannot be added together.
+  - **What was wrong.** `EutrophicationTotals.upstream_and_inputs_and_fuel_po4` was `diesel_PO4 + elec_CO2 + fert_upstream_CO2`: PO4e for diesel, CO2e for electricity and fertiliser.
+  - **Now.** `diesel_PO4 + elec_PO4 + fert_upstream_EP`, all kg PO4e, as in the Farm LCA workbook (`TOTAL!S4` = `Farm!AL4` + `Farm!AA4` + `Farm!V4`).
+  - **Electricity.** The row `electricity_consumed` held a value described in the code as Norway hydropower, with no source. It now holds the workbook's row (`REFS!L16:P16`), the European (RER) market average of ecoinvent 3.9. Not checked against ecoinvent itself.
+
+    | per kWh | before | after |
+    |---|---|---|
+    | kg CO2e | 0.01028 | 0.3548 |
+    | kg PO4e | 0.0000396 | 0.001154 |
+    | kg SO2e | 0.0000435 | 0.001723 |
+    | MJ | 0 | 8.531 |
+    | kg Sb eq | 0.00000129 | 0.00000430 |
+
+  - **Worked case:** 1,000 kg N of CAN: **6,100 → 6.78 kg PO4e** (1,000 × 0.00678; 6,100 was its CO2e). 1,000 kWh: **10.3 → 354.8 kg CO2e** and **0.040 → 1.154 kg PO4e**.
+  - **National 2020**, making the fertiliser (N 379,519 t, lime 907,916 t; CSO P 44,259 t, K 118,016 t): 7.44 kt PO4e. The method returned 2,592 kt, nearly all of it CO2e. The CO2e total does not change, as national runs pass no electricity. The national inventory does not cover these footprints.
+  - **Golden tests** (the README example's fertiliser, no electricity): `upstream_and_inputs_and_fuel_po4` 89,364 → 261.2 t PO4e. Nothing else changes.
+  - **Downstream** (read only; no code change needed). goblin_lite, geo_goblin_py and grassland_production do not call the upstream totals. sheep_lca has the same error and the same electricity value and is to copy this change; crop_lca has the electricity value only.
+  - **Decision record:** the review dossier C5, with finding F4 (owner, 2026-12-22). This commit.
 
 ### Added
+- **Upstream PO4e test** (`tests/upstream_po4_test.py`): the worked case; the PO4e and CO2e totals each the sum of their own parts, with diesel and electricity; the electricity row equal to the workbook's.
 - **Fertiliser upstream unit test** (`tests/fertiliser_upstream_unit_test.py`): the worked case; the P and K conversions against the Teagasc appendix; each footprint the sum of its parts with the oxide conversion; P lost to water still read as P.
 - **Fertiliser P leaching test** (`tests/fertiliser_p_leach_test.py`): the worked case; urea, protected urea and other N give no P; P leached = fertiliser P × 0.03; the two old methods warn and return 0; the totals do not warn.
 - **Fertiliser ammonia test** (`tests/urea_nh3_test.py`): the three values as printed, their unit and source, the old columns gone and named in the notes and docstrings, the conversion to FracGASF, protected urea = urea × 0.215, the worked case, the old getters warning and converting, and the national 2020 total within 2% of the inventory.
@@ -781,7 +802,6 @@
 ### Known issues (found in the review, not yet changed)
 - **The share of P that leaches, 3% (`Frac_P_Leach`),** is from the Farm LCA workbook (`REFS!B47`). Its author gives it as an expert judgement by P. Withers, first used in the paper the farm model started from (GCB Bioenergy, doi:10.1111/gcbb.12189); the paper has not yet been checked. It is applied to P from animals and from fertiliser.
 - **sheep_lca has the same P2O5-as-P error** (`lca.py:583, 1000`), noted for its review. Sheep's statutory rates are in the same table.
-- `upstream_and_inputs_and_fuel_po4` adds the CO2e of electricity and fertiliser (`elec_CO2`, `fert_upstream_CO2`) into a PO4e total (C5). No consumer calls it.
 - The CML eutrophication weights (0.35, 0.42, 3.06 kg PO4e) are confirmed as CML by the Farm LCA workbook author, but the CML version and document are not held (status `workbook`).
 - Ammonia: the ammoniacal N is set back to 60% of the N left at each step. The inventory carries it forward from step to step, adds 10% of the organic N in slurry stores, and counts the dairy cows' collecting yards (0.225 of the ammoniacal N there). None of this is done here.
 - `biodigester`: ammonia 0.1 for both house and store (Farm LCA workbook). The house value should be that of a slurry house (0.277). Its methane factor, 0.0959, is that of a leaky, low-quality digester with a gastight digestate store (IPCC 2019 Table 10.17, p. 10.69); a good plant is 0.01. Digestion is to be reviewed as a whole; no herd file uses it.
@@ -809,7 +829,6 @@
 - Database values that differ from the Farm LCA workbook:
   - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);
   - concentrate upstream CO2e 0.577 (0.56);
-  - electricity upstream CO2e 0.01028 kg/kWh (0.3548, ecoinvent 3.9);
   - two upstream rows share the name `natual_gas_heat_more_than_100kw_condensing_modulating`.
 - The concentrate's dry matter (0.85) comes from the Farm LCA workbook with no source; asked of its author (2026-12-19).
 - N eaten in concentrate counts its dry matter as GE ÷ 18.8 MJ (NID Eq 10.32), its GE uses 18.45 MJ per kg: concentrate N is about 1.9% below kg dry matter × protein.

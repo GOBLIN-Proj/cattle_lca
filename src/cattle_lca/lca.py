@@ -2914,18 +2914,19 @@ class EutrophicationTotals:
         total_lime_fert,
     ):
         """
-        Calculates total phosphorus emissions from upstream activities, inputs, and fuel related to livestock production.
+        Calculates the eutrophication potential (kg PO4e, CML) of the diesel and electricity used and of making the
+        fertiliser: diesel_PO4 + elec_PO4 + fert_upstream_EP.
         
         Parameters:
             diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert: Quantities of inputs used (P and K as kg elemental P and K).
         
         Returns:
-            Total phosphorus emissions from upstream activities.
+            Total eutrophication potential from upstream activities (kg PO4e).
         """
         return (
             self.upstream_class.diesel_PO4(diesel_kg)
-            + self.upstream_class.elec_CO2(elec_kwh)
-            + self.upstream_class.fert_upstream_CO2(
+            + self.upstream_class.elec_PO4(elec_kwh)
+            + self.upstream_class.fert_upstream_EP(
                 total_n_fert,
                 total_urea,
                 total_urea_abated,

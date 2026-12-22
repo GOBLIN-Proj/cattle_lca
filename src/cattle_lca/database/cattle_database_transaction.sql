@@ -39,9 +39,9 @@ INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','ad21bb6718a1f2
 INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','a7e0020862cfe08239c128cf13bb4206a93512e9e112757babec5dc4b29314c0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','87d145ab7fca31583c438ebb000ff03c01bf145fd61b337a4d5fcd8f4af22d3e');
-INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
+INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','d9aa55ecc0266dd8205f38e2fdd5556cd138abbb40285a00f7febea5f5d58397');
 INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','76ee3fa1e9d1e73daeda1e1af67b1adfd972224f7fef01dba6c5dbd56d2bfd6c');
-INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','ca3256c04376e0ba1101a25113466db1848f40eb1faada71737364b05d9489f3');
+INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','8a354e48123b3f0de25274fe77766782064956852833511aa96a22bc80cbcf42');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','383aa62ec0300fa4d1891f2279278f00eeeef827484f7d450e6a5de638ac54d3');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
@@ -787,7 +787,7 @@ INSERT INTO "row_sources" VALUES('upstream_database',9,'osr_seed','workbook','fa
 INSERT INTO "row_sources" VALUES('upstream_database',10,'maize_seed','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',11,'grass_seed','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',12,'diesel_indirect','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
-INSERT INTO "row_sources" VALUES('upstream_database',13,'electricity_consumed','workbook','ecoinvent39','RER market average','REFS!J16:P16','DB values differ from the workbook (0.01028 vs 0.3548 kg CO2e/kWh; finding F4); DB values not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',13,'electricity_consumed','workbook','ecoinvent39','RER market average','REFS!J16:P16','Values match the workbook row, which names ecoinvent 3.9, RER market average; not checked against ecoinvent itself. Until 0.4.0: 0.01028 kg CO2e and 0.0000396 kg PO4e per kWh, described in the code as Norway hydropower (dossier C5)');
 INSERT INTO "row_sources" VALUES('upstream_database',14,'transport_tractor_trailer','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',15,'marginal_electricity','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',16,'concentrate_feed','workbook','farm_lca_workbook','primary source not traced','REFS!J20:P20','kg CO2e 0.577 vs workbook 0.56 (finding F3); other values match');
@@ -866,7 +866,7 @@ INSERT INTO "upstream_database" VALUES('osr_seed','kg',1.73,0.0127,0.018,11.2681
 INSERT INTO "upstream_database" VALUES('maize_seed','kg',1.92,0.0179,0.00796,13.16008316,0.00633);
 INSERT INTO "upstream_database" VALUES('grass_seed','kg',1.9,0.00507,0.0102,16.00831601,0.0077);
 INSERT INTO "upstream_database" VALUES('diesel_indirect','kg',0.6937,0.00089,0.00619,51.559,0.0248);
-INSERT INTO "upstream_database" VALUES('electricity_consumed','kwh_consumed',0.01028,3.96e-05,4.35e-05,0.0,1.29e-06);
+INSERT INTO "upstream_database" VALUES('electricity_consumed','kwh_consumed',0.354798906006672,0.00115403566754041,0.00172324332918021,8.53097128317895,4.29671963713349e-06);
 INSERT INTO "upstream_database" VALUES('transport_tractor_trailer','kg_or_tkm',0.161,0.000248,0.0011,2.141372141,0.00103);
 INSERT INTO "upstream_database" VALUES('marginal_electricity','kwh_generated',0.41976,6.402e-05,0.0002255,7.318087318,0.00352);
 INSERT INTO "upstream_database" VALUES('concentrate_feed','kg',0.577,0.00708,0.0041,3.035343035,0.00146);

@@ -55,7 +55,7 @@ upstream_database,9,osr_seed,workbook,farm_lca_workbook,primary source not trace
 upstream_database,10,maize_seed,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,11,grass_seed,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,12,diesel_indirect,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
-upstream_database,13,electricity_consumed,workbook,ecoinvent39,RER market average,REFS!J16:P16,DB values differ from the workbook (0.01028 vs 0.3548 kg CO2e/kWh; finding F4); DB values not traced
+upstream_database,13,electricity_consumed,workbook,ecoinvent39,RER market average,REFS!J16:P16,"Values match the workbook row, which names ecoinvent 3.9, RER market average; not checked against ecoinvent itself. Until 0.4.0: 0.01028 kg CO2e and 0.0000396 kg PO4e per kWh, described in the code as Norway hydropower (dossier C5)"
 upstream_database,14,transport_tractor_trailer,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,15,marginal_electricity,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,16,concentrate_feed,workbook,farm_lca_workbook,primary source not traced,REFS!J20:P20,kg CO2e 0.577 vs workbook 0.56 (finding F3); other values match

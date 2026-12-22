@@ -1263,7 +1263,7 @@ class LCADataManager:
             float: The upstream emissions co2e factor for electricity.
         """
         return self.loader_class.upstream.get_upstream_kg_co2e("electricity_consumed"
-        )  # based on Norway hydropower
+        )  # European (RER) market average, ecoinvent 3.9
     
 
     def get_upstream_electricity_po4e(self):
@@ -1273,7 +1273,7 @@ class LCADataManager:
         Returns:
             float: The upstream emissions po4e factor for electricity.
         """
-        return self.loader_class.upstream.get_upstream_kg_po4e("electricity_consumed") # based on Norway hydropower
+        return self.loader_class.upstream.get_upstream_kg_po4e("electricity_consumed")  # European (RER) market average, ecoinvent 3.9
     
 
     def get_upstream_AN_fertiliser_co2e(self):
