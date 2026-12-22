@@ -101,8 +101,8 @@ def main():
         'an_n_fert': [2072487.127],
         'urea_n_fert': [2072487],
         'total_urea_abated': [17310655.18],
-        'total_p_fert': [1615261.859],
-        'total_k_fert': [3922778.8],
+        'total_p_fert': [1615261.859],  # kg elemental P (not P2O5)
+        'total_k_fert': [3922778.8],  # kg elemental K (not K2O)
         'diesel_kg': [0],
         'elec_kwh': [0]
     }

@@ -41,7 +41,7 @@ INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','87d145ab7fca31583c438ebb000ff03c01bf145fd61b337a4d5fcd8f4af22d3e');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','7c822775e2a312c33e54081a4ebf85dddbdc7d96f5f3afc4e2d4295b6ca0d740');
 INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','76ee3fa1e9d1e73daeda1e1af67b1adfd972224f7fef01dba6c5dbd56d2bfd6c');
-INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','805bb66d333fac73e0a7bced8f66176cfa64a62a2da66bf926d4afc2259bbaf0');
+INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','ca3256c04376e0ba1101a25113466db1848f40eb1faada71737364b05d9489f3');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','383aa62ec0300fa4d1891f2279278f00eeeef827484f7d450e6a5de638ac54d3');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
@@ -777,8 +777,8 @@ INSERT INTO "row_sources" VALUES('concentrate_database',11,'Semolina','not_trace
 INSERT INTO "row_sources" VALUES('concentrate_database',12,'Banana','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
 INSERT INTO "row_sources" VALUES('upstream_database',1,'ammonium_nitrate_fertiliser','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',2,'urea_fert','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
-INSERT INTO "row_sources" VALUES('upstream_database',3,'triple_superphosphate','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
-INSERT INTO "row_sources" VALUES('upstream_database',4,'potassium_chloride','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
+INSERT INTO "row_sources" VALUES('upstream_database',3,'triple_superphosphate','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; per kg P2O5: the package converts total_p_fert (kg elemental P) with units.P_TO_P2O5 (dossier Q7b). Workbook author (2026-12-22): ecoinvent and CML; version not given');
+INSERT INTO "row_sources" VALUES('upstream_database',4,'potassium_chloride','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; per kg K2O: the package converts total_k_fert (kg elemental K) with units.K_TO_K2O (dossier Q7b). Workbook author (2026-12-22): ecoinvent and CML; version not given');
 INSERT INTO "row_sources" VALUES('upstream_database',5,'lime','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',6,'agrochemicals','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',7,'ww_seed','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');

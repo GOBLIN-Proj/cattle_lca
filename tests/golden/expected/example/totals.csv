@@ -13,7 +13,7 @@ farm_id,class,method,value
 2018,ClimateChangeTotals,Total_storage_N2O_direct,133897.1927099801
 2018,ClimateChangeTotals,Total_storage_N2O_indirect,71688.44985916924
 2018,ClimateChangeTotals,co2_from_concentrate_production,152670587.95704317
-2018,ClimateChangeTotals,upstream_and_inputs_and_fuel_co2,84753740.987188
+2018,ClimateChangeTotals,upstream_and_inputs_and_fuel_co2,89364432.56864904
 2018,EutrophicationTotals,fertiliser_soils_P_LEACH_EP,148281.0386562
 2018,EutrophicationTotals,fertiliser_soils_P_LEACH_PO4e_cml,148281.0386562
 2018,EutrophicationTotals,grazing_soils_P_LEACH_EP,444718.923364445
@@ -41,7 +41,7 @@ farm_id,class,method,value
 2018,EutrophicationTotals,total_manure_NH3_PO4e_cml,1384890.5086430414
 2018,EutrophicationTotals,total_manure_eutrophication_marine_ef31,364028.36227188515
 2018,EutrophicationTotals,total_manure_eutrophication_terrestrial_ef31,4293160.5767934285
-2018,EutrophicationTotals,upstream_and_inputs_and_fuel_po4,84753740.987188
+2018,EutrophicationTotals,upstream_and_inputs_and_fuel_po4,89364432.56864904
 2018,AirQualityTotals,total_fertiliser_soils_NH3_AQ,971454.9554454706
 2018,AirQualityTotals,total_grazing_soils_NH3_AQ,3507794.1637471826
 2018,AirQualityTotals,total_manure_NH3_AQ,3258565.9026895096
@@ -70,5 +70,5 @@ farm_id,class,method,value
 2018,Upstream,diesel_PO4,0.0
 2018,Upstream,elec_CO2,0.0
 2018,Upstream,elec_PO4,0.0
-2018,Upstream,fert_upstream_CO2,84753740.987188
-2018,Upstream,fert_upstream_EP,166069.42858195998
+2018,Upstream,fert_upstream_CO2,89364432.56864904
+2018,Upstream,fert_upstream_EP,261172.95371001645

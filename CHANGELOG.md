@@ -51,6 +51,7 @@
 
   The old `Emissions_Factors` getters return the converted fraction, as they did in 0.3.1.
 - **P lost to water from fertiliser falls: urea and CAN are no longer counted as phosphorus** (below). `total_fertiliser_soils_P_leach`, `fertiliser_soils_P_LEACH_PO4e_cml`, `total_fertiliser_soils_PO4e_cml` (= `total_fertilser_soils_EP`) and the fertiliser EF 3.1 freshwater result. National 2020: 13.3 → 1.9 kt P. Same methods and arguments; no code change is needed downstream. `FertiliserInputs.urea_P_leach` and `n_fertiliser_P_leach` now return 0 with a `DeprecationWarning`, and will be removed in the next release.
+- **Fertiliser P and K are kg of elemental P and K** (below). Pass `total_p_fert` and `total_k_fert` as elemental P and K, as in the national fertiliser statistics (CSO, from DAFM), not as P2O5 and K2O. The footprint of making the fertiliser (`Upstream.fert_upstream_CO2`, `fert_upstream_EP` and the two `upstream_and_inputs_and_fuel_*` totals) now converts them to the oxide first, so it rises: national 2020 fertiliser upstream CO2e +7.1%, PO4e +65%. P lost to water does not change. Same methods and arguments; no code change is needed downstream.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
 
   | 0.3.1 name | 0.4.0 name |
@@ -711,7 +712,28 @@
   - **Downstream** (read only; no code change needed). goblin_lite and geo_goblin_py call `total_fertilser_soils_EP`; their soils eutrophication from fertiliser falls. No consumer calls `urea_P_leach` or `n_fertiliser_P_leach`. sheep_lca and crop_lca have the same error in their own code (noted for their reviews).
   - **Decision record:** the review dossier Q7 (owner, 2026-12-22). This commit.
 
+- **Fertiliser P and K: one input was read in two units (bug; changes results).**
+  - **What happens physically.** Making phosphate fertiliser (triple superphosphate) and potash (potassium chloride) emits CO2 and eutrophying substances at the mine and factory. The database gives those footprints per kg of the nutrient written as its oxide: 2.02 kg CO2e and 0.0453 kg PO4e per kg P2O5; 0.495 kg CO2e and 0.000766 kg PO4e per kg K2O (`upstream.csv`, from the Farm LCA workbook, `REFS!K6`, `K7`). 1 kg of P is 2.29 kg of P2O5, and 1 kg of K is 1.20 kg of K2O.
+  - **What was wrong.** `total_p_fert` had no stated unit. P lost to water read it as kg P (× 0.03, then × 3.06 kg PO4e per kg P). The fertiliser footprint read the same number as kg P2O5, and `total_k_fert` as kg K2O, with no conversion. Whatever a caller passed, one of the two was wrong. The workbook takes elemental P and K and converts for the footprint only (`Farm!AL4`: P × 142/62, K × 94/78).
+  - **Now.** `total_p_fert` and `total_k_fert` are kg of elemental P and K, as stated in the docstrings, the README example and the interface. This is the unit of the national statistics: CSO Fertiliser Sales, compiled by DAFM, "Phosphorus (P)", "Potassium (K)" (2020: 44,259 t P, 118,016 t K); the Teagasc Fertiliser Use Survey 2005-2015 states its figures, which track DAFM's sales, in elemental form. FAOSTAT carries the same numbers under its "P2O5" and "K2O" labels. The footprint converts with two new constants in `units.py`, from molecular weights: `P_TO_P2O5` = 141.94 / 61.95 = 2.2913 and `K_TO_K2O` = 94.20 / 78.20 = 1.2046 (Teagasc: 2.291 and 1.205). P lost to water is unchanged.
+  - **Worked case:** 1,000 kg P and 1,000 kg K. Making the P fertiliser: 1,000 × 2.02 = **2,020 → 4,628 kg CO2e** (2,291 kg P2O5 × 2.02). Making the K fertiliser: 1,000 × 0.495 = **495 → 596 kg CO2e** (1,205 kg K2O). P lost to water stays 30 kg P.
+  - **National 2020**, fertiliser upstream footprint:
+
+    | | before | after |
+    |---|---|---|
+    | grassland_production's 2020 fertiliser (P 62,440 t, K 142,261 t): CO2e, Mt | 2.514 | 2.691 (+7.1%; P 126.1 → 289.0 kt, K 70.4 → 84.8 kt) |
+    | the same, PO4e, kt | 5.67 | 9.35 (+65%) |
+    | CSO P and K (44,259 t, 118,016 t): CO2e, Mt | 2.465 | 2.592 (+5.2%) |
+    | the same, PO4e, kt | 4.83 | 7.44 (+54%) |
+    | P lost to water; every on-farm emission | | unchanged |
+
+    The national inventory covers neither P nor K, nor the footprint of making fertiliser.
+  - **Golden tests** (the README example's fertiliser): `fert_upstream_CO2` 84,754 → 89,364 t CO2e (+5.4%); `fert_upstream_EP` 166.1 → 261.2 t PO4e (+57%). Nothing else changes.
+  - **Downstream** (read only; no code change needed). No consumer calls `fert_upstream_*` or `upstream_and_inputs_and_fuel_*`. grassland_production's 2020 figure of 62,440 t P has no recorded source and is above the national 44,259 t; noted for its review. sheep_lca has the same upstream methods and is to copy this change (owner, 2026-12-22).
+  - **Decision record:** the review dossier Q7b (owner, 2026-12-22). This commit.
+
 ### Added
+- **Fertiliser upstream unit test** (`tests/fertiliser_upstream_unit_test.py`): the worked case; the P and K conversions against the Teagasc appendix; each footprint the sum of its parts with the oxide conversion; P lost to water still read as P.
 - **Fertiliser P leaching test** (`tests/fertiliser_p_leach_test.py`): the worked case; urea, protected urea and other N give no P; P leached = fertiliser P × 0.03; the two old methods warn and return 0; the totals do not warn.
 - **Fertiliser ammonia test** (`tests/urea_nh3_test.py`): the three values as printed, their unit and source, the old columns gone and named in the notes and docstrings, the conversion to FracGASF, protected urea = urea × 0.215, the worked case, the old getters warning and converting, and the national 2020 total within 2% of the inventory.
 - **Energy balance test** (`tests/concentrate_energy_test.py`): the concentrate's values and sources, protein on the same dry matter, the balance for every cohort, the two grass figures equal, the worked dairy cow, and the share of concentrate reading the digestibility.
@@ -758,8 +780,8 @@
 
 ### Known issues (found in the review, not yet changed)
 - **The share of P that leaches, 3% (`Frac_P_Leach`),** is from the Farm LCA workbook (`REFS!B47`). Its author gives it as an expert judgement by P. Withers, first used in the paper the farm model started from (GCB Bioenergy, doi:10.1111/gcbb.12189); the paper has not yet been checked. It is applied to P from animals and from fertiliser.
-- **Fertiliser P may have a unit mismatch.** `total_p_fert` (from grassland_production) is leached as P, while the production footprint of triple superphosphate in the database is per kg P2O5. Which one grassland_production sends is still to be traced.
 - **sheep_lca has the same P2O5-as-P error** (`lca.py:583, 1000`), noted for its review. Sheep's statutory rates are in the same table.
+- `upstream_and_inputs_and_fuel_po4` adds the CO2e of electricity and fertiliser (`elec_CO2`, `fert_upstream_CO2`) into a PO4e total (C5). No consumer calls it.
 - The CML eutrophication weights (0.35, 0.42, 3.06 kg PO4e) are confirmed as CML by the Farm LCA workbook author, but the CML version and document are not held (status `workbook`).
 - Ammonia: the ammoniacal N is set back to 60% of the N left at each step. The inventory carries it forward from step to step, adds 10% of the organic N in slurry stores, and counts the dairy cows' collecting yards (0.225 of the ammoniacal N there). None of this is done here.
 - `biodigester`: ammonia 0.1 for both house and store (Farm LCA workbook). The house value should be that of a slurry house (0.277). Its methane factor, 0.0959, is that of a leaky, low-quality digester with a gastight digestate store (IPCC 2019 Table 10.17, p. 10.69); a good plant is 0.01. Digestion is to be reviewed as a whole; no herd file uses it.

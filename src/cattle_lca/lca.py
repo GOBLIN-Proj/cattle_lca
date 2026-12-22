@@ -1626,7 +1626,7 @@ class FertiliserInputs:
         Calculates the amount of phosphorus leached due to the application of phosphorus fertilisers.
 
         Parameters:
-            total_p_fert (float): Total amount of phosphorus fertiliser applied (kg).
+            total_p_fert (float): Phosphorus fertiliser applied, kg of elemental P (not P2O5).
 
         Returns:
             float: Total phosphorus leached from phosphorus fertiliser application (kg).
@@ -1787,8 +1787,10 @@ class Upstream:
             total_n_fert (float): Total nitrogen fertilizer applied (kg).
             total_urea (float): Total urea applied (kg).
             total_urea_abated (float): Total abated urea applied (kg).
-            total_p_fert (float): Total phosphorus fertilizer applied (kg).
-            total_k_fert (float): Total potassium fertilizer applied (kg).
+            total_p_fert (float): Phosphorus fertiliser applied, kg of elemental P (not P2O5); converted to P2O5
+                (units.P_TO_P2O5) for the triple superphosphate factor, which is per kg P2O5.
+            total_k_fert (float): Potassium fertiliser applied, kg of elemental K (not K2O); converted to K2O
+                (units.K_TO_K2O) for the potassium chloride factor, which is per kg K2O.
             total_lime_fert (float): Total lime fertilizer applied (kg).
 
         Returns:
@@ -1804,8 +1806,8 @@ class Upstream:
             (total_n_fert * AN_fert_CO2)
             + (total_urea * Urea_fert_CO2)
             + (total_urea_abated * Urea_fert_CO2)
-            + (total_p_fert * Triple_superphosphate)
-            + (total_k_fert * Potassium_chloride)
+            + (total_p_fert * units.P_TO_P2O5 * Triple_superphosphate)
+            + (total_k_fert * units.K_TO_K2O * Potassium_chloride)
             + (total_lime_fert * Lime)
         )
 
@@ -1819,8 +1821,10 @@ class Upstream:
             total_n_fert (float): Total nitrogen fertilizer applied (kg).
             total_urea (float): Total urea applied (kg).
             total_urea_abated (float): Total abated urea applied (kg).
-            total_p_fert (float): Total phosphorus fertilizer applied (kg).
-            total_k_fert (float): Total potassium fertilizer applied (kg).
+            total_p_fert (float): Phosphorus fertiliser applied, kg of elemental P (not P2O5); converted to P2O5
+                (units.P_TO_P2O5) for the triple superphosphate factor, which is per kg P2O5.
+            total_k_fert (float): Potassium fertiliser applied, kg of elemental K (not K2O); converted to K2O
+                (units.K_TO_K2O) for the potassium chloride factor, which is per kg K2O.
             total_lime_fert (float): Total lime fertilizer applied (kg).
 
         Returns:
@@ -1836,8 +1840,8 @@ class Upstream:
             (total_n_fert * AN_fert_PO4)
             + (total_urea * Urea_fert_PO4)
             + (total_urea_abated * Urea_fert_PO4)
-            + (total_p_fert * Triple_superphosphate)
-            + (total_k_fert * Potassium_chloride)
+            + (total_p_fert * units.P_TO_P2O5 * Triple_superphosphate)
+            + (total_k_fert * units.K_TO_K2O * Potassium_chloride)
             + (total_lime_fert * Lime)
         )
 
@@ -2548,8 +2552,8 @@ class ClimateChangeTotals:
         - total_n_fert: The total amount of nitrogen fertilizer used, in kilograms.
         - total_urea: The total amount of urea used, in kilograms.
         - total_urea_abated: The total amount of abated urea (urea treated to reduce emissions) used, in kilograms.
-        - total_p_fert: The total amount of phosphorus fertilizer used, in kilograms.
-        - total_k_fert: The total amount of potassium fertilizer used, in kilograms.
+        - total_p_fert: Phosphorus fertiliser used, kg of elemental P (not P2O5).
+        - total_k_fert: Potassium fertiliser used, kg of elemental K (not K2O).
         - total_lime_fert: The total amount of lime fertilizer used, in kilograms.
 
         Returns:
@@ -2797,7 +2801,7 @@ class EutrophicationTotals:
         P leached (total_fertiliser_soils_P_leach) x 3.06.
 
         Parameters:
-            total_urea, total_urea_abated, total_n_fert, total_p_fert: amounts of fertiliser applied.
+            total_urea, total_urea_abated, total_n_fert: kg N applied; total_p_fert: kg elemental P applied.
 
         Returns:
             float: kg PO4e per year.
@@ -2817,7 +2821,7 @@ class EutrophicationTotals:
 
         Parameters:
             total_urea, total_urea_abated, total_n_fert: kg N applied (not used here).
-            total_p_fert: kg P applied as fertiliser.
+            total_p_fert: kg of elemental P (not P2O5) applied as fertiliser.
 
         Returns:
             float: kg P per year.
@@ -2873,7 +2877,7 @@ class EutrophicationTotals:
         Calculates total eutrophication potential from fertilizer application on soils.
         
         Parameters:
-            total_urea, total_urea_abated, total_n_fert, total_p_fert: Amounts of different fertilizers applied.
+            total_urea, total_urea_abated, total_n_fert: kg N applied; total_p_fert: kg elemental P applied.
         
         Returns:
             Total eutrophication potential from fertilizer application.
@@ -2913,7 +2917,7 @@ class EutrophicationTotals:
         Calculates total phosphorus emissions from upstream activities, inputs, and fuel related to livestock production.
         
         Parameters:
-            diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert: Quantities of inputs used.
+            diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert: Quantities of inputs used (P and K as kg elemental P and K).
         
         Returns:
             Total phosphorus emissions from upstream activities.

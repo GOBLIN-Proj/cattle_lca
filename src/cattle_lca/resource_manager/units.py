@@ -19,6 +19,8 @@ To add a constant, add it here with its entry; ``tests/constants_test.py`` check
 C_TO_CO2 = 44 / 12  # kg C to kg CO2
 N2O_N_TO_N2O = 44 / 28  # kg N2O-N to kg N2O
 NH3_N_TO_NH3 = 17 / 14  # kg NH3-N to kg NH3
+P_TO_P2O5 = (2 * 30.973762 + 5 * 15.999) / (2 * 30.973762)  # kg P to kg P2O5 (2.2913)
+K_TO_K2O = (2 * 39.0983 + 15.999) / (2 * 39.0983)  # kg K to kg K2O (1.2046)
 
 # methane
 CH4_KG_PER_M3 = 0.67  # m3 CH4 to kg CH4
@@ -42,8 +44,8 @@ PER_HUNDRED_THOUSAND = 10**-5
 _CHECKED = "2026-12-15"
 
 
-def _source(unit, source, check_result="current"):
-    return {"unit": unit, "source": source, "checked_on": _CHECKED, "check_result": check_result}
+def _source(unit, source, check_result="current", checked_on=_CHECKED):
+    return {"unit": unit, "source": source, "checked_on": checked_on, "check_result": check_result}
 
 
 SOURCES = {
@@ -51,6 +53,14 @@ SOURCES = {
     "N2O_N_TO_N2O": _source(
         "kg N2O (kg N2O-N)-1", "Molecular weights, 44/28; IPCC 2019 Refinement, Vol. 4, Ch. 11, p. 11.11"),
     "NH3_N_TO_NH3": _source("kg NH3 (kg NH3-N)-1", "Molecular weights, 17/14"),
+    "P_TO_P2O5": _source(
+        "kg P2O5 (kg P)-1",
+        "Molecular weights, P2O5 / 2 P, IUPAC standard atomic weights (P 30.973762, O 15.999); Teagasc Fertiliser Use "
+        "Survey 2005-2015 (Dillon et al. 2018), appendix: 2.291", checked_on="2026-12-22"),
+    "K_TO_K2O": _source(
+        "kg K2O (kg K)-1",
+        "Molecular weights, K2O / 2 K, IUPAC standard atomic weights (K 39.0983, O 15.999); Teagasc Fertiliser Use "
+        "Survey 2005-2015 (Dillon et al. 2018), appendix: 1.205", checked_on="2026-12-22"),
     "CH4_KG_PER_M3": _source(
         "kg CH4 (m3 CH4)-1",
         "IPCC Vol. 4, Ch. 10, Eq 10.23: 2006 Guidelines p. 10.41-10.42; 2019 Refinement p. 10.64 (same value)"),

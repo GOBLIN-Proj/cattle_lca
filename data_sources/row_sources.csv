@@ -45,8 +45,8 @@ concentrate_database,11,Semolina,not_traced,none,,none,Feed type from the Latin 
 concentrate_database,12,Banana,not_traced,none,,none,Feed type from the Latin America version; kept as a type
 upstream_database,1,ammonium_nitrate_fertiliser,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,2,urea_fert,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
-upstream_database,3,triple_superphosphate,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
-upstream_database,4,potassium_chloride,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
+upstream_database,3,triple_superphosphate,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row; per kg P2O5: the package converts total_p_fert (kg elemental P) with units.P_TO_P2O5 (dossier Q7b). Workbook author (2026-12-22): ecoinvent and CML; version not given"
+upstream_database,4,potassium_chloride,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row; per kg K2O: the package converts total_k_fert (kg elemental K) with units.K_TO_K2O (dossier Q7b). Workbook author (2026-12-22): ecoinvent and CML; version not given"
 upstream_database,5,lime,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,6,agrochemicals,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,7,ww_seed,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
