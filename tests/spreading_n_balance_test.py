@@ -52,11 +52,11 @@ class SpreadingNBalanceTestCase(unittest.TestCase):
                     self.assertAlmostEqual(accounted, self.house.net_excretion_HOUSED(a), places=9)
 
     def test_dairy_cow(self):
-        """45.167 kg N indoors - 7.507 NH3 house - 1.130 NH3 store - 0.226 direct N2O - 0.678 N2 = 35.627 (36.305 before
-        F28, 36.289 before C7)."""
+        """43.385 kg N indoors - 7.211 NH3 house - 1.085 NH3 store - 0.217 direct N2O - 0.651 N2 = 34.222 (35.627 before
+        C9, 36.305 before F28, 36.289 before C7)."""
         cow = self._cattle(self._collection("tank_liquid_covered"))["dairy_cows"]
-        self.assertAlmostEqual(self.store.STORAGE_N2(cow), 0.678, places=3)
-        self.assertAlmostEqual(self.spread.net_excretion_SPREAD(cow), 35.627, places=3)
+        self.assertAlmostEqual(self.store.STORAGE_N2(cow), 0.651, places=3)
+        self.assertAlmostEqual(self.spread.net_excretion_SPREAD(cow), 34.222, places=3)
 
     def test_n2_is_three_times_the_direct_n2o_in_every_store(self):
         for store in STORES:
@@ -72,7 +72,7 @@ class SpreadingNBalanceTestCase(unittest.TestCase):
     def test_the_ratio_is_read_from_the_database(self):
         cow = self._cattle(self._collection("tank_liquid_covered"))["dairy_cows"]
         with mock.patch.object(LCADataManager, "get_ratio_n2_to_n2o_manure_storage", lambda self: 0):
-            self.assertAlmostEqual(self.spread.net_excretion_SPREAD(cow), 36.305, places=3)
+            self.assertAlmostEqual(self.spread.net_excretion_SPREAD(cow), 34.872, places=3)
 
     def test_the_ratio_is_marked_as_the_ipcc_2019_method(self):
         with sqlite3.connect(os.path.join(get_local_dir(), DATABASE_FILE)) as con:

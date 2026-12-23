@@ -44,7 +44,7 @@ class Energy:
         ratio_of_net_energy_maintenance(animal): Calculates the ratio of net energy available for maintenance.
         ratio_of_net_energy_growth(animal): Calculates the ratio of net energy available for growth.
         net_energy_for_maintenance(animal): Calculates the net energy required for maintaining basic physiological functions.
-        net_energy_for_activity(animal): Calculates the additional net energy required for animal activities based on grazing type.
+        net_energy_for_activity(animal): Calculates the additional net energy for walking and grazing, for the share of the day outdoors.
         net_energy_for_weight_gain(animal): Calculates the net energy required for animal growth.
         net_energy_for_lactation(animal): Calculates the net energy required for lactation.
         net_energy_for_pregnancy(animal): Calculates the net energy required during pregnancy.
@@ -142,8 +142,8 @@ class Energy:
 
     def net_energy_for_activity(self, animal):
         """
-        Calculates the net energy required for activities, based on the type of feeding situation (grazing type).
-        This includes the energy required for movements and other physical activities other than those for basic maintenance.
+        Calculates the net energy required for activity: walking and grazing to get feed, on top of maintenance.
+        It is charged for the share of the day the animal is outdoors.
 
         Parameters:
         ----------
@@ -153,13 +153,20 @@ class Energy:
         Returns:
         -------
         float
-            The net energy required for activities.
+            The net energy required for activities, MJ per head per day.
 
         Notes:
         -----
-        This uses the net energy for maintenance, multiplied by the coefficient for the animal's specific feed situation.
+        IPCC Eq 10.4, NEa = Ca x NEm, with Ca from Table 10.5 (the same in 2006 and 2019): the animal's grazing type
+        outdoors, stall (0) indoors, weighted by its hours, as the IPCC asks when feeding situations are mixed in a year.
+        Until 0.4.0 the grazing Ca was charged for all 24 hours, as in the Farm LCA workbook (Milking_cows!I4; dossier C9).
         """
-        return self.data_manager_class.get_grazing_type(animal.grazing)() * self.net_energy_for_maintenance(animal)
+        outdoors = animal.t_outdoors / units.HOURS_PER_DAY
+        ca_outdoors = self.data_manager_class.get_grazing_type(animal.grazing)()
+        ca_indoors = self.data_manager_class.get_grazing_type("stall")()
+        coefficient = ca_outdoors * outdoors + ca_indoors * (1 - outdoors)
+
+        return coefficient * self.net_energy_for_maintenance(animal)
 
     def net_energy_for_weight_gain(self, animal):
         """

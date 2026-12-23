@@ -83,10 +83,11 @@ class VolatileSolidsTestCase(unittest.TestCase):
         self.assertAlmostEqual(year, 259.9 + 758.6, delta=10)
 
     def test_dairy_cow_by_hand(self):
-        """46.9 MJ concentrate and 225.7 MJ forage a day, 43.4% indoors: 3.34 kg (inventory 3.26; 3.42 before dossier G2)."""
+        """46.9 MJ concentrate and 217.1 MJ forage a day, 43.4% indoors: 3.23 kg (inventory 3.26; 3.34 before
+        dossier C9, 3.42 before G2)."""
         a = self.herd.dairy_cows
         vs = self.grazing.volatile_solids_excretion_rate_GRAZING(a) + self.housing.volatile_solids_excretion_rate_HOUSED(a)
-        self.assertAlmostEqual(vs, 3.34, delta=0.01)
+        self.assertAlmostEqual(vs, 3.23, delta=0.01)
 
     def test_grazing_is_whole_vs_times_time_outdoors(self):
         for key, a in self._cattle(self.herd):
