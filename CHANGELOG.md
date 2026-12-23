@@ -53,6 +53,7 @@
 - **P lost to water from fertiliser falls: urea and CAN are no longer counted as phosphorus** (below). `total_fertiliser_soils_P_leach`, `fertiliser_soils_P_LEACH_PO4e_cml`, `total_fertiliser_soils_PO4e_cml` (= `total_fertilser_soils_EP`) and the fertiliser EF 3.1 freshwater result. National 2020: 13.3 → 1.9 kt P. Same methods and arguments; no code change is needed downstream. `FertiliserInputs.urea_P_leach` and `n_fertiliser_P_leach` now return 0 with a `DeprecationWarning`, and will be removed in the next release.
 - **Fertiliser P and K are kg of elemental P and K** (below). Pass `total_p_fert` and `total_k_fert` as elemental P and K, as in the national fertiliser statistics (CSO, from DAFM), not as P2O5 and K2O. The footprint of making the fertiliser (`Upstream.fert_upstream_CO2`, `fert_upstream_EP` and the two `upstream_and_inputs_and_fuel_*` totals) now converts them to the oxide first, so it rises: national 2020 fertiliser upstream CO2e +7.1%, PO4e +65%. P lost to water does not change. Same methods and arguments; no code change is needed downstream.
 - **The upstream eutrophication total is now PO4e only, and electricity has the European market footprint** (below). `EutrophicationTotals.upstream_and_inputs_and_fuel_po4` falls by more than 99% for a typical fertiliser mix, because it no longer adds CO2e. Electricity rises from 0.0103 to 0.355 kg CO2e per kWh, so `ClimateChangeTotals.upstream_and_inputs_and_fuel_co2` rises wherever `elec_kwh` is not zero. Same methods and arguments; no code change is needed downstream.
+- **Slightly more N reaches the field with spread manure** (below): `DailySpread.net_excretion_SPREAD` +0.04%, and with it `Total_N2O_Spreading` and the grazing-soil NH3 and eutrophication totals (all under +0.1%). Same method, argument and unit; no code change is needed downstream.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
 
   | 0.3.1 name | 0.4.0 name |
@@ -508,7 +509,7 @@
 
     Fertiliser indirect N2O rises 21% wherever fertiliser is given (the national herd input has none). The factor now matches the inventory, but the NH3 it applies to does not yet: cattle housing and storage lose 70.8 kt NH3-N against 47.7 kt for all animals in 3.B.5. That gap was in the NH3 factors, since corrected (the house and store ammonia entry).
 
-    Small knock-ons: spreading direct N2O −0.08%, grazing eutrophication −0.03%, grazing air-quality NH3 −0.06%. The N sent to spreading subtracts the storage indirect N2O, so a higher EF4 leaves slightly less N in the slurry (Known issues). Nothing else changes: CH4, N excretion and the other NH3 outputs are unchanged.
+    Small knock-ons: spreading direct N2O −0.08%, grazing eutrophication −0.03%, grazing air-quality NH3 −0.06%. The N sent to spreading subtracts the storage indirect N2O, so a higher EF4 leaves slightly less N in the slurry (since corrected, see *Fixed*). Nothing else changes: CH4, N excretion and the other NH3 outputs are unchanged.
   - Decision record: the review dossier D8 (owner, 2026-12-12; Farm LCA workbook author consulted 2026-12-11). This commit.
 - **Spreading N2O counted for the whole herd (changes results).**
   - **What happens physically.** Slurry and dung from the house are stored and then spread on the land. Once spread, part of the N leaves as N2O straight from the soil (direct). More N2O comes later from the NH3 that volatilises and lands elsewhere, and from the N that leaches (indirect). Every animal's manure contributes to both.
@@ -626,6 +627,25 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Fixed
+- **N reaching the field with spread manure: indirect N2O from the store is no longer subtracted (bug; changes results slightly).**
+  - **What happens physically.** Slurry in a store loses some N as ammonia (NH3) and a little as N2O. The rest is spread on the field. The ammonia lands elsewhere, and a small part of it then turns into N2O: the indirect N2O.
+  - **What was wrong.** `DailySpread.net_excretion_SPREAD` subtracted the NH3, the direct N2O and also the indirect N2O. The indirect N2O is made from N that had already left as NH3, so that N was taken off twice.
+  - **Now.** N to the field = N put into the store − direct N2O − NH3 from the store. Source: IPCC 2019 Vol 4 Ch 10, Eq 10.34a (p. 10.95), which has no term for indirect N2O. NID 2026 (p. 182) does not mention one, and the Farm LCA workbook does not subtract it (`AX4`). The indirect N2O itself is still calculated and reported under manure storage, unchanged.
+  - **Factors.** None changes. The term removed was the store's NH3-N × EF4 (0.014, NID 2026 p. 184).
+  - **Worked case: dairy cow, 2020, covered slurry tank**, kg N a year: 45.167 excreted indoors − 7.507 NH3 in the house − 1.130 NH3 in the store − 0.226 direct N2O = **36.305** (was 36.289, with 0.016 more taken off).
+  - **National 2020 cattle:**
+
+    | | before | now |
+    |---|---|---|
+    | N reaching the field, kt N | 157.638 | 157.707 |
+    | spreading N2O (`Total_N2O_Spreading`), t N2O | 2,481.9 | 2,483.0 |
+    | grazing and spreading NH3 (`total_grazing_soils_NH3_AQ`), kt NH3-N | 41.660 | 41.674 |
+    | grazing and spreading eutrophication (`total_grazing_soils_PO4e_cml`), kt PO4e | 39.740 | 39.749 |
+
+    N leached and the EF 3.1 marine and terrestrial results for grazing soils rise by 0.02 to 0.03%. Storage N2O, CH4, N excreted, feed and P do not change.
+  - **Not included:** N2 lost from the store, which the IPCC equation also takes off (*Known issues*).
+  - **Test:** `tests/spreading_n_balance_test.py`: for every cohort and store, the N reaching the field plus the losses equals the N excreted indoors.
+  - **Decision record:** the review dossier C7 (owner, 2026-12-23). This commit.
 - **One energy balance for grass and concentrate (bug; changes results).**
   - **What was wrong.** The package worked out the grass an animal eats twice, by two formulas that disagreed.
     - Behind enteric CH4, N and volatile solids (`Energy.gross_energy_from_grass`): grass GE = digestible energy required ÷ forage digestibility (70%) − concentrate GE. This takes away the concentrate's *gross* energy, as if the concentrate were no more digestible than grass.
@@ -814,7 +834,7 @@
 - Silage is taken to be all the forage eaten indoors and none of that eaten outdoors. The inventory's diets have less silage than the time indoors suggests (dairy cow 27.6% of forage energy, 2020; IIR 2026 Annex E, Table E.6).
 - The N excreted by an animal is split between house and pasture by time, at the protein of its whole year's diet, although the grass eaten outdoors holds more protein than silage.
 - The 18.5% protein of `irish_grass` in `grass_database` is no longer read for that forage, but still counts in the `average` forage.
-- The N sent to spreading subtracts the storage indirect N2O, which comes from NH3 already subtracted (C7; about +0.2% N to spreading if removed).
+- N2 lost from the manure store is not subtracted before spreading. IPCC 2019 Eq 10.34a/b takes it off (3 × the direct N2O, Table 10.23), and so does the national ammonia inventory (IIR 2026 p. 115); the Farm LCA workbook does not. Subtracting it would lower the N reaching the field by 1.9% (national 2020: 157.7 → 154.8 kt).
 - Forage digestibility is a calibrated 70% for all forage and all year (above). A housed animal eats no less digestible feed than a grazing one, so a scenario that changes the hours indoors does not change feed intake or enteric CH4. Working out feed by the inventory's INRA energy system is a possible later project.
 - The combined N2O factor of grazing is now 0.00844, against the NID's 0.0086.
 - Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.83 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.

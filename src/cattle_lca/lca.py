@@ -1267,7 +1267,9 @@ class DailySpread:
 
     def net_excretion_SPREAD(self, animal):
         """
-        Calculates the net nitrogen excretion (Nex) from manure storage, accounting for losses.
+        Calculates the nitrogen that reaches the field with spread manure (kg N/head/year): the N put into the
+        store, less the direct N2O and the NH3 lost from it (IPCC 2019 Eq 10.34a). The indirect N2O is not taken
+        off: it forms from that NH3 after it has left the store.
         
         Parameters:
             animal (Animal): An instance of the Animal class containing relevant data for the animal.
@@ -1278,9 +1280,8 @@ class DailySpread:
         nex_storage = self.storage_class.net_excretion_STORAGE(animal)
         direct_n2o = self.storage_class.STORAGE_N2O_direct(animal)
         nh3_emissions = self.storage_class.nh3_emissions_per_year_STORAGE(animal)
-        indirect_n2o = self.storage_class.STORAGE_N2O_indirect(animal)
 
-        return nex_storage - direct_n2o - nh3_emissions - indirect_n2o
+        return nex_storage - direct_n2o - nh3_emissions
 
     def total_ammonia_nitrogen_nh4_SPREAD(self, animal):
         """

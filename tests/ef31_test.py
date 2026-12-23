@@ -68,10 +68,10 @@ class EF31TestCase(unittest.TestCase):
         h = self.herd
         self.assertAlmostEqual(self.ep.total_grazing_soils_eutrophication_freshwater_ef31(h) / 1e6, 1.685, places=3)
         marine = self.ep.total_manure_eutrophication_marine_ef31(h) + self.ep.total_grazing_soils_eutrophication_marine_ef31(h)
-        self.assertAlmostEqual(marine / 1e6, 49.03, places=2)
+        self.assertAlmostEqual(marine / 1e6, 49.04, places=2)
         terrestrial = (self.ep.total_manure_eutrophication_terrestrial_ef31(h)
                        + self.ep.total_grazing_soils_eutrophication_terrestrial_ef31(h))
-        self.assertAlmostEqual(terrestrial / 1e6, 104.32, places=2)
+        self.assertAlmostEqual(terrestrial / 1e6, 104.33, places=2)
 
 
 class EF31TableTestCase(unittest.TestCase):
