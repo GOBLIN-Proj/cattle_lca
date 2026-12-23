@@ -1096,6 +1096,8 @@ class StorageStage:
         Calculates the methane emissions from manure storage per year.
     STORAGE_N2O_direct(animal):
         Calculates direct nitrous oxide emissions from manure storage.
+    STORAGE_N2(animal):
+        Calculates the nitrogen lost from manure storage as N2 (IPCC 2019 Refinement).
     nh3_emissions_per_year_STORAGE(animal):
         Calculates the total ammonia emissions per year from manure storage.
     STORAGE_N2O_indirect(animal):
@@ -1182,6 +1184,23 @@ class StorageStage:
             animal.mm_storage, animal.cohort
         )
 
+    def STORAGE_N2(self, animal):
+        """
+        Calculates the nitrogen lost from manure storage as N2 (kg N/head/year): the direct N2O of the store x the ratio
+        of N2 to N2O. Method: IPCC 2019 Refinement, Eq 10.34b and Table 10.23 (new in 2019; the 2006 Guidelines have
+        no N2 factor). N2 is not a greenhouse gas: it only lowers the N that reaches the field.
+
+        Parameters:
+        ----------
+        animal : object
+            The animal object containing relevant waste management information.
+
+        Returns:
+        -------
+        float
+            N lost as N2 from manure storage.
+        """
+        return self.STORAGE_N2O_direct(animal) * self.data_manager_class.get_ratio_n2_to_n2o_manure_storage()
 
     def nh3_emissions_per_year_STORAGE(self, animal):
         """
@@ -1268,8 +1287,8 @@ class DailySpread:
     def net_excretion_SPREAD(self, animal):
         """
         Calculates the nitrogen that reaches the field with spread manure (kg N/head/year): the N put into the
-        store, less the direct N2O and the NH3 lost from it (IPCC 2019 Eq 10.34a). The indirect N2O is not taken
-        off: it forms from that NH3 after it has left the store.
+        store, less the direct N2O, the N2 and the NH3 lost from it. Method: IPCC 2019 Refinement, Eq 10.34a and
+        10.34b. The indirect N2O is not taken off: it forms from that NH3 after it has left the store.
         
         Parameters:
             animal (Animal): An instance of the Animal class containing relevant data for the animal.
@@ -1279,9 +1298,10 @@ class DailySpread:
         """
         nex_storage = self.storage_class.net_excretion_STORAGE(animal)
         direct_n2o = self.storage_class.STORAGE_N2O_direct(animal)
+        n2 = self.storage_class.STORAGE_N2(animal)
         nh3_emissions = self.storage_class.nh3_emissions_per_year_STORAGE(animal)
 
-        return nex_storage - direct_n2o - nh3_emissions
+        return nex_storage - direct_n2o - n2 - nh3_emissions
 
     def total_ammonia_nitrogen_nh4_SPREAD(self, animal):
         """

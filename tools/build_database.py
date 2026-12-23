@@ -86,7 +86,7 @@ SOURCES_DIR = os.path.join(ROOT, "data_sources")
 DB_DIR = os.path.join(ROOT, "src", "cattle_lca", "database")
 TEST_DATA = os.path.join(ROOT, "tests", "data")
 
-SCHEMA_VERSION = "10"
+SCHEMA_VERSION = "11"
 COUNTRY_TABLES = ["emissions_factors_database", "animal_features_database"]
 TYPE_TABLES = {  # table -> (source file, key column)
     "grass_database": ("grass.csv", "grass_genus"),

@@ -89,10 +89,10 @@ class ManureSpreadingNH3FactorsTestCase(unittest.TestCase):
             self.assertAlmostEqual(r["slurry_share"] + r["solid_share"], 1, places=12)
 
     def test_dairy_cow(self):
-        """36.30 kg N reach the field from a covered tank: 7.57 kg lost as ammonia by splashplate, 4.16 by trailing shoe."""
-        for method, lost in (("broadcast", 7.57), ("trailing shoe", 4.16)):
+        """35.63 kg N reach the field from a covered tank: 7.43 kg lost as ammonia by splashplate, 4.09 by trailing shoe."""
+        for method, lost in (("broadcast", 7.43), ("trailing shoe", 4.09)):
             cow = self._cattle(method)["dairy_cows"]
-            self.assertAlmostEqual(self.spread.net_excretion_SPREAD(cow), 36.30, places=2)
+            self.assertAlmostEqual(self.spread.net_excretion_SPREAD(cow), 35.63, places=2)
             self.assertAlmostEqual(self.spread.nh3_emissions_per_year_SPREAD(cow), lost, places=2)
 
     def test_no_spreading_loses_nothing(self):

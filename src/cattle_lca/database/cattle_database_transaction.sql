@@ -34,13 +34,13 @@ CREATE TABLE "animal_features_database" (
 INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.2,4.20005062680810059e+00,3.6);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
-INSERT INTO "build_info" VALUES('schema_version','10');
-INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','ad21bb6718a1f2aa1e13459b06e1a5bf9556fd7812489f2f943f844549def574');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','a7e0020862cfe08239c128cf13bb4206a93512e9e112757babec5dc4b29314c0');
+INSERT INTO "build_info" VALUES('schema_version','11');
+INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','30dfb083ec3a7449188edb8a2c58714f088a4f246e0f40e9aa57b1fcaa09b359');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','b7ad82471b33ab58eb3fff4e90ccbfc678ef1e27acc8cc4197cf10274653d2ca');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','87d145ab7fca31583c438ebb000ff03c01bf145fd61b337a4d5fcd8f4af22d3e');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','d9aa55ecc0266dd8205f38e2fdd5556cd138abbb40285a00f7febea5f5d58397');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','76ee3fa1e9d1e73daeda1e1af67b1adfd972224f7fef01dba6c5dbd56d2bfd6c');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','2f9148910ac9f14f0b9f6e2734393853a05e8f735694b4e46deefa80c5794249');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','8a354e48123b3f0de25274fe77766782064956852833511aa96a22bc80cbcf42');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','383aa62ec0300fa4d1891f2279278f00eeeef827484f7d450e6a5de638ac54d3');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
@@ -54,7 +54,7 @@ INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_n2o_factors.
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_nh3_factors.csv','04934f86acb842aa9c0ab8a052a553deda0edc82ca704f9243a534b30abd84c2');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_spreading_nh3_factors.csv','8bca3d6b1b92f8179f565bc6f7be814dc1e27726460387c7be443339f33ab4d0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_store_names.csv','b5b75a8957c1e2453da2810a178a4d5c4073d0ce0605896cf304556ab8898fe9');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','916e341daf94cc58f02b6f4866b274e38c36d0eaa8d3b82ba7df3dc24a23af8e');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','f135b7198b6fc12c4b34f3678c8def572b314725687ff57b3a2dde2a6d89ccea');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -152,6 +152,7 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_manure_b0_
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_manure_b0_other_cattle','m3 CH4 (kg VS)-1','B0, maximum methane from manure (Eq 10.23), all other cattle; stored manure and dung at pasture','ipcc','ipcc2019_v4_ch10','Table 10.16A, p. 10.67 (Western Europe)','Milking_cows!R4, AJ4','Was 0.10 for all cattle (Farm LCA workbook, no source; the IPCC value for buffalo). One B0 for stored manure and pasture, as O''Mara (2006, PDF pp. 15, 22) and the inventory','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.16A, p. 10.67; CRT 2026 Table3.B(a)','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_pasture','fraction','MCF, dung deposited at pasture','ipcc','ipcc2019_v4_ch10','Table 10.17, p. 10.69; NID 2026 p. 176','Milking_cows!R4','Was 0.02 (Farm LCA workbook; the IPCC 2006 value for a warm climate). IPCC pairs 0.0047 with B0 0.19 for all animals; the inventory uses each animal''s own B0','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_tan_fraction_of_n','kg TAN (kg N)-1','ammoniacal N (TAN) as a share of N, at pasture, in the house, in the store and at spreading','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!T4, Z4, AF4, AY4','','Farm LCA workbook; NID 2026 text searched, no value given','2026-12-15','not traced');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ratio_n2_to_n2o_manure_storage','kg N2-N (kg N2O-N)-1','N2 lost from stored manure per kg of its direct N2O (R_N2(N2O)); taken off the N that reaches the field','ipcc','ipcc2019_v4_ch10','IPCC 2019 Refinement, Eq 10.34b (NEW) and Table 10.23 (NEW), pp. 10.95 and 10.99; range 1-10; from Webb and Misselbrook (2004)','','IPCC 2019 method: the 2006 Guidelines have no N2 factor, only one total N loss per store (2006 Table 10.23, p. 10.67). The Farm LCA workbook does not take N2 off and NID 2026 (p. 182) does not mention it. Germany uses the same ratio of 3 (German IIR 2026); the national ammonia inventory takes N2 off with EMEP/EEA Guidebook factors (IIR 2026 p. 115). Since 0.4.0 (dossier F28, owner 2026-12-23)','IPCC 2019 Refinement Vol 4 Ch 10, Table 10.23','2026-12-23','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_p_per_n_excreted','kg P2O5 (kg N)-1','P2O5 per kg N in cattle slurry (1.8 / 5); not used since 0.4.0','workbook','farm_lca_workbook','no source note in the workbook','Milking_cows!W4, BE4','Written 1.8/5 in the workbook and used as P until 0.4.0 (a bug: P was 2.3 times too high). It is P2O5: S.I. 605/2017 Table 7, cattle slurry 5.0 kg N and 0.8 kg P (= 1.83 kg P2O5) per m3. Not used since 0.4.0: P excreted comes from p_excretion_by_cohort. Kept for the record','S.I. 605/2017, Schedule 2 Table 7','2026-12-18','superseded');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation_live_weight_energy','MJ (kg live weight)-1','energy in live weight sold, for milk / meat allocation','not_traced','none','','none','Not found in the Farm LCA workbook','Farm LCA workbook formulas searched, not found','2026-12-15','not traced');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation_milk_energy','MJ (kg milk)-1','energy in milk sold, for milk / meat allocation','not_traced','none','','none','Not found in the Farm LCA workbook','Farm LCA workbook formulas searched, not found','2026-12-15','not traced');
@@ -432,11 +433,12 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_manure_b0_other_cattle"	REAL,
 	"ef_mcf_pasture"	REAL,
 	"ef_tan_fraction_of_n"	REAL,
+	"ratio_n2_to_n2o_manure_storage"	REAL,
 	"ef_p_per_n_excreted"	REAL,
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,195.0,41.925,0.1,0.014,24.0,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,0.36,12.36,2.5);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,195.0,41.925,0.1,0.014,24.0,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,3.0,0.36,12.36,2.5);
 CREATE TABLE "feed_nutrition" (
 	"ef_country"	TEXT,
 	"feed"	TEXT,

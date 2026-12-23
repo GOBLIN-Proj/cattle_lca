@@ -54,6 +54,9 @@ MOVED = {
     (EF, "ef_tan_fraction_of_n"): (0.6, [
         ("GrazingStage", "nh3_emissions_per_year_GRAZING"), ("HousingStage", "total_ammonia_nitrogen_nh4_HOUSED"),
         ("StorageStage", "total_ammonia_nitrogen_nh4_STORAGE"), ("DailySpread", "total_ammonia_nitrogen_nh4_SPREAD")]),
+    # N2 lost from the store, IPCC 2019 Table 10.23 (dossier F28)
+    (EF, "ratio_n2_to_n2o_manure_storage"): (3, [
+        ("StorageStage", "STORAGE_N2"), ("DailySpread", "net_excretion_SPREAD")]),
     (EF, "ef_p_per_n_excreted"): (1.8 / 5, []),  # P2O5 per N, not used since 0.4.0 (phosphorus_excretion_test)
     (EF, "ef_allocation_live_weight_energy"): (12.36, []),
     (EF, "ef_allocation_milk_energy"): (2.5, []),

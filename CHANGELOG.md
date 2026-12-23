@@ -54,6 +54,7 @@
 - **Fertiliser P and K are kg of elemental P and K** (below). Pass `total_p_fert` and `total_k_fert` as elemental P and K, as in the national fertiliser statistics (CSO, from DAFM), not as P2O5 and K2O. The footprint of making the fertiliser (`Upstream.fert_upstream_CO2`, `fert_upstream_EP` and the two `upstream_and_inputs_and_fuel_*` totals) now converts them to the oxide first, so it rises: national 2020 fertiliser upstream CO2e +7.1%, PO4e +65%. P lost to water does not change. Same methods and arguments; no code change is needed downstream.
 - **The upstream eutrophication total is now PO4e only, and electricity has the European market footprint** (below). `EutrophicationTotals.upstream_and_inputs_and_fuel_po4` falls by more than 99% for a typical fertiliser mix, because it no longer adds CO2e. Electricity rises from 0.0103 to 0.355 kg CO2e per kWh, so `ClimateChangeTotals.upstream_and_inputs_and_fuel_co2` rises wherever `elec_kwh` is not zero. Same methods and arguments; no code change is needed downstream.
 - **Slightly more N reaches the field with spread manure** (below): `DailySpread.net_excretion_SPREAD` +0.04%, and with it `Total_N2O_Spreading` and the grazing-soil NH3 and eutrophication totals (all under +0.1%). Same method, argument and unit; no code change is needed downstream.
+- **Then less N reaches the field, because the N2 lost from the store is taken off (IPCC 2019 Refinement method, below):** `DailySpread.net_excretion_SPREAD` and `Total_N2O_Spreading` −1.9% for a herd on covered slurry tanks, `total_grazing_soils_NH3_AQ` −1.5%, `total_grazing_soils_PO4e_cml` −1.0%. grassland_production reads this N as organic fertiliser. New method `StorageStage.STORAGE_N2`. No code change is needed downstream.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
 
   | 0.3.1 name | 0.4.0 name |
@@ -92,6 +93,28 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **N2 lost from the manure store is taken off before spreading. Method: IPCC 2019 Refinement (changes results).**
+  - **What happens physically.** Bacteria in stored manure turn part of its N into N2O and, one step further, into N2. N2 is harmless, but that N has left the tank and cannot reach the field.
+  - **Before.** N to the field = N put into the store − NH3 − direct N2O. The N2 was counted as if it were still in the slurry.
+  - **Now.** N to the field = N put into the store − NH3 − direct N2O − N2, with **N2 = 3 × the direct N2O of the store**.
+  - **Source: IPCC 2019 Refinement, Vol 4 Ch 10, Eq 10.34a and 10.34b (p. 10.95) and Table 10.23 (p. 10.99): 3 kg N2-N per kg N2O-N, range 1-10**, from Webb and Misselbrook (2004). This is a 2019 method: Eq 10.34b and the table are marked "NEW" there. The 2006 Guidelines have no factor for N2, only one total N loss per store (2006 Table 10.23, p. 10.67).
+  - **What others do.** The Farm LCA workbook does not take N2 off. NID 2026 (p. 182) does not mention it. Ireland's ammonia inventory takes it off with the EMEP/EEA Guidebook factors (IIR 2026 p. 115), the UK takes it off without printing the factor (UK NID 2026 p. 369), and Germany uses the same ratio of 3 (German IIR 2026).
+  - **How sure.** For slurry the ratio is probably at the high end: the Guidebook's N2 for a covered slurry tank is about a tenth of it. For the dairy cow below, that is 0.07 against 0.68 kg N.
+  - **Not included:** NO. The NID takes it as negligible (p. 185), and it would be 0.002 kg N per dairy cow on slurry.
+  - **Factor.** New database column `ratio_n2_to_n2o_manure_storage` = 3, status `ipcc`, source `ipcc2019_v4_ch10`. The direct N2O factors of the stores do not change. A slurry tank with no crust or cover has no direct N2O (IPCC 2019 Table 10.21), so no N2 either.
+  - **Worked case: dairy cow, 2020, covered slurry tank**, kg N a year: 45.167 excreted indoors − 7.507 NH3 in the house − 1.130 NH3 in the store − 0.226 direct N2O − 0.678 N2 = **35.627** (was 36.305).
+  - **National 2020 cattle**, all on covered slurry tanks:
+
+    | | before | now | change |
+    |---|---|---|---|
+    | N reaching the field, kt N | 157.707 | 154.764 | −1.9% |
+    | spreading N2O (`Total_N2O_Spreading`), t N2O | 2,483.0 | 2,436.6 | −1.9% |
+    | grazing and spreading NH3 (`total_grazing_soils_NH3_AQ`), kt NH3-N | 41.674 | 41.060 | −1.5% |
+    | grazing and spreading eutrophication (`total_grazing_soils_PO4e_cml`), kt PO4e | 39.749 | 39.365 | −1.0% |
+
+    N leached and the EF 3.1 marine and terrestrial results for grazing soils fall by 0.7 to 1.5%. Storage N2O, CH4, N excreted, feed and P do not change. The inventory gives manure N applied for all animals together (176.3 kt, CRT 2026 Table 3.D, 2020), not for cattle alone.
+  - **Tests:** `tests/spreading_n_balance_test.py` (every cohort and store: the N reaching the field plus the losses, N2 included, equals the N excreted indoors) and `tests/constants_test.py`.
+  - **Decision record:** the review dossier F28 (owner, 2026-12-23). This commit.
 - **Ammonia from fertiliser: the inventory's factors for urea, protected urea and CAN (changes results).**
   - **What happens.** Urea spread on grass is turned into ammonium by the urease enzyme; in warm, dry weather part of that N leaves as ammonia before rain washes it in. Protected urea carries a urease inhibitor (NBPT) and loses less. The ammonia counts three times: as air pollution, as indirect N2O when it lands again (× EF4 0.014), and as eutrophication.
   - **Before.** Urea lost 45% of its N as ammonia, protected urea 9.675% (45% × 0.215), CAN and other N 2% (Farm LCA workbook `REFS!B40`-`B42`, "UK NIR NH3"). The 45% is the *maximum* of the UK ammonia model (Misselbrook et al., Inventory of Ammonia Emissions from UK Agriculture 2015, Defra 2016, Table A11; model of Misselbrook, Sutton and Scholefield 2004): the UK scales it down by the rate of each dressing, the chance of rain within five days and the temperature of the month, and reaches 45% only for a dressing of 150 kg N/ha or more with no rain for five days in a month 5 °C above the annual mean. The UK's own result is 0.026-0.043 of all fertiliser N (UK NID 2026, p. 387). The workbook applied the maximum to every dressing.
@@ -643,7 +666,7 @@
     | grazing and spreading eutrophication (`total_grazing_soils_PO4e_cml`), kt PO4e | 39.740 | 39.749 |
 
     N leached and the EF 3.1 marine and terrestrial results for grazing soils rise by 0.02 to 0.03%. Storage N2O, CH4, N excreted, feed and P do not change.
-  - **Not included:** N2 lost from the store, which the IPCC equation also takes off (*Known issues*).
+  - **Not included here:** N2 lost from the store, which the IPCC equation also takes off. It is its own change (*Changed*, "N2 lost from the manure store").
   - **Test:** `tests/spreading_n_balance_test.py`: for every cohort and store, the N reaching the field plus the losses equals the N excreted indoors.
   - **Decision record:** the review dossier C7 (owner, 2026-12-23). This commit.
 - **One energy balance for grass and concentrate (bug; changes results).**
@@ -834,7 +857,7 @@
 - Silage is taken to be all the forage eaten indoors and none of that eaten outdoors. The inventory's diets have less silage than the time indoors suggests (dairy cow 27.6% of forage energy, 2020; IIR 2026 Annex E, Table E.6).
 - The N excreted by an animal is split between house and pasture by time, at the protein of its whole year's diet, although the grass eaten outdoors holds more protein than silage.
 - The 18.5% protein of `irish_grass` in `grass_database` is no longer read for that forage, but still counts in the `average` forage.
-- N2 lost from the manure store is not subtracted before spreading. IPCC 2019 Eq 10.34a/b takes it off (3 × the direct N2O, Table 10.23), and so does the national ammonia inventory (IIR 2026 p. 115); the Farm LCA workbook does not. Subtracting it would lower the N reaching the field by 1.9% (national 2020: 157.7 → 154.8 kt).
+- N that leaches from a solid manure heap (0.02 of its N) or from deep bedding (0.035; IPCC 2019 Table 10.22) is not taken off before spreading. Tanks and pits lose none. No cattle herd file uses either store.
 - Forage digestibility is a calibrated 70% for all forage and all year (above). A housed animal eats no less digestible feed than a grazing one, so a scenario that changes the hours indoors does not change feed intake or enteric CH4. Working out feed by the inventory's INRA energy system is a possible later project.
 - The combined N2O factor of grazing is now 0.00844, against the NID's 0.0086.
 - Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 18.83 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.

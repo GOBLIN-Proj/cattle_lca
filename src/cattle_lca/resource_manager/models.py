@@ -676,6 +676,7 @@ class Emissions_Factors(object):
             ef_manure_b0_other_cattle = row.get("ef_manure_b0_other_cattle")
             ef_mcf_pasture = row.get("ef_mcf_pasture")
             ef_tan_fraction_of_n = row.get("ef_tan_fraction_of_n")
+            ratio_n2_to_n2o_manure_storage = row.get("ratio_n2_to_n2o_manure_storage")
             ef_p_per_n_excreted = row.get("ef_p_per_n_excreted")
             ef_allocation_live_weight_energy = row.get("ef_allocation_live_weight_energy")
             ef_allocation_milk_energy = row.get("ef_allocation_milk_energy")
@@ -739,6 +740,7 @@ class Emissions_Factors(object):
                 "ef_manure_b0_other_cattle": ef_manure_b0_other_cattle,
                 "ef_mcf_pasture": ef_mcf_pasture,
                 "ef_tan_fraction_of_n": ef_tan_fraction_of_n,
+                "ratio_n2_to_n2o_manure_storage": ratio_n2_to_n2o_manure_storage,
                 "ef_p_per_n_excreted": ef_p_per_n_excreted,
                 "ef_allocation_live_weight_energy": ef_allocation_live_weight_energy,
                 "ef_allocation_milk_energy": ef_allocation_milk_energy,
@@ -1305,6 +1307,15 @@ class Emissions_Factors(object):
             float: The value.
         """
         return self.emissions_factors.get("ef_tan_fraction_of_n")
+
+    def get_ratio_n2_to_n2o_manure_storage(self):
+        """
+        Get the N2 lost from stored manure per kg of its direct N2O (IPCC 2019 Refinement, Eq 10.34b and Table 10.23).
+
+        Returns:
+            float: kg N2-N (kg N2O-N)-1.
+        """
+        return self.emissions_factors.get("ratio_n2_to_n2o_manure_storage")
 
     def get_ef_p_per_n_excreted(self):
         """

@@ -62,6 +62,7 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_manure_b0_other_cattle"	REAL,
 	"ef_mcf_pasture"	REAL,
 	"ef_tan_fraction_of_n"	REAL,
+	"ratio_n2_to_n2o_manure_storage"	REAL,
 	"ef_p_per_n_excreted"	REAL,
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL

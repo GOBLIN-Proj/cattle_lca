@@ -748,6 +748,16 @@ class LCADataManager:
         """
         return self.loader_class.emissions_factors.get_ef_tan_fraction_of_n()
 
+    def get_ratio_n2_to_n2o_manure_storage(self):
+        """
+        Retrieves the N2 lost from stored manure per kg of its direct N2O. IPCC 2019 Refinement method (Eq 10.34b and
+        Table 10.23, both new in 2019; the 2006 Guidelines have no such factor).
+
+        Returns:
+            float: kg N2-N (kg N2O-N)-1.
+        """
+        return self.loader_class.emissions_factors.get_ratio_n2_to_n2o_manure_storage()
+
     def get_p_per_n_excreted(self):
         """
         Retrieves the workbook's 1.8/5 per kg N excreted. It is kg P2O5 per kg N (S.I. 605/2017, Schedule 2 Table 7),
