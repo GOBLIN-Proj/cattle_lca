@@ -55,6 +55,7 @@
 - **The upstream eutrophication total is now PO4e only, and electricity has the European market footprint** (below). `EutrophicationTotals.upstream_and_inputs_and_fuel_po4` falls by more than 99% for a typical fertiliser mix, because it no longer adds CO2e. Electricity rises from 0.0103 to 0.355 kg CO2e per kWh, so `ClimateChangeTotals.upstream_and_inputs_and_fuel_co2` rises wherever `elec_kwh` is not zero. Same methods and arguments; no code change is needed downstream.
 - **Slightly more N reaches the field with spread manure** (below): `DailySpread.net_excretion_SPREAD` +0.04%, and with it `Total_N2O_Spreading` and the grazing-soil NH3 and eutrophication totals (all under +0.1%). Same method, argument and unit; no code change is needed downstream.
 - **Then less N reaches the field, because the N2 lost from the store is taken off (IPCC 2019 Refinement method, below):** `DailySpread.net_excretion_SPREAD` and `Total_N2O_Spreading` −1.9% for a herd on covered slurry tanks, `total_grazing_soils_NH3_AQ` −1.5%, `total_grazing_soils_PO4e_cml` −1.0%. grassland_production reads this N as organic fertiliser. New method `StorageStage.STORAGE_N2`. No code change is needed downstream.
+- **Milk / meat allocation no longer stops on a farm that lacks a cohort or produces nothing** (`Allocation`, below). Results that worked before are unchanged. **Give `n_sold` for every cohort that sells animals:** it is 0 when left out, and all emissions then go to milk.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
 
   | 0.3.1 name | 0.4.0 name |
@@ -650,6 +651,22 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Fixed
+- **Milk / meat allocation: a missing cohort or a farm that produces nothing no longer stops it (bug; no change in results that worked).**
+  - **What it does.** A dairy farm sells milk and animals. `Allocation` shares its emissions between them by the energy in each: milk 2.5 MJ per kg, live weight sold 12.36 MJ per kg.
+  - **What was wrong.** All 21 cattle cohorts had to be on the farm, or it stopped with an `AttributeError`. A farm with no milk and no animals sold stopped it with a `ZeroDivisionError`.
+  - **Now.** A cohort that is not on the farm counts as nothing. With no milk and no animals sold, both shares are not a number (NaN), with a `RuntimeWarning`: there is no product to give the emissions to. Zero would make them vanish from a total.
+  - **Worked case, the example farm of the Farm LCA workbook:** 110 cows giving 643,500 litres (664,736 kg × 2.5 = 1,661,839 MJ); 22 cows of 650 kg and 16 heifers of 300 kg sold (19,100 kg × 12.36 = 236,076 MJ). Milk **0.8756**, meat **0.1244**, as in the workbook (`Products!O18`, `O19`).
+
+    | farm | before | now |
+    |---|---|---|
+    | the example, only its two cohorts in the file | error | 0.8756 / 0.1244 |
+    | a beef farm selling steers, no dairy cows in the file | error | 0 / 1 |
+    | a beef farm selling nothing that year | error | NaN / NaN, with a warning |
+    | the example, sales left out | 1 / 0 | 1 / 0 (now stated in the docstring) |
+
+  - **Source of the energy values found.** They were recorded as "not in the Farm LCA workbook"; they are, on its hidden sheet `Products` (`O4`, `O6`). Published as gross energy contents of 2.5 MJ per kg of fat and protein corrected milk and 12.4 MJ per kg live weight in Brook et al. (2022), doi:10.1007/s13593-022-00834-z, section "Life cycle assessment goal and scope". It cites Soteriades et al. (2018), doi:10.1016/j.jclepro.2018.08.206, which allocates by the same method (gross energy of milk and of the animals sold, p. 1243) but does not print the two values in its text. The values do not change.
+  - **Test:** `tests/allocation_test.py`. No national result changes.
+  - **Decision record:** the review dossier C8 (owner, 2026-12-23). This commit.
 - **N reaching the field with spread manure: indirect N2O from the store is no longer subtracted (bug; changes results slightly).**
   - **What happens physically.** Slurry in a store loses some N as ammonia (NH3) and a little as N2O. The rest is spread on the field. The ammonia lands elsewhere, and a small part of it then turns into N2O: the indirect N2O.
   - **What was wrong.** `DailySpread.net_excretion_SPREAD` subtracted the NH3, the direct N2O and also the indirect N2O. The indirect N2O is made from N that had already left as NH3, so that N was taken off twice.
@@ -868,7 +885,8 @@
 - Enteric CH4 of a dairy cow is 6% below NID 2026 (112.7 against 119.9 kg, 2020), although her feed energy is about the same (272.6 against 273.1 MJ a day). The inventory also describes the equation of Yan et al. (2000) for dairy cows, and its published figures work out at a higher rate than the 6.3% it states. With all cattle 4.1% above the inventory, cows 3% too low offset part of young cattle 15% too high. The rate implied by CRT 2026 Table 3.A (CH4 ÷ gross energy) is 6.69% for dairy cattle and 5.88% for non-dairy cattle (2020), against 6.5 or 6.3% and 6.3% here; by group, 2020 enteric CH4 is dairy cows 170.3 kt (NID 181.3), suckler cows 67.0 (69.2) and other cattle 205.7 (181.6). To be traced.
 - O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
 - The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
-- No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5), P leached (0.03) and milk density (1.033), all from the Farm LCA workbook; and the allocation energies 12.36 and 2.5 MJ/kg, which are not in the workbook either.
+- No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5), P leached (0.03) and milk density (1.033), all from the Farm LCA workbook.
+- The milk / meat allocation uses the gross energy in the products (2.5 and 12.36 MJ per kg). The International Dairy Federation standard (Bulletin 520/2022) uses the net energy the animal needs to make them: 3.1 MJ per kg of fat and protein corrected milk, and per kg live weight 15 for cows, 11 for heifers and fattened calves. On the workbook's example farm that would give milk 88.5% instead of 87.6%.
 - Database values that differ from the Farm LCA workbook:
   - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);
   - concentrate upstream CO2e 0.577 (0.56);

@@ -1881,10 +1881,22 @@ class Allocation:
     and milk, as well as the conversion of these outputs to energy equivalents for allocation 
     purposes.
 
-    The energy values are read from the database. ef_country is optional, so Allocation() works as before 0.4.0.
+    Method: energy allocation, Farm LCA workbook, sheet Products. The energy values are read from the database.
+    ef_country is optional, so Allocation() works as before 0.4.0.
+
+    A cohort that is not on the farm counts as nothing. The number sold (n_sold) must be given for every cohort that
+    sells animals: it is 0 when left out, and all emissions then go to milk.
     """
     def __init__(self, ef_country="ireland"):
         self.data_manager_class = LCADataManager(ef_country)
+
+    def _live_weight(self, animal, number):
+        """Live weight (kg) of the cattle cohorts on the farm, x the number in the attribute given (n_sold, n_bought)."""
+        total = 0
+        for cohort in self.data_manager_class.get_cohort_keys():
+            if hasattr(animal, cohort):
+                total += getattr(animal, cohort).weight * getattr(getattr(animal, cohort), number)
+        return total
 
     def live_weight_output(self, animal):
         """
@@ -1896,47 +1908,7 @@ class Allocation:
         Returns:
             float: The total live weight output for all animal cohorts (kg).
         """
-        return (
-            (animal.dairy_cows.weight * animal.dairy_cows.n_sold)
-            + (animal.suckler_cows.weight * animal.suckler_cows.n_sold)
-            + (animal.bulls.weight * animal.bulls.n_sold)
-            + (animal.DxD_calves_m.weight * animal.DxD_calves_m.n_sold)
-            + (animal.DxD_calves_f.weight * animal.DxD_calves_f.n_sold)
-            + (animal.DxB_calves_m.weight * animal.DxB_calves_m.n_sold)
-            + (animal.DxB_calves_f.weight * animal.DxB_calves_f.n_sold)
-            + (animal.BxB_calves_m.weight * animal.BxB_calves_m.n_sold)
-            + (animal.BxB_calves_f.weight * animal.BxB_calves_f.n_sold)
-            + (
-                animal.DxD_heifers_less_2_yr.weight
-                * animal.DxD_heifers_less_2_yr.n_sold
-            )
-            + (animal.DxD_steers_less_2_yr.weight * animal.DxD_steers_less_2_yr.n_sold)
-            + (
-                animal.DxB_heifers_less_2_yr.weight
-                * animal.DxB_heifers_less_2_yr.n_sold
-            )
-            + (animal.DxB_steers_less_2_yr.weight * animal.DxB_steers_less_2_yr.n_sold)
-            + (
-                animal.BxB_heifers_less_2_yr.weight
-                * animal.BxB_heifers_less_2_yr.n_sold
-            )
-            + (animal.BxB_steers_less_2_yr.weight * animal.BxB_steers_less_2_yr.n_sold)
-            + (
-                animal.DxD_heifers_more_2_yr.weight
-                * animal.DxD_heifers_more_2_yr.n_sold
-            )
-            + (animal.DxD_steers_more_2_yr.weight * animal.DxD_steers_more_2_yr.n_sold)
-            + (
-                animal.DxB_heifers_more_2_yr.weight
-                * animal.DxB_heifers_more_2_yr.n_sold
-            )
-            + (animal.DxB_steers_more_2_yr.weight * animal.DxB_steers_more_2_yr.n_sold)
-            + (
-                animal.BxB_heifers_more_2_yr.weight
-                * animal.BxB_heifers_more_2_yr.n_sold
-            )
-            + (animal.BxB_steers_more_2_yr.weight * animal.BxB_steers_more_2_yr.n_sold)
-        )
+        return self._live_weight(animal, "n_sold")
 
     def live_weight_bought(self, animal):
         """
@@ -1948,65 +1920,7 @@ class Allocation:
         Returns:
             float: The total live weight bought for all animal cohorts (kg).
         """
-        return (
-            (animal.dairy_cows.weight * animal.dairy_cows.n_bought)
-            + (animal.suckler_cows.weight * animal.suckler_cows.n_bought)
-            + (animal.bulls.weight * animal.bulls.n_bought)
-            + (animal.DxD_calves_m.weight * animal.DxD_calves_m.n_bought)
-            + (animal.DxD_calves_f.weight * animal.DxD_calves_f.n_bought)
-            + (animal.DxB_calves_m.weight * animal.DxB_calves_m.n_bought)
-            + (animal.DxB_calves_f.weight * animal.DxB_calves_f.n_bought)
-            + (animal.BxB_calves_m.weight * animal.BxB_calves_m.n_bought)
-            + (animal.BxB_calves_f.weight * animal.BxB_calves_f.n_bought)
-            + (
-                animal.DxD_heifers_less_2_yr.weight
-                * animal.DxD_heifers_less_2_yr.n_bought
-            )
-            + (
-                animal.DxD_steers_less_2_yr.weight
-                * animal.DxD_steers_less_2_yr.n_bought
-            )
-            + (
-                animal.DxB_heifers_less_2_yr.weight
-                * animal.DxB_heifers_less_2_yr.n_bought
-            )
-            + (
-                animal.DxB_steers_less_2_yr.weight
-                * animal.DxB_steers_less_2_yr.n_bought
-            )
-            + (
-                animal.BxB_heifers_less_2_yr.weight
-                * animal.BxB_heifers_less_2_yr.n_bought
-            )
-            + (
-                animal.BxB_steers_less_2_yr.weight
-                * animal.BxB_steers_less_2_yr.n_bought
-            )
-            + (
-                animal.DxD_heifers_more_2_yr.weight
-                * animal.DxD_heifers_more_2_yr.n_bought
-            )
-            + (
-                animal.DxD_steers_more_2_yr.weight
-                * animal.DxD_steers_more_2_yr.n_bought
-            )
-            + (
-                animal.DxB_heifers_more_2_yr.weight
-                * animal.DxB_heifers_more_2_yr.n_bought
-            )
-            + (
-                animal.DxB_steers_more_2_yr.weight
-                * animal.DxB_steers_more_2_yr.n_bought
-            )
-            + (
-                animal.BxB_heifers_more_2_yr.weight
-                * animal.BxB_heifers_more_2_yr.n_bought
-            )
-            + (
-                animal.BxB_steers_more_2_yr.weight
-                * animal.BxB_steers_more_2_yr.n_bought
-            )
-        )
+        return self._live_weight(animal, "n_bought")
 
     def live_weight_to_mje(self, animal):
         """
@@ -2029,8 +1943,10 @@ class Allocation:
             animal (object): An object containing data about the dairy cow cohort.
 
         Returns:
-            float: The total milk output for dairy cows (kg/year).
+            float: The total milk output for dairy cows (kg/year); 0 on a farm without dairy cows.
         """
+        if not hasattr(animal, "dairy_cows"):
+            return 0
         # kg of milk
         kg_conversion = units.MILK_KG_PER_LITRE
         year = units.DAYS_PER_YEAR
@@ -2059,9 +1975,14 @@ class Allocation:
             animal (object): An object containing data about the dairy cow cohort and other animal cohorts contributing to meat production.
 
         Returns:
-            float: The allocation factor for milk.
+            float: The allocation factor for milk. Not a number (NaN), with a RuntimeWarning, when the farm gives no
+            milk and sells no animals: there is no product to give its emissions to.
         """
         total = self.milk_to_mje(animal) + self.live_weight_to_mje(animal)
+        if total == 0:
+            warnings.warn("no milk and no animals sold: the milk and meat allocation factors are not a number (NaN)",
+                          RuntimeWarning, stacklevel=2)
+            return math.nan
         return self.milk_to_mje(animal) / total
 
     def meat_allocation_factor(self, animal):
@@ -2072,7 +1993,7 @@ class Allocation:
             animal (object): An object containing data about the dairy cow cohort and other animal cohorts contributing to meat production.
 
         Returns:
-            float: The allocation factor for meat.
+            float: The allocation factor for meat (NaN, with a RuntimeWarning, when nothing is produced).
         """
         return 1 - self.milk_allocation_factor(animal)
 
