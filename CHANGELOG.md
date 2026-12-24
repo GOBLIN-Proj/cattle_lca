@@ -95,6 +95,29 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Mature weight of bulls: 778 kg, was 773 (changes results slightly).**
+  - **What it does.** The energy an animal needs to grow depends on how close it is to its mature weight (IPCC Eq 10.6). Male calves and steers are measured against the mature weight of a bull. A higher mature weight means they are less mature at the same weight, so each kg of gain takes a little less energy, and they eat a little less.
+  - **Before.** 773 kg, with no source.
+  - **Now.** 778 kg, Henn et al. 2023 (doi:10.1016/j.agsy.2023.103772), p. 5, breeding bulls. The dairy cow (538 kg) and suckler cow (600 kg) already match that paper.
+  - **Who it touches.** Male calves and steers only. Bulls do not change, because their weight gain is 0. Cows and heifers do not use this weight.
+  - **Worked case: a DxB steer of 1-2 years, national 2020.** Energy for growth scales with (1 ÷ mature weight)^0.75, so it is multiplied by (773 ÷ 778)^0.75 = 0.9952:
+
+    | per steer | before | now |
+    |---|---|---|
+    | energy for growth, MJ a day | 10.71 | 10.66 |
+    | grass eaten, kg dry matter a day | 7.687 | 7.675 |
+    | enteric CH4, kg a year | 58.76 | 58.67 |
+    | N excreted, kg a year | 66.07 | 65.93 |
+  - **National 2020:**
+
+    | | before | now | change |
+    |---|---|---|---|
+    | enteric CH4, kt | 424.27 | 424.11 | −0.04% |
+    | manure CH4, kt | 65.22 | 65.20 | −0.03% |
+    | N excreted, kt | 419.21 | 418.98 | −0.05% |
+
+    `dry_matter_from_grass` and `net_excretion_SPREAD`, which grassland_production reads, both fall by 0.04%.
+  - Dossier W2.
 - **Energy for walking and grazing: charged only for the time outdoors. Method: IPCC Eq 10.4 (changes results).**
   - **What happens physically.** A grazing animal burns extra energy walking and biting grass. In the shed she stands or lies near her feed and burns little or none of it. She was charged for grazing all 24 hours.
   - **Before.** Activity energy = 0.17 × maintenance energy, for the whole day, whatever the hours housed.
@@ -934,7 +957,6 @@
 - O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
 - The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
 - No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5) and milk density (1.033), all from the Farm LCA workbook.
-- Mature weight of bulls, 773 kg, has no source. Henn et al. 2023 (p. 5) gives 778 kg for breeding bulls. With 778, national 2020 enteric CH4 would be 0.04% lower (424.27 → 424.11 kt).
 - The milk / meat allocation uses the gross energy in the products (2.5 and 12.36 MJ per kg). The International Dairy Federation standard (Bulletin 520/2022) uses the net energy the animal needs to make them: 3.1 MJ per kg of fat and protein corrected milk, and per kg live weight 15 for cows, 11 for heifers and fattened calves. On the workbook's example farm that would give milk 88.5% instead of 87.6%.
 - Database values that differ from the Farm LCA workbook:
   - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);

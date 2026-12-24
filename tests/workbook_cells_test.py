@@ -1,12 +1,14 @@
 """Seven values whose source was "to check" or "not traced", or whose workbook cell was given as "none" (dossier W1).
 
-No value changes: these tests write the values out, and check what the database says about where each comes from.
+These tests write the values out, and check what the database says about where each comes from. The bulls' mature
+weight was 773 kg, with no source, until 0.4.0 (dossier W2); the other six values are those of 0.3.1.
 """
 import os
 import sqlite3
 import unittest
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
+from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 
 # column: (value, status, source_id, words the reference must hold, words the workbook cell must hold, check_result)
 EXPECTED = {
@@ -16,7 +18,7 @@ EXPECTED = {
     "birth_weight": (40, "literature", "henn2023", "p. 5", "Animals!J22", "current"),
     "mature_weight_dairy_cows": (538, "literature", "omara2006", "p. 3", "none", "differs from inventory"),
     "mature_weight_suckler_cows": (600, "literature", "omara2006", "p. 12", "none", "current"),
-    "mature_weight_bulls": (773, "not_traced", "none", "", "none", "not traced"),
+    "mature_weight_bulls": (778, "literature", "henn2023", "p. 5", "none", "current"),
 }
 
 
@@ -33,7 +35,7 @@ class WorkbookCellsTestCase(unittest.TestCase):
                 f'SELECT "{column}" FROM "{m["table_name"]}" WHERE ef_country=\'ireland\'').fetchone()[0]
         con.close()
 
-    def test_values_unchanged(self):
+    def test_values(self):
         for column, expected in EXPECTED.items():
             with self.subTest(column=column):
                 self.assertEqual(float(self.values[column]), expected[0])
@@ -50,8 +52,15 @@ class WorkbookCellsTestCase(unittest.TestCase):
     def test_notes(self):
         self.assertIn("0.27", self.meta["ef_urea_co2"]["note"])          # the workbook's N to product conversion
         self.assertIn("kg of product", self.meta["ef_urea_co2"]["note"])  # what the package expects
-        self.assertIn("778", self.meta["mature_weight_bulls"]["note"])    # the difference still open
+        self.assertIn("773", self.meta["mature_weight_bulls"]["note"])    # the value until 0.4.0
         self.assertIn("535", self.meta["mature_weight_dairy_cows"]["note"])  # the inventory's weight
+
+    def test_bulls_weight_reaches_the_growth_energy(self):
+        # the mature weight that scales the energy for growth (IPCC Eq 10.6) of bulls, male calves and steers
+        data = LCADataManager("ireland")
+        for cohort in ("bulls", "DxD_calves_m", "DxB_calves_m", "BxB_calves_m", "DxD_steers_less_2_yr"):
+            with self.subTest(cohort=cohort):
+                self.assertEqual(float(data.get_cohort_parameter(cohort, "mature_weight")()), 778.0)
 
 
 if __name__ == "__main__":

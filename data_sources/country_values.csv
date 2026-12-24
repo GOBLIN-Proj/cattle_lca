@@ -28,7 +28,7 @@ emissions_factors_database,ireland,Frac_P_Leach,0.03
 emissions_factors_database,ireland,ef_urea_co2,0.2
 emissions_factors_database,ireland,ef_lime_co2,0.12
 animal_features_database,ireland,birth_weight,40.0
-animal_features_database,ireland,mature_weight_bulls,773.0
+animal_features_database,ireland,mature_weight_bulls,778.0
 animal_features_database,ireland,mature_weight_dairy_cows,538.0
 animal_features_database,ireland,mature_weight_suckler_cows,600.0
 animal_features_database,ireland,dairy_cows_weight_gain,0.0

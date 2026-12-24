@@ -31,16 +31,16 @@ CREATE TABLE "animal_features_database" (
 	"milk_fat_percent_dairy_cows"	REAL,
 	"milk_fat_percent_suckler_cows"	REAL
 );
-INSERT INTO "animal_features_database" VALUES('ireland',40.0,773.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.2,4.20005062680810059e+00,3.6);
+INSERT INTO "animal_features_database" VALUES('ireland',40.0,778.0,538.0,600.0,0.0,0.0,0.54,0.72,0.65,0.75,0.74,0.94,0.54,0.72,0.65,0.75,0.74,0.94,0.26,0.15,0.07,0.2,0.13,0.14,0.0,3.55199807135969081e+00,3.2,4.20005062680810059e+00,3.6);
 CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','11');
 INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','30dfb083ec3a7449188edb8a2c58714f088a4f246e0f40e9aa57b1fcaa09b359');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','b7ad82471b33ab58eb3fff4e90ccbfc678ef1e27acc8cc4197cf10274653d2ca');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','af131945a5a5cde9f9a5c57d9f13249bb6de871c2909437a0412c3363185017a');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','87d145ab7fca31583c438ebb000ff03c01bf145fd61b337a4d5fcd8f4af22d3e');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','d9aa55ecc0266dd8205f38e2fdd5556cd138abbb40285a00f7febea5f5d58397');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','be114c2d3fd64c7b3ff7af54533a9a96f2f993b4801f691a4ec8e17e2bb79bef');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','422dc06e9c0169436740631512ea02837c8b4cc885de01d75cf522ed6f6b3680');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','40c138831bfc275a4ee806eaa87fa6e8252af3c05557c873940f1a8d89d83021');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','df77b211c215263c4c158ee616d8640179b2d0c50d708c6c8f16d30f3b8400ce');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
@@ -158,7 +158,7 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_allocation_milk_energy','MJ (kg milk)-1','energy in milk sold, for milk / meat allocation','literature','brook2022','section Life cycle assessment goal and scope: gross energy contents of 2.5 and 12.4 MJ per kg FPCM and live weight','Products!O4','2.5 MJ per kg as printed, there per kg of fat and protein corrected milk (FPCM); here per kg of milk as sold. The paper cites Soteriades et al. (2018), doi 10.1016/j.jclepro.2018.08.206, which describes the method (p. 1243) but does not print the values in its text. Until 2026-12-23 wrongly recorded as not in the workbook (the sheet is hidden). The dairy standard uses another basis, net energy: 3.1 MJ per kg FPCM, 15 per kg live weight of cows, 11 of heifers and fattened calves (IDF Bulletin 520/2022)','Brook et al. 2022','2026-12-23','current');
 INSERT INTO "column_metadata" VALUES('animal_features_database','ef_country','','country key','key','','','','','','','');
 INSERT INTO "column_metadata" VALUES('animal_features_database','birth_weight','kg','birth weight','literature','henn2023','p. 5 (assumed there)','none (Animals!J22, L22 start calves at 30 kg)','No calculation reads it','Henn et al. 2023 p. 5','2026-12-24','current');
-INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_bulls','kg','mature weight, bulls','not_traced','none','','none','Henn et al. 2023 p. 5 gives 778 kg for breeding bulls, 5 kg more than here; livestock_generation also uses 773. To be settled (dossier W1)','Henn et al. 2023 p. 5 (778 kg)','2026-12-24','not traced');
+INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_bulls','kg','mature weight, bulls','literature','henn2023','p. 5, breeding bulls','none','773 until 0.4.0, with no source (dossier W2)','Henn et al. 2023 p. 5','2026-12-24','current');
 INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_dairy_cows','kg','mature weight, dairy cows','literature','omara2006','PDF p. 11 (printed p. 3), mean live weight of dairy cows','none','NID 2026: dairy cow 535 kg (DAFM, p. 168)','O''Mara 2006; Henn et al. 2023 p. 5 (538 kg); NID 2026 p. 168 (535 kg)','2026-12-24','differs from inventory');
 INSERT INTO "column_metadata" VALUES('animal_features_database','mature_weight_suckler_cows','kg','mature weight, suckler cows','literature','omara2006','PDF p. 20 (printed p. 12), mean live weight of suckler cows at the start of winter housing','none','','O''Mara 2006; Henn et al. 2023 p. 5 (600 kg)','2026-12-24','current');
 INSERT INTO "column_metadata" VALUES('animal_features_database','dairy_cows_weight_gain','kg day-1','liveweight gain, dairy_cows','literature','henn2023','p. 5 (adults keep a constant weight)','none (Animals!W is a drop-down list)','','','','');
