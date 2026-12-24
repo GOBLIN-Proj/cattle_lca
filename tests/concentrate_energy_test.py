@@ -41,7 +41,7 @@ class ConcentrateValuesTestCase(unittest.TestCase):
             self.assertEqual(con.execute(
                 "SELECT con_dry_matter_digestibility, con_digestible_energy, con_crude_protein, "
                 "gross_energy_mje_dry_matter, con_co2_e, con_po4_e FROM concentrate_database "
-                "WHERE con_type='concentrate'").fetchone(), (85.0, 80.0, 13.8, 18.45, 0.577, 0.00708))
+                "WHERE con_type='concentrate'").fetchone(), (85.0, 80.0, 13.8, 18.45, 0.56, 0.00708))
 
     def test_getters(self):
         dm = LCADataManager("ireland")

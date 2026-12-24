@@ -95,6 +95,13 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **CO2e of producing concentrate: 0.56 kg per kg, was 0.577 (changes one result).**
+  - **What it is.** Growing, processing and transporting concentrate gives off CO2e before it reaches the farm. The kg fed (as fed) are multiplied by this number.
+  - **Before.** 0.577, with no source.
+  - **Now.** 0.56, ecoinvent 3.6 (CML 2001). The edition is as given by the author of the Farm LCA workbook, which holds the same value (REFS!L20); not checked against ecoinvent itself. PO4e (0.00708) has the same source and does not change.
+  - **Worked case: a dairy cow, national 2020.** 1,092 kg concentrate a year: 630 kg CO2e before, 612 now.
+  - **National 2020:** `co2_from_concentrate_production` 1.561 → 1.515 Mt CO2e (−2.9%). Nothing else changes.
+  - Dossier F3.
 - **Growth coefficient of bulls: 1.2, was 1.0 (no result changes).**
   - **What it does.** The coefficient C in the energy for weight gain, 22.02 × (weight ÷ (C × mature weight))^0.75 × gain^1.097 (IPCC Eq 10.6). A higher C means less energy per kg gained.
   - **Before.** 1.0, the IPCC value for castrates.
@@ -949,7 +956,7 @@
 - **Hours indoors (livestock_generation) are to be reviewed** (owner, 2026-12-17). A dairy cow is indoors 43.4% of the time here and 32.6% in the inventory (2020, share of manure stored), so she gets too much silage and too little grazed grass: with the inventory's hours she would excrete about 5.4 kg N a year more. Young males of 1-2 years go the other way (23.1 against 51.9%). The hours also set the energy for walking and grazing, so how much each animal eats (above). National N excreted indoors is 3% below the inventory (185.9 against 191.0 kt).
 - National N excreted is 6.8% below the inventory (2020). Per animal, the dairy cow is 7.8% low (100.0 against 108.5 kg) and other cattle are within 1% (50.4 against 50.0 kg), but there are 7% fewer of them here (standing animals over a year against the June count). Judge it per animal, not on the total.
 - Concentrate protein is the figure of 2020 (dairy) or 2023-24 (beef) for every year; as fed, dairy was 16.6% in 2015 and 16.1% in 2024. The NID does not say whether it converts its figure to dry matter in its own calculation.
-- The CO2e and PO4e of producing the concentrate (0.577 and 0.00708 kg per kg) are the same for dairy and beef concentrate and unchanged. A feed with more protein can have another footprint, and the source of these two values is still to be confirmed.
+- The CO2e and PO4e of producing the concentrate (0.56 and 0.00708 kg per kg) are the same for dairy and beef concentrate. A feed with more protein can have another footprint.
 - Silage is taken to be all the forage eaten indoors and none of that eaten outdoors. The inventory's diets have less silage than the time indoors suggests (dairy cow 27.6% of forage energy, 2020; IIR 2026 Annex E, Table E.6).
 - The N excreted by an animal is split between house and pasture by time, at the protein of its whole year's diet, although the grass eaten outdoors holds more protein than silage.
 - The 18.5% protein of `irish_grass` in `grass_database` is no longer read for that forage, but still counts in the `average` forage.
@@ -967,7 +974,6 @@
 - No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5) and milk density (1.033), all from the Farm LCA workbook.
 - The milk / meat allocation uses the gross energy in the products (2.5 and 12.36 MJ per kg). The International Dairy Federation standard (Bulletin 520/2022) uses the net energy the animal needs to make them: 3.1 MJ per kg of fat and protein corrected milk, and per kg live weight 15 for cows, 11 for heifers and fattened calves. On the workbook's example farm that would give milk 88.5% instead of 87.6%.
 - Database values that differ from the Farm LCA workbook:
-  - concentrate upstream CO2e 0.577 (0.56);
   - two upstream rows share the name `natual_gas_heat_more_than_100kw_condensing_modulating`.
 - The concentrate's dry matter (0.85) comes from the Farm LCA workbook with no source; asked of its author (2026-12-19).
 - N eaten in concentrate counts its dry matter as GE ÷ 18.8 MJ (NID Eq 10.32), its GE uses 18.45 MJ per kg: concentrate N is about 1.9% below kg dry matter × protein.
