@@ -95,6 +95,14 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Growth coefficient of bulls: 1.2, was 1.0 (no result changes).**
+  - **What it does.** The coefficient C in the energy for weight gain, 22.02 × (weight ÷ (C × mature weight))^0.75 × gain^1.097 (IPCC Eq 10.6). A higher C means less energy per kg gained.
+  - **Before.** 1.0, the IPCC value for castrates.
+  - **Now.** 1.2, the IPCC value for bulls: 2006 Guidelines Vol 4 Ch 10 Eq 10.6, p. 10.17; 2019 Refinement, p. 10.25, the same. The database now records this source.
+  - **Who it touches.** The `bulls` cohort only. Male calves and steers keep the castrate value, 1.0.
+  - **Worked case.** A 773 kg breeding bull gains no weight, so his energy for growth is 0 before and now. If he gained 1 kg a day it would be 21.91 MJ a day before and 19.11 now.
+  - **National 2020:** no output changes (enteric CH4 424.11 kt before and now). The value matters only if bulls are given a weight gain later.
+  - Dossier F1.
 - **Mature weight of bulls: 778 kg, was 773 (changes results slightly).**
   - **What it does.** The energy an animal needs to grow depends on how close it is to its mature weight (IPCC Eq 10.6). Male calves and steers are measured against the mature weight of a bull. A higher mature weight means they are less mature at the same weight, so each kg of gain takes a little less energy, and they eat a little less.
   - **Before.** 773 kg, with no source.
@@ -959,7 +967,6 @@
 - No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5) and milk density (1.033), all from the Farm LCA workbook.
 - The milk / meat allocation uses the gross energy in the products (2.5 and 12.36 MJ per kg). The International Dairy Federation standard (Bulletin 520/2022) uses the net energy the animal needs to make them: 3.1 MJ per kg of fat and protein corrected milk, and per kg live weight 15 for cows, 11 for heifers and fattened calves. On the workbook's example farm that would give milk 88.5% instead of 87.6%.
 - Database values that differ from the Farm LCA workbook:
-  - growth coefficient for bulls 1.0 (workbook and IPCC 1.2);
   - concentrate upstream CO2e 0.577 (0.56);
   - two upstream rows share the name `natual_gas_heat_more_than_100kw_condensing_modulating`.
 - The concentrate's dry matter (0.85) comes from the Farm LCA workbook with no source; asked of its author (2026-12-19).

@@ -36,11 +36,11 @@ CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','11');
 INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','30dfb083ec3a7449188edb8a2c58714f088a4f246e0f40e9aa57b1fcaa09b359');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','af131945a5a5cde9f9a5c57d9f13249bb6de871c2909437a0412c3363185017a');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','f77fd8f056b9e1dceae5030dad32a54141a2a13b04d83be8d901546272121029');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','87d145ab7fca31583c438ebb000ff03c01bf145fd61b337a4d5fcd8f4af22d3e');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','d9aa55ecc0266dd8205f38e2fdd5556cd138abbb40285a00f7febea5f5d58397');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','422dc06e9c0169436740631512ea02837c8b4cc885de01d75cf522ed6f6b3680');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','b630618f3de6b56eb794c48f2b4775ea8f4396a3c8ae1215e8bc22dd2a1134fd');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','40c138831bfc275a4ee806eaa87fa6e8252af3c05557c873940f1a8d89d83021');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','df77b211c215263c4c158ee616d8640179b2d0c50d708c6c8f16d30f3b8400ce');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
@@ -102,7 +102,7 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_si
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_feeding_situation_stall','dimensionless','Ca, activity coefficient, stall (0) (Eq 10.4)','ipcc','ipcc2019_v4_ch10','Table 10.5, p. 10.25; Eq 10.4, p. 10.24','','Charged for the share of the day indoors since 0.4.0 (dossier C9)','IPCC 2006 Guidelines Vol 4 Ch 10, Table 10.5, p. 10.17 (same value); IPCC 2019 Refinement, p. 10.25','2026-12-23','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_females','dimensionless','C, growth coefficient, females (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F13','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_castrates','dimensionless','C, growth coefficient, castrates (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F14','','','','');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_bulls','dimensionless','C, growth coefficient, bulls (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6 (to check)','REFS!F15','DB 1.0; workbook and IPCC 1.2 (finding F1, D-DB dossier); kept unchanged','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_growth_bulls','dimensionless','C, growth coefficient, bulls (Eq 10.6)','ipcc','ipcc2006_v4_ch10','Eq 10.6, p. 10.17','REFS!F15','1.0 until 0.4.0 (dossier F1). The workbook lists 1.2 but its Bulls sheet uses the castrate value, 1 (Bulls!J4 reads REFS!F14). No effect while bulls gain no weight','IPCC 2006 Vol 4 Ch 10 Eq 10.6, p. 10.17; 2019 Refinement Eq 10.6, p. 10.25 (same value)','2026-12-24','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_net_energy_for_pregnancy','dimensionless','Cpregnancy (Eq 10.13)','ipcc','ipcc2006_v4_ch10','Table 10.7 (to check)','REFS!F16','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition','kg NH3-N (kg TAN)-1','NH3 loss from TAN in urine and dung deposited at pasture','workbook','uk_nh3_inventory','edition not traced','REFS!B44','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o','kg N2O-N (kg N)-1','EF3 PRP, cattle, one combined value for urine and dung (0.02 x 0.44)','workbook','nir2021','page not traced','REFS!B34','Not read by the calculations since 0.4.0: grazing N2O uses ef_prp_n2o_cattle_urine and ef_prp_n2o_cattle_dung (dossier D9b). Kept as the workbook value. Workbook note: 2021 NIR, aggregate urine plus dung EF 56% lower than the IPCC default','','','');
@@ -438,7 +438,7 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.0,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,195.0,41.925,0.1,0.014,24.0,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,3.0,0.36,12.36,2.5);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.2,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,195.0,41.925,0.1,0.014,24.0,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,3.0,0.36,12.36,2.5);
 CREATE TABLE "feed_nutrition" (
 	"ef_country"	TEXT,
 	"feed"	TEXT,
