@@ -897,7 +897,7 @@
 - **N excretion test** (`tests/n_excretion_test.py`): the NID method with its numbers written out, the milk protein input and its default, and the database factors with their sources.
 
 ### Known issues (found in the review, not yet changed)
-- **The share of P that leaches, 3% (`Frac_P_Leach`),** is from the Farm LCA workbook (`REFS!B47`). Its author gives it as an expert judgement by P. Withers, first used in the paper the farm model started from (GCB Bioenergy, doi:10.1111/gcbb.12189); the paper has not yet been checked. It is applied to P from animals and from fertiliser.
+- **The share of P that leaches, 3% (`Frac_P_Leach`),** is from "Cattle feed or bioenergy? Consequential life cycle assessment of biogas feedstock options on dairy farms" (GCB Bioenergy 7, doi:10.1111/gcbb.12189), Table 3. The paper applies it to "all P amendments". Here it is applied to P from fertiliser, spread manure and dung dropped while grazing; the paper does not say whether the last is included.
 - **sheep_lca has the same P2O5-as-P error** (`lca.py:583, 1000`), noted for its review. Sheep's statutory rates are in the same table.
 - The CML eutrophication weights (0.35, 0.42, 3.06 kg PO4e) are confirmed as CML by the Farm LCA workbook author, but the CML version and document are not held (status `workbook`).
 - Ammonia: the ammoniacal N is set back to 60% of the N left at each step. The inventory carries it forward from step to step, adds 10% of the organic N in slurry stores, and counts the dairy cows' collecting yards (0.225 of the ammoniacal N there). None of this is done here.
