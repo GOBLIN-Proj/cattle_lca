@@ -43,7 +43,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_f,DailySpread,SPREAD_N2O_direct,0.08051550605142857
 2018,BxB_calves_f,DailySpread,SPREAD_N2O_indirect,0.05393230796857398
 2018,BxB_calves_f,DailySpread,leach_nitrogen_SPREAD,1.341925100857143
-2018,BxB_calves_f,DailySpread,leach_phospherous_SPREAD,0.058198630135
+2018,BxB_calves_f,DailySpread,leach_phosphorus_SPREAD,0.058198630135
 2018,BxB_calves_f,DailySpread,net_excretion_SPREAD,13.419251008571427
 2018,BxB_calves_f,DailySpread,nh3_emissions_per_year_SPREAD,2.7979379899389576
 2018,BxB_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,8.051550605142856
@@ -96,7 +96,7 @@ farm_id,cohort,class,method,value
 2018,BxB_calves_m,DailySpread,SPREAD_N2O_direct,0.06722482015424414
 2018,BxB_calves_m,DailySpread,SPREAD_N2O_indirect,0.04502970771089585
 2018,BxB_calves_m,DailySpread,leach_nitrogen_SPREAD,1.1204136692374023
-2018,BxB_calves_m,DailySpread,leach_phospherous_SPREAD,0.058198630135
+2018,BxB_calves_m,DailySpread,leach_phosphorus_SPREAD,0.058198630135
 2018,BxB_calves_m,DailySpread,net_excretion_SPREAD,11.204136692374023
 2018,BxB_calves_m,DailySpread,nh3_emissions_per_year_SPREAD,2.3360826678060302
 2018,BxB_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,6.722482015424414
@@ -149,7 +149,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.1523028392336517
 2018,BxB_heifers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.10201815815193248
 2018,BxB_heifers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.5383806538941953
-2018,BxB_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.12438356159999998
+2018,BxB_heifers_less_2_yr,DailySpread,leach_phosphorus_SPREAD,0.12438356159999998
 2018,BxB_heifers_less_2_yr,DailySpread,net_excretion_SPREAD,25.38380653894195
 2018,BxB_heifers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,5.2925693542211665
 2018,BxB_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,15.23028392336517
@@ -202,7 +202,7 @@ farm_id,cohort,class,method,value
 2018,BxB_heifers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.03254463411407382
 2018,BxB_heifers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.021799617438207065
 2018,BxB_heifers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.542410568567897
-2018,BxB_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.14520547949999998
+2018,BxB_heifers_more_2_yr,DailySpread,leach_phosphorus_SPREAD,0.14520547949999998
 2018,BxB_heifers_more_2_yr,DailySpread,net_excretion_SPREAD,5.4241056856789704
 2018,BxB_heifers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,1.1309357988542996
 2018,BxB_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,3.2544634114073823
@@ -255,7 +255,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.15758519576073765
 2018,BxB_steers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.10555647881822297
 2018,BxB_steers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.626419929345628
-2018,BxB_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.13993150679999997
+2018,BxB_steers_less_2_yr,DailySpread,leach_phosphorus_SPREAD,0.13993150679999997
 2018,BxB_steers_less_2_yr,DailySpread,net_excretion_SPREAD,26.264199293456276
 2018,BxB_steers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,5.476132828244362
 2018,BxB_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,15.758519576073764
@@ -308,7 +308,7 @@ farm_id,cohort,class,method,value
 2018,BxB_steers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.023969595604698725
 2018,BxB_steers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.0160557347948489
 2018,BxB_steers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.3994932600783121
-2018,BxB_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.0657534246625
+2018,BxB_steers_more_2_yr,DailySpread,leach_phosphorus_SPREAD,0.0657534246625
 2018,BxB_steers_more_2_yr,DailySpread,net_excretion_SPREAD,3.9949326007831205
 2018,BxB_steers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,0.832950638141962
 2018,BxB_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.396959560469872
@@ -361,7 +361,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_f,DailySpread,SPREAD_N2O_direct,0.05112184087263681
 2018,DxB_calves_f,DailySpread,SPREAD_N2O_indirect,0.03424332778958622
 2018,DxB_calves_f,DailySpread,leach_nitrogen_SPREAD,0.8520306812106135
-2018,DxB_calves_f,DailySpread,leach_phospherous_SPREAD,0.058198630135
+2018,DxB_calves_f,DailySpread,leach_phosphorus_SPREAD,0.058198630135
 2018,DxB_calves_f,DailySpread,net_excretion_SPREAD,8.520306812106135
 2018,DxB_calves_f,DailySpread,nh3_emissions_per_year_SPREAD,1.7764993068763908
 2018,DxB_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,5.112184087263681
@@ -414,7 +414,7 @@ farm_id,cohort,class,method,value
 2018,DxB_calves_m,DailySpread,SPREAD_N2O_direct,0.03927094409800545
 2018,DxB_calves_m,DailySpread,SPREAD_N2O_indirect,0.026305152326279196
 2018,DxB_calves_m,DailySpread,leach_nitrogen_SPREAD,0.6545157349667576
-2018,DxB_calves_m,DailySpread,leach_phospherous_SPREAD,0.058198630135
+2018,DxB_calves_m,DailySpread,leach_phosphorus_SPREAD,0.058198630135
 2018,DxB_calves_m,DailySpread,net_excretion_SPREAD,6.5451573496675755
 2018,DxB_calves_m,DailySpread,nh3_emissions_per_year_SPREAD,1.3646770886889188
 2018,DxB_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,3.927094409800545
@@ -467,7 +467,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.12659974636996932
 2018,DxB_heifers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.08480126182908586
 2018,DxB_heifers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.109995772832822
-2018,DxB_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.12438356159999998
+2018,DxB_heifers_less_2_yr,DailySpread,leach_phosphorus_SPREAD,0.12438356159999998
 2018,DxB_heifers_less_2_yr,DailySpread,net_excretion_SPREAD,21.099957728328217
 2018,DxB_heifers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,4.399379166280344
 2018,DxB_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,12.65997463699693
@@ -520,7 +520,7 @@ farm_id,cohort,class,method,value
 2018,DxB_heifers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.029239034170137554
 2018,DxB_heifers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.01958540252557399
 2018,DxB_heifers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.4873172361689593
-2018,DxB_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.137671232875
+2018,DxB_heifers_more_2_yr,DailySpread,leach_phosphorus_SPREAD,0.137671232875
 2018,DxB_heifers_more_2_yr,DailySpread,net_excretion_SPREAD,4.873172361689592
 2018,DxB_heifers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,1.016065209122531
 2018,DxB_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.9239034170137552
@@ -573,7 +573,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.1449019884338613
 2018,DxB_steers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.09706079050763285
 2018,DxB_steers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.415033140564355
-2018,DxB_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.13993150679999997
+2018,DxB_steers_less_2_yr,DailySpread,leach_phosphorus_SPREAD,0.13993150679999997
 2018,DxB_steers_less_2_yr,DailySpread,net_excretion_SPREAD,24.15033140564355
 2018,DxB_steers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,5.03538756867321
 2018,DxB_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,14.490198843386128
@@ -626,7 +626,7 @@ farm_id,cohort,class,method,value
 2018,DxB_steers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.019772197503498568
 2018,DxB_steers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.013244160004322974
 2018,DxB_steers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.3295366250583095
-2018,DxB_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.0657534246625
+2018,DxB_steers_more_2_yr,DailySpread,leach_phosphorus_SPREAD,0.0657534246625
 2018,DxB_steers_more_2_yr,DailySpread,net_excretion_SPREAD,3.2953662505830947
 2018,DxB_steers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,0.6870897949058263
 2018,DxB_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,1.9772197503498568
@@ -679,7 +679,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_f,DailySpread,SPREAD_N2O_direct,0.06833015701295754
 2018,DxD_calves_f,DailySpread,SPREAD_N2O_indirect,0.04577010382583885
 2018,DxD_calves_f,DailySpread,leach_nitrogen_SPREAD,1.138835950215959
-2018,DxD_calves_f,DailySpread,leach_phospherous_SPREAD,0.058198630135
+2018,DxD_calves_f,DailySpread,leach_phosphorus_SPREAD,0.058198630135
 2018,DxD_calves_f,DailySpread,net_excretion_SPREAD,11.38835950215959
 2018,DxD_calves_f,DailySpread,nh3_emissions_per_year_SPREAD,2.374493455247378
 2018,DxD_calves_f,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,6.8330157012957535
@@ -732,7 +732,7 @@ farm_id,cohort,class,method,value
 2018,DxD_calves_m,DailySpread,SPREAD_N2O_direct,0.04118648187346425
 2018,DxD_calves_m,DailySpread,SPREAD_N2O_indirect,0.027588251424799343
 2018,DxD_calves_m,DailySpread,leach_nitrogen_SPREAD,0.6864413645577375
-2018,DxD_calves_m,DailySpread,leach_phospherous_SPREAD,0.058198630135
+2018,DxD_calves_m,DailySpread,leach_phosphorus_SPREAD,0.058198630135
 2018,DxD_calves_m,DailySpread,net_excretion_SPREAD,6.8644136455773745
 2018,DxD_calves_m,DailySpread,nh3_emissions_per_year_SPREAD,1.4312426010474448
 2018,DxD_calves_m,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,4.118648187346425
@@ -785,7 +785,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.13587791002723537
 2018,DxD_heifers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.09101612408713193
 2018,DxD_heifers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.264631833787256
-2018,DxD_heifers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.12438356159999998
+2018,DxD_heifers_less_2_yr,DailySpread,leach_phosphorus_SPREAD,0.12438356159999998
 2018,DxD_heifers_less_2_yr,DailySpread,net_excretion_SPREAD,22.64631833787256
 2018,DxD_heifers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,4.721798136819437
 2018,DxD_heifers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,13.587791002723536
@@ -838,7 +838,7 @@ farm_id,cohort,class,method,value
 2018,DxD_heifers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.03742368634922922
 2018,DxD_heifers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.02506778975240804
 2018,DxD_heifers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.623728105820487
-2018,DxD_heifers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.137671232875
+2018,DxD_heifers_more_2_yr,DailySpread,leach_phosphorus_SPREAD,0.137671232875
 2018,DxD_heifers_more_2_yr,DailySpread,net_excretion_SPREAD,6.23728105820487
 2018,DxD_heifers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,1.30048432774162
 2018,DxD_heifers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,3.7423686349229217
@@ -891,7 +891,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_less_2_yr,DailySpread,SPREAD_N2O_direct,0.14023382875555054
 2018,DxD_steers_less_2_yr,DailySpread,SPREAD_N2O_indirect,0.09393388194350705
 2018,DxD_steers_less_2_yr,DailySpread,leach_nitrogen_SPREAD,2.337230479259176
-2018,DxD_steers_less_2_yr,DailySpread,leach_phospherous_SPREAD,0.13993150679999997
+2018,DxD_steers_less_2_yr,DailySpread,leach_phosphorus_SPREAD,0.13993150679999997
 2018,DxD_steers_less_2_yr,DailySpread,net_excretion_SPREAD,23.372304792591756
 2018,DxD_steers_less_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,4.873167619404008
 2018,DxD_steers_less_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,14.023382875555052
@@ -944,7 +944,7 @@ farm_id,cohort,class,method,value
 2018,DxD_steers_more_2_yr,DailySpread,SPREAD_N2O_direct,0.021256508162703275
 2018,DxD_steers_more_2_yr,DailySpread,SPREAD_N2O_indirect,0.014238406994985029
 2018,DxD_steers_more_2_yr,DailySpread,leach_nitrogen_SPREAD,0.3542751360450546
-2018,DxD_steers_more_2_yr,DailySpread,leach_phospherous_SPREAD,0.0657534246625
+2018,DxD_steers_more_2_yr,DailySpread,leach_phosphorus_SPREAD,0.0657534246625
 2018,DxD_steers_more_2_yr,DailySpread,net_excretion_SPREAD,3.542751360450546
 2018,DxD_steers_more_2_yr,DailySpread,nh3_emissions_per_year_SPREAD,0.7386700356063877
 2018,DxD_steers_more_2_yr,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,2.1256508162703276
@@ -997,7 +997,7 @@ farm_id,cohort,class,method,value
 2018,bulls,DailySpread,SPREAD_N2O_direct,0.18045420151987746
 2018,bulls,DailySpread,SPREAD_N2O_indirect,0.12087499722571098
 2018,bulls,DailySpread,leach_nitrogen_SPREAD,3.007570025331291
-2018,bulls,DailySpread,leach_phospherous_SPREAD,0.155479452
+2018,bulls,DailySpread,leach_phosphorus_SPREAD,0.155479452
 2018,bulls,DailySpread,net_excretion_SPREAD,30.07570025331291
 2018,bulls,DailySpread,nh3_emissions_per_year_SPREAD,6.2708376390761975
 2018,bulls,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,18.045420151987745
@@ -1050,7 +1050,7 @@ farm_id,cohort,class,method,value
 2018,dairy_cows,DailySpread,SPREAD_N2O_direct,0.20533031349133093
 2018,dairy_cows,DailySpread,SPREAD_N2O_indirect,0.13753795070759317
 2018,dairy_cows,DailySpread,leach_nitrogen_SPREAD,3.4221718915221824
-2018,dairy_cows,DailySpread,leach_phospherous_SPREAD,0.1769863013
+2018,dairy_cows,DailySpread,leach_phosphorus_SPREAD,0.1769863013
 2018,dairy_cows,DailySpread,net_excretion_SPREAD,34.22171891522182
 2018,dairy_cows,DailySpread,nh3_emissions_per_year_SPREAD,7.135289992917797
 2018,dairy_cows,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,20.533031349133093
@@ -1103,7 +1103,7 @@ farm_id,cohort,class,method,value
 2018,suckler_cows,DailySpread,SPREAD_N2O_direct,0.16916705235532095
 2018,suckler_cows,DailySpread,SPREAD_N2O_indirect,0.11331444107095903
 2018,suckler_cows,DailySpread,leach_nitrogen_SPREAD,2.8194508725886824
-2018,suckler_cows,DailySpread,leach_phospherous_SPREAD,0.14657534249999998
+2018,suckler_cows,DailySpread,leach_phosphorus_SPREAD,0.14657534249999998
 2018,suckler_cows,DailySpread,net_excretion_SPREAD,28.194508725886823
 2018,suckler_cows,DailySpread,nh3_emissions_per_year_SPREAD,5.878605819463108
 2018,suckler_cows,DailySpread,total_ammonia_nitrogen_nh4_SPREAD,16.916705235532092

@@ -92,6 +92,15 @@
   - the four `ef_TAN_*` database columns and their `Emissions_Factors` getters, the `LCADataManager.storage_TAN` dictionary and `LCADataManager.get_storage_TAN`, replaced by the table `manure_storage_nh3_factors` and by `get_housing_NH3` and `get_storage_NH3`. No GOBLIN package uses them (checked 2026-12-16).
   - the five `ef_*daily_spreading_*` database columns and their `Emissions_Factors` getters, and the `LCADataManager.daily_spreading` dictionary, replaced by the table `manure_spreading_nh3_factors`. `LCADataManager.get_daily_spreading` now takes the method and the cohort and returns the factor. No GOBLIN package uses them (checked 2026-12-16).
   - `LCADataManager.get_fat` and its `fat` attribute, replaced by `get_milk_fat_percent(cohort)`. No GOBLIN package uses them (checked 2026-12-17).
+  - three misspelt names, each replaced by the correct spelling (no result changes). No GOBLIN package calls them on cattle_lca (searched 2026-12-25), so the old names do not stay:
+
+    | removed | use |
+    |---|---|
+    | `DataManager.data_engine_creater` | `data_engine_creator` |
+    | `LCADataManager.get_ef_fration_leach_runoff` | `get_ef_fraction_leach_runoff` |
+    | `DailySpread.leach_phospherous_SPREAD` | `leach_phosphorus_SPREAD` |
+
+    `total_fertilser_soils_EP`, also misspelt, is dealt with separately, with the other old eutrophication names, because goblin_lite, geo_goblin_py and geo_goblin_catchment call it.
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed

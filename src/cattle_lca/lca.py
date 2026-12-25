@@ -814,7 +814,7 @@ class GrazingStage:
         float
             The amount of nitrogen leached from pasture due to grazing.
         """
-        frac_leach = self.data_manager_class.get_ef_fration_leach_runoff()
+        frac_leach = self.data_manager_class.get_ef_fraction_leach_runoff()
 
         return self.net_excretion_GRAZING(animal) * frac_leach
 
@@ -1282,7 +1282,7 @@ class DailySpread:
             Calculates ammonia emissions per year resulting from daily manure spreading.
         leach_nitrogen_SPREAD(animal):
             Estimates the proportion of nitrogen that is leached into the environment as a result of manure spreading.
-        leach_phospherous_SPREAD(animal):
+        leach_phosphorus_SPREAD(animal):
             Estimates the proportion of phosphorus that is leached into the environment as a result of manure spreading.
         SPREAD_N2O_indirect(animal):
             Calculates indirect nitrous oxide emissions associated with volatilization and leaching due to manure spreading.
@@ -1361,11 +1361,11 @@ class DailySpread:
         Returns:
             float: Amount of nitrogen leached per year from daily spreading.
         """
-        frac_leach = self.data_manager_class.get_ef_fration_leach_runoff()
+        frac_leach = self.data_manager_class.get_ef_fraction_leach_runoff()
 
         return self.net_excretion_SPREAD(animal) * frac_leach
 
-    def leach_phospherous_SPREAD(self, animal):
+    def leach_phosphorus_SPREAD(self, animal):
         """
         Estimates the proportion of phosphorus that is leached into the environment as a result of manure spreading.
         
@@ -1467,7 +1467,7 @@ class FertiliserInputs:
         Returns:
             float: Total leached urea (kg).
         """
-        leach = self.data_manager_class.get_ef_fration_leach_runoff()
+        leach = self.data_manager_class.get_ef_fraction_leach_runoff()
 
         return (total_urea + total_urea_abated) * leach
 
@@ -1599,7 +1599,7 @@ class FertiliserInputs:
         Returns:
             float: Total nitrogen leached from nitrogen fertiliser application (kg).
         """
-        ef = self.data_manager_class.get_ef_fration_leach_runoff()
+        ef = self.data_manager_class.get_ef_fraction_leach_runoff()
 
         return total_n_fert * ef
 
@@ -1754,9 +1754,9 @@ class Upstream:
             float: The total CO2e emissions from diesel consumption (kg).
         """
         Diesel_indir = self.data_manager_class.get_upstream_diesel_co2e_indirect()
-        Diest_dir = self.data_manager_class.get_upstream_diesel_co2e_direct()
+        Diesel_dir = self.data_manager_class.get_upstream_diesel_co2e_direct()
 
-        return diesel_kg * (Diest_dir + Diesel_indir)
+        return diesel_kg * (Diesel_dir + Diesel_indir)
     
 
     def diesel_PO4(self, diesel_kg):
@@ -1770,9 +1770,9 @@ class Upstream:
             float: The total PO4e emissions from diesel consumption (kg).
         """
         Diesel_indir = self.data_manager_class.get_upstream_diesel_po4e_indirect()
-        Diest_dir = self.data_manager_class.get_upstream_diesel_po4e_direct()
+        Diesel_dir = self.data_manager_class.get_upstream_diesel_po4e_direct()
 
-        return diesel_kg * (Diest_dir + Diesel_indir)
+        return diesel_kg * (Diesel_dir + Diesel_indir)
 
 
     def elec_CO2(self, elec_kwh):
@@ -1939,8 +1939,8 @@ class Allocation:
         Returns:
             float: The total energy output from live weight for all animal cohorts (MJe).
         """
-        converstion_MJe = self.data_manager_class.get_allocation_live_weight_energy()
-        return self.live_weight_output(animal) * converstion_MJe
+        conversion_MJe = self.data_manager_class.get_allocation_live_weight_energy()
+        return self.live_weight_output(animal) * conversion_MJe
 
     def milk_to_kg_output(self, animal):
         """
@@ -1971,8 +1971,8 @@ class Allocation:
         Returns:
             float: The total energy output from milk for dairy cows (MJe).
         """
-        converstion_MJe = self.data_manager_class.get_allocation_milk_energy()
-        return self.milk_to_kg_output(animal) * converstion_MJe
+        conversion_MJe = self.data_manager_class.get_allocation_milk_energy()
+        return self.milk_to_kg_output(animal) * conversion_MJe
 
     def milk_allocation_factor(self, animal):
         """
@@ -2793,7 +2793,7 @@ class EutrophicationTotals:
     def total_grazing_soils_P_leach(self, animal):
         """
         P leached at grass and after manure spreading, kg P per year (raw emission, no weight):
-        (DailySpread.leach_phospherous_SPREAD + GrazingStage.PLeach_GRAZING) x population, over cattle cohorts.
+        (DailySpread.leach_phosphorus_SPREAD + GrazingStage.PLeach_GRAZING) x population, over cattle cohorts.
 
         Parameters:
             animal: Animal collection.
@@ -2808,7 +2808,7 @@ class EutrophicationTotals:
                 and animal.__getattribute__(key).pop != 0
             ):
                 PLEACH += (
-                    self.spread_class.leach_phospherous_SPREAD(
+                    self.spread_class.leach_phosphorus_SPREAD(
                         animal.__getattribute__(key)
                     )
                     + self.grazing_class.PLeach_GRAZING(animal.__getattribute__(key))

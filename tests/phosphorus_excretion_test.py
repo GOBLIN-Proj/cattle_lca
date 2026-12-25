@@ -85,16 +85,16 @@ class StatutoryRateTestCase(unittest.TestCase):
         self.assertAlmostEqual(cow.daily_milk * 365 * MILK_KG_PER_LITRE, 5638, 0)
         self.assertEqual(self.energy.p_excretion_per_year(cow), 13.6)
         self.assertAlmostEqual(GrazingStage("ireland").PLeach_GRAZING(cow), 13.6 * 13.5890411 / 24 * 0.03, 9)
-        self.assertAlmostEqual(DailySpread("ireland").leach_phospherous_SPREAD(cow), 13.6 * 10.4109589 / 24 * 0.03, 9)
+        self.assertAlmostEqual(DailySpread("ireland").leach_phosphorus_SPREAD(cow), 13.6 * 10.4109589 / 24 * 0.03, 9)
         self.assertAlmostEqual(GrazingStage("ireland").PLeach_GRAZING(cow), 0.2310, 4)
-        self.assertAlmostEqual(DailySpread("ireland").leach_phospherous_SPREAD(cow), 0.1770, 4)
+        self.assertAlmostEqual(DailySpread("ireland").leach_phosphorus_SPREAD(cow), 0.1770, 4)
 
     def test_p_does_not_move_with_the_diet(self):
         cow = _herd().dairy_cows
-        g, s = GrazingStage("ireland").PLeach_GRAZING(cow), DailySpread("ireland").leach_phospherous_SPREAD(cow)
+        g, s = GrazingStage("ireland").PLeach_GRAZING(cow), DailySpread("ireland").leach_phosphorus_SPREAD(cow)
         with mock.patch.object(Energy, "_concentrate_crude_protein", lambda self, animal: 25.0):
             self.assertEqual(GrazingStage("ireland").PLeach_GRAZING(cow), g)
-            self.assertEqual(DailySpread("ireland").leach_phospherous_SPREAD(cow), s)
+            self.assertEqual(DailySpread("ireland").leach_phosphorus_SPREAD(cow), s)
 
     def test_old_ratio_is_kept_but_not_used(self):
         with sqlite3.connect(os.path.join(get_local_dir(), DATABASE_FILE)) as con:
@@ -113,7 +113,7 @@ class NationalTestCase(unittest.TestCase):
     def setUpClass(cls):
         cls.now = harness.compute("national_2020")
         with mock.patch.object(L.GrazingStage, "PLeach_GRAZING", old_grazing), \
-                mock.patch.object(L.DailySpread, "leach_phospherous_SPREAD", old_spread):
+                mock.patch.object(L.DailySpread, "leach_phosphorus_SPREAD", old_spread):
             cls.before = harness.compute("national_2020")
 
     def _total(self, run, name):

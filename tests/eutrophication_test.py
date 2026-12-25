@@ -61,7 +61,7 @@ class EutrophicationTestCase(unittest.TestCase):
                          nh3_n * NH3_N_TO_NH3 * EP_NH3 + leach * EP_N)
 
     def test_grazing_soils_p(self):
-        p = sum((self.spread.leach_phospherous_SPREAD(a) + self.grazing.PLeach_GRAZING(a)) * a.pop
+        p = sum((self.spread.leach_phosphorus_SPREAD(a) + self.grazing.PLeach_GRAZING(a)) * a.pop
                 for a in self.cattle)
         self.assertClose(self.ep.grazing_soils_P_LEACH_PO4e_cml(self.herd), p * EP_P)
 

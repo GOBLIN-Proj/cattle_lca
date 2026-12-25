@@ -68,7 +68,7 @@ MOVED = {
     (EF, "ef_frac_leach_runoff"): (0.1, [
         ("GrazingStage", "Nleach_GRAZING"), ("DailySpread", "leach_nitrogen_SPREAD")]),
     (EF, "Frac_P_Leach"): (0.03, [
-        ("GrazingStage", "PLeach_GRAZING"), ("DailySpread", "leach_phospherous_SPREAD")]),
+        ("GrazingStage", "PLeach_GRAZING"), ("DailySpread", "leach_phosphorus_SPREAD")]),
 }
 
 

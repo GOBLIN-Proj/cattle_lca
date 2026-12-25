@@ -26,7 +26,7 @@ class DataManager:
         ef_country (str): A string representing the country for which the data is to be loaded. It is used to filter the data in country-specific tables.
 
     Methods:
-        data_engine_creater(): Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.
+        data_engine_creator(): Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.
         grass_data(index=None): Retrieves grass-related data from the database. Optional index parameter sets a column as DataFrame index.
         upstream_data(index=None): Retrieves upstream (pre-farm gate inputs and processes) data. Optional index parameter for DataFrame indexing.
         emissions_factor_data(index=None): Fetches emissions factors specific to the set country. Can set an index column if provided.
@@ -35,11 +35,11 @@ class DataManager:
     """
     def __init__(self, ef_country):
         self.database_dir = get_local_dir()
-        self.engine = self.data_engine_creater()
+        self.engine = self.data_engine_creator()
         self.ef_country = ef_country
 
 
-    def data_engine_creater(self):
+    def data_engine_creator(self):
         """
         Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.
 

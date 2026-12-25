@@ -1070,7 +1070,7 @@ class LCADataManager:
         return self.get_ef_fracGASF_urea_abated()
 
 
-    def get_ef_fration_leach_runoff(self):
+    def get_ef_fraction_leach_runoff(self):
         """
         Retrieves the fraction of leaching and runoff.
 

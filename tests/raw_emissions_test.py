@@ -2,7 +2,7 @@
 
 Herd level (sum over cattle cohorts x population):
     total_grazing_soils_N_leach = GrazingStage.Nleach_GRAZING + DailySpread.leach_nitrogen_SPREAD      (kg N)
-    total_grazing_soils_P_leach = DailySpread.leach_phospherous_SPREAD + GrazingStage.PLeach_GRAZING    (kg P)
+    total_grazing_soils_P_leach = DailySpread.leach_phosphorus_SPREAD + GrazingStage.PLeach_GRAZING    (kg P)
 Fertiliser:
     total_fertiliser_soils_N_leach = urea_nleach + n_fertiliser_nleach                                  (kg N)
     total_fertiliser_soils_P_leach = p_fertiliser_P_leach (fertiliser P only, dossier Q7)               (kg P)
@@ -41,7 +41,7 @@ class RawEmissionsTestCase(unittest.TestCase):
         self.assertClose(self.ep.total_grazing_soils_N_leach(self.herd), expected)
 
     def test_grazing_soils_p_leach(self):
-        expected = sum((self.spread.leach_phospherous_SPREAD(a) + self.grazing.PLeach_GRAZING(a)) * a.pop
+        expected = sum((self.spread.leach_phosphorus_SPREAD(a) + self.grazing.PLeach_GRAZING(a)) * a.pop
                        for a in self.cattle)
         self.assertClose(self.ep.total_grazing_soils_P_leach(self.herd), expected)
 
