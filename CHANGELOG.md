@@ -95,6 +95,17 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Dependencies: wider ranges, the same as the other upgraded GOBLIN packages (no result changes).**
+
+  | | before | now |
+  |---|---|---|
+  | Python | 3.9 up to 4 | the same |
+  | pandas | 2.1.4 only | 2.1.4 or higher, below 4 |
+  | numpy | 1.25 or higher, below 2 | 1.25 or higher, below 3 |
+  | SQLAlchemy | 1.4 or higher, below 2 | 1.4 or higher, below 3 |
+  - **Why.** The GOBLIN packages are installed together, so one narrow range holds back all the others. landcover_lca 0.3.0, landcover_assignment 0.5.0 and catchment_data_api 0.1.4 have the same ranges.
+  - `requirements.txt` now says the same as `pyproject.toml`. It asked for numpy below 1.24, which `pyproject.toml` refused. seaborn is no longer listed, as nothing uses it; matplotlib, used only by three tests, is a development dependency.
+  - The outputs are the same with the oldest and the newest versions.
 - **Tests: all of them run, without warnings (no result changes).**
   - `emissions_calculation_test.py` works again: it had failed since 0.3.1 because it did not pass the amount of lime.
   - `animal_data_test.py` and `lca_update_test.py` only printed, so nothing in them was tested. They are now tests.

@@ -7,10 +7,16 @@ license = "MIT"
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.9"
-pandas = "2.1.4"
-numpy = "^1.25.0"
-sqlalchemy = "^1.4.0"
+# Wide ranges on purpose, the same in every upgraded GOBLIN package: goblin_lite pins pandas==2.1.4, and newer
+# installs use pandas 3 / numpy 2 / SQLAlchemy 2. Keep requirements.txt the same.
+python = ">=3.9,<4"
+pandas = ">=2.1.4,<4"
+numpy = ">=1.25,<3"
+sqlalchemy = ">=1.4,<3"
+
+[tool.poetry.group.dev.dependencies]
+# used only by three tests that draw a chart
+matplotlib = ">=3.7"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]

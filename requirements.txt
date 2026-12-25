@@ -1,5 +1,4 @@
-pandas
-numpy <1.24
-seaborn
-matplotlib
-sqlalchemy <2.0
+# Runtime requirements, kept the same as [tool.poetry.dependencies] in pyproject.toml.
+pandas>=2.1.4,<4
+numpy>=1.25,<3
+sqlalchemy>=1.4,<3
