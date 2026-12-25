@@ -105,6 +105,10 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Automatic tests on GitHub: every test, on the oldest and the newest versions (no result changes).**
+  - Before, a pull request to `main` ran one test file, on Python 3.10 with one set of versions. Now it runs all of them twice, as in landcover_assignment and catchment_data_api: Python 3.10 with pandas 2.1.4, numpy 1.26.4 and SQLAlchemy 1.4.54, and Python 3.12 with the current releases.
+  - A warning counts as a failure, so a change coming in a later pandas or SQLAlchemy shows up early.
+  - One check, `ci`, passes only if both runs pass. The separate check for syntax errors and undefined names (flake8) is dropped, as in the other packages.
 - **Database: the country is no longer pasted into the query text (no result changes).**
   - Before, the ten tables with one set of rows per country were read by writing the country's name into the SQL. A name with an apostrophe, such as `cote d'ivoire`, stopped with a syntax error. Now the name is passed beside the query (a bound parameter), as in landcover_lca 0.3.0, so any name is accepted. A country that is not in the database gives an empty table, as before.
   - All 16 tables are read by one method in `DataManager`; before, the query was written out 20 times. The method names, their arguments and the tables they return are unchanged.
