@@ -2990,43 +2990,6 @@ class EutrophicationTotals:
         return self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea, total_urea_abated, total_n_fert) * units.NH3_N_TO_NH3 * self._ef31(
             "eutrophication_terrestrial", "ammonia", "air")
 
-    # Names used up to 0.3.1, kept for one release (DeprecationWarning). The new names say the unit and the
-    # method of the weights: kg PO4e, CML. DEPRECATED_NAME total_fertilser_soils_EP was also misspelt.
-    def total_manure_NH3_EP(self, animal):
-        """Deprecated since 0.4.0: use total_manure_NH3_PO4e_cml."""
-        _deprecated("total_manure_NH3_EP", "total_manure_NH3_PO4e_cml")
-        return self.total_manure_NH3_PO4e_cml(animal)
-
-    def total_fertiliser_soils_NH3_and_LEACH_EP(self, total_urea, total_urea_abated, total_n_fert):
-        """Deprecated since 0.4.0: use total_fertiliser_soils_NH3_and_LEACH_PO4e_cml."""
-        _deprecated("total_fertiliser_soils_NH3_and_LEACH_EP", "total_fertiliser_soils_NH3_and_LEACH_PO4e_cml")
-        return self.total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(total_urea, total_urea_abated, total_n_fert)
-
-    def total_grazing_soils_NH3_and_LEACH_EP(self, animal):
-        """Deprecated since 0.4.0: use total_grazing_soils_NH3_and_LEACH_PO4e_cml."""
-        _deprecated("total_grazing_soils_NH3_and_LEACH_EP", "total_grazing_soils_NH3_and_LEACH_PO4e_cml")
-        return self.total_grazing_soils_NH3_and_LEACH_PO4e_cml(animal)
-
-    def fertiliser_soils_P_LEACH_EP(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
-        """Deprecated since 0.4.0: use fertiliser_soils_P_LEACH_PO4e_cml."""
-        _deprecated("fertiliser_soils_P_LEACH_EP", "fertiliser_soils_P_LEACH_PO4e_cml")
-        return self.fertiliser_soils_P_LEACH_PO4e_cml(total_urea, total_urea_abated, total_n_fert, total_p_fert)
-
-    def grazing_soils_P_LEACH_EP(self, animal):
-        """Deprecated since 0.4.0: use grazing_soils_P_LEACH_PO4e_cml."""
-        _deprecated("grazing_soils_P_LEACH_EP", "grazing_soils_P_LEACH_PO4e_cml")
-        return self.grazing_soils_P_LEACH_PO4e_cml(animal)
-
-    def total_fertilser_soils_EP(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
-        """Deprecated since 0.4.0: use total_fertiliser_soils_PO4e_cml."""
-        _deprecated("total_fertilser_soils_EP", "total_fertiliser_soils_PO4e_cml")
-        return self.total_fertiliser_soils_PO4e_cml(total_urea, total_urea_abated, total_n_fert, total_p_fert)
-
-    def total_grazing_soils_EP(self, animal):
-        """Deprecated since 0.4.0: use total_grazing_soils_PO4e_cml."""
-        _deprecated("total_grazing_soils_EP", "total_grazing_soils_PO4e_cml")
-        return self.total_grazing_soils_PO4e_cml(animal)
-
 
 class AirQualityTotals:
     """

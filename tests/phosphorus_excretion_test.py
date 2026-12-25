@@ -35,9 +35,7 @@ DAIRY_BANDS = [(4000, 12), (4499.9, 12), (4500, 13.6), (6500, 13.6), (6500.1, 15
 
 P_OUTPUTS = {  # the totals that follow from P leached from animals; nothing else may move
     ("EutrophicationTotals", "total_grazing_soils_P_leach"),
-    ("EutrophicationTotals", "grazing_soils_P_LEACH_EP"),
     ("EutrophicationTotals", "grazing_soils_P_LEACH_PO4e_cml"),
-    ("EutrophicationTotals", "total_grazing_soils_EP"),
     ("EutrophicationTotals", "total_grazing_soils_PO4e_cml"),
     ("EutrophicationTotals", "total_grazing_soils_eutrophication_freshwater_ef31"),
 }

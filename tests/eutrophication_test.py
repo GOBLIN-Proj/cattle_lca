@@ -5,7 +5,7 @@ kg PO4e per kg NH3; N leached 0.42 kg PO4e per kg N; P leached 3.06 kg PO4e per 
     total_manure_NH3_PO4e_cml                     = (housing + storage NH3-N) x 17/14 x 0.35
     total_grazing_soils_NH3_and_LEACH_PO4e_cml    = (grazing + spreading NH3-N) x 17/14 x 0.35 + N leached x 0.42
     total_fertiliser_soils_NH3_and_LEACH_PO4e_cml = fertiliser NH3-N x 17/14 x 0.35 + N leached x 0.42
-    *_P_LEACH_EP                            = P leached x 3.06
+    *_P_LEACH_PO4e_cml                      = P leached x 3.06
 Grazing NH3 is counted once, under soils (the workbook also adds it to its manure total, a double count).
 Until 0.4.0 the package multiplied NH3-N by 0.01 (EF4, an N2O factor) and, for manure, by 0.42 as well.
 
@@ -99,27 +99,25 @@ class CMLTableTestCase(unittest.TestCase):
         self.assertFalse([c for c in efdb if "eutrophication" in c])
 
 
-class OldNamesStillWorkTestCase(unittest.TestCase):
-    """The 0.3.1 names keep working for one release, with a DeprecationWarning, and return the same value."""
+class OldNamesRemovedTestCase(unittest.TestCase):
+    """The 0.3.1 names are gone; each has a new name that says the unit and the method (kg PO4e, CML)."""
 
-    OLD_NEW = [("total_manure_NH3_EP", "total_manure_NH3_PO4e_cml", "herd"),
-               ("total_grazing_soils_NH3_and_LEACH_EP", "total_grazing_soils_NH3_and_LEACH_PO4e_cml", "herd"),
-               ("grazing_soils_P_LEACH_EP", "grazing_soils_P_LEACH_PO4e_cml", "herd"),
-               ("total_grazing_soils_EP", "total_grazing_soils_PO4e_cml", "herd"),
-               ("total_fertiliser_soils_NH3_and_LEACH_EP", "total_fertiliser_soils_NH3_and_LEACH_PO4e_cml", "fert3"),
-               ("fertiliser_soils_P_LEACH_EP", "fertiliser_soils_P_LEACH_PO4e_cml", "fert4"),
-               ("total_fertilser_soils_EP", "total_fertiliser_soils_PO4e_cml", "fert4")]
+    OLD_NEW = {"total_manure_NH3_EP": "total_manure_NH3_PO4e_cml",
+               "total_grazing_soils_EP": "total_grazing_soils_PO4e_cml",
+               "total_fertilser_soils_EP": "total_fertiliser_soils_PO4e_cml",
+               "total_grazing_soils_NH3_and_LEACH_EP": "total_grazing_soils_NH3_and_LEACH_PO4e_cml",
+               "total_fertiliser_soils_NH3_and_LEACH_EP": "total_fertiliser_soils_NH3_and_LEACH_PO4e_cml",
+               "grazing_soils_P_LEACH_EP": "grazing_soils_P_LEACH_PO4e_cml",
+               "fertiliser_soils_P_LEACH_EP": "fertiliser_soils_P_LEACH_PO4e_cml"}
 
-    def test_aliases(self):
-        df = read_inputs(INPUTS)
-        herd = list(load_livestock_data(df).values())[0]["animals"]
-        args = {"herd": (herd,), "fert3": (UREA, UREA_ABATED, N_FERT), "fert4": (UREA, UREA_ABATED, N_FERT, P_FERT)}
-        ep = EutrophicationTotals("ireland")
-        for old, new, kind in self.OLD_NEW:
+    def test_names(self):
+        for old, new in self.OLD_NEW.items():
             with self.subTest(old=old):
-                with self.assertWarns(DeprecationWarning):
-                    got = getattr(ep, old)(*args[kind])
-                self.assertEqual(got, getattr(ep, new)(*args[kind]))
+                self.assertFalse(hasattr(EutrophicationTotals, old))
+                self.assertTrue(callable(getattr(EutrophicationTotals, new)))
+
+    def test_no_old_name_left(self):
+        self.assertEqual([name for name in dir(EutrophicationTotals) if name.endswith("_EP")], [])
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """Names are spelt correctly, in the code and in the database.
 
-Three misspelt public names were removed in 0.4.0 with no alias; no GOBLIN package called them on cattle_lca (searched
-2026-12-25). total_fertilser_soils_EP, which other packages call, is removed separately with the other old *_EP names.
+Four misspelt public names were removed in 0.4.0 with no alias. Other packages call one of them on cattle_lca,
+total_fertilser_soils_EP, and must move to the new name when they take 0.4.0 (CHANGELOG, Upgrading from 0.3.1).
 """
 import os
 import re
@@ -11,16 +11,17 @@ from contextlib import closing
 
 import cattle_lca
 from cattle_lca.database import DATABASE_FILE, get_local_dir
-from cattle_lca.lca import DailySpread
+from cattle_lca.lca import DailySpread, EutrophicationTotals
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 from cattle_lca.resource_manager.database_manager import DataManager
 
 SRC = os.path.dirname(cattle_lca.__file__)
-MISSPELT = re.compile("creater|fration|phospherous|converstion|Diest_", re.IGNORECASE)
+MISSPELT = re.compile("creater|fration|phospherous|converstion|Diest_|fertilser", re.IGNORECASE)
 RENAMED = [
     (DataManager, "data_engine_creater", "data_engine_creator"),
     (LCADataManager, "get_ef_fration_leach_runoff", "get_ef_fraction_leach_runoff"),
     (DailySpread, "leach_phospherous_SPREAD", "leach_phosphorus_SPREAD"),
+    (EutrophicationTotals, "total_fertilser_soils_EP", "total_fertiliser_soils_PO4e_cml"),
 ]
 
 

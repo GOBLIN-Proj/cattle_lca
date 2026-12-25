@@ -3,7 +3,7 @@
 ## [0.4.0] - unreleased (branch `0.4.0`)
 
 ### Upgrading from 0.3.1
-- **No code change is needed downstream.** Every public class, method and signature that other packages call is unchanged. The input DataFrame columns are unchanged, apart from three new optional columns (`milk_fat`, `milk_protein` and `silage`, below).
+- **One code change is needed downstream: three eutrophication methods have new names, and the old names are removed.** goblin_lite, geo_goblin_py and geo_goblin_catchment must change them when they take 0.4.0; the table is under *Eutrophication methods renamed* below. Every other public class, method and signature that other packages call is unchanged. The input DataFrame columns are unchanged, apart from three new optional columns (`milk_fat`, `milk_protein` and `silage`, below).
 - **The national inventory takes priority over the Farm LCA workbook** (decided 2026-12-15). Where the two give different values or methods, the inventory (NID 2026) is followed. The workbook is kept where the inventory gives nothing, as for the CML eutrophication weights. Some values still come from the workbook or IPCC defaults and are being reviewed one by one, among them feed quality and the ammonia from urea fertiliser (*Known issues*).
 - **Results change.** N excretion now follows the national inventory method (below). Every output that starts from N excreted falls by about 13% for the national 2020 herd:
   - N2O from pasture, storage and spreading;
@@ -50,14 +50,14 @@
   | `Emissions_Factors` | `get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox` | `get_ef_nh3_ammonium_fertilisers` | as printed (24) |
 
   The old `Emissions_Factors` getters return the converted fraction, as they did in 0.3.1.
-- **P lost to water from fertiliser falls: urea and CAN are no longer counted as phosphorus** (below). `total_fertiliser_soils_P_leach`, `fertiliser_soils_P_LEACH_PO4e_cml`, `total_fertiliser_soils_PO4e_cml` (= `total_fertilser_soils_EP`) and the fertiliser EF 3.1 freshwater result. National 2020: 13.3 → 1.9 kt P. Same methods and arguments; no code change is needed downstream. `FertiliserInputs.urea_P_leach` and `n_fertiliser_P_leach` now return 0 with a `DeprecationWarning`, and will be removed in the next release.
+- **P lost to water from fertiliser falls: urea and CAN are no longer counted as phosphorus** (below). `total_fertiliser_soils_P_leach`, `fertiliser_soils_P_LEACH_PO4e_cml`, `total_fertiliser_soils_PO4e_cml` (`total_fertilser_soils_EP` in 0.3.1) and the fertiliser EF 3.1 freshwater result. National 2020: 13.3 → 1.9 kt P. Same methods and arguments; no code change is needed downstream. `FertiliserInputs.urea_P_leach` and `n_fertiliser_P_leach` now return 0 with a `DeprecationWarning`, and will be removed in the next release.
 - **Fertiliser P and K are kg of elemental P and K** (below). Pass `total_p_fert` and `total_k_fert` as elemental P and K, as in the national fertiliser statistics (CSO, from DAFM), not as P2O5 and K2O. The footprint of making the fertiliser (`Upstream.fert_upstream_CO2`, `fert_upstream_EP` and the two `upstream_and_inputs_and_fuel_*` totals) now converts them to the oxide first, so it rises: national 2020 fertiliser upstream CO2e +7.1%, PO4e +65%. P lost to water does not change. Same methods and arguments; no code change is needed downstream.
 - **The upstream eutrophication total is now PO4e only, and electricity has the European market footprint** (below). `EutrophicationTotals.upstream_and_inputs_and_fuel_po4` falls by more than 99% for a typical fertiliser mix, because it no longer adds CO2e. Electricity rises from 0.0103 to 0.355 kg CO2e per kWh, so `ClimateChangeTotals.upstream_and_inputs_and_fuel_co2` rises wherever `elec_kwh` is not zero. Same methods and arguments; no code change is needed downstream.
 - **Slightly more N reaches the field with spread manure** (below): `DailySpread.net_excretion_SPREAD` +0.04%, and with it `Total_N2O_Spreading` and the grazing-soil NH3 and eutrophication totals (all under +0.1%). Same method, argument and unit; no code change is needed downstream.
 - **Then less N reaches the field, because the N2 lost from the store is taken off (IPCC 2019 Refinement method, below):** `DailySpread.net_excretion_SPREAD` and `Total_N2O_Spreading` −1.9% for a herd on covered slurry tanks, `total_grazing_soils_NH3_AQ` −1.5%, `total_grazing_soils_PO4e_cml` −1.0%. grassland_production reads this N as organic fertiliser. New method `StorageStage.STORAGE_N2`. No code change is needed downstream.
 - **Animals are charged for walking and grazing only while they are outdoors (IPCC Eq 10.4, below).** Housed animals need less energy, so they eat less: national 2020 grass eaten −4.7%, enteric CH4 −4.2%, manure CH4 −4.7%, N excreted −4.8%, and the N2O, NH3 and eutrophication from manure and grazing −4.3 to −5.3%. `GrassFeed.dry_matter_from_grass` and `DailySpread.net_excretion_SPREAD`, which grassland_production reads, fall by 4.7% and 5.3%. **The hours passed in (`t_outdoors`) now change how much an animal eats**; before, they did not. An animal with no hours given counts as outdoors all day, as before. Same methods and arguments; no code change is needed downstream.
 - **Milk / meat allocation no longer stops on a farm that lacks a cohort or produces nothing** (`Allocation`, below). Results that worked before are unchanged. **Give `n_sold` for every cohort that sells animals:** it is 0 when left out, and all emissions then go to milk.
-- **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). The old names still work in 0.4.0 but give a `DeprecationWarning`; they will be removed in the next release. Values are unchanged.
+- **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). **The old names are removed: calling one stops with an `AttributeError`.** The arguments are the same, and the renaming itself changes no value. They are removed without a transition release because goblin_lite and geo_goblin_py ask for a cattle_lca below 0.4.0, so they must be edited to take 0.4.0 in any case.
 
   | 0.3.1 name | 0.4.0 name |
   |---|---|
@@ -69,7 +69,7 @@
   | `grazing_soils_P_LEACH_EP` | `grazing_soils_P_LEACH_PO4e_cml` |
   | `fertiliser_soils_P_LEACH_EP` | `fertiliser_soils_P_LEACH_PO4e_cml` |
 
-  goblin_lite, geo_goblin_py and geo_goblin_catchment call the first three by name and should move to the new names.
+  goblin_lite, geo_goblin_py and geo_goblin_catchment call the first three on cattle_lca and must move to the new names. sheep_lca has methods with the old names too; calls to sheep_lca keep them until sheep_lca changes.
 - **New raw emission methods** on `EutrophicationTotals`, in kg with no weight: `total_grazing_soils_N_leach`, `total_grazing_soils_P_leach`, `total_fertiliser_soils_N_leach`, `total_fertiliser_soils_P_leach`. With the NH3-N of `AirQualityTotals`, they are the emissions any set of eutrophication weights can be applied to.
 - **New methods** `ClimateChangeTotals.Total_storage_N2O_direct` and `Total_storage_N2O_indirect`, whose sum is `Total_storage_N2O` (unchanged). A consumer can use them to report indirect manure management N2O (inventory 3.B.5) apart from direct (3.B.1).
 - **Grazing N2O: urine and dung get their own factors** (below): `N2O_total_PRP_N2O_direct` +1.4% for the national 2020 herd (3.91 → 3.97 kt N2O). New method `GrazingStage.urine_n_share`. No code change is needed downstream.
@@ -82,7 +82,7 @@
   - Methane, the grass eaten, and the CO2e and PO4e of producing the concentrate do not change. No code change is needed downstream.
   - `DailySpread.net_excretion_SPREAD` falls by 19% (190.8 → 153.8 kt N). grassland_production reads it as organic fertiliser, so it is to be checked with this version.
 - **Concentrate protein by type of animal: dairy 17.9%, beef 16.8% of dry matter, was 13.8% for all** (below): national 2020 cattle 430.8 → 445.1 kt N excreted (+3.3%), N to the field 153.8 → 159.5 kt. Methane, the grass eaten and the production of the concentrate do not change. No change is needed downstream: herds that send `con_type = "concentrate"`, as every consumer does, get the concentrate of each cohort.
-- **P leached from animals falls by 62% (bug fixed, below).** P excreted was N × 1.8/5, a ratio of **P2O5** to N, used as elemental **P**. It is now the statutory P excreted per animal. This changes `total_grazing_soils_EP` / `total_grazing_soils_PO4e_cml`, which goblin_lite and geo_goblin_py report as eutrophication from *soils*: national 2020 cattle 48.4 → 40.1 kt PO4e (−17%). Their cattle eutrophication total (manure + soils from animals) falls 64.5 → 56.3 kt PO4e (−12.8%). Nothing else changes: no N, NH3, N2O or CH4 output moves. No code change is needed downstream.
+- **P leached from animals falls by 62% (bug fixed, below).** P excreted was N × 1.8/5, a ratio of **P2O5** to N, used as elemental **P**. It is now the statutory P excreted per animal. This changes `total_grazing_soils_PO4e_cml` (`total_grazing_soils_EP` in 0.3.1), which goblin_lite and geo_goblin_py report as eutrophication from *soils*: national 2020 cattle 48.4 → 40.1 kt PO4e (−17%). Their cattle eutrophication total (manure + soils from animals) falls 64.5 → 56.3 kt PO4e (−12.8%). Nothing else changes: no N, NH3, N2O or CH4 output moves. No code change is needed downstream.
 - **One figure for the grass an animal eats (bug fixed, below).** The grass behind enteric CH4 and N, and the grass `GrassFeed.dry_matter_from_grass` sends to grassland_production, were worked out by two different formulas. They are now one energy balance, the Farm LCA workbook's. National 2020 cattle: grass eaten 18.13 → 18.86 Mt DM (+4.0%, as grassland_production reads it), enteric CH4 449.9 → 443.0 kt (−1.5%), manure CH4 69.6 → 68.4 kt, N excreted 445.1 → 440.4 kt (−1.0%). No code change is needed downstream. grassland_production's 2020 grassland area hardly moves (its utilisation rate absorbs the change: dairy 0.766 → 0.816), so it is to be checked with this version. `Energy.total_gross_energy` is now concentrate plus grass from the same balance (dairy cow 279.3 → 272.6 MJ a day). `LCADataManager.get_concentrate_digestable_energy` (misspelt) still works with a `DeprecationWarning`; use `get_concentrate_digestible_energy`.
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
 - **Removed:**
@@ -100,7 +100,8 @@
     | `LCADataManager.get_ef_fration_leach_runoff` | `get_ef_fraction_leach_runoff` |
     | `DailySpread.leach_phospherous_SPREAD` | `leach_phosphorus_SPREAD` |
 
-    `total_fertilser_soils_EP`, also misspelt, is dealt with separately, with the other old eutrophication names, because goblin_lite, geo_goblin_py and geo_goblin_catchment call it.
+    `total_fertilser_soils_EP`, also misspelt, is removed with the other old eutrophication names (above).
+  - the seven old eutrophication names `EutrophicationTotals.*_EP`, replaced by the `*_PO4e_cml` names (table above).
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
@@ -873,11 +874,11 @@
     | P excreted, kt | 160.2 | 56.2 |
     | P leached, pasture and spreading, kt (`total_grazing_soils_P_leach`) | 4.39 | 1.69 (−61.6%) |
     | the same as kg PO4e, CML, kt (`grazing_soils_P_LEACH_PO4e_cml`) | 13.42 | 5.16 |
-    | eutrophication from animals on soils, CML, kt PO4e (`total_grazing_soils_PO4e_cml` = `total_grazing_soils_EP`) | 48.38 | 40.12 (−17.1%) |
+    | eutrophication from animals on soils, CML, kt PO4e (`total_grazing_soils_PO4e_cml`; `total_grazing_soils_EP` in 0.3.1) | 48.38 | 40.12 (−17.1%) |
     | freshwater eutrophication, EF 3.1, kt P eq | 4.39 | 1.69 |
     | manure ammonia, kt PO4e; N leached; NH3; N2O; CH4 | | unchanged |
 
-  - **Downstream** (read only; no code change needed). goblin_lite and geo_goblin_py (`impact_categories/eutrophication.py`) call `total_manure_NH3_EP`, `total_grazing_soils_EP` and `total_fertilser_soils_EP`, and report "Eutrophication, PO4e kt" split into manure management and soils. Only *soils* changes. In the test herds of goblin_lite and grassland_production (`.artifacts/baseline`), the same 6 totals change and nothing else.
+  - **Downstream** (read only; no code change needed beyond the new method names, above). goblin_lite and geo_goblin_py (`impact_categories/eutrophication.py`) report "Eutrophication, PO4e kt" split into manure management and soils. Only *soils* changes. In the test herds of goblin_lite and grassland_production (`.artifacts/baseline`), the same 6 totals change and nothing else.
   - **The old ratio** stays in the database (`ef_p_per_n_excreted`, now labelled kg P2O5 per kg N, check result *superseded*) and is no longer read.
   - **Decision record:** the review dossier A2, *Phosphorus* (owner, 2026-12-18). This commit.
 
@@ -896,7 +897,7 @@
 
     The national inventory covers greenhouse gases only and gives no P figure. For scale, P leached from cattle on pasture and in spread manure is 1.69 kt.
   - **Golden tests** (the README example's fertiliser, used by both input sets): P leached 692.1 → 48.5 t P; fertiliser soils eutrophication 3,432 → 1,462 t PO4e (−57%).
-  - **Downstream** (read only; no code change needed). goblin_lite and geo_goblin_py call `total_fertilser_soils_EP`; their soils eutrophication from fertiliser falls. No consumer calls `urea_P_leach` or `n_fertiliser_P_leach`. sheep_lca and crop_lca have the same error in their own code (noted for their reviews).
+  - **Downstream** (read only; no code change needed beyond the new method names, above). goblin_lite and geo_goblin_py: their soils eutrophication from fertiliser falls. No consumer calls `urea_P_leach` or `n_fertiliser_P_leach`. sheep_lca and crop_lca have the same error in their own code (noted for their reviews).
   - **Decision record:** the review dossier Q7 (owner, 2026-12-22). This commit.
 
 - **Fertiliser P and K: one input was read in two units (bug; changes results).**
@@ -979,7 +980,7 @@
 - **Grazing N2O test** (`tests/grazing_n2o_test.py`): the urine share and direct N2O of every cohort with the NID numbers written out, the dairy-cow case, a higher-protein grass raising the urine share, and the five database values with their source.
 - **EF 3.1 test** (`tests/ef31_test.py`): each EF 3.1 result equals raw emission × the EF 3.1 weight written out, the national 2020 values, and the table's values, locations and source.
 - **Database table `characterisation_factors_ef31`** and `tools/extract_ef31.py`; `LCADataManager.get_characterisation_factor_ef31`.
-- **Eutrophication test** (`tests/eutrophication_test.py`; also checks the CML table and that the old method names still work, with a `DeprecationWarning`): each eutrophication total equals its NH3-N × 17/14 × 0.35, N × 0.42 and P × 3.06 terms built from the per-head methods, and the database records the three weights with status `workbook`.
+- **Eutrophication test** (`tests/eutrophication_test.py`; also checks the CML table and that the old method names are gone): each eutrophication total equals its NH3-N × 17/14 × 0.35, N × 0.42 and P × 3.06 terms built from the per-head methods, and the database records the three weights with status `workbook`.
 - **`ClimateChangeTotals.Total_N2O_Spreading_direct(animal)` and `Total_N2O_Spreading_indirect(animal)`** (kg N2O/yr): direct and indirect N2O from manure spreading, summed over the herd. `Total_N2O_Spreading` is their sum.
 - **Spreading N2O test** (`tests/spreading_n2o_test.py`): herd totals equal the per-head values × population × 44/28, built independently of the methods under test. It also covers a dairy-cow case with the factors written out, checks that doubling the population doubles every total, and checks that sheep cohorts in a mixed collection are skipped.
 - **Golden outputs test** (`tests/golden_outputs_test.py`, `tests/golden/`): every public method on two input sets, the package example and the national 2020 herd, compared exactly. The expected files change only in a commit that is meant to change results.
