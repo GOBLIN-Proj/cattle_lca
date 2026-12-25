@@ -8,11 +8,11 @@ import os
 import sqlite3
 import unittest
 
-import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import ClimateChangeTotals, GrazingStage, HousingStage, StorageStage
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 
@@ -20,7 +20,7 @@ INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inp
 class ManureCH4TestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+        cls.df = read_inputs(INPUTS)
         cls.herd = list(load_livestock_data(cls.df).values())[0]["animals"]
         cls.grazing, cls.housing, cls.storage = (c("ireland") for c in (GrazingStage, HousingStage, StorageStage))
         keys = cls.grazing.data_manager_class.get_cohort_keys()
@@ -34,7 +34,7 @@ class ManureCH4TestCase(unittest.TestCase):
         self.assertTrue(self.cattle)
         for key, a in self.cattle:
             with self.subTest(cohort=key):
-                self.assertIn(a.mm_storage, ("tank liquid", "tank solid"))
+                self.assertIn(a.mm_storage, ("tank_liquid_covered", "tank_liquid_uncovered"))
                 self.assertAlmostEqual(self.storage.CH4_STORAGE(a), self.housing.volatile_solids_excretion_rate_HOUSED(a)
                                        * 365 * self._b0(key) * 0.67 * 0.21, places=10)
 

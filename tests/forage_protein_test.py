@@ -20,6 +20,7 @@ from cattle_lca.database import DATABASE_FILE, get_local_dir  # noqa: E402
 from cattle_lca.lca import Energy  # noqa: E402
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager  # noqa: E402
 from cattle_lca.resource_manager.models import load_livestock_data  # noqa: E402
+from golden.harness import read_inputs  # noqa: E402
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 GRAZED = 18.0
@@ -55,7 +56,7 @@ TEAGASC = {
 
 
 def _herd(**columns):
-    df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+    df = read_inputs(INPUTS)
     df = df[df.cohort.isin(COHORTS)].copy()
     for name, value in columns.items():
         df[name] = value

@@ -95,6 +95,12 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Tests: all of them run, without warnings (no result changes).**
+  - `emissions_calculation_test.py` works again: it had failed since 0.3.1 because it did not pass the amount of lime.
+  - `animal_data_test.py` and `lca_update_test.py` only printed, so nothing in them was tested. They are now tests.
+  - The three tests that draw a chart save it in a temporary folder, no longer over the images in `tests/data/`.
+  - The tests and their input files use the current store name, `tank_liquid_covered`, in place of `tank liquid`. The golden outputs are the same with either name.
+  - The tests can be started from any folder.
 - **Natural gas heat: a name for each boiler size (no result changes).**
   - **Before.** Two rows of the upstream table had the same name, `natual_gas_heat_more_than_100kw_condensing_modulating`. The second replaced the first when the table was read, so the small boiler's figures could not be reached.
   - **Now.** Same figures (Farm LCA workbook REFS!J42:P43), each with its own name, spelt correctly:
@@ -987,4 +993,3 @@
 - The milk / meat allocation uses the gross energy in the products (2.5 and 12.36 MJ per kg). The International Dairy Federation standard (Bulletin 520/2022) uses the net energy the animal needs to make them: 3.1 MJ per kg of fat and protein corrected milk, and per kg live weight 15 for cows, 11 for heifers and fattened calves. On the workbook's example farm that would give milk 88.5% instead of 87.6%.
 - The concentrate's dry matter (0.85) comes from the Farm LCA workbook with no source; asked of its author (2026-12-19).
 - N eaten in concentrate counts its dry matter as GE ÷ 18.8 MJ (NID Eq 10.32), its GE uses 18.45 MJ per kg: concentrate N is about 1.9% below kg dry matter × protein.
-- `tests/emissions_calculation_test.py` calls `upstream_and_inputs_and_fuel_co2()` without its `total_lime_fert` argument, and errors (as in 0.3.1).

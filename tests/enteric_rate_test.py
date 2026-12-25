@@ -10,12 +10,12 @@ import os
 import sqlite3
 import unittest
 
-import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import ClimateChangeTotals, Energy
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 KG_PER_LITRE = 1.033
@@ -35,7 +35,7 @@ TABLE_10_12 = {
 class EntericRateTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+        cls.df = read_inputs(INPUTS)
         cls.dm = LCADataManager("ireland")
         cls.energy, cls.totals = Energy("ireland"), ClimateChangeTotals("ireland")
 

@@ -10,12 +10,12 @@ import sqlite3
 import unittest
 from unittest import mock
 
-import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import ClimateChangeTotals, DailySpread, HousingStage, StorageStage
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 STORES = ("tank_liquid_covered", "tank_liquid_uncovered", "pit storage", "deep bedding", "solid", "biodigester",
@@ -29,7 +29,7 @@ RATIO_COLUMN = "ratio_n2_to_n2o_manure_storage"
 class SpreadingNBalanceTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+        cls.df = read_inputs(INPUTS)
         cls.cohorts = LCADataManager("ireland").get_cohort_keys()
         cls.house, cls.store, cls.spread = HousingStage("ireland"), StorageStage("ireland"), DailySpread("ireland")
 

@@ -11,10 +11,10 @@ import math
 import os
 import unittest
 
-import pandas as pd
 
 from cattle_lca.lca import ClimateChangeTotals, HousingStage, StorageStage
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 
@@ -22,7 +22,7 @@ INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inp
 class StorageN2OSplitTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+        df = read_inputs(INPUTS)
         cls.herd = list(load_livestock_data(df).values())[0]["animals"]
         cls.cct = ClimateChangeTotals("ireland")
         cls.storage, cls.housing = StorageStage("ireland"), HousingStage("ireland")

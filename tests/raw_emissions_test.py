@@ -13,10 +13,10 @@ import math
 import os
 import unittest
 
-import pandas as pd
 
 from cattle_lca.lca import AirQualityTotals, DailySpread, EutrophicationTotals, FertiliserInputs, GrazingStage
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 UREA, UREA_ABATED, N_FERT, P_FERT = 1000.0, 400.0, 2500.0, 300.0
@@ -25,7 +25,7 @@ UREA, UREA_ABATED, N_FERT, P_FERT = 1000.0, 400.0, 2500.0, 300.0
 class RawEmissionsTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+        df = read_inputs(INPUTS)
         cls.herd = list(load_livestock_data(df).values())[0]["animals"]
         cls.ep, cls.aq = EutrophicationTotals("ireland"), AirQualityTotals("ireland")
         cls.grazing, cls.spread, cls.fert = GrazingStage("ireland"), DailySpread("ireland"), FertiliserInputs("ireland")

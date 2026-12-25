@@ -22,6 +22,7 @@ import pandas as pd
 
 from cattle_lca.lca import ClimateChangeTotals, DailySpread
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 N2O_N_TO_N2O = 44 / 28
@@ -32,7 +33,7 @@ FRAC_LEACH = 0.1   # NID 2026 Table 5.7
 
 
 def _frame():
-    return pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+    return read_inputs(INPUTS)
 
 
 def _collection(df):

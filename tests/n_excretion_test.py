@@ -10,11 +10,11 @@ import os
 import sqlite3
 import unittest
 
-import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import Energy, GrazingStage, HousingStage
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 DAIRY_CONCENTRATE = {"dairy_cows", "DxD_heifers_less_2_yr", "DxD_heifers_more_2_yr", "DxD_calves_f"}
 
@@ -37,7 +37,7 @@ MILK_DENSITY = 1.033           # kg/l, as the package
 
 
 def _herd(milk_protein=None):
-    df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+    df = read_inputs(INPUTS)
     df = df[df.cohort.isin(COHORTS)].copy()
     if milk_protein is not None:
         df["milk_protein"] = milk_protein

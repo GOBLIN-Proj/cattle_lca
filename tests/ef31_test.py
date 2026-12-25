@@ -13,11 +13,11 @@ import os
 import sqlite3
 import unittest
 
-import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import AirQualityTotals, EutrophicationTotals
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 NH3_N_TO_NH3 = 17 / 14
@@ -31,7 +31,7 @@ UREA, UREA_ABATED, N_FERT, P_FERT = 1000.0, 400.0, 2500.0, 300.0
 class EF31TestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+        df = read_inputs(INPUTS)
         cls.herd = list(load_livestock_data(df).values())[0]["animals"]
         cls.ep, cls.aq = EutrophicationTotals("ireland"), AirQualityTotals("ireland")
 

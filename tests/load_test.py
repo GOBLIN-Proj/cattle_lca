@@ -13,7 +13,7 @@ from cattle_lca.resource_manager.models import (
 
 class DatasetLoadingTestCase(unittest.TestCase):
     def setUp(self):
-        self.data_dir = "./data"
+        self.data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
     def test_dataset_loading(self):
         # Test loading the datasets as pandas DataFrames

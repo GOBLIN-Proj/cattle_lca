@@ -8,12 +8,12 @@ import os
 import sqlite3
 import unittest
 
-import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import Energy, GrassFeed
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 MILK_DENSITY = 1.033
@@ -24,7 +24,7 @@ COWS = list(FAT)
 
 
 def _herd(**columns):
-    df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+    df = read_inputs(INPUTS)
     df = df[df.cohort.isin(COWS + ["DxD_steers_less_2_yr"])].copy()
     for name, value in columns.items():
         df[name] = value

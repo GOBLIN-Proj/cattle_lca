@@ -4,6 +4,7 @@ from cattle_lca.resource_manager.models import load_livestock_data, load_farm_da
 from cattle_lca.lca import ClimateChangeTotals
 import matplotlib.pyplot as plt
 import os
+import tempfile
 
 
 class EmissionCalculationTestCase(unittest.TestCase):
@@ -26,7 +27,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 10.4109589,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -47,7 +48,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 11.7260274,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -68,7 +69,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 11.01369863,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -89,7 +90,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 11.01369863,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -110,7 +111,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 11.61643836,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -131,7 +132,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 12.43835616,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -152,7 +153,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 12.43835616,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -173,7 +174,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 12.43835616,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -194,7 +195,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 12.43835616,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -215,7 +216,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 12.43835616,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -236,7 +237,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 12.43835616,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -257,7 +258,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 5.260273973,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -278,7 +279,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 5.260273973,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -299,7 +300,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 5.260273973,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -320,7 +321,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 16.05479452,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -341,7 +342,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 16.05479452,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -362,7 +363,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 16.05479452,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -383,7 +384,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 16.05479452,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -404,7 +405,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 16.05479452,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -425,7 +426,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 16.05479452,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -446,7 +447,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
                 12.43835616,
                 0,
                 0,
-                "tank liquid",
+                "tank_liquid_covered",
                 "broadcast",
                 0,
                 0,
@@ -486,6 +487,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
             "total_n_fert": [17310655.18],
             "total_p_fert": [1615261.859],
             "total_k_fert": [3922778.8],
+            "total_lime": [365422.0],
             "diesel_kg": [0],
             "elec_kwh": [0],
         }
@@ -564,6 +566,7 @@ class EmissionCalculationTestCase(unittest.TestCase):
             past_farms[past_farm_loc].total_urea_abated,
             past_farms[past_farm_loc].total_p_fert,
             past_farms[past_farm_loc].total_k_fert,
+            past_farms[past_farm_loc].total_lime,
         )
 
         self.emissions_dict["upstream_feed"][
@@ -614,7 +617,6 @@ class EmissionCalculationTestCase(unittest.TestCase):
         print(self.emissions_dict)
 
 
-        path = "data"
         labels = self.emissions_dict.keys()
         values = [self.emissions_dict[label][self.baseline_index] for label in labels] 
 
@@ -625,7 +627,12 @@ class EmissionCalculationTestCase(unittest.TestCase):
         plt.title('Bar Chart')
         plt.tight_layout()
 
-        plt.savefig(os.path.join(path,"emissions_test.png"))
+        # the chart is drawn to check that it can be; it goes to a temporary folder, not into tests/data
+        with tempfile.TemporaryDirectory() as path:
+            chart = os.path.join(path, "emissions_test.png")
+            plt.savefig(chart)
+            self.assertGreater(os.path.getsize(chart), 0)
+        plt.close()
 
 
 if __name__ == "__main__":

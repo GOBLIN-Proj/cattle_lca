@@ -11,12 +11,12 @@ import os
 import sqlite3
 import unittest
 
-import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import ClimateChangeTotals, DailySpread, HousingStage, StorageStage
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 TABLE_10_21 = {  # stores that can be named in the input file
@@ -43,7 +43,7 @@ def _bedding_share(cohort):
 class ManureStorageN2OFactorsTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+        cls.df = read_inputs(INPUTS)
         cls.dm = LCADataManager("ireland")
         cls.housing, cls.storage, cls.spread = (c("ireland") for c in (HousingStage, StorageStage, DailySpread))
         cls.totals = ClimateChangeTotals("ireland")

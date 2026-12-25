@@ -15,12 +15,12 @@ import os
 import sqlite3
 import unittest
 
-import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import (DailySpread, EutrophicationTotals, FertiliserInputs, GrazingStage, HousingStage,
                             StorageStage)
 from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
 EF4 = 0.014              # NID 2026 Eq 11.9, p. 184 (wet climate); CRT 2026 3.D.2.a IEF 0.014
@@ -29,7 +29,7 @@ UREA, UREA_ABATED, N_FERT = 1000.0, 400.0, 2500.0   # kg N, an arbitrary fertili
 
 
 def _herd():
-    df = pd.read_csv(INPUTS, index_col=0, float_precision="round_trip")
+    df = read_inputs(INPUTS)
     return list(load_livestock_data(df).values())[0]["animals"]
 
 

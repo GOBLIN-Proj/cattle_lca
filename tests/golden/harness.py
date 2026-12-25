@@ -22,6 +22,7 @@ only in the commit of an approved change that alters results. Regenerate them wi
 import csv
 import inspect
 import os
+import warnings
 
 import pandas as pd
 
@@ -59,17 +60,33 @@ def _farm_args(farm, params):
     return [m[p] for p in params]
 
 
+def read_inputs(path):
+    """Read an input file with every number exactly as written.
+
+    pandas 2's default parser rounds some 17-digit numbers in the last digit; pandas 3's does not, and warns about
+    ``float_precision``.
+    """
+    options = {"float_precision": "round_trip"} if int(pd.__version__.split(".")[0]) < 3 else {}
+    return pd.read_csv(path, index_col=0, **options)
+
+
 def input_sets():
     return sorted(fn[: -len("_animals.csv")] for fn in os.listdir(INPUTS) if fn.endswith("_animals.csv"))
 
 
 def compute(name):
     """Return (totals, cohorts) rows for one input set; values as repr() strings."""
-    # round_trip: pandas 2.1.4's default parser rounds some 17-digit floats 1 ulp off
-    animals_df = pd.read_csv(os.path.join(INPUTS, f"{name}_animals.csv"), index_col=0, float_precision="round_trip")
+    # every public method is recorded, so also the old names that still work and warn
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message=".* is deprecated since cattle_lca", category=DeprecationWarning)
+        return _compute(name)
+
+
+def _compute(name):
+    animals_df = read_inputs(os.path.join(INPUTS, f"{name}_animals.csv"))
     farms_path = os.path.join(INPUTS, f"{name}_farms.csv")
     if os.path.exists(farms_path):
-        farms_df = pd.read_csv(farms_path, index_col=0, float_precision="round_trip")
+        farms_df = read_inputs(farms_path)
     else:
         farms_df = pd.DataFrame([dict(EXAMPLE_FARM, farm_id=fid) for fid in sorted(animals_df.farm_id.unique())])
 
