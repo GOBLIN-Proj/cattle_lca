@@ -54,6 +54,33 @@ class DataManager:
         return sqa.create_engine(engine_url)
 
 
+    def _read(self, table, by_country=False, index=None):
+        """
+        Reads one table of the database. The country is passed beside the SQL text as a bound parameter. A table name
+        cannot be bound in SQL, so it always comes from this class, never from the caller's input.
+
+        Args:
+            table (str): The table to read.
+            by_country (bool): Whether to keep only the rows of this object's country.
+            index (str): The column to use as the DataFrame index.
+
+        Returns:
+            pd.DataFrame: The table.
+        """
+        query = f'SELECT * FROM "{table}"'
+        params = None
+        if by_country:
+            query += " WHERE ef_country = :ef_country"
+            params = {"ef_country": self.ef_country}
+
+        return pd.read_sql(
+            sqa.text(query),
+            self.engine,
+            index_col=None if index is None else [index],
+            params=params,
+        )
+
+
     def grass_data(self, index=None):
         """
         Retrieves grass-related data from the database. Optional index parameter sets a column as DataFrame index.
@@ -64,19 +91,7 @@ class DataManager:
         Returns:
             pd.DataFrame: A DataFrame containing grass-related data.
         """
-        table = "grass_database"
-
-        if index == None:
-            dataframe = pd.read_sql("SELECT * FROM '%s'" % (table), self.engine)
-
-        else:
-            dataframe = pd.read_sql(
-                "SELECT * FROM '%s'" % (table),
-                self.engine,
-                index_col=[index],
-            )
-
-        return dataframe
+        return self._read("grass_database", index=index)
 
 
     def upstream_data(self, index=None):
@@ -89,19 +104,7 @@ class DataManager:
         Returns:
             pd.DataFrame: A DataFrame containing upstream data.
         """
-        table = "upstream_database"
-
-        if index == None:
-            dataframe = pd.read_sql("SELECT * FROM '%s'" % (table), self.engine)
-
-        else:
-            dataframe = pd.read_sql(
-                "SELECT * FROM '%s'" % (table),
-                self.engine,
-                index_col=[index],
-            )
-
-        return dataframe
+        return self._read("upstream_database", index=index)
 
     def emissions_factor_data(self, index=None):
         """
@@ -113,22 +116,7 @@ class DataManager:
         Returns:
             pd.DataFrame: A DataFrame containing emissions factors data.
         """
-        table = "emissions_factors_database"
-
-        if index == None:
-            dataframe = pd.read_sql(
-                "SELECT * FROM '%s' WHERE ef_country = '%s'" % (table, self.ef_country),
-                self.engine,
-            )
-
-        else:
-            dataframe = pd.read_sql(
-                "SELECT * FROM '%s' WHERE ef_country = '%s'" % (table, self.ef_country),
-                self.engine,
-                index_col=[index],
-            )
-
-        return dataframe
+        return self._read("emissions_factors_database", by_country=True, index=index)
     
 
     def characterisation_factors_data(self, method):
@@ -144,7 +132,7 @@ class DataManager:
             pd.DataFrame: The factors of that method.
         """
         tables = {"cml": "characterisation_factors_cml", "ef31": "characterisation_factors_ef31"}
-        return pd.read_sql("SELECT * FROM '%s'" % tables[method], self.engine)
+        return self._read(tables[method])
 
     def methane_conversion_factors_data(self):
         """
@@ -154,7 +142,7 @@ class DataManager:
         Returns:
             pd.DataFrame: The factors of the country.
         """
-        return pd.read_sql("SELECT * FROM 'methane_conversion_factors' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+        return self._read("methane_conversion_factors", by_country=True)
 
     def manure_storage_n2o_factors_data(self):
         """
@@ -164,7 +152,7 @@ class DataManager:
         Returns:
             pd.DataFrame: The factors of the country.
         """
-        return pd.read_sql("SELECT * FROM 'manure_storage_n2o_factors' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+        return self._read("manure_storage_n2o_factors", by_country=True)
 
     def manure_storage_nh3_factors_data(self):
         """
@@ -174,7 +162,7 @@ class DataManager:
         Returns:
             pd.DataFrame: The factors of the country.
         """
-        return pd.read_sql("SELECT * FROM 'manure_storage_nh3_factors' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+        return self._read("manure_storage_nh3_factors", by_country=True)
 
     def manure_spreading_nh3_factors_data(self):
         """
@@ -184,7 +172,7 @@ class DataManager:
         Returns:
             pd.DataFrame: The factors of the country.
         """
-        return pd.read_sql("SELECT * FROM 'manure_spreading_nh3_factors' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+        return self._read("manure_spreading_nh3_factors", by_country=True)
 
     def manure_store_names_data(self):
         """
@@ -193,7 +181,7 @@ class DataManager:
         Returns:
             pd.DataFrame: One row per old name.
         """
-        return pd.read_sql("SELECT * FROM 'manure_store_names'", self.engine)
+        return self._read("manure_store_names")
 
     def volatile_solids_feeds_data(self):
         """
@@ -203,7 +191,7 @@ class DataManager:
         Returns:
             pd.DataFrame: The feeds of the country.
         """
-        return pd.read_sql("SELECT * FROM 'volatile_solids_feeds' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+        return self._read("volatile_solids_feeds", by_country=True)
 
     def feed_nutrition_data(self):
         """
@@ -213,7 +201,7 @@ class DataManager:
         Returns:
             pd.DataFrame: The feeds of the country.
         """
-        return pd.read_sql("SELECT * FROM 'feed_nutrition' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+        return self._read("feed_nutrition", by_country=True)
 
     def p_excretion_by_cohort_data(self):
         """
@@ -223,7 +211,7 @@ class DataManager:
         Returns:
             pd.DataFrame: The P excretion rates of the country.
         """
-        return pd.read_sql("SELECT * FROM 'p_excretion_by_cohort' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+        return self._read("p_excretion_by_cohort", by_country=True)
 
     def concentrate_by_cohort_data(self):
         """
@@ -233,7 +221,7 @@ class DataManager:
         Returns:
             pd.DataFrame: The concentrate of each cohort of the country.
         """
-        return pd.read_sql("SELECT * FROM 'concentrate_by_cohort' WHERE ef_country = '%s'" % self.ef_country, self.engine)
+        return self._read("concentrate_by_cohort", by_country=True)
 
     def concentrate_data(self, index=None):
         """
@@ -245,19 +233,7 @@ class DataManager:
         Returns:
             pd.DataFrame: A DataFrame containing concentrate feed data.
         """
-        table = "concentrate_database"
-
-        if index == None:
-            dataframe = pd.read_sql("SELECT * FROM '%s'" % (table), self.engine)
-
-        else:
-            dataframe = pd.read_sql(
-                "SELECT * FROM '%s'" % (table),
-                self.engine,
-                index_col=[index],
-            )
-
-        return dataframe
+        return self._read("concentrate_database", index=index)
 
 
     def animal_features_data(self, index=None):
@@ -270,19 +246,4 @@ class DataManager:
         Returns:
             pd.DataFrame: A DataFrame containing animal features data.
         """
-        table = "animal_features_database"
-
-        if index == None:
-            dataframe = pd.read_sql(
-                "SELECT * FROM '%s' WHERE ef_country = '%s'" % (table, self.ef_country),
-                self.engine,
-            )
-
-        else:
-            dataframe = pd.read_sql(
-                "SELECT * FROM '%s' WHERE ef_country = '%s'" % (table, self.ef_country),
-                self.engine,
-                index_col=[index],
-            )
-
-        return dataframe
+        return self._read("animal_features_database", by_country=True, index=index)

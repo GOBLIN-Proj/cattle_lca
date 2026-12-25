@@ -95,6 +95,9 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Database: the country is no longer pasted into the query text (no result changes).**
+  - Before, the ten tables with one set of rows per country were read by writing the country's name into the SQL. A name with an apostrophe, such as `cote d'ivoire`, stopped with a syntax error. Now the name is passed beside the query (a bound parameter), as in landcover_lca 0.3.0, so any name is accepted. A country that is not in the database gives an empty table, as before.
+  - All 16 tables are read by one method in `DataManager`; before, the query was written out 20 times. The method names, their arguments and the tables they return are unchanged.
 - **Dependencies: wider ranges, the same as the other upgraded GOBLIN packages (no result changes).**
 
   | | before | now |
