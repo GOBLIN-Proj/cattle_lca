@@ -192,6 +192,9 @@ def _check(con, meta, row_sources, sources):
                              f"extra {sorted(documented - cols)}")
     for table, (_, key_col) in TYPE_TABLES.items():
         keys = [r[0] for r in con.execute(f'SELECT "{key_col}" FROM "{table}" ORDER BY rowid')]
+        repeated = sorted({k for k in keys if keys.count(k) > 1})
+        if repeated:
+            raise ValueError(f"{table}: rows with the same name, only the last could be read: {repeated}")
         rs = [r for r in row_sources if r["table"] == table]
         if [(int(r["row"]), r["key"]) for r in rs] != list(enumerate(keys, 1)):
             raise ValueError(f"row_sources for {table} do not match its rows one for one")

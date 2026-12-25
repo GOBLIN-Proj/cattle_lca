@@ -27,8 +27,8 @@ mw_collection_ch,tkm,1.26,0.0012,0.00552,16.46569647,0.00792
 landfill_waste,kg,0.517172562,0.000144623,0.000419128,-1.563107642,-0.000751855
 oil_heat_100kw_condensing,kwhth,0.33732,9.612e-05,0.0007308,4.505613306,0.0021672
 oil_heat_10_kw_condensing,kwhth,0.3402,0.00010764,0.0007488,4.550519751,0.0021888
-natual_gas_heat_more_than_100kw_condensing_modulating,kwhth,0.25668,0.00045,0.0022212,4.408316008,0.0021204
-natual_gas_heat_more_than_100kw_condensing_modulating,kwhth,0.23976,2.88e-05,0.00017712,4.221205821,0.0020304
+natural_gas_heat_less_than_100kw_condensing_modulating,kwhth,0.25668,0.00045,0.0022212,4.408316008,0.0021204
+natural_gas_heat_more_than_100kw_condensing_modulating,kwhth,0.23976,2.88e-05,0.00017712,4.221205821,0.0020304
 coal_electricity,mj fuel,0.108,0.000105,0.00016,1.783783784,0.000858
 miscanthus_combustion_direct,kwhth,,5.6e-05,0.0003024,0.0,0.0
 biodiesel_trans_and_process,t seeds,192.7341117,0.179159731,0.459807925,3198.926049,1.53868343

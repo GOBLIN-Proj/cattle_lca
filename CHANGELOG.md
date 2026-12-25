@@ -95,6 +95,18 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Natural gas heat: a name for each boiler size (no result changes).**
+  - **Before.** Two rows of the upstream table had the same name, `natual_gas_heat_more_than_100kw_condensing_modulating`. The second replaced the first when the table was read, so the small boiler's figures could not be reached.
+  - **Now.** Same figures (Farm LCA workbook REFS!J42:P43), each with its own name, spelt correctly:
+
+    | name | kg CO2e per kWh heat |
+    |---|---|
+    | `natural_gas_heat_less_than_100kw_condensing_modulating` | 0.25668 |
+    | `natural_gas_heat_more_than_100kw_condensing_modulating` | 0.23976 |
+  - **Old name.** Removed: code that used it must now use one of the two new names.
+  - **Worked case.** 1,000 kWh of heat from a small boiler: 240 kg CO2e before (the large boiler's figure), 257 now.
+  - No calculation in the package reads either row. The database build now stops if two rows of a table share a name.
+  - Dossier F5.
 - **CO2e of producing concentrate: 0.56 kg per kg, was 0.577 (changes one result).**
   - **What it is.** Growing, processing and transporting concentrate gives off CO2e before it reaches the farm. The kg fed (as fed) are multiplied by this number.
   - **Before.** 0.577, with no source.
@@ -973,8 +985,6 @@
 - The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
 - No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5) and milk density (1.033), all from the Farm LCA workbook.
 - The milk / meat allocation uses the gross energy in the products (2.5 and 12.36 MJ per kg). The International Dairy Federation standard (Bulletin 520/2022) uses the net energy the animal needs to make them: 3.1 MJ per kg of fat and protein corrected milk, and per kg live weight 15 for cows, 11 for heifers and fattened calves. On the workbook's example farm that would give milk 88.5% instead of 87.6%.
-- Database values that differ from the Farm LCA workbook:
-  - two upstream rows share the name `natual_gas_heat_more_than_100kw_condensing_modulating`.
 - The concentrate's dry matter (0.85) comes from the Farm LCA workbook with no source; asked of its author (2026-12-19).
 - N eaten in concentrate counts its dry matter as GE ÷ 18.8 MJ (NID Eq 10.32), its GE uses 18.45 MJ per kg: concentrate N is about 1.9% below kg dry matter × protein.
 - `tests/emissions_calculation_test.py` calls `upstream_and_inputs_and_fuel_co2()` without its `total_lime_fert` argument, and errors (as in 0.3.1).

@@ -39,9 +39,9 @@ INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','30dfb083ec3a74
 INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','f77fd8f056b9e1dceae5030dad32a54141a2a13b04d83be8d901546272121029');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','15256d9b48de3c204d7ae93b250b3d24080dfe1ffc5637533589d097797a2a8b');
-INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','9d4cd04114e6a36cfda6d3e6ba00ad46f86f38db89ae52f930eb702474af086f');
+INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','6d55a4fc90288fb526ab4fd0375d4d9bf225b204851ae9b7ed6a01e09191ed16');
 INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','b630618f3de6b56eb794c48f2b4775ea8f4396a3c8ae1215e8bc22dd2a1134fd');
-INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','7c3a6a1fac144f22e0676618ec720a186162661b9b2f2282cdf1816e668d2442');
+INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','d4b2ee59b51543968f582a4acc9396142576f2977589ac9331a3bc16c43af2f8');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','990a949f11e71ada588cfbcc759caee6fafcb821741790923270fdb055aa29e8');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
@@ -54,7 +54,7 @@ INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_n2o_factors.
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_nh3_factors.csv','04934f86acb842aa9c0ab8a052a553deda0edc82ca704f9243a534b30abd84c2');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_spreading_nh3_factors.csv','8bca3d6b1b92f8179f565bc6f7be814dc1e27726460387c7be443339f33ab4d0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_store_names.csv','b5b75a8957c1e2453da2810a178a4d5c4073d0ce0605896cf304556ab8898fe9');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','f135b7198b6fc12c4b34f3678c8def572b314725687ff57b3a2dde2a6d89ccea');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','043d02d871f49266353b940e1b3189e4eade43a593e5d981d6ed26d0c5d8649e');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,
@@ -805,8 +805,8 @@ INSERT INTO "row_sources" VALUES('upstream_database',25,'mw_collection_ch','work
 INSERT INTO "row_sources" VALUES('upstream_database',26,'landfill_waste','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',27,'oil_heat_100kw_condensing','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',28,'oil_heat_10_kw_condensing','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
-INSERT INTO "row_sources" VALUES('upstream_database',29,'natual_gas_heat_more_than_100kw_condensing_modulating','workbook','farm_lca_workbook','primary source not traced','REFS!J42:P43','Duplicate name (finding F5): this row is the workbook''s "< 100 kW" (REFS!J42)');
-INSERT INTO "row_sources" VALUES('upstream_database',30,'natual_gas_heat_more_than_100kw_condensing_modulating','workbook','farm_lca_workbook','primary source not traced','REFS!J42:P43','Duplicate name (finding F5): this row is the workbook''s "> 100 kW" (REFS!J43)');
+INSERT INTO "row_sources" VALUES('upstream_database',29,'natural_gas_heat_less_than_100kw_condensing_modulating','workbook','farm_lca_workbook','primary source not traced','REFS!J42:P42','The workbook''s "< 100 kW". Until 0.4.0 under the name of the row below, so it could not be read (dossier F5)');
+INSERT INTO "row_sources" VALUES('upstream_database',30,'natural_gas_heat_more_than_100kw_condensing_modulating','workbook','farm_lca_workbook','primary source not traced','REFS!J43:P43','The workbook''s "> 100 kW". Spelt natual until 0.4.0 (dossier F5)');
 INSERT INTO "row_sources" VALUES('upstream_database',31,'coal_electricity','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',32,'miscanthus_combustion_direct','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
 INSERT INTO "row_sources" VALUES('upstream_database',33,'biodiesel_trans_and_process','workbook','farm_lca_workbook','primary source not traced','REFS!J3:P57','Values match the workbook row; LCA database and edition not traced');
@@ -887,8 +887,8 @@ INSERT INTO "upstream_database" VALUES('mw_collection_ch','tkm',1.26,0.0012,0.00
 INSERT INTO "upstream_database" VALUES('landfill_waste','kg',0.517172562,0.000144623,0.000419128,-1.563107642,-0.000751855);
 INSERT INTO "upstream_database" VALUES('oil_heat_100kw_condensing','kwhth',0.33732,9.612e-05,0.0007308,4.505613306,0.0021672);
 INSERT INTO "upstream_database" VALUES('oil_heat_10_kw_condensing','kwhth',0.3402,0.00010764,0.0007488,4.550519751,0.0021888);
-INSERT INTO "upstream_database" VALUES('natual_gas_heat_more_than_100kw_condensing_modulating','kwhth',0.25668,0.00045,0.0022212,4.408316008,0.0021204);
-INSERT INTO "upstream_database" VALUES('natual_gas_heat_more_than_100kw_condensing_modulating','kwhth',0.23976,2.88e-05,0.00017712,4.221205821,0.0020304);
+INSERT INTO "upstream_database" VALUES('natural_gas_heat_less_than_100kw_condensing_modulating','kwhth',0.25668,0.00045,0.0022212,4.408316008,0.0021204);
+INSERT INTO "upstream_database" VALUES('natural_gas_heat_more_than_100kw_condensing_modulating','kwhth',0.23976,2.88e-05,0.00017712,4.221205821,0.0020304);
 INSERT INTO "upstream_database" VALUES('coal_electricity','mj fuel',0.108,0.000105,0.00016,1.783783784,0.000858);
 INSERT INTO "upstream_database" VALUES('miscanthus_combustion_direct','kwhth',NULL,5.6e-05,0.0003024,0.0,0.0);
 INSERT INTO "upstream_database" VALUES('biodiesel_trans_and_process','t seeds',192.7341117,0.179159731,0.459807925,3198.926049,1.53868343);

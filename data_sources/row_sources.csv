@@ -71,8 +71,8 @@ upstream_database,25,mw_collection_ch,workbook,farm_lca_workbook,primary source 
 upstream_database,26,landfill_waste,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,27,oil_heat_100kw_condensing,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,28,oil_heat_10_kw_condensing,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
-upstream_database,29,natual_gas_heat_more_than_100kw_condensing_modulating,workbook,farm_lca_workbook,primary source not traced,REFS!J42:P43,"Duplicate name (finding F5): this row is the workbook's ""< 100 kW"" (REFS!J42)"
-upstream_database,30,natual_gas_heat_more_than_100kw_condensing_modulating,workbook,farm_lca_workbook,primary source not traced,REFS!J42:P43,"Duplicate name (finding F5): this row is the workbook's ""> 100 kW"" (REFS!J43)"
+upstream_database,29,natural_gas_heat_less_than_100kw_condensing_modulating,workbook,farm_lca_workbook,primary source not traced,REFS!J42:P42,"The workbook's ""< 100 kW"". Until 0.4.0 under the name of the row below, so it could not be read (dossier F5)"
+upstream_database,30,natural_gas_heat_more_than_100kw_condensing_modulating,workbook,farm_lca_workbook,primary source not traced,REFS!J43:P43,"The workbook's ""> 100 kW"". Spelt natual until 0.4.0 (dossier F5)"
 upstream_database,31,coal_electricity,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,32,miscanthus_combustion_direct,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
 upstream_database,33,biodiesel_trans_and_process,workbook,farm_lca_workbook,primary source not traced,REFS!J3:P57,Values match the workbook row; LCA database and edition not traced
