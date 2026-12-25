@@ -105,6 +105,7 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Six compiled Python files (`.pyc`, from May 2023) are no longer kept in git (no result changes).** Python makes them again by itself; their source files are all still here.
 - **Automatic tests on GitHub: every test, on the oldest and the newest versions (no result changes).**
   - Before, a pull request to `main` ran one test file, on Python 3.10 with one set of versions. Now it runs all of them twice, as in landcover_assignment and catchment_data_api: Python 3.10 with pandas 2.1.4, numpy 1.26.4 and SQLAlchemy 1.4.54, and Python 3.12 with the current releases.
   - A warning counts as a failure, so a change coming in a later pandas or SQLAlchemy shows up early.
