@@ -120,6 +120,7 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **New test: the national total against the inventory (no result changes).** `tests/national_total_test.py` adds up enteric CH4, manure CH4 and direct N2O from storage and grazing for the national 2020 cattle herd, and fails if the total is more than 5% from NID / CRT 2026. It is made with the hours indoors of the herd file (14.77 Mt CO2e) and with those of the inventory (14.67), against 14.79 (GWP 28 and 265). Spreading and indirect N2O are left out because the inventory does not give them for cattle alone.
 - **When a herd names no manure store or spreading method, cattle get the national inventory's average.**
   - Before, a missing `mm_storage` meant that all the manure went to a solid heap (`solid`), and a missing `daily_spreading` that spreading lost no ammonia (`none`). A blank cell stopped the run. Few Irish cattle are kept that way: the inventory has their manure in slatted pits and some deep bedding.
   - Now both are `cattle_nid_default` when missing or blank: the inventory's 2020 mix by type of animal, from 5% deep bedding for dairy cows to 45% for calves (sources under the store and spreading entries below). No factor changes, and a herd that names its store and method gives the same results as before.
