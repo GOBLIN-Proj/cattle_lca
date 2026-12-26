@@ -47,9 +47,9 @@ class RawEmissionsTestCase(unittest.TestCase):
 
     def test_fertiliser(self):
         f = self.fert
-        self.assertClose(self.ep.total_fertiliser_soils_N_leach(UREA, UREA_ABATED, N_FERT),
-                         f.urea_nleach(UREA, UREA_ABATED) + f.n_fertiliser_nleach(N_FERT))
-        self.assertClose(self.ep.total_fertiliser_soils_P_leach(UREA, UREA_ABATED, N_FERT, P_FERT),
+        self.assertClose(self.ep.total_fertiliser_soils_N_leach(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT),
+                         f.urea_nleach(total_urea=UREA, total_urea_abated=UREA_ABATED) + f.n_fertiliser_nleach(N_FERT))
+        self.assertClose(self.ep.total_fertiliser_soils_P_leach(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT, total_p_fert=P_FERT),
                          f.p_fertiliser_P_leach(P_FERT))
 
     def test_weighted_results_are_raw_times_weight(self):

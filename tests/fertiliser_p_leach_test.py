@@ -33,31 +33,32 @@ class FertiliserPLeachTestCase(unittest.TestCase):
 
     def test_worked_case(self):
         # 100 kg N as urea and 10 kg P: 0.3 kg P leached, 0.918 kg PO4e (was 3.3 kg P, 10.1 kg PO4e)
-        self.assertClose(self.ep.total_fertiliser_soils_P_leach(100.0, 0.0, 0.0, 10.0), 0.3)
-        self.assertClose(self.ep.fertiliser_soils_P_LEACH_PO4e_cml(100.0, 0.0, 0.0, 10.0), 0.3 * EP_P)
+        self.assertClose(self.ep.total_fertiliser_soils_P_leach(total_urea=100.0, total_urea_abated=0.0, total_n_fert=0.0, total_p_fert=10.0), 0.3)
+        self.assertClose(self.ep.fertiliser_soils_P_LEACH_PO4e_cml(total_urea=100.0, total_urea_abated=0.0, total_n_fert=0.0, total_p_fert=10.0), 0.3 * EP_P)
 
     def test_nitrogen_gives_no_p(self):
         for urea, abated, an in ((1000.0, 0.0, 0.0), (0.0, 400.0, 0.0), (0.0, 0.0, 2500.0), (1000.0, 400.0, 2500.0)):
-            self.assertEqual(self.ep.total_fertiliser_soils_P_leach(urea, abated, an, 0.0), 0.0)
+            self.assertEqual(self.ep.total_fertiliser_soils_P_leach(total_urea=urea, total_urea_abated=abated, total_n_fert=an, total_p_fert=0.0), 0.0)
 
     def test_p_only(self):
         for urea, abated, an, p in ((0.0, 0.0, 0.0, 300.0), (1000.0, 400.0, 2500.0, 300.0), (5e6, 1e6, 3e7, 4e5)):
-            self.assertClose(self.ep.total_fertiliser_soils_P_leach(urea, abated, an, p), p * FRAC_P_LEACH)
+            self.assertClose(self.ep.total_fertiliser_soils_P_leach(total_urea=urea, total_urea_abated=abated, total_n_fert=an, total_p_fert=p), p * FRAC_P_LEACH)
             self.assertClose(self.fert.p_fertiliser_P_leach(p), p * FRAC_P_LEACH)
 
     def test_old_methods_warn_and_return_zero(self):
-        for name, args in (("urea_P_leach", (1000.0, 400.0)), ("n_fertiliser_P_leach", (2500.0,))):
+        for name, args in (("urea_P_leach", dict(total_urea=1000.0, total_urea_abated=400.0)),
+                           ("n_fertiliser_P_leach", dict(total_n_fert=2500.0))):
             with warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter("always")
-                self.assertEqual(getattr(self.fert, name)(*args), 0.0)
+                self.assertEqual(getattr(self.fert, name)(**args), 0.0)
             self.assertTrue(any(issubclass(w.category, DeprecationWarning) and name in str(w.message)
                                 for w in caught), name)
 
     def test_total_does_not_warn(self):
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
-            self.ep.total_fertiliser_soils_P_leach(1000.0, 400.0, 2500.0, 300.0)
-            self.ep.total_fertiliser_soils_PO4e_cml(1000.0, 400.0, 2500.0, 300.0)
+            self.ep.total_fertiliser_soils_P_leach(total_urea=1000.0, total_urea_abated=400.0, total_n_fert=2500.0, total_p_fert=300.0)
+            self.ep.total_fertiliser_soils_PO4e_cml(total_urea=1000.0, total_urea_abated=400.0, total_n_fert=2500.0, total_p_fert=300.0)
         self.assertEqual([w for w in caught if issubclass(w.category, DeprecationWarning)], [])
 
 

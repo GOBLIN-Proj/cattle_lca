@@ -3,7 +3,11 @@
 ## [0.4.0] - unreleased (branch `0.4.0`)
 
 ### Upgrading from 0.3.1
-- **One code change is needed downstream: three eutrophication methods have new names, and the old names are removed.** goblin_lite, geo_goblin_py and geo_goblin_catchment must change them when they take 0.4.0; the table is under *Eutrophication methods renamed* below. Every other public class, method and signature that other packages call is unchanged. The input DataFrame columns are unchanged, apart from three new optional columns (`milk_fat`, `milk_protein` and `silage`, below).
+- **Two code changes are needed downstream**, in goblin_lite, geo_goblin_py and geo_goblin_catchment, when they take 0.4.0:
+  - three eutrophication methods have new names, and the old names are removed; the table is under *Eutrophication methods renamed* below;
+  - amounts of fertiliser, lime, diesel and electricity must be passed by name; see *Amounts by name only* below.
+
+  Every other public class, method and signature that other packages call is unchanged. The input DataFrame columns are unchanged, apart from three new optional columns (`milk_fat`, `milk_protein` and `silage`, below).
 - **The national inventory takes priority over the Farm LCA workbook** (decided 2026-12-15). Where the two give different values or methods, the inventory (NID 2026) is followed. The workbook is kept where the inventory gives nothing, as for the CML eutrophication weights. Some values still come from the workbook or IPCC defaults and are being reviewed one by one, among them feed quality and the ammonia from urea fertiliser (*Known issues*).
 - **Results change.** N excretion now follows the national inventory method (below). Every output that starts from N excreted falls by about 13% for the national 2020 herd:
   - N2O from pasture, storage and spreading;
@@ -57,6 +61,16 @@
 - **Then less N reaches the field, because the N2 lost from the store is taken off (IPCC 2019 Refinement method, below):** `DailySpread.net_excretion_SPREAD` and `Total_N2O_Spreading` −1.9% for a herd on covered slurry tanks, `total_grazing_soils_NH3_AQ` −1.5%, `total_grazing_soils_PO4e_cml` −1.0%. grassland_production reads this N as organic fertiliser. New method `StorageStage.STORAGE_N2`. No code change is needed downstream.
 - **Animals are charged for walking and grazing only while they are outdoors (IPCC Eq 10.4, below).** Housed animals need less energy, so they eat less: national 2020 grass eaten −4.7%, enteric CH4 −4.2%, manure CH4 −4.7%, N excreted −4.8%, and the N2O, NH3 and eutrophication from manure and grazing −4.3 to −5.3%. `GrassFeed.dry_matter_from_grass` and `DailySpread.net_excretion_SPREAD`, which grassland_production reads, fall by 4.7% and 5.3%. **The hours passed in (`t_outdoors`) now change how much an animal eats**; before, they did not. An animal with no hours given counts as outdoors all day, as before. Same methods and arguments; no code change is needed downstream.
 - **Milk / meat allocation no longer stops on a farm that lacks a cohort or produces nothing** (`Allocation`, below). Results that worked before are unchanged. **Give `n_sold` for every cohort that sells animals:** it is 0 when left out, and all emissions then go to milk.
+- **Amounts by name only.** The methods that take several amounts (fertiliser N, P and K, lime, diesel, electricity) no longer accept them as plain numbers in order: that stops with a `TypeError`. The names and the results are unchanged. For example:
+
+  ```python
+  # before
+  climatechange.N2O_direct_fertiliser(farm.urea_n_fert, farm.urea_abated_n_fert, farm.an_n_fert)
+  # now
+  climatechange.N2O_direct_fertiliser(total_urea=farm.urea_n_fert, total_urea_abated=farm.urea_abated_n_fert, total_n_fert=farm.an_n_fert)
+  ```
+
+  goblin_lite, geo_goblin_py and geo_goblin_catchment call five of them: `N2O_direct_fertiliser`, `N2O_fertiliser_indirect`, `CO2_soils_GWP`, `total_fertiliser_soils_NH3_AQ` and `total_fertiliser_soils_PO4e_cml`.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). **The old names are removed: calling one stops with an `AttributeError`.** The arguments are the same, and the renaming itself changes no value. They are removed without a transition release because goblin_lite and geo_goblin_py ask for a cattle_lca below 0.4.0, so they must be edited to take 0.4.0 in any case.
 
   | 0.3.1 name | 0.4.0 name |
@@ -105,6 +119,11 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Amounts of fertiliser, lime, diesel and electricity are passed by name (no result changes).**
+  - Before, 22 methods took up to eight plain numbers in a fixed order. Two in the wrong order gave a wrong result and no error. With 40,000 kg urea N, 10,000 kg protected urea N and 50,000 kg other N, swapping the first two changes direct N2O from 1,320 to 1,391 kg and indirect N2O from 344 to 260 kg.
+  - Now each amount must be named, and a call without names stops with a `TypeError`.
+  - Naming them showed one wrong call, in `tests/emissions_calculation_test.py`: protected urea was passed as lime to `CO2_soils_GWP`. Corrected; it only fed a test chart.
+  - New test `tests/named_arguments_test.py`. It also checks that a herd with sheep in it, as goblin_lite passes, gives exactly the same cattle results as the cattle alone.
 - **Six compiled Python files (`.pyc`, from May 2023) are no longer kept in git (no result changes).** Python makes them again by itself; their source files are all still here.
 - **Automatic tests on GitHub: every test, on the oldest and the newest versions (no result changes).**
   - Before, a pull request to `main` ran one test file, on Python 3.10 with one set of versions. Now it runs all of them twice, as in landcover_assignment and catchment_data_api: Python 3.10 with pandas 2.1.4, numpy 1.26.4 and SQLAlchemy 1.4.54, and Python 3.12 with the current releases.

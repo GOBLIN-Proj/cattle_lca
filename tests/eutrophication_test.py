@@ -67,12 +67,12 @@ class EutrophicationTestCase(unittest.TestCase):
 
     def test_fertiliser(self):
         f = self.fert
-        nh3_n = f.urea_NH3(UREA, UREA_ABATED) + f.n_fertiliser_NH3(N_FERT)
-        leach = f.urea_nleach(UREA, UREA_ABATED) + f.n_fertiliser_nleach(N_FERT)
+        nh3_n = f.urea_NH3(total_urea=UREA, total_urea_abated=UREA_ABATED) + f.n_fertiliser_NH3(N_FERT)
+        leach = f.urea_nleach(total_urea=UREA, total_urea_abated=UREA_ABATED) + f.n_fertiliser_nleach(N_FERT)
         p = f.p_fertiliser_P_leach(P_FERT)   # fertiliser P only; urea and AN contain no P (dossier Q7)
-        self.assertClose(self.ep.total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(UREA, UREA_ABATED, N_FERT),
+        self.assertClose(self.ep.total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT),
                          nh3_n * NH3_N_TO_NH3 * EP_NH3 + leach * EP_N)
-        self.assertClose(self.ep.fertiliser_soils_P_LEACH_PO4e_cml(UREA, UREA_ABATED, N_FERT, P_FERT), p * EP_P)
+        self.assertClose(self.ep.fertiliser_soils_P_LEACH_PO4e_cml(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT, total_p_fert=P_FERT), p * EP_P)
 
     def test_one_kg_nh3_n_is_0_425_kg_po4e(self):
         self.assertAlmostEqual(NH3_N_TO_NH3 * EP_NH3, 0.425, places=12)

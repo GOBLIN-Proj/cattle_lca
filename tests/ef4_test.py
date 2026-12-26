@@ -72,8 +72,8 @@ class EF4N2OTestCase(unittest.TestCase):
 
     def test_fertiliser(self):
         f = self.fert
-        self.assertClose(f.urea_N2O_indirect(UREA, UREA_ABATED),
-                         f.urea_NH3(UREA, UREA_ABATED) * EF4 + f.urea_nleach(UREA, UREA_ABATED) * EF5)
+        self.assertClose(f.urea_N2O_indirect(total_urea=UREA, total_urea_abated=UREA_ABATED),
+                         f.urea_NH3(total_urea=UREA, total_urea_abated=UREA_ABATED) * EF4 + f.urea_nleach(total_urea=UREA, total_urea_abated=UREA_ABATED) * EF5)
         self.assertClose(f.n_fertiliser_indirect(N_FERT),
                          f.n_fertiliser_NH3(N_FERT) * EF4 + f.n_fertiliser_nleach(N_FERT) * EF5)
 

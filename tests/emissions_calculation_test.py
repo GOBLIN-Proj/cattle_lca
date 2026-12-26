@@ -537,36 +537,36 @@ class EmissionCalculationTestCase(unittest.TestCase):
         self.emissions_dict["N_direct_fertiliser"][
             self.baseline_index
         ] = self.climatechange.N2O_direct_fertiliser(
-            past_farms[past_farm_loc].total_urea,
-            past_farms[past_farm_loc].total_urea_abated,
-            past_farms[past_farm_loc].total_n_fert,
+            total_urea=past_farms[past_farm_loc].total_urea,
+            total_urea_abated=past_farms[past_farm_loc].total_urea_abated,
+            total_n_fert=past_farms[past_farm_loc].total_n_fert,
         )*298
 
         self.emissions_dict["N_indirect_fertiliser"][
             self.baseline_index
         ] += self.climatechange.N2O_fertiliser_indirect(
-            past_farms[past_farm_loc].total_urea,
-            past_farms[past_farm_loc].total_urea_abated,
-            past_farms[past_farm_loc].total_n_fert,
+            total_urea=past_farms[past_farm_loc].total_urea,
+            total_urea_abated=past_farms[past_farm_loc].total_urea_abated,
+            total_n_fert=past_farms[past_farm_loc].total_n_fert,
         )*298
         self.emissions_dict["soils_CO2"][
             self.baseline_index
         ] += self.climatechange.CO2_soils_GWP(
-            past_farms[past_farm_loc].total_urea,
-            past_farms[past_farm_loc].total_urea_abated,
+            total_urea=past_farms[past_farm_loc].total_urea,
+            total_lime=past_farms[past_farm_loc].total_lime,
         )
 
         self.emissions_dict["upstream_fuel_fert"][
             self.baseline_index
         ] += self.climatechange.upstream_and_inputs_and_fuel_co2(
-            past_farms[past_farm_loc].diesel_kg,
-            past_farms[past_farm_loc].elec_kwh,
-            past_farms[past_farm_loc].total_n_fert,
-            past_farms[past_farm_loc].total_urea,
-            past_farms[past_farm_loc].total_urea_abated,
-            past_farms[past_farm_loc].total_p_fert,
-            past_farms[past_farm_loc].total_k_fert,
-            past_farms[past_farm_loc].total_lime,
+            diesel_kg=past_farms[past_farm_loc].diesel_kg,
+            elec_kwh=past_farms[past_farm_loc].elec_kwh,
+            total_n_fert=past_farms[past_farm_loc].total_n_fert,
+            total_urea=past_farms[past_farm_loc].total_urea,
+            total_urea_abated=past_farms[past_farm_loc].total_urea_abated,
+            total_p_fert=past_farms[past_farm_loc].total_p_fert,
+            total_k_fert=past_farms[past_farm_loc].total_k_fert,
+            total_lime_fert=past_farms[past_farm_loc].total_lime,
         )
 
         self.emissions_dict["upstream_feed"][

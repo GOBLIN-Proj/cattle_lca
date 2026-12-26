@@ -36,8 +36,8 @@ class FertiliserUpstreamUnitTestCase(unittest.TestCase):
         self.assertAlmostEqual(units.K_TO_K2O, TEAGASC_K_TO_K2O, places=3)
 
     def test_worked_case(self):
-        p_only = self.up.fert_upstream_CO2(0.0, 0.0, 0.0, 1000.0, 0.0, 0.0)
-        k_only = self.up.fert_upstream_CO2(0.0, 0.0, 0.0, 0.0, 1000.0, 0.0)
+        p_only = self.up.fert_upstream_CO2(total_n_fert=0.0, total_urea=0.0, total_urea_abated=0.0, total_p_fert=1000.0, total_k_fert=0.0, total_lime_fert=0.0)
+        k_only = self.up.fert_upstream_CO2(total_n_fert=0.0, total_urea=0.0, total_urea_abated=0.0, total_p_fert=0.0, total_k_fert=1000.0, total_lime_fert=0.0)
         self.assertEqual(round(p_only), 4628)
         self.assertEqual(round(k_only), 596)
 
@@ -49,11 +49,11 @@ class FertiliserUpstreamUnitTestCase(unittest.TestCase):
                + p * units.P_TO_P2O5 * TSP_CO2E + k * units.K_TO_K2O * KCL_CO2E + lime * dm.get_upstream_lime_co2e())
         po4 = (n * dm.get_upstream_AN_fertiliser_po4e() + (u + ua) * dm.get_upstream_urea_fertiliser_po4e()
                + p * units.P_TO_P2O5 * TSP_PO4E + k * units.K_TO_K2O * KCL_PO4E + lime * dm.get_upstream_lime_po4e())
-        self.assertClose(up.fert_upstream_CO2(n, u, ua, p, k, lime), co2)
-        self.assertClose(up.fert_upstream_EP(n, u, ua, p, k, lime), po4)
+        self.assertClose(up.fert_upstream_CO2(total_n_fert=n, total_urea=u, total_urea_abated=ua, total_p_fert=p, total_k_fert=k, total_lime_fert=lime), co2)
+        self.assertClose(up.fert_upstream_EP(total_n_fert=n, total_urea=u, total_urea_abated=ua, total_p_fert=p, total_k_fert=k, total_lime_fert=lime), po4)
 
     def test_leaching_reads_p(self):
-        self.assertClose(self.ep.total_fertiliser_soils_P_leach(0.0, 0.0, 0.0, 1000.0), 30.0)
+        self.assertClose(self.ep.total_fertiliser_soils_P_leach(total_urea=0.0, total_urea_abated=0.0, total_n_fert=0.0, total_p_fert=1000.0), 30.0)
 
 
 if __name__ == "__main__":

@@ -57,7 +57,7 @@ def _farm_args(farm, params):
         "total_lime": farm.total_lime_kg, "total_p_fert": farm.total_p_fert, "total_k_fert": farm.total_k_fert,
         "total_lime_fert": farm.total_lime_kg, "diesel_kg": farm.diesel_kg, "elec_kwh": farm.elec_kwh,
     }
-    return [m[p] for p in params]
+    return {p: m[p] for p in params}
 
 
 def read_inputs(path):
@@ -112,7 +112,7 @@ def _compute(name):
                 else:
                     if farm is None:
                         continue
-                    val = getattr(objs[cname], mname)(*_farm_args(farm, params))
+                    val = getattr(objs[cname], mname)(**_farm_args(farm, params))
                 totals.append([str(farm_id), cname, mname, repr(float(val))])
         for cohort in sorted(vars(coll)):
             if cohort not in cattle_cohorts:

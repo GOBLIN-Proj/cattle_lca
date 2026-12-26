@@ -1419,7 +1419,7 @@ class FertiliserInputs:
     def __init__(self, ef_country):
         self.data_manager_class = LCADataManager(ef_country)
 
-    def urea_N2O_direct(self, total_urea, total_urea_abated):
+    def urea_N2O_direct(self, *, total_urea, total_urea_abated):
         """
         Calculates direct N2O emissions from both standard and abated urea applied to soils.
 
@@ -1435,7 +1435,7 @@ class FertiliserInputs:
 
         return (total_urea * ef_urea) + (total_urea_abated * ef_urea_abated)
 
-    def urea_NH3(self, total_urea, total_urea_abated):
+    def urea_NH3(self, *, total_urea, total_urea_abated):
         """
         Estimates the N lost as NH3 from urea and protected (abated) urea.
 
@@ -1456,7 +1456,7 @@ class FertiliserInputs:
 
         return (total_urea * ef_urea) + (total_urea_abated * ef_urea_abated)
 
-    def urea_nleach(self, total_urea, total_urea_abated):
+    def urea_nleach(self, *, total_urea, total_urea_abated):
         """
         Calculates the amount of urea and abated urea leached from soils after application.
 
@@ -1471,7 +1471,7 @@ class FertiliserInputs:
 
         return (total_urea + total_urea_abated) * leach
 
-    def urea_N2O_indirect(self, total_urea, total_urea_abated):
+    def urea_N2O_indirect(self, *, total_urea, total_urea_abated):
         """
         Calculates indirect emissions from urea and abated urea application, considering atmospheric deposition and leaching.
 
@@ -1489,8 +1489,8 @@ class FertiliserInputs:
             self.data_manager_class.get_indirect_leaching()
         )
 
-        return (self.urea_NH3(total_urea, total_urea_abated) * indirect_atmosphere) + (
-            self.urea_nleach(total_urea, total_urea_abated) * indirect_leaching
+        return (self.urea_NH3(total_urea=total_urea, total_urea_abated=total_urea_abated) * indirect_atmosphere) + (
+            self.urea_nleach(total_urea=total_urea, total_urea_abated=total_urea_abated) * indirect_leaching
         )
 
     def urea_co2(self, total_urea):
@@ -1526,7 +1526,7 @@ class FertiliserInputs:
             units.C_TO_CO2
         )  # adjusted to the NIR version of this calculation
 
-    def urea_P_leach(self, total_urea, total_urea_abated):
+    def urea_P_leach(self, *, total_urea, total_urea_abated):
         """
         Deprecated since 0.4.0: urea contains no phosphorus, so it leaches none. Returns 0.
 
@@ -1627,7 +1627,7 @@ class FertiliserInputs:
 
     # Fertiliser Application Totals for N20 and CO2
 
-    def total_fertiliser_N20(self, total_urea, total_urea_abated, total_n_fert):
+    def total_fertiliser_N20(self, *, total_urea, total_urea_abated, total_n_fert):
         """
         Returns the total N2O emissions, both direct and indirect, from the application of both urea and ammonium nitrate fertilisers.
 
@@ -1640,8 +1640,8 @@ class FertiliserInputs:
             float: Total N2O emissions from all fertiliser applications (kg).
         """
         result = (
-            self.urea_N2O_direct(total_urea, total_urea_abated)
-            + self.urea_N2O_indirect(total_urea, total_urea_abated)
+            self.urea_N2O_direct(total_urea=total_urea, total_urea_abated=total_urea_abated)
+            + self.urea_N2O_indirect(total_urea=total_urea, total_urea_abated=total_urea_abated)
         ) + (
             self.n_fertiliser_direct(total_n_fert)
             + self.n_fertiliser_indirect(total_n_fert)
@@ -1806,7 +1806,7 @@ class Upstream:
 
     # Emissions from upstream fertiliser production
     def fert_upstream_CO2(
-        self, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert
+        self, *, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert
     ):
         """
         Calculates the total upstream CO2e emissions from the production of various fertilizers.
@@ -1840,7 +1840,7 @@ class Upstream:
         )
 
     def fert_upstream_EP(
-        self, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert
+        self, *, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert
     ):
         """
         Calculates the total upstream emissions (PO4e) from the production of various fertilizers.
@@ -2425,7 +2425,7 @@ class ClimateChangeTotals:
             animal
         ) + self.storage_class.CH4_STORAGE(animal)
 
-    def CO2_soils_GWP(self, total_urea, total_lime):
+    def CO2_soils_GWP(self, *, total_urea, total_lime):
         """
         Calculates the global warming potential from CO2 emissions related to soil management through urea and lime application.
 
@@ -2438,7 +2438,7 @@ class ClimateChangeTotals:
         """
         return self.fertiliser_class.urea_co2(total_urea) + self.fertiliser_class.lime_co2(total_lime)
 
-    def N2O_direct_fertiliser(self, total_urea, total_urea_abated, total_n_fert):
+    def N2O_direct_fertiliser(self, *, total_urea, total_urea_abated, total_n_fert):
         """
         Calculates the total direct N2O emissions from urea and ammonium fertilizers.
 
@@ -2453,13 +2453,13 @@ class ClimateChangeTotals:
         mole_weight = units.N2O_N_TO_N2O
 
         result = (
-            self.fertiliser_class.urea_N2O_direct(total_urea, total_urea_abated)
+            self.fertiliser_class.urea_N2O_direct(total_urea=total_urea, total_urea_abated=total_urea_abated)
             + self.fertiliser_class.n_fertiliser_direct(total_n_fert)
         ) * mole_weight
 
         return result
 
-    def N2O_fertiliser_indirect(self, total_urea, total_urea_abated, total_n_fert):
+    def N2O_fertiliser_indirect(self, *, total_urea, total_urea_abated, total_n_fert):
         """
         Calculates the total indirect N2O emissions from urea and ammonium fertilizers.
 
@@ -2475,13 +2475,14 @@ class ClimateChangeTotals:
 
         Fertilizer_indirect = (
             self.fertiliser_class.n_fertiliser_indirect(total_n_fert)
-            + self.fertiliser_class.urea_N2O_indirect(total_urea, total_urea_abated)
+            + self.fertiliser_class.urea_N2O_indirect(total_urea=total_urea, total_urea_abated=total_urea_abated)
         ) * mole_weight
 
         return Fertilizer_indirect
 
     def upstream_and_inputs_and_fuel_co2(
         self,
+        *,
         diesel_kg,
         elec_kwh,
         total_n_fert,
@@ -2512,12 +2513,12 @@ class ClimateChangeTotals:
             self.upstream_class.diesel_CO2(diesel_kg)
             + self.upstream_class.elec_CO2(elec_kwh)
             + self.upstream_class.fert_upstream_CO2(
-                total_n_fert,
-                total_urea,
-                total_urea_abated,
-                total_p_fert,
-                total_k_fert,
-                total_lime_fert,
+                total_n_fert=total_n_fert,
+                total_urea=total_urea,
+                total_urea_abated=total_urea_abated,
+                total_p_fert=total_p_fert,
+                total_k_fert=total_k_fert,
+                total_lime_fert=total_lime_fert,
             )
             
         )
@@ -2660,7 +2661,7 @@ class EutrophicationTotals:
         return self.air_quality_class.total_manure_NH3_AQ(animal) * nh3_n_to_po4e
 
     def total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(
-        self, total_urea, total_urea_abated, total_n_fert
+        self, *, total_urea, total_urea_abated, total_n_fert
     ):
         """
         Eutrophication from fertiliser NH3 and N leached, kg PO4e per year (CML weights):
@@ -2678,11 +2679,11 @@ class EutrophicationTotals:
         # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
         nh3_n_to_po4e = units.NH3_N_TO_NH3 * self.data_manager_class.get_eutrophication_nh3()
         n_to_po4e = self.data_manager_class.get_eutrophication_n_to_water()
-        NH3N = self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea, total_urea_abated, total_n_fert)
-        LEACH = self.total_fertiliser_soils_N_leach(total_urea, total_urea_abated, total_n_fert)
+        NH3N = self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert)
+        LEACH = self.total_fertiliser_soils_N_leach(total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert)
         return (NH3N * nh3_n_to_po4e) + LEACH * n_to_po4e
 
-    def total_fertiliser_soils_N_leach(self, total_urea, total_urea_abated, total_n_fert):
+    def total_fertiliser_soils_N_leach(self, *, total_urea, total_urea_abated, total_n_fert):
         """
         N leached from fertiliser N, kg N per year (raw emission, no weight): urea_nleach + n_fertiliser_nleach.
 
@@ -2695,7 +2696,7 @@ class EutrophicationTotals:
             float: kg N per year.
         """
         return self.fertiliser_class.urea_nleach(
-            total_urea, total_urea_abated
+            total_urea=total_urea, total_urea_abated=total_urea_abated
         ) + self.fertiliser_class.n_fertiliser_nleach(total_n_fert)
 
     def total_grazing_soils_NH3_and_LEACH_PO4e_cml(self, animal):
@@ -2743,7 +2744,7 @@ class EutrophicationTotals:
         return LEACH
 
     def fertiliser_soils_P_LEACH_PO4e_cml(
-        self, total_urea, total_urea_abated, total_n_fert, total_p_fert
+        self, *, total_urea, total_urea_abated, total_n_fert, total_p_fert
     ):
         """
         Eutrophication from P leached after fertiliser, kg PO4e per year (CML weight):
@@ -2756,10 +2757,10 @@ class EutrophicationTotals:
             float: kg PO4e per year.
         """
         return self.total_fertiliser_soils_P_leach(
-            total_urea, total_urea_abated, total_n_fert, total_p_fert
+            total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert, total_p_fert=total_p_fert
         ) * self.data_manager_class.get_eutrophication_p_to_water()
 
-    def total_fertiliser_soils_P_leach(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
+    def total_fertiliser_soils_P_leach(self, *, total_urea, total_urea_abated, total_n_fert, total_p_fert):
         """
         P leached after fertiliser application, kg P per year (raw emission, no weight):
         p_fertiliser_P_leach(total_p_fert) = total_p_fert x Frac_P_Leach.
@@ -2817,6 +2818,7 @@ class EutrophicationTotals:
 
     def total_fertiliser_soils_PO4e_cml(
         self,
+        *,
         total_urea,
         total_urea_abated,
         total_n_fert,
@@ -2832,9 +2834,9 @@ class EutrophicationTotals:
             Total eutrophication potential from fertilizer application.
         """
         return self.total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(
-            total_urea, total_urea_abated, total_n_fert
+            total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert
         ) + self.fertiliser_soils_P_LEACH_PO4e_cml(
-            total_urea, total_urea_abated, total_n_fert, total_p_fert
+            total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert, total_p_fert=total_p_fert
         )
 
     def total_grazing_soils_PO4e_cml(self, animal):
@@ -2853,6 +2855,7 @@ class EutrophicationTotals:
     
     def upstream_and_inputs_and_fuel_po4(
         self,
+        *,
         diesel_kg,
         elec_kwh,
         total_n_fert,
@@ -2876,12 +2879,12 @@ class EutrophicationTotals:
             self.upstream_class.diesel_PO4(diesel_kg)
             + self.upstream_class.elec_PO4(elec_kwh)
             + self.upstream_class.fert_upstream_EP(
-                total_n_fert,
-                total_urea,
-                total_urea_abated,
-                total_p_fert,
-                total_k_fert,
-                total_lime_fert,
+                total_n_fert=total_n_fert,
+                total_urea=total_urea,
+                total_urea_abated=total_urea_abated,
+                total_p_fert=total_p_fert,
+                total_k_fert=total_k_fert,
+                total_lime_fert=total_lime_fert,
             )
         )
     
@@ -2959,35 +2962,35 @@ class EutrophicationTotals:
         return self.air_quality_class.total_grazing_soils_NH3_AQ(animal) * units.NH3_N_TO_NH3 * self._ef31(
             "eutrophication_terrestrial", "ammonia", "air")
 
-    def total_fertiliser_soils_eutrophication_freshwater_ef31(self, total_urea, total_urea_abated, total_n_fert, total_p_fert):
+    def total_fertiliser_soils_eutrophication_freshwater_ef31(self, *, total_urea, total_urea_abated, total_n_fert, total_p_fert):
         """
         Freshwater eutrophication from P leached after fertiliser (EF 3.1): P leached x 1.0.
 
         Returns:
             float: kg P eq per year.
         """
-        return self.total_fertiliser_soils_P_leach(total_urea, total_urea_abated, total_n_fert, total_p_fert) * self._ef31(
+        return self.total_fertiliser_soils_P_leach(total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert, total_p_fert=total_p_fert) * self._ef31(
             "eutrophication_freshwater", "phosphorus", "water")
 
-    def total_fertiliser_soils_eutrophication_marine_ef31(self, total_urea, total_urea_abated, total_n_fert):
+    def total_fertiliser_soils_eutrophication_marine_ef31(self, *, total_urea, total_urea_abated, total_n_fert):
         """
         Marine eutrophication from fertiliser (EF 3.1): NH3-N x 17/14 x 0.092 (Ireland) + N leached x 1.0.
 
         Returns:
             float: kg N eq per year.
         """
-        nh3 = self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea, total_urea_abated, total_n_fert) * units.NH3_N_TO_NH3
+        nh3 = self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert) * units.NH3_N_TO_NH3
         return nh3 * self._ef31("eutrophication_marine", "ammonia", "air") + self.total_fertiliser_soils_N_leach(
-            total_urea, total_urea_abated, total_n_fert) * self._ef31("eutrophication_marine", "nitrogen", "water")
+            total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert) * self._ef31("eutrophication_marine", "nitrogen", "water")
 
-    def total_fertiliser_soils_eutrophication_terrestrial_ef31(self, total_urea, total_urea_abated, total_n_fert):
+    def total_fertiliser_soils_eutrophication_terrestrial_ef31(self, *, total_urea, total_urea_abated, total_n_fert):
         """
         Terrestrial eutrophication from fertiliser NH3 (EF 3.1): NH3-N x 17/14 x 1.085 (Ireland).
 
         Returns:
             float: mol N eq per year.
         """
-        return self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea, total_urea_abated, total_n_fert) * units.NH3_N_TO_NH3 * self._ef31(
+        return self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert) * units.NH3_N_TO_NH3 * self._ef31(
             "eutrophication_terrestrial", "ammonia", "air")
 
 
@@ -3070,7 +3073,7 @@ class AirQualityTotals:
 
     # SOILS
     def total_fertiliser_soils_NH3_AQ(
-        self, total_urea, total_urea_abated, total_n_fert
+        self, *, total_urea, total_urea_abated, total_n_fert
     ):
         """
         Calculates total NH3 emissions from fertiliser application to soils.
@@ -3084,7 +3087,7 @@ class AirQualityTotals:
             float: Total NH3 emissions (kg) from fertiliser application to soils.
         """
         NH3N = self.fertiliser_class.urea_NH3(
-            total_urea, total_urea_abated
+            total_urea=total_urea, total_urea_abated=total_urea_abated
         ) + self.fertiliser_class.n_fertiliser_NH3(total_n_fert)
 
         return NH3N

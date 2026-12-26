@@ -571,25 +571,25 @@ class DatasetLoadingTestCase(unittest.TestCase):
         )
         self.assertIsNotNone(
             climatechange.N2O_direct_fertiliser(
-                past_farms[past_farm_loc].total_urea,
-                past_farms[past_farm_loc].total_urea_abated,
-                past_farms[past_farm_loc].total_n_fert,
+                total_urea=past_farms[past_farm_loc].total_urea,
+                total_urea_abated=past_farms[past_farm_loc].total_urea_abated,
+                total_n_fert=past_farms[past_farm_loc].total_n_fert,
             ),
             "No result generated for N2O_direct_fertiliser",
         )
 
         self.assertIsNotNone(
             climatechange.N2O_fertiliser_indirect(
-                past_farms[past_farm_loc].total_urea,
-                past_farms[past_farm_loc].total_urea_abated,
-                past_farms[past_farm_loc].total_n_fert,
+                total_urea=past_farms[past_farm_loc].total_urea,
+                total_urea_abated=past_farms[past_farm_loc].total_urea_abated,
+                total_n_fert=past_farms[past_farm_loc].total_n_fert,
             ),
             "No result generated for N2O_fertiliser_indirect",
         )
         self.assertIsNotNone(
             climatechange.CO2_soils_GWP(
-                past_farms[past_farm_loc].total_urea,
-                past_farms[past_farm_loc].total_urea_abated,
+                total_urea=past_farms[past_farm_loc].total_urea,
+                total_lime=past_farms[past_farm_loc].total_urea_abated,
             ),
             "No result generated for CO2_soils_GWP",
         )

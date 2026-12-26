@@ -53,12 +53,12 @@ class EF31TestCase(unittest.TestCase):
         self.assertClose(self.ep.total_grazing_soils_eutrophication_terrestrial_ef31(h), nh3 * TERRESTRIAL_NH3)
 
     def test_fertiliser_soils(self):
-        nh3 = self.aq.total_fertiliser_soils_NH3_AQ(UREA, UREA_ABATED, N_FERT) * NH3_N_TO_NH3
-        self.assertClose(self.ep.total_fertiliser_soils_eutrophication_freshwater_ef31(UREA, UREA_ABATED, N_FERT, P_FERT),
-                         self.ep.total_fertiliser_soils_P_leach(UREA, UREA_ABATED, N_FERT, P_FERT) * FRESHWATER_P)
-        self.assertClose(self.ep.total_fertiliser_soils_eutrophication_marine_ef31(UREA, UREA_ABATED, N_FERT),
-                         nh3 * MARINE_NH3 + self.ep.total_fertiliser_soils_N_leach(UREA, UREA_ABATED, N_FERT) * MARINE_N)
-        self.assertClose(self.ep.total_fertiliser_soils_eutrophication_terrestrial_ef31(UREA, UREA_ABATED, N_FERT),
+        nh3 = self.aq.total_fertiliser_soils_NH3_AQ(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT) * NH3_N_TO_NH3
+        self.assertClose(self.ep.total_fertiliser_soils_eutrophication_freshwater_ef31(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT, total_p_fert=P_FERT),
+                         self.ep.total_fertiliser_soils_P_leach(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT, total_p_fert=P_FERT) * FRESHWATER_P)
+        self.assertClose(self.ep.total_fertiliser_soils_eutrophication_marine_ef31(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT),
+                         nh3 * MARINE_NH3 + self.ep.total_fertiliser_soils_N_leach(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT) * MARINE_N)
+        self.assertClose(self.ep.total_fertiliser_soils_eutrophication_terrestrial_ef31(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT),
                          nh3 * TERRESTRIAL_NH3)
 
     def test_national_2020_cattle(self):

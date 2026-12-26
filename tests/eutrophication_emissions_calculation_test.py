@@ -518,24 +518,24 @@ class EmissionCalculationTestCase(unittest.TestCase):
         self.emissions_dict["soils"][
             self.baseline_index
         ] += self.eutrophication.total_fertiliser_soils_PO4e_cml(
-            past_farms[past_farm_loc].total_urea,
-            past_farms[past_farm_loc].total_urea_abated,
-            past_farms[past_farm_loc].total_n_fert,
-            past_farms[past_farm_loc].total_p_fert,
+            total_urea=past_farms[past_farm_loc].total_urea,
+            total_urea_abated=past_farms[past_farm_loc].total_urea_abated,
+            total_n_fert=past_farms[past_farm_loc].total_n_fert,
+            total_p_fert=past_farms[past_farm_loc].total_p_fert,
 
         )
 
         self.emissions_dict["upstream_fuel_fert"][
             self.baseline_index
         ] += self.eutrophication.upstream_and_inputs_and_fuel_po4(
-            past_farms[past_farm_loc].diesel_kg,
-            past_farms[past_farm_loc].elec_kwh,
-            past_farms[past_farm_loc].total_n_fert,
-            past_farms[past_farm_loc].total_urea,
-            past_farms[past_farm_loc].total_urea_abated,
-            past_farms[past_farm_loc].total_p_fert,
-            past_farms[past_farm_loc].total_k_fert,
-            past_farms[past_farm_loc].total_lime,
+            diesel_kg=past_farms[past_farm_loc].diesel_kg,
+            elec_kwh=past_farms[past_farm_loc].elec_kwh,
+            total_n_fert=past_farms[past_farm_loc].total_n_fert,
+            total_urea=past_farms[past_farm_loc].total_urea,
+            total_urea_abated=past_farms[past_farm_loc].total_urea_abated,
+            total_p_fert=past_farms[past_farm_loc].total_p_fert,
+            total_k_fert=past_farms[past_farm_loc].total_k_fert,
+            total_lime_fert=past_farms[past_farm_loc].total_lime,
 
         )
 

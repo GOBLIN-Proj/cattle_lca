@@ -18,8 +18,9 @@ CAN_PO4E = 0.00678                 # per kg N, REFS!M3
 DIESEL_PO4E = 0.00089              # per kg, REFS!M15 (indirect; direct is 0, REFS!M49)
 
 DIESEL, KWH = 3320.0, 7818.0       # kg, kWh
-FERT = (2500.0, 1000.0, 400.0, 300.0, 700.0, 5000.0)  # CAN N, urea N, protected urea N, P, K, lime
-NONE = (0.0,) * 6
+FERT = dict(total_n_fert=2500.0, total_urea=1000.0, total_urea_abated=400.0, total_p_fert=300.0, total_k_fert=700.0,
+            total_lime_fert=5000.0)  # kg: CAN N, urea N, protected urea N, P, K, lime
+NONE = dict.fromkeys(FERT, 0.0)
 
 
 class UpstreamPO4TestCase(unittest.TestCase):
@@ -34,17 +35,17 @@ class UpstreamPO4TestCase(unittest.TestCase):
 
     def test_worked_case(self):
         total = self.ep.upstream_and_inputs_and_fuel_po4
-        self.assertClose(total(0.0, 0.0, 1000.0, 0.0, 0.0, 0.0, 0.0, 0.0), 1000 * CAN_PO4E)
-        self.assertClose(total(0.0, 1000.0, *NONE), 1000 * ELEC_PO4E)
-        self.assertClose(total(1000.0, 0.0, *NONE), 1000 * DIESEL_PO4E)
+        self.assertClose(total(diesel_kg=0.0, elec_kwh=0.0, **dict(NONE, total_n_fert=1000.0)), 1000 * CAN_PO4E)
+        self.assertClose(total(diesel_kg=0.0, elec_kwh=1000.0, **NONE), 1000 * ELEC_PO4E)
+        self.assertClose(total(diesel_kg=1000.0, elec_kwh=0.0, **NONE), 1000 * DIESEL_PO4E)
 
     def test_total_is_the_sum_of_the_po4e_parts(self):
-        parts = self.up.diesel_PO4(DIESEL) + self.up.elec_PO4(KWH) + self.up.fert_upstream_EP(*FERT)
-        self.assertClose(self.ep.upstream_and_inputs_and_fuel_po4(DIESEL, KWH, *FERT), parts)
+        parts = self.up.diesel_PO4(DIESEL) + self.up.elec_PO4(KWH) + self.up.fert_upstream_EP(**FERT)
+        self.assertClose(self.ep.upstream_and_inputs_and_fuel_po4(diesel_kg=DIESEL, elec_kwh=KWH, **FERT), parts)
 
     def test_co2_total_is_the_sum_of_the_co2e_parts(self):
-        parts = self.up.diesel_CO2(DIESEL) + self.up.elec_CO2(KWH) + self.up.fert_upstream_CO2(*FERT)
-        self.assertClose(self.cc.upstream_and_inputs_and_fuel_co2(DIESEL, KWH, *FERT), parts)
+        parts = self.up.diesel_CO2(DIESEL) + self.up.elec_CO2(KWH) + self.up.fert_upstream_CO2(**FERT)
+        self.assertClose(self.cc.upstream_and_inputs_and_fuel_co2(diesel_kg=DIESEL, elec_kwh=KWH, **FERT), parts)
 
     def test_electricity_row_is_the_workbook_row(self):
         row = self.up.data_manager_class.loader_class.upstream.data_frame.set_index("upstream_type").loc["electricity_consumed"]

@@ -165,25 +165,25 @@ def main():
     )
     emissions_dict["N_direct_fertiliser"][index] = (
         climatechange.N2O_direct_fertiliser(
-            farms[farm_loc].urea_n_fert,
-            farms[farm_loc].total_urea_abated,
-            farms[farm_loc].an_n_fert
+            total_urea=farms[farm_loc].urea_n_fert,
+            total_urea_abated=farms[farm_loc].total_urea_abated,
+            total_n_fert=farms[farm_loc].an_n_fert
         )
         
     )
 
     emissions_dict["N_indirect_fertiliser"][index] += (
         climatechange.N2O_fertiliser_indirect(
-            farms[farm_loc].urea_n_fert,
-            farms[farm_loc].total_urea_abated,
-            farms[farm_loc].an_n_fert,
+            total_urea=farms[farm_loc].urea_n_fert,
+            total_urea_abated=farms[farm_loc].total_urea_abated,
+            total_n_fert=farms[farm_loc].an_n_fert,
         )
         
     )
     emissions_dict["soils_CO2"][index] += (
         climatechange.CO2_soils_GWP(
-            farms[farm_loc].total_urea_kg,
-            farms[farm_loc].total_lime_kg,
+            total_urea=farms[farm_loc].total_urea_kg,
+            total_lime=farms[farm_loc].total_lime_kg,
         )
         
     )

@@ -517,9 +517,9 @@ class EmissionCalculationTestCase(unittest.TestCase):
         self.emissions_dict["soils"][
             self.baseline_index
         ] += self.airquality.total_fertiliser_soils_NH3_AQ(
-            past_farms[past_farm_loc].total_urea,
-            past_farms[past_farm_loc].total_urea_abated,
-            past_farms[past_farm_loc].total_n_fert,
+            total_urea=past_farms[past_farm_loc].total_urea,
+            total_urea_abated=past_farms[past_farm_loc].total_urea_abated,
+            total_n_fert=past_farms[past_farm_loc].total_n_fert,
         )
 
 

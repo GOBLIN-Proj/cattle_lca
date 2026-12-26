@@ -121,8 +121,8 @@ class ConversionTestCase(unittest.TestCase):
         self.assertTrue(close(self.dm.get_ef_fracGASF_urea_abated() / self.dm.get_ef_fracGASF_urea(), 0.215))
 
     def test_worked_case_100_kg_n(self):
-        self.assertAlmostEqual(self.f.urea_NH3(100, 0), 16.0588, places=4)
-        self.assertAlmostEqual(self.f.urea_NH3(0, 100), 3.4526, places=4)
+        self.assertAlmostEqual(self.f.urea_NH3(total_urea=100, total_urea_abated=0), 16.0588, places=4)
+        self.assertAlmostEqual(self.f.urea_NH3(total_urea=0, total_urea_abated=100), 3.4526, places=4)
         self.assertAlmostEqual(self.f.n_fertiliser_NH3(100), 1.9765, places=4)
 
     def test_old_getters_warn_and_convert(self):
@@ -145,7 +145,7 @@ class ConversionTestCase(unittest.TestCase):
                 self.assertTrue(close(value, printed * TO_NH3_N))
 
     def test_national_2020_within_2_percent_of_inventory(self):
-        nh3_n = self.f.urea_NH3(N_2020["urea"], N_2020["protected urea"]) + self.f.n_fertiliser_NH3(N_2020["other"])
+        nh3_n = self.f.urea_NH3(total_urea=N_2020["urea"], total_urea_abated=N_2020["protected urea"]) + self.f.n_fertiliser_NH3(N_2020["other"])
         iir_nh3_n = IIR_NH3_2020 * 14 / 17
         self.assertLess(abs(nh3_n / iir_nh3_n - 1), 0.02)
 
