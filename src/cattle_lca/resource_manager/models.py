@@ -33,6 +33,11 @@ import warnings
 
 from cattle_lca.resource_manager import units
 
+# The cattle cohorts of the model. Sheep can be in the same input; they are for sheep_lca.
+CATTLE_COHORTS = ("dairy_cows", "suckler_cows", "bulls") + tuple(
+    f"{breed}_{group}" for breed in ("DxD", "DxB", "BxB")
+    for group in ("calves_m", "calves_f", "heifers_less_2_yr", "heifers_more_2_yr", "steers_less_2_yr", "steers_more_2_yr"))
+
 
 class DynamicData(object):
     """
@@ -90,11 +95,13 @@ class AnimalCategory(DynamicData):
         t_outdoors (int): Average time spent outdoors per day, in hours (default: 24).
         t_indoors (int): Average time spent indoors per day, in hours (default: 0).
         t_stabled (int): Average time spent in stable conditions per day, in hours (default: 0).
-        mm_storage (str): Type of manure management storage system (default: 'solid'). One of 'tank_liquid_covered'
+        mm_storage (str): Type of manure management storage system. When missing or blank: 'cattle_nid_default' for
+            cattle, 'solid' for sheep. One of 'tank_liquid_covered'
             (slurry tank with a crust or cover), 'tank_liquid_uncovered', 'pit storage', 'deep bedding', 'solid', 'biodigester'
             or 'cattle_nid_default' (the national inventory's mix of pit and deep bedding). The old names 'tank liquid'
             (now 'tank_liquid_covered') and 'tank solid' (now 'tank_liquid_uncovered') still work in 0.4.0.
-        daily_spreading (str): Type of manure spreading technique used daily (default: 'none'). One of 'broadcast'
+        daily_spreading (str): Type of manure spreading technique used daily. When missing or blank: 'cattle_nid_default'
+            for cattle, 'none' for sheep. One of 'broadcast'
             (splashplate), 'trailing hose', 'trailing shoe', 'injection', 'manure' (solid manure), 'none' or
             'cattle_nid_default' (the national inventory's mix of methods, with solid manure from deep bedding).
         n_sold (int): Number of animals sold from this category (default: 0).
@@ -106,6 +113,7 @@ class AnimalCategory(DynamicData):
 
     """
     def __init__(self, data):
+        cattle = data.get("cohort") in CATTLE_COHORTS
         defaults = {
             "pop": 0,
             "daily_milk": 0,
@@ -117,11 +125,15 @@ class AnimalCategory(DynamicData):
             "t_outdoors": 24,
             "t_indoors": 0,
             "t_stabled": 0,
-            "mm_storage": "solid",
-            "daily_spreading": "none",
+            "mm_storage": "cattle_nid_default" if cattle else "solid",
+            "daily_spreading": "cattle_nid_default" if cattle else "none",
             "n_sold": 0,
             "n_bought": 0,
         }
+
+        # a blank store or spreading method is the same as a missing one
+        data = {k: v for k, v in data.items()
+                if k not in ("mm_storage", "daily_spreading") or not (pandas.isna(v) or v == "")}
 
         super(AnimalCategory, self).__init__(data, defaults)
 

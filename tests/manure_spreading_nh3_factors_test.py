@@ -96,7 +96,7 @@ class ManureSpreadingNH3FactorsTestCase(unittest.TestCase):
             self.assertAlmostEqual(self.spread.nh3_emissions_per_year_SPREAD(cow), lost, places=2)
 
     def test_no_spreading_loses_nothing(self):
-        """'none' is the default when daily_spreading is missing; before 0.4.0 it stopped with a TypeError."""
+        """'none' stopped with a TypeError before 0.4.0."""
         for a in self._cattle("none").values():
             self.assertEqual(self.spread.nh3_emissions_per_year_SPREAD(a), 0)
         self.assertGreater(AirQualityTotals("ireland").total_grazing_soils_NH3_AQ(self._collection("none")), 0)

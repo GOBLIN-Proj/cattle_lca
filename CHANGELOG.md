@@ -71,6 +71,7 @@
   ```
 
   goblin_lite, geo_goblin_py and geo_goblin_catchment call five of them: `N2O_direct_fertiliser`, `N2O_fertiliser_indirect`, `CO2_soils_GWP`, `total_fertiliser_soils_NH3_AQ` and `total_fertiliser_soils_PO4e_cml`.
+- **Cattle with no manure store or spreading method named now get the national average** (`cattle_nid_default`, below). Before, they got `solid` and `none`. A herd that names both is unchanged.
 - **Eutrophication methods renamed** to say their unit and method (kg PO4e, CML). **The old names are removed: calling one stops with an `AttributeError`.** The arguments are the same, and the renaming itself changes no value. They are removed without a transition release because goblin_lite and geo_goblin_py ask for a cattle_lca below 0.4.0, so they must be edited to take 0.4.0 in any case.
 
   | 0.3.1 name | 0.4.0 name |
@@ -119,6 +120,22 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **When a herd names no manure store or spreading method, cattle get the national inventory's average.**
+  - Before, a missing `mm_storage` meant that all the manure went to a solid heap (`solid`), and a missing `daily_spreading` that spreading lost no ammonia (`none`). A blank cell stopped the run. Few Irish cattle are kept that way: the inventory has their manure in slatted pits and some deep bedding.
+  - Now both are `cattle_nid_default` when missing or blank: the inventory's 2020 mix by type of animal, from 5% deep bedding for dairy cows to 45% for calves (sources under the store and spreading entries below). No factor changes, and a herd that names its store and method gives the same results as before.
+  - Worked case, the national 2020 herd with neither named:
+
+    | kt a year | before | now | NID 2026 |
+    |---|---|---|---|
+    | direct N2O from storage | 2.92 | 0.93 | 0.99 |
+    | manure CH4 | 31.9 | 65.2 | 53.4 |
+    | N2O from spreading, direct and indirect | 1.51 | 2.32 | not given for cattle alone |
+
+    Manure CH4 is above the inventory because of the hours indoors in the herd file (*Known issues*).
+  - Sheep in the same input keep `solid` and `none`: goblin_lite loads them with this package and passes them to sheep_lca, which does not know the new name.
+  - Methane goes with the same mix: the inventory gives pits and deep bedding the same factor, 21% (NID 2026, p. 176), so the average is 21% too, the same as for a slurry tank.
+  - The national 2020 test herd (`tests/golden/inputs/national_2020_animals.csv`) now names this average for cattle, instead of a covered tank spread by splashplate, and its golden results are regenerated. Direct N2O from storage 1.46 → 0.93 kt (NID 0.99), all manure N2O 8.23 → 7.73 kt, enteric and manure CH4 unchanged; enteric and manure together 15.88 → 15.75 Mt CO2e (−0.8%, GWP 28 and 265). Figures elsewhere in this file that were measured before this entry are for the covered tank.
+  - New test `tests/default_store_test.py`.
 - **Amounts of fertiliser, lime, diesel and electricity are passed by name (no result changes).**
   - Before, 22 methods took up to eight plain numbers in a fixed order. Two in the wrong order gave a wrong result and no error. With 40,000 kg urea N, 10,000 kg protected urea N and 50,000 kg other N, swapping the first two changes direct N2O from 1,320 to 1,391 kg and indirect N2O from 344 to 260 kg.
   - Now each amount must be named, and a call without names stops with a `TypeError`.

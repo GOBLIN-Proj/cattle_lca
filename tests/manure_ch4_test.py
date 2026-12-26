@@ -34,7 +34,7 @@ class ManureCH4TestCase(unittest.TestCase):
         self.assertTrue(self.cattle)
         for key, a in self.cattle:
             with self.subTest(cohort=key):
-                self.assertIn(a.mm_storage, ("tank_liquid_covered", "tank_liquid_uncovered"))
+                self.assertIn(a.mm_storage, ("tank_liquid_covered", "tank_liquid_uncovered", "cattle_nid_default"))
                 self.assertAlmostEqual(self.storage.CH4_STORAGE(a), self.housing.volatile_solids_excretion_rate_HOUSED(a)
                                        * 365 * self._b0(key) * 0.67 * 0.21, places=10)
 
