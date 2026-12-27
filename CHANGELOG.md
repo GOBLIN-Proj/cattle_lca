@@ -61,6 +61,7 @@
 - **Then less N reaches the field, because the N2 lost from the store is taken off (IPCC 2019 Refinement method, below):** `DailySpread.net_excretion_SPREAD` and `Total_N2O_Spreading` −1.9% for a herd on covered slurry tanks, `total_grazing_soils_NH3_AQ` −1.5%, `total_grazing_soils_PO4e_cml` −1.0%. grassland_production reads this N as organic fertiliser. New method `StorageStage.STORAGE_N2`. No code change is needed downstream.
 - **Animals are charged for walking and grazing only while they are outdoors (IPCC Eq 10.4, below).** Housed animals need less energy, so they eat less: national 2020 grass eaten −4.7%, enteric CH4 −4.2%, manure CH4 −4.7%, N excreted −4.8%, and the N2O, NH3 and eutrophication from manure and grazing −4.3 to −5.3%. `GrassFeed.dry_matter_from_grass` and `DailySpread.net_excretion_SPREAD`, which grassland_production reads, fall by 4.7% and 5.3%. **The hours passed in (`t_outdoors`) now change how much an animal eats**; before, they did not. An animal with no hours given counts as outdoors all day, as before. Same methods and arguments; no code change is needed downstream.
 - **The feed eaten changes slightly, with one gross energy per kg of dry matter, 18.8 MJ** (below): cattle eat 1.9% less grass (`GrassFeed.dry_matter_from_grass`; national 2020 17.96 → 17.62 Mt dry matter), enteric CH4 −0.03%, manure CH4 −0.09%, N excreted +0.02%. No code change is needed downstream.
+- **A litre of milk now weighs 1.0297 kg, not 1.033** (below): enteric and manure CH4 −0.07%, N excreted −0.04%, milk output in kg −0.3%. `daily_milk` is still in litres. No code change is needed downstream.
 - **Milk / meat allocation no longer stops on a farm that lacks a cohort or produces nothing** (`Allocation`, below). Results that worked before are unchanged. **Give `n_sold` for every cohort that sells animals:** it is 0 when left out, and all emissions then go to milk.
 - **Amounts by name only.** The methods that take several amounts (fertiliser N, P and K, lime, diesel, electricity) no longer accept them as plain numbers in order: that stops with a `TypeError`. The names and the results are unchanged. For example:
 
@@ -122,6 +123,14 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Milk density 1.033 → 1.0297 kg per litre (NID 2026).**
+  - **What happens physically.** Milk comes in as litres, but the energy and the N in it are worked out per kg. A litre now weighs 0.3% less, so a cow needs slightly less feed for the same litres.
+  - **Source:** NID 2026 Annex 3.3 Table 3.3.J (ii) gives the milk per cow in litres and in kg. The density is not printed; it is worked out from the two, and is the same in all 35 years (1.02969). The 1.033 came from the Farm LCA workbook, with no source.
+  - **Worked case: dairy cow, 2020,** 5,458 litres a year: 5,638 → 5,620 kg. Energy for milk 48.66 → 48.50 MJ a day, grass 11.49 → 11.47 kg dry matter a day, enteric CH4 109.06 → 108.88 kg and N excreted 100.05 → 99.95 kg a year.
+  - **National 2020 cattle:** enteric CH4 423.98 → 423.71 kt (inventory 432.13), manure CH4 65.14 → 65.10 kt (53.38), N excreted 419.08 → 418.92 kt (449.86). CH4 and N2O together fall by 0.06%.
+  - `Allocation.milk_to_kg_output` falls by 0.3%, so a footprint per kg of milk rises by about 0.3%.
+  - No code change is needed downstream. `daily_milk` stays in litres.
+  - New test `tests/milk_density_test.py`. Dossier F36.
 - **Methane from a solid manure heap: factor 0.10 → 0.02 (IPCC 2019). Changes results only for cattle on the store `solid`.**
   - **What happens physically.** Air gets into a heap, so little methane forms, unlike in a slurry tank. The methane conversion factor (MCF) is the share of the methane the manure could give that really forms.
   - **Source:** IPCC 2019 Refinement Vol 4 Ch 10, Table 10.17, p. 10.68, solid storage, cool climate, 2.00%; the IPCC 2006 value and the Farm LCA workbook (`REFS!AP39`) are the same. The 0.10 had no source; it equals the workbook's crusted slurry tank.
@@ -825,7 +834,7 @@
     | gain protein constants | 268 and 7.03 | g protein per kg gained = 268 − 7.03 × (MJ NEg per kg gained); a fatter gain holds more energy and less protein | `ef_nex_gain_protein_intercept`, `ef_nex_gain_protein_neg_slope` | NID 2026 Eq 10.33 (NRC 1996 Eq 3-8) |
     | milk protein (default) | 3.552% | share of milk that is protein | `milk_protein_percent` | NIR 2024 Annex 3.3, Table 3.3.J(ii), 2020 (published as the fraction 0.03551998071359691) |
 
-    Milk kg = daily milk (litres) × 1.033 kg/l, the milk density the package already used. NEg is the package's own net energy for growth (IPCC Eq 10.6). The weight-gain term applies only to cohorts that gain weight.
+    Milk kg = daily milk (litres) × the milk density (1.033 kg/l then, 1.0297 now, above). NEg is the package's own net energy for growth (IPCC Eq 10.6). The weight-gain term applies only to cohorts that gain weight.
   - **Worked cases** (2020 national herd):
     - **Dairy cow:**
       - eats 49.7 MJ/day from concentrate and 218.0 from grass;
@@ -1121,7 +1130,7 @@
 - The enteric CH4 rate of dairy cows changes in steps, as printed by the IPCC: a cow that passes 5,000 kg milk a year drops 3.1% in CH4 at once, and one that passes 8,500 kg drops 4.8%. A scenario that crosses a limit shows the jump.
 - Enteric CH4 of a dairy cow is 6% below NID 2026 (112.7 against 119.9 kg, 2020), although her feed energy is about the same (272.6 against 273.1 MJ a day). The inventory also describes the equation of Yan et al. (2000) for dairy cows, and its published figures work out at a higher rate than the 6.3% it states. With all cattle 4.1% above the inventory, cows 3% too low offset part of young cattle 15% too high. The rate implied by CRT 2026 Table 3.A (CH4 ÷ gross energy) is 6.69% for dairy cattle and 5.88% for non-dairy cattle (2020), against 6.5 or 6.3% and 6.3% here; by group, 2020 enteric CH4 is dairy cows 170.3 kt (NID 181.3), suckler cows 67.0 (69.2) and other cattle 205.7 (181.6). To be traced.
 - O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
-- No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5) and milk density (1.033), all from the Farm LCA workbook.
+- No primary source found yet for: the ammoniacal share of N (0.6) and P per N excreted (1.8/5), both from the Farm LCA workbook.
 - The milk / meat allocation uses the gross energy in the products (2.5 and 12.36 MJ per kg). The International Dairy Federation standard (Bulletin 520/2022) uses the net energy the animal needs to make them: 3.1 MJ per kg of fat and protein corrected milk, and per kg live weight 15 for cows, 11 for heifers and fattened calves. On the workbook's example farm that would give milk 88.5% instead of 87.6%.
 - The concentrate's dry matter (0.85) comes from the Farm LCA workbook with no source; asked of its author (2026-12-19).
 - N eaten in concentrate counts its dry matter as GE ÷ 18.8 MJ (NID Eq 10.32), its GE uses 18.45 MJ per kg: concentrate N is about 1.9% below kg dry matter × protein.

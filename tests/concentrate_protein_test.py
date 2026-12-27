@@ -67,8 +67,8 @@ class ConcentrateByCohortTestCase(unittest.TestCase):
         energy, herd = Energy("ireland"), _herd()
         cow = herd.dairy_cows
         self.assertAlmostEqual(energy.gross_energy_from_concentrate(cow) * 365 / 18.8 * 0.189 / 6.25, 28.08, 2)
-        self.assertAlmostEqual(energy.n_excretion_per_year(cow), 100.05, 2)
-        self.assertAlmostEqual(energy.n_excretion_per_year(herd.suckler_cows), 73.08, 2)
+        self.assertAlmostEqual(energy.n_excretion_per_year(cow), 99.95, 2)
+        self.assertAlmostEqual(energy.n_excretion_per_year(herd.suckler_cows), 73.07, 2)
 
     def test_another_concentrate_name_keeps_its_own_protein(self):
         energy = Energy("ireland")

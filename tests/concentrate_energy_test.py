@@ -96,14 +96,14 @@ class OneBalanceTestCase(unittest.TestCase):
                                    + self.energy.gross_energy_from_concentrate(a), 9, cohort)
 
     def test_worked_dairy_cow_2020(self):
-        """2.99 kg fed x 0.85 x 18.8 = 47.8 MJ; x 0.80 = 38.3 MJ DE; grass (189.5 - 38.3) / 0.70 = 216.1 MJ,
-        / 18.8 = 11.49 kg (46.9, 217.1 and 11.74 before dossier F34)."""
+        """2.99 kg fed x 0.85 x 18.8 = 47.8 MJ; x 0.80 = 38.3 MJ DE; grass (189.2 - 38.3) / 0.70 = 215.7 MJ,
+        / 18.8 = 11.47 kg (46.9, 217.1 and 11.74 before dossier F34)."""
         cow = self.herd.dairy_cows
         self.assertAlmostEqual(self.energy.gross_energy_from_concentrate(cow), 47.83, 2)
-        self.assertAlmostEqual(_de_required(self.energy, cow), 189.53, 2)
-        self.assertAlmostEqual(self.feed.dry_matter_from_grass(cow), 11.49, 2)
+        self.assertAlmostEqual(_de_required(self.energy, cow), 189.24, 2)
+        self.assertAlmostEqual(self.feed.dry_matter_from_grass(cow), 11.47, 2)
         self.assertAlmostEqual(self.energy.gross_energy_from_concentrate(cow)
-                               + self.energy.gross_energy_from_grass(cow), 263.9, 1)
+                               + self.energy.gross_energy_from_grass(cow), 263.5, 1)
 
     def test_share_of_concentrate_reads_the_digestibility(self):
         cow = self.herd.dairy_cows

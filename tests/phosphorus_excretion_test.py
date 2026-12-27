@@ -22,7 +22,7 @@ import cattle_lca.lca as L  # noqa: E402
 from cattle_lca.database import DATABASE_FILE, get_local_dir  # noqa: E402
 from cattle_lca.lca import DailySpread, Energy, GrazingStage  # noqa: E402
 
-FRAC_P_LEACH, MILK_KG_PER_LITRE = 0.03, 1.033
+FRAC_P_LEACH, MILK_KG_PER_LITRE = 0.03, 1.0297
 # S.I. 42/2025, Table 6, kg P per head per year
 STATUTE = {"suckler_cows": 10, "bulls": 10}  # bulls: "Cattle > 2 years" (the table has no line for bulls)
 for breed in ("DxD", "DxB", "BxB"):
@@ -80,7 +80,7 @@ class StatutoryRateTestCase(unittest.TestCase):
     def test_worked_dairy_cow_2020(self):
         """5,638 kg milk = band 2, 13.6 kg P (it was 106.1 kg N x 0.36 = 38.2). Outdoors 56.6% of the time."""
         cow = _herd().dairy_cows
-        self.assertAlmostEqual(cow.daily_milk * 365 * MILK_KG_PER_LITRE, 5638, 0)
+        self.assertAlmostEqual(cow.daily_milk * 365 * MILK_KG_PER_LITRE, 5620, 0)
         self.assertEqual(self.energy.p_excretion_per_year(cow), 13.6)
         self.assertAlmostEqual(GrazingStage("ireland").PLeach_GRAZING(cow), 13.6 * 13.5890411 / 24 * 0.03, 9)
         self.assertAlmostEqual(DailySpread("ireland").leach_phosphorus_SPREAD(cow), 13.6 * 10.4109589 / 24 * 0.03, 9)
@@ -122,12 +122,12 @@ class NationalTestCase(unittest.TestCase):
         self.assertEqual(moved, P_OUTPUTS)
 
     def test_p_leached_and_po4e(self):
-        """P leached 4.11 -> 1.69 kt; as PO4e (CML) 12.58 -> 5.16 kt; animal soils 45.24 -> 37.82 kt PO4e. The old rule moved
+        """P leached 4.11 -> 1.69 kt; as PO4e (CML) 12.57 -> 5.16 kt; animal soils 45.22 -> 37.81 kt PO4e. The old rule moved
         with N, so its figures are those of the herd on the national average store
         (4.10, 12.55, 45.05 on a covered tank at dossier W2; 4.39, 13.42, 48.38 when cbce1d2 was committed)."""
-        for name, before, now in (("total_grazing_soils_P_leach", 4.110, 1.685),
-                                  ("grazing_soils_P_LEACH_PO4e_cml", 12.578, 5.157),
-                                  ("total_grazing_soils_PO4e_cml", 45.238, 37.818)):
+        for name, before, now in (("total_grazing_soils_P_leach", 4.109, 1.685),
+                                  ("grazing_soils_P_LEACH_PO4e_cml", 12.573, 5.157),
+                                  ("total_grazing_soils_PO4e_cml", 45.222, 37.806)):
             self.assertAlmostEqual(self._total(self.before, name), before, 3, name)
             self.assertAlmostEqual(self._total(self.now, name), now, 3, name)
 

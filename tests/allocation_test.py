@@ -10,16 +10,18 @@ import os
 import sqlite3
 import unittest
 import warnings
+from unittest import mock
 
 import pandas as pd
 
 from cattle_lca.database import DATABASE_FILE, get_local_dir
 from cattle_lca.lca import Allocation
+from cattle_lca.resource_manager import units
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 from cattle_lca.resource_manager.models import load_livestock_data
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
-MILK_MJ, LIVE_WEIGHT_MJ, MILK_KG_PER_LITRE = 2.5, 12.36, 1.033
+MILK_MJ, LIVE_WEIGHT_MJ, MILK_KG_PER_LITRE = 2.5, 12.36, 1.0297
 
 
 def _herd(rows, template=None):
@@ -48,8 +50,12 @@ class AllocationTestCase(unittest.TestCase):
         meat = (22 * 650 + 16 * 300) * LIVE_WEIGHT_MJ
         self.assertAlmostEqual(self.allocation.milk_to_mje(farm) / milk, 1, places=12)
         self.assertAlmostEqual(self.allocation.live_weight_to_mje(farm) / meat, 1, places=12)
-        self.assertAlmostEqual(self.allocation.milk_allocation_factor(farm), 0.875612958906611, places=12)
-        self.assertAlmostEqual(self.allocation.meat_allocation_factor(farm), 0.124387041093390, places=12)
+        self.assertAlmostEqual(self.allocation.milk_allocation_factor(farm), 0.875264045664, places=12)
+        self.assertAlmostEqual(self.allocation.meat_allocation_factor(farm), 0.124735954336, places=12)
+        # the workbook's own shares, with its milk density (1.033 kg per litre; 1.0297 here since dossier F36)
+        with mock.patch.object(units, "MILK_KG_PER_LITRE", 1.033):
+            self.assertAlmostEqual(self.allocation.milk_allocation_factor(farm), 0.875612958906611, places=12)
+            self.assertAlmostEqual(self.allocation.meat_allocation_factor(farm), 0.124387041093390, places=12)
 
     def test_beef_farm_with_no_dairy_cows_gives_all_to_meat(self):
         farm = _herd({"suckler_cows": {"n_sold": 0.0}, "BxB_steers_less_2_yr": STEERS})

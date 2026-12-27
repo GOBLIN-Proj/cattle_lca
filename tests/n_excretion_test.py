@@ -33,7 +33,7 @@ GRAZED_GRASS_PROTEIN, AVERAGE_SILAGE_PROTEIN = 18.0, 12.0  # % of dry matter, Te
 MILK_PROTEIN_TO_N = 6.38       # NID 2026 Eq 10.33
 GAIN_A, GAIN_B = 268.0, 7.03   # NID 2026 Eq 10.33 (NRC 1996 Eq 3-8)
 MILK_PROTEIN_2020 = 3.551998071359691  # %, NIR 2024 Annex 3.3 Table 3.3.J(ii), 2020
-MILK_DENSITY = 1.033           # kg/l, as the package
+MILK_DENSITY = 1.0297          # kg/l, as the package
 
 
 def _herd(milk_protein=None):

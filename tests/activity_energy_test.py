@@ -47,8 +47,8 @@ class ActivityEnergyTestCase(unittest.TestCase):
         self.assertAlmostEqual(maintenance, 43.12, places=2)
         self.assertClose(self.energy.net_energy_for_activity(cow), CA_PASTURE * 13.5890411 / 24 * maintenance)
         self.assertAlmostEqual(self.energy.net_energy_for_activity(cow), 4.15, places=2)
-        self.assertAlmostEqual(self.energy.total_gross_energy(cow), 263.9, places=1)
-        self.assertAlmostEqual(self.feed.ch4_emissions_factor(cow), 109.1, places=1)
+        self.assertAlmostEqual(self.energy.total_gross_energy(cow), 263.5, places=1)
+        self.assertAlmostEqual(self.feed.ch4_emissions_factor(cow), 108.9, places=1)
 
     def test_every_cohort_by_its_own_hours(self):
         self.assertEqual(len(self.herd), 21)

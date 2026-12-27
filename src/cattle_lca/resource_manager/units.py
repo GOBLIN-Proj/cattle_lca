@@ -27,7 +27,7 @@ CH4_KG_PER_M3 = 0.67  # m3 CH4 to kg CH4
 CH4_ENERGY_MJ_PER_KG = 55.65  # MJ per kg CH4
 
 # milk
-MILK_KG_PER_LITRE = 1.033  # litres of milk to kg
+MILK_KG_PER_LITRE = 1.0297  # litres of milk to kg
 
 # time
 DAYS_PER_YEAR = 365
@@ -68,7 +68,9 @@ SOURCES = {
         "MJ (kg CH4)-1",
         "IPCC Vol. 4, Ch. 10, Eq 10.21: 2006 Guidelines p. 10.31; 2019 Refinement p. 10.47 (same value)"),
     "MILK_KG_PER_LITRE": _source(
-        "kg l-1", "Farm LCA workbook, Milking_cows!K4; primary source not yet found", "not traced"),
+        "kg l-1",
+        "NID 2026 Annex 3.3 Table 3.3.J (ii), worked out: milk yield per cow in kg / in L, 1.02969 every year 1990-2024. "
+        "Was 1.033 (Farm LCA workbook, Milking_cows!K4, no source)", checked_on="2026-12-27"),
     "DAYS_PER_YEAR": _source("day year-1", "Calendar; IPCC Vol. 4, Ch. 10, Eq 10.21 and 10.23 use 365"),
     "HOURS_PER_DAY": _source("hour day-1", "Definition"),
     "G_PER_KG": _source("g kg-1", "Definition"),

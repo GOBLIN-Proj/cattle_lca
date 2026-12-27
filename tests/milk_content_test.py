@@ -16,7 +16,7 @@ from cattle_lca.resource_manager.models import load_livestock_data
 from golden.harness import read_inputs
 
 INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
-MILK_DENSITY = 1.033
+MILK_DENSITY = 1.0297
 # dairy: NID 2026 Annex 3.3 Table 3.3.J (ii), 2020; suckler: O'Mara (2006), section 3.1
 FAT = {"dairy_cows": 4.200050626808101, "suckler_cows": 3.6}
 PROTEIN = {"dairy_cows": 3.551998071359691, "suckler_cows": 3.2}
@@ -91,9 +91,9 @@ class MilkContentTestCase(unittest.TestCase):
 
     def test_worked_dairy_cow_2020(self):
         a = _herd().dairy_cows
-        self.assertAlmostEqual(self.energy.net_energy_for_lactation(a), 48.66, 2)
-        self.assertAlmostEqual(GrassFeed("ireland").dry_matter_from_grass(a), 11.495, 3)
-        self.assertAlmostEqual(GrassFeed("ireland").ch4_emissions_factor(a), 109.06, 2)
+        self.assertAlmostEqual(self.energy.net_energy_for_lactation(a), 48.50, 2)
+        self.assertAlmostEqual(GrassFeed("ireland").dry_matter_from_grass(a), 11.472, 3)
+        self.assertAlmostEqual(GrassFeed("ireland").ch4_emissions_factor(a), 108.88, 2)
 
     def test_other_cohorts_fall_back_to_the_dairy_values(self):
         dm = LCADataManager("ireland")

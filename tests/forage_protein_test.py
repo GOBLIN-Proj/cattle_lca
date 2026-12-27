@@ -121,9 +121,9 @@ class ForageProteinTestCase(unittest.TestCase):
         self._check(housed, 0, SILAGES["average_grass_silage"])
 
     def test_worked_dairy_cow_2020(self):
-        self.assertAlmostEqual(self.energy.n_excretion_per_year(_herd().dairy_cows), 100.05, 2)
+        self.assertAlmostEqual(self.energy.n_excretion_per_year(_herd().dairy_cows), 99.95, 2)
         good = _herd(silage="good_grass_silage").dairy_cows
-        self.assertAlmostEqual(self.energy.n_excretion_per_year(good), 105.87, 2)
+        self.assertAlmostEqual(self.energy.n_excretion_per_year(good), 105.76, 2)
 
     def test_the_average_forage_did_not_move(self):
         # the mean of grass_database, the default forage: the Teagasc feeds are not in it
