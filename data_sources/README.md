@@ -30,6 +30,7 @@ Status:
 - `inventory`: NID or CRT;
 - `ipcc`: the IPCC Guidelines;
 - `literature`;
+- `expert_judgement`: a value taken on judgement, no published source known;
 - `workbook`: taken from the Farm LCA workbook, primary source not yet traced (the workbook is an origin, not a source);
 - `not_traced`: no source or origin found yet (source id `none`);
 - `key`: an identifier;
@@ -43,4 +44,4 @@ Check result (`check_result`; blank when a value has not been checked yet):
 
 Unit conversions are not data: they are in `src/cattle_lca/resource_manager/units.py`, with the same record in `units.SOURCES`.
 
-Values were exported unchanged from `cattle_database.db` (cattle_lca 0.3.1, git 7522e34), without the `costa rica` rows. IPCC table and equation numbers marked "(to check)" have not yet been checked against the Guidelines.
+Values were exported unchanged from `cattle_database.db` (cattle_lca 0.3.1, git 7522e34), without the `costa rica` rows. Every column has been checked against its source since 2026-12-27 (`tests/checked_columns_test.py`).

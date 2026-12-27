@@ -56,6 +56,7 @@ Status vocabulary:
 - ``inventory``: NID or CRT;
 - ``ipcc``: the IPCC Guidelines;
 - ``literature``;
+- ``expert_judgement``: a value taken on judgement, no published source known;
 - ``workbook``: taken from the Farm LCA workbook, primary source not yet traced (an origin, not a source);
 - ``not_traced``: no source or origin found yet;
 - ``key``: an identifier column;
@@ -111,8 +112,8 @@ ROW_SOURCED_TABLES = {**CF_TABLES, **VS_TABLES, **FEED_TABLES, **YM_TABLES, **ST
 NAME_TABLES = {"manure_store_names": "manure_store_names.csv"}  # old name -> new name, no values
 DATA_TABLES = COUNTRY_TABLES + list(TYPE_TABLES)
 CHECK_RESULTS = {"current", "superseded", "differs from inventory", "not traced"}
-STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced", "key", "row"}
-ROW_STATUSES = {"inventory", "ipcc", "literature", "workbook", "not_traced"}
+ROW_STATUSES = {"inventory", "ipcc", "literature", "expert_judgement", "workbook", "not_traced"}
+STATUSES = ROW_STATUSES | {"key", "row"}
 INPUT_FILES = ["schema.sql", "country_values.csv", "grass.csv", "concentrate.csv", "upstream.csv",
                "column_metadata.csv", "row_sources.csv", "sources.csv"] + list({**ROW_SOURCED_TABLES, **NAME_TABLES}.values())
 

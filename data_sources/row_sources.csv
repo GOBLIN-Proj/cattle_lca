@@ -59,29 +59,29 @@ upstream_database,13,electricity_consumed,literature,ecoinvent39,RER market aver
 upstream_database,14,transport_tractor_trailer,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,15,marginal_electricity,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,16,concentrate_feed,literature,ecoinvent36,"production of concentrate feed, per kg as fed",REFS!J20:P20,"kg CO2e 0.577 until 0.4.0, with no source (dossier F3). Not read by the calculation, which uses the concentrate row of concentrate_database"
-upstream_database,17,concentrate_feed_iluc,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
+upstream_database,17,concentrate_feed_iluc,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
 upstream_database,18,sbmedirect,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
-upstream_database,19,sbme_iluc,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
+upstream_database,19,sbme_iluc,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
 upstream_database,20,transport_more_than_16t_ch_av,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,21,transport_16_to_32 t_euro_iv,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,22,transport_more_than32t_truck_euro_5,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,23,liquid_tanker_transport_28t,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,24,ocean_transport,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,25,mw_collection_ch,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
-upstream_database,26,landfill_waste,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
+upstream_database,26,landfill_waste,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
 upstream_database,27,oil_heat_100kw_condensing,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,28,oil_heat_10_kw_condensing,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,29,natural_gas_heat_less_than_100kw_condensing_modulating,literature,ecoinvent,edition not given,REFS!J42:P42,"The workbook's ""< 100 kW"". Until 0.4.0 under the name of the row below, so it could not be read (dossier F5)"
 upstream_database,30,natural_gas_heat_more_than_100kw_condensing_modulating,literature,ecoinvent,edition not given,REFS!J43:P43,"The workbook's ""> 100 kW"". Spelt natual until 0.4.0 (dossier F5)"
 upstream_database,31,coal_electricity,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,32,miscanthus_combustion_direct,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
-upstream_database,33,biodiesel_trans_and_process,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
-upstream_database,34,ww_bioethanol_trans_and_process,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
-upstream_database,35,sb_bioethanol_trans_and_process,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
+upstream_database,33,biodiesel_trans_and_process,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
+upstream_database,34,ww_bioethanol_trans_and_process,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
+upstream_database,35,sb_bioethanol_trans_and_process,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
 upstream_database,36,diesel_direct,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,37,petrol_indirect_and_direct,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
 upstream_database,38,palm_oil_direct,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
-upstream_database,39,palm_oil_iluc,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
+upstream_database,39,palm_oil_iluc,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
 upstream_database,40,maize,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
-upstream_database,41,maize_iluc_factor,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
-upstream_database,42,pig_slurry_per_kg_n_excreted,literature,ecoinvent,edition not given,REFS!J3:P57,Values match the workbook row
+upstream_database,41,maize_iluc_factor,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
+upstream_database,42,pig_slurry_per_kg_n_excreted,expert_judgement,farm_lca_workbook,primary source not traced,REFS!J3:P57,"Values match the workbook row. Does not look like an ecoinvent entry: recorded as expert judgement (owner, 2026-12-27), to be confirmed by the author of the workbook. Not read by the calculation"
