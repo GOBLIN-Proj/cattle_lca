@@ -106,7 +106,7 @@ class ManureStorageNH3FactorsTestCase(unittest.TestCase):
             self.assertAlmostEqual(r["slurry_share"] + r["deep_bedding_share"], 1, places=12)
 
     def test_dairy_cow(self):
-        """43.39 kg N indoors: the house loses 7.21 kg as ammonia; the store 1.09 covered, 2.17 uncovered."""
+        """43.40 kg N indoors: the house loses 7.21 kg as ammonia; the store 1.09 covered, 2.17 uncovered."""
         for store, house, kept in (("tank_liquid_covered", 7.21, 1.09), ("tank_liquid_uncovered", 7.21, 2.17),
                                    (NID_DEFAULT, 7.08, 1.38)):
             cow = self._cattle(store)["dairy_cows"]

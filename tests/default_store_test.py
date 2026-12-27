@@ -48,11 +48,11 @@ class DefaultStoreTestCase(unittest.TestCase):
             self.assertEqual((a.mm_storage, a.daily_spreading), (row.mm_storage, row.daily_spreading), cohort)
 
     def test_worked_case(self):
-        """National 2020 herd, direct N2O from storage: 0.933 kt with no store named, as with the average named."""
+        """National 2020 herd, direct N2O from storage: 0.934 kt with no store named, as with the average named."""
         n2o = ClimateChangeTotals("ireland").Total_storage_N2O_direct
         named = self.herd.assign(mm_storage="cattle_nid_default", daily_spreading="cattle_nid_default")
         self.assertEqual(n2o(self.missing), n2o(load(named)))
-        self.assertAlmostEqual(n2o(self.missing) / 1e6, 0.933, places=3)
+        self.assertAlmostEqual(n2o(self.missing) / 1e6, 0.934, places=3)
 
 
     def test_methane_factor_is_that_of_the_mix(self):

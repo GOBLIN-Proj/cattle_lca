@@ -1,7 +1,7 @@
 """One energy balance for grass and concentrate (dossier G2, owner 2026-12-19).
 
-The workbook's method (Farm LCA, Milking_cows!M4 and N4): the concentrate fed gives kg fed x dry matter x 18.45 MJ of
-gross energy, of which its digestibility is digestible; the forage supplies the rest of the digestible energy the animal
+The workbook's method (Farm LCA, Milking_cows!M4 and N4): the concentrate fed gives kg fed x dry matter x 18.8 MJ of
+gross energy (18.45 in the workbook and until dossier F34, 2026-12-27), of which its digestibility is digestible; the forage supplies the rest of the digestible energy the animal
 needs, at the forage's digestibility. The grass behind enteric CH4 and N (Energy.gross_energy_from_grass) and the grass
 sent to grassland_production (GrassFeed.dry_matter_from_grass) are then the same grass.
 - concentrate dry matter 0.85 (workbook, typed into Milking_cows!M4; primary source pending);
@@ -22,7 +22,7 @@ from cattle_lca.database import DATABASE_FILE, get_local_dir  # noqa: E402
 from cattle_lca.lca import Energy, GrassFeed  # noqa: E402
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager  # noqa: E402
 
-DRY_MATTER, DIGESTIBILITY, GE_CONCENTRATE, GE_GRASS, FORAGE_DMD = 0.85, 0.80, 18.45, 18.5, 0.70
+DRY_MATTER, DIGESTIBILITY, GE_CONCENTRATE, GE_GRASS, FORAGE_DMD = 0.85, 0.80, 18.8, 18.8, 0.70
 
 
 def _db():
@@ -41,7 +41,7 @@ class ConcentrateValuesTestCase(unittest.TestCase):
             self.assertEqual(con.execute(
                 "SELECT con_dry_matter_digestibility, con_digestible_energy, con_crude_protein, "
                 "gross_energy_mje_dry_matter, con_co2_e, con_po4_e FROM concentrate_database "
-                "WHERE con_type='concentrate'").fetchone(), (85.0, 80.0, 13.8, 18.45, 0.56, 0.00708))
+                "WHERE con_type='concentrate'").fetchone(), (85.0, 80.0, 13.8, 18.8, 0.56, 0.00708))
 
     def test_getters(self):
         dm = LCADataManager("ireland")
@@ -96,14 +96,14 @@ class OneBalanceTestCase(unittest.TestCase):
                                    + self.energy.gross_energy_from_concentrate(a), 9, cohort)
 
     def test_worked_dairy_cow_2020(self):
-        """2.99 kg fed x 0.85 x 18.45 = 46.9 MJ; x 0.80 = 37.5 MJ DE; grass (189.5 - 37.5) / 0.70 = 217.1 MJ
-        (195.5 and 225.7 before dossier C9)."""
+        """2.99 kg fed x 0.85 x 18.8 = 47.8 MJ; x 0.80 = 38.3 MJ DE; grass (189.5 - 38.3) / 0.70 = 216.1 MJ,
+        / 18.8 = 11.49 kg (46.9, 217.1 and 11.74 before dossier F34)."""
         cow = self.herd.dairy_cows
-        self.assertAlmostEqual(self.energy.gross_energy_from_concentrate(cow), 46.94, 2)
+        self.assertAlmostEqual(self.energy.gross_energy_from_concentrate(cow), 47.83, 2)
         self.assertAlmostEqual(_de_required(self.energy, cow), 189.53, 2)
-        self.assertAlmostEqual(self.feed.dry_matter_from_grass(cow), 11.74, 2)
+        self.assertAlmostEqual(self.feed.dry_matter_from_grass(cow), 11.49, 2)
         self.assertAlmostEqual(self.energy.gross_energy_from_concentrate(cow)
-                               + self.energy.gross_energy_from_grass(cow), 264.1, 1)
+                               + self.energy.gross_energy_from_grass(cow), 263.9, 1)
 
     def test_share_of_concentrate_reads_the_digestibility(self):
         cow = self.herd.dairy_cows

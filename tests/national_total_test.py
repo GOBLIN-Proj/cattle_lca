@@ -55,8 +55,8 @@ class NationalTotalTestCase(unittest.TestCase):
         self.assertLess(abs(total / inventory - 1), TOLERANCE, f"{total:.2f} against {inventory:.2f} Mt CO2e")
 
     def test_hours_of_the_herd_file(self):
-        """14.77 Mt CO2e against 14.79 in the inventory (-0.1%)."""
-        self._check(self.herd, 14.77)
+        """14.76 Mt CO2e against 14.79 in the inventory (-0.1%)."""
+        self._check(self.herd, 14.76)
 
     def test_hours_of_the_inventory(self):
         """14.67 Mt CO2e against 14.79 in the inventory (-0.8%)."""

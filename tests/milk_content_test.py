@@ -92,8 +92,8 @@ class MilkContentTestCase(unittest.TestCase):
     def test_worked_dairy_cow_2020(self):
         a = _herd().dairy_cows
         self.assertAlmostEqual(self.energy.net_energy_for_lactation(a), 48.66, 2)
-        self.assertAlmostEqual(GrassFeed("ireland").dry_matter_from_grass(a), 11.736, 3)
-        self.assertAlmostEqual(GrassFeed("ireland").ch4_emissions_factor(a), 109.11, 2)
+        self.assertAlmostEqual(GrassFeed("ireland").dry_matter_from_grass(a), 11.495, 3)
+        self.assertAlmostEqual(GrassFeed("ireland").ch4_emissions_factor(a), 109.06, 2)
 
     def test_other_cohorts_fall_back_to_the_dairy_values(self):
         dm = LCADataManager("ireland")

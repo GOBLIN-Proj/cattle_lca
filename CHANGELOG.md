@@ -60,6 +60,7 @@
 - **Slightly more N reaches the field with spread manure** (below): `DailySpread.net_excretion_SPREAD` +0.04%, and with it `Total_N2O_Spreading` and the grazing-soil NH3 and eutrophication totals (all under +0.1%). Same method, argument and unit; no code change is needed downstream.
 - **Then less N reaches the field, because the N2 lost from the store is taken off (IPCC 2019 Refinement method, below):** `DailySpread.net_excretion_SPREAD` and `Total_N2O_Spreading` −1.9% for a herd on covered slurry tanks, `total_grazing_soils_NH3_AQ` −1.5%, `total_grazing_soils_PO4e_cml` −1.0%. grassland_production reads this N as organic fertiliser. New method `StorageStage.STORAGE_N2`. No code change is needed downstream.
 - **Animals are charged for walking and grazing only while they are outdoors (IPCC Eq 10.4, below).** Housed animals need less energy, so they eat less: national 2020 grass eaten −4.7%, enteric CH4 −4.2%, manure CH4 −4.7%, N excreted −4.8%, and the N2O, NH3 and eutrophication from manure and grazing −4.3 to −5.3%. `GrassFeed.dry_matter_from_grass` and `DailySpread.net_excretion_SPREAD`, which grassland_production reads, fall by 4.7% and 5.3%. **The hours passed in (`t_outdoors`) now change how much an animal eats**; before, they did not. An animal with no hours given counts as outdoors all day, as before. Same methods and arguments; no code change is needed downstream.
+- **The feed eaten changes slightly, with one gross energy per kg of dry matter, 18.8 MJ** (below): cattle eat 1.9% less grass (`GrassFeed.dry_matter_from_grass`; national 2020 17.96 → 17.62 Mt dry matter), enteric CH4 −0.03%, manure CH4 −0.09%, N excreted +0.02%. No code change is needed downstream.
 - **Milk / meat allocation no longer stops on a farm that lacks a cohort or produces nothing** (`Allocation`, below). Results that worked before are unchanged. **Give `n_sold` for every cohort that sells animals:** it is 0 when left out, and all emissions then go to milk.
 - **Amounts by name only.** The methods that take several amounts (fertiliser N, P and K, lime, diesel, electricity) no longer accept them as plain numbers in order: that stops with a `TypeError`. The names and the results are unchanged. For example:
 
@@ -121,6 +122,31 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **One gross energy per kg of dry matter for the whole diet, 18.8 MJ (NID 2026).**
+  - **What happens physically.** Gross energy per kg turns the concentrate eaten into energy, the energy left for grass into kg of grass, and the energy eaten back into kg of feed for its protein. Three values were in use for the same diet, so a kg of concentrate was counted as 0.981 kg for its protein, and a kg of grass as 0.984 kg. Now a kg eaten is a kg counted.
+  - **Values:**
+
+    | Where | Before | Now |
+    |---|---|---|
+    | concentrate (`concentrate_database`, `concentrate`) | 18.45 (IPCC 2006 default; Farm LCA workbook) | 18.8 |
+    | grass and silage (`grass_database`, `irish_grass`) | 18.5 (no source) | 18.8 |
+    | N intake (`ef_nex_gross_energy_per_kg_dm`) | 18.8 | 18.8 |
+
+  - **Source:** NID 2026 Annex 3.3.E, Eq 10.32, p. 365: "18.8 = conversion factor for dietary GE per kg of dry matter" (O'Mara, 2006). O'Mara gives 18.4 for the silage of suckler and growing cattle; the inventory uses one value for the whole diet, and so does this package.
+  - **Worked case: dairy cow, 2020.** She eats 2.544 kg of concentrate dry matter a day: 46.9 → 47.8 MJ. Grass then has to supply 217.1 → 216.1 MJ, and each kg of it holds more, so she eats 11.74 → 11.49 kg of grass a day. N excreted 100.01 → 100.05 kg a year.
+  - **National 2020 cattle:**
+
+    | | Before | Now | Inventory |
+    |---|---|---|---|
+    | enteric CH4, kt | 424.11 | 423.98 | 432.13 |
+    | manure CH4, kt | 65.20 | 65.14 | 53.38 |
+    | N excreted, kt | 418.98 | 419.08 | 449.86 |
+    | grass eaten, Mt dry matter | 17.96 | 17.62 | 17.46 (worked out: IIR 2026 Annex E, Table E.6, divided by 18.8) |
+
+    CH4 and N2O together fall by 0.03%. National grass moves closer to the inventory; the grass of a dairy cow moves further from it (4,284 → 4,196 kg a year, inventory 4,339).
+  - The `average` forage moves from 18.17 to 18.19, because `irish_grass` is one of its values. Other feeds and grasses keep their own.
+  - No code change is needed downstream. grassland_production reads 1.9% less grass eaten by cattle.
+  - New test `tests/gross_energy_test.py`. Dossier F34.
 - **The database is read once for each totals class (no result changes).**
   - Before, every stage class (energy, grazing, housing, storage and so on) read all 16 tables for itself, and so did the stages inside it. `ClimateChangeTotals("ireland")` read the 16 tables 18 times, and `EutrophicationTotals("ireland")` 31 times. Now a class reads them once and hands them to its stages.
   - Time to create each class: `ClimateChangeTotals` 0.30 → 0.02 s, `EutrophicationTotals` 0.52 → 0.02 s, `AirQualityTotals` 0.25 → 0.02 s. The calculations after that take as long as before.
@@ -1071,7 +1097,7 @@
 - Fertiliser other than urea is one figure (`total_n_fert`) at the CAN factor, 24 g NH3 per kg N. The inventory gives ammonium sulphate and other straight N 84 g; about 1% of fertiliser N in 2020, so national fertiliser ammonia is 1.1% below the inventory.
 - `cattle_nid_default` uses the 2020 shares of pit, deep bedding and covered slurry for every year, and the 2020 spreading methods. By 2024 only 30% of cattle slurry was spread by splashplate and 50% by trailing shoe; on that mix spreading would lose 35.5 kt NH3-N instead of 39.5. Scenarios can name the method themselves.
 - **Hours indoors (livestock_generation) are to be reviewed** (owner, 2026-12-17). A dairy cow is indoors 43.4% of the time here and 32.6% in the inventory (2020, share of manure stored), so she gets too much silage and too little grazed grass: with the inventory's hours she would excrete about 5.4 kg N a year more. Young males of 1-2 years go the other way (23.1 against 51.9%). The hours also set the energy for walking and grazing, so how much each animal eats (above). National N excreted indoors is 3% below the inventory (185.9 against 191.0 kt).
-- National N excreted is 6.8% below the inventory (2020). Per animal, the dairy cow is 7.8% low (100.0 against 108.5 kg) and other cattle are within 1% (50.4 against 50.0 kg), but there are 7% fewer of them here (standing animals over a year against the June count). Judge it per animal, not on the total.
+- National N excreted is 6.8% below the inventory (2020). Per animal, the dairy cow is 7.8% low (100.1 against 108.5 kg) and other cattle are within 1% (50.4 against 50.0 kg), but there are 7% fewer of them here (standing animals over a year against the June count). Judge it per animal, not on the total.
 - Concentrate protein is the figure of 2020 (dairy) or 2023-24 (beef) for every year; as fed, dairy was 16.6% in 2015 and 16.1% in 2024. The NID does not say whether it converts its figure to dry matter in its own calculation.
 - The CO2e and PO4e of producing the concentrate (0.56 and 0.00708 kg per kg) are the same for dairy and beef concentrate. A feed with more protein can have another footprint.
 - Silage is taken to be all the forage eaten indoors and none of that eaten outdoors. The inventory's diets have less silage than the time indoors suggests (dairy cow 27.6% of forage energy, 2020; IIR 2026 Annex E, Table E.6).
@@ -1080,7 +1106,7 @@
 - N that leaches from a solid manure heap (0.02 of its N) or from deep bedding (0.035; IPCC 2019 Table 10.22) is not taken off before spreading. Tanks and pits lose none. No cattle herd file uses either store.
 - Forage digestibility is a calibrated 70% for all forage and all year (above). A housed animal eats no less digestible feed than a grazing one, so a scenario that changes the hours indoors changes feed intake and enteric CH4 only through the energy for walking and grazing (above), not through feed quality. Working out feed by the inventory's INRA energy system is a possible later project.
 - The combined N2O factor of grazing is now 0.00844, against the NID's 0.0086.
-- Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 17.80 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.
+- Manure CH4 with the current livestock_generation hours indoors is above the inventory (a dairy cow 17.78 against 13.63 kg). The hours should become the inventory's stored share of manure (NID 2026 Annex 3.3 Table 3.3.D.1), in livestock_generation.
 - Manure CH4 of young cattle stays above NID 2026 even then (2020: 29.3 against 23.9 kt; under 1 year 10.6 against 8.2, over 1 year 18.7 against 15.7). Two causes: they eat more here, and their feed is less digestible here: about 72% by O'Mara's beef feeds, against about 77% implied by the inventory's figures. With the digestibilities of NID 2026 p. 176 (silage 70%, grazed grass 80%, concentrate 80%) the difference would fall, but dairy cows would go further below the inventory (measured before activity energy was charged outdoors only). Kept as it is: the forage stays at the calibrated 70% (above).
 - The inventory lowered its young cattle between editions: 2020 enteric CH4 of a male calf 34.6 kg (NIR 2024), 27.6 (NID 2026), 29.6 here; of a female calf 31.8, 23.0, 27.0 here. All cattle, enteric: 424 kt here, 450 (NIR 2024), 432 (NID 2026).
 - Part of the growth of cattle over 2 years gets no feed. Their gain is spread over a full year (Henn et al. 2023), but the herd numbers are also already reduced for the part of the year they are present, so the part year counts twice in the feed for growth. A DxD steer slaughtered at about 820 days (2020) gains about 65 kg in its third year and is fed for about 16 kg. The average weights are right. Feeding the 1-2 year gain instead would raise national 2020 enteric CH4 by 6.6 kt (442.5 → 449.1; NID 2026 432.1), all of it in cattle over 1 year, already 13% above the inventory. Kept as it is, to be looked at with the feed of young cattle as a whole.

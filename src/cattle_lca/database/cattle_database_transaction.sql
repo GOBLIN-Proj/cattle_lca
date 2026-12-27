@@ -37,11 +37,11 @@ INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','11');
 INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','30dfb083ec3a7449188edb8a2c58714f088a4f246e0f40e9aa57b1fcaa09b359');
 INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','f77fd8f056b9e1dceae5030dad32a54141a2a13b04d83be8d901546272121029');
-INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','00cc4358f1e4e7e89223ad0186973694f201d3369fe6a626288dc07ba3a8d1cc');
-INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','15256d9b48de3c204d7ae93b250b3d24080dfe1ffc5637533589d097797a2a8b');
+INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','b05830545306becf24e7e11e9337ea36191c194eb6e5ba04e886d50c2f855e15');
+INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','cc7c625dbf64b6fe15f494bf122ce432225e663dc9753f3359293899f327fe25');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','6d55a4fc90288fb526ab4fd0375d4d9bf225b204851ae9b7ed6a01e09191ed16');
 INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','b630618f3de6b56eb794c48f2b4775ea8f4396a3c8ae1215e8bc22dd2a1134fd');
-INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','d4b2ee59b51543968f582a4acc9396142576f2977589ac9331a3bc16c43af2f8');
+INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','f32fd6c7b60d8a4ccbd2febef73b232ffabda0c8fc5399831d08073b20e8ecb3');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','990a949f11e71ada588cfbcc759caee6fafcb821741790923270fdb055aa29e8');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_ef31.csv','83e71b07a6858c16227ac3d204a6faeb6d26ab953c84e2c4cdce3af897cce699');
@@ -361,7 +361,7 @@ CREATE TABLE "concentrate_database" (
 	"con_co2_e"	REAL,
 	"con_po4_e"	REAL
 );
-INSERT INTO "concentrate_database" VALUES('concentrate',85.0,80.0,13.8,18.45,0.56,0.00708);
+INSERT INTO "concentrate_database" VALUES('concentrate',85.0,80.0,13.8,18.8,0.56,0.00708);
 INSERT INTO "concentrate_database" VALUES('Soybean',88.1,92.8,53.5,19.7,4.547587674,0.000402464988069694);
 INSERT INTO "concentrate_database" VALUES('Maize',86.3,86.1,9.4,18.7,0.168353489,0.00148188152565454);
 INSERT INTO "concentrate_database" VALUES('Polinaza',78.0,68.8,24.2,11.6,0.136722899,0.000973090381494048);
@@ -519,7 +519,7 @@ INSERT INTO "grass_database" VALUES('Trifolium',NULL,20.58,17.6);
 INSERT INTO "grass_database" VALUES('Trifolium_repens',77.3,NULL,18.3);
 INSERT INTO "grass_database" VALUES('Urochoa',NULL,8.48,NULL);
 INSERT INTO "grass_database" VALUES('Vicia',NULL,23.27,18.5);
-INSERT INTO "grass_database" VALUES('irish_grass',70.0,18.5,18.5);
+INSERT INTO "grass_database" VALUES('irish_grass',70.0,18.5,18.8);
 CREATE TABLE "manure_spreading_nh3_factors" (
 	"ef_country"	TEXT,
 	"daily_spreading"	TEXT,
@@ -764,8 +764,8 @@ INSERT INTO "row_sources" VALUES('grass_database',28,'Trifolium','workbook','far
 INSERT INTO "row_sources" VALUES('grass_database',29,'Trifolium_repens','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
 INSERT INTO "row_sources" VALUES('grass_database',30,'Urochoa','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
 INSERT INTO "row_sources" VALUES('grass_database',31,'Vicia','workbook','farm_lca_workbook','primary source not traced','REFS!X-AB, native pasture list','Tropical genus (Latin America option); kept as a type');
-INSERT INTO "row_sources" VALUES('grass_database',32,'irish_grass','workbook','farm_lca_workbook','Fields!C10, E10 (pasture DE 0.7, typed in, all year)','Fields!C10, E10','Digestibility 70% is a calibrated value, not a measured one: one seasonal figure for grazed grass and silage together, used with the IPCC REM and REG as printed (Eq 10.14, 10.15). Check: dairy cow with the NID 2026 Table 3.3.J inputs, gross energy -2.5% to +0.4% of the NID every year 1990-2024, mean -0.9% (2020: 268.0 against 273.1 MJ a day), with activity energy charged outdoors only (dossier C9; +0.6% to +4.2% before). Sourced split not used: O''Mara (2006) Table A2.1 energy digestibility (grass about 78%, silage 67%) by hours outdoors gives -4.8% to -7.2%, and enteric CH4 402.1 against 432.1 kt (2020); the NID''s 80/70 (p. 175) are organic matter digestibilities. Crude protein 18.5% not used since 0.4.0: grazed grass and silage are read from feed_nutrition (Teagasc); it still counts in the forage average');
-INSERT INTO "row_sources" VALUES('concentrate_database',1,'concentrate','workbook','ahdb_beef_ration','Dry matter 85% as fed: workbook Milking_cows!M4 and Feed!D15 (0.85 typed in, no note; primary source pending, probably the AHDB ration; not found in Feedipedia, 2026-12-19). Digestibility 80%: NID 2026 p. 175 (concentrates 80%; O''Mara 2006 organic matter digestibility 0.782 cows, 0.79 other cattle). CP 13.8 (REFS!C50); GE 18.45 is the IPCC default energy density. con_co2_e and con_po4_e: ecoinvent 3.6, per kg as fed (source ecoinvent36)','Milking_cows!M4, REFS!C49, C50, L20, M20','Since 0.4.0 (dossier G2, owner 2026-12-19): dry matter 90 -> 85 (90 had no origin) and digestibility 85 (REFS!C49, AHDB Beef Ration Calc) -> 80 (NID). CP 13.8 is not read for cattle when con_type is ''concentrate'': protein by cohort from concentrate_by_cohort (dairy 18.9, beef 17.8). Kept so the table''s average does not move. con_co2_e 0.577 until 0.4.0, with no source (dossier F3). Source of 0.85 asked of the workbook''s author (2026-12-19)');
+INSERT INTO "row_sources" VALUES('grass_database',32,'irish_grass','workbook','farm_lca_workbook','Fields!C10, E10 (pasture DE 0.7, typed in, all year)','Fields!C10, E10','Digestibility 70% is a calibrated value, not a measured one: one seasonal figure for grazed grass and silage together, used with the IPCC REM and REG as printed (Eq 10.14, 10.15). Check: dairy cow with the NID 2026 Table 3.3.J inputs, gross energy -2.5% to +0.4% of the NID every year 1990-2024, mean -0.9% (2020: 268.0 against 273.1 MJ a day), with activity energy charged outdoors only (dossier C9; +0.6% to +4.2% before). Sourced split not used: O''Mara (2006) Table A2.1 energy digestibility (grass about 78%, silage 67%) by hours outdoors gives -4.8% to -7.2%, and enteric CH4 402.1 against 432.1 kt (2020); the NID''s 80/70 (p. 175) are organic matter digestibilities. Crude protein 18.5% not used since 0.4.0: grazed grass and silage are read from feed_nutrition (Teagasc); it still counts in the forage average. Gross energy 18.8 MJ per kg dry matter: NID 2026 Annex 3.3.E, Eq 10.32, p. 365, one value for the whole diet (O''Mara 2006); 18.5 with no source until dossier F34 (2026-12-27)');
+INSERT INTO "row_sources" VALUES('concentrate_database',1,'concentrate','workbook','ahdb_beef_ration','Dry matter 85% as fed: workbook Milking_cows!M4 and Feed!D15 (0.85 typed in, no note; primary source pending, probably the AHDB ration; not found in Feedipedia, 2026-12-19). Digestibility 80%: NID 2026 p. 175 (concentrates 80%; O''Mara 2006 organic matter digestibility 0.782 cows, 0.79 other cattle). CP 13.8 (REFS!C50); Gross energy 18.8 MJ per kg dry matter: NID 2026 Annex 3.3.E, Eq 10.32, p. 365, one value for the whole diet (O''Mara 2006); 18.45 until dossier F34 (2026-12-27), the IPCC 2006 default, as in the workbook. con_co2_e and con_po4_e: ecoinvent 3.6, per kg as fed (source ecoinvent36)','Milking_cows!M4, REFS!C49, C50, L20, M20','Since 0.4.0 (dossier G2, owner 2026-12-19): dry matter 90 -> 85 (90 had no origin) and digestibility 85 (REFS!C49, AHDB Beef Ration Calc) -> 80 (NID). CP 13.8 is not read for cattle when con_type is ''concentrate'': protein by cohort from concentrate_by_cohort (dairy 18.9, beef 17.8). Kept so the table''s average does not move. con_co2_e 0.577 until 0.4.0, with no source (dossier F3). Source of 0.85 asked of the workbook''s author (2026-12-19)');
 INSERT INTO "row_sources" VALUES('concentrate_database',2,'Soybean','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
 INSERT INTO "row_sources" VALUES('concentrate_database',3,'Maize','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
 INSERT INTO "row_sources" VALUES('concentrate_database',4,'Polinaza','not_traced','none','','none','Feed type from the Latin America version; kept as a type');
