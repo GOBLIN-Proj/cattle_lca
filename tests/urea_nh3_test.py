@@ -31,10 +31,10 @@ OLD_COLUMN = dict(zip(PRINTED, OLD_COLUMNS))
 DM_GETTERS = [("get_ef_fracGASF_urea", "get_ef_urea_to_nh3_and_nox", 195),
               ("get_ef_fracGASF_urea_abated", "get_ef_urea_abated_to_nh3_and_nox", 41.925),
               ("get_ef_fracGASF_AN_fertiliser", "get_ef_AN_fertiliser_to_nh3_and_nox", 24)]
-# Emissions_Factors model: new getter (returns the printed value) and its 0.3.1 name
-MODEL_GETTERS = [("get_ef_nh3_urea", "get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox", 195),
-                 ("get_ef_nh3_urea_and_nbpt", "get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox", 41.925),
-                 ("get_ef_nh3_ammonium_fertilisers", "get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox", 24)]
+# Emissions_Factors model: the column (value(column) returns the printed value) and its 0.3.1 getter
+MODEL_GETTERS = [("ef_nh3_urea", "get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox", 195),
+                 ("ef_nh3_urea_and_nbpt", "get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox", 41.925),
+                 ("ef_nh3_ammonium_fertilisers", "get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox", 24)]
 WORKBOOK_CELLS = {"ef_nh3_urea": "REFS!B40", "ef_nh3_urea_and_nbpt": "REFS!B41",
                   "ef_nh3_ammonium_fertilisers": "REFS!B42"}
 
@@ -104,18 +104,16 @@ class ConversionTestCase(unittest.TestCase):
             with self.subTest(getter=new):
                 self.assertTrue(close(getattr(self.dm, new)(), printed * TO_NH3_N))
 
-    def test_model_getters_give_printed_value(self):
+    def test_model_gives_printed_value(self):
         ef = self.dm.loader_class.emissions_factors
-        for new, _, printed in MODEL_GETTERS:
-            with self.subTest(getter=new):
-                self.assertEqual(getattr(ef, new)(), printed)
+        for column, _, printed in MODEL_GETTERS:
+            with self.subTest(column=column):
+                self.assertEqual(ef.value(column), printed)
 
     def test_new_getters_name_their_0_3_1_name(self):
-        ef = self.dm.loader_class.emissions_factors
-        for owner, getters in ((self.dm, DM_GETTERS), (ef, MODEL_GETTERS)):
-            for new, old, _ in getters:
-                with self.subTest(getter=new):
-                    self.assertIn(f"Before 0.4.0: ``{old}``", getattr(owner, new).__doc__)
+        for new, old, _ in DM_GETTERS:
+            with self.subTest(getter=new):
+                self.assertIn(f"Before 0.4.0: ``{old}``", getattr(self.dm, new).__doc__)
 
     def test_protected_urea_is_urea_x_0_215(self):
         self.assertTrue(close(self.dm.get_ef_fracGASF_urea_abated() / self.dm.get_ef_fracGASF_urea(), 0.215))

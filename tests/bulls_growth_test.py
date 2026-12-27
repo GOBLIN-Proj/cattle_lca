@@ -38,7 +38,9 @@ class BullsGrowthTestCase(unittest.TestCase):
 
     def test_growing_bull(self):
         # not a case in the model: shows that the coefficient reaches the calculation
-        with mock.patch.object(Animal_Features, "get_bulls_weight_gain", lambda self: 1.0):
+        value = Animal_Features.value
+        with mock.patch.object(Animal_Features, "value", lambda self, column: (
+                1.0 if column == "bulls_weight_gain" else value(self, column))):
             energy = Energy("ireland").net_energy_for_weight_gain(BULL)
         self.assertAlmostEqual(energy, 22.02 * (773 / (1.2 * 778)) ** 0.75)  # 19.11 MJ/day; 21.91 with 1.0
 

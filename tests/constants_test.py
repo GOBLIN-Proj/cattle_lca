@@ -72,11 +72,6 @@ MOVED = {
 }
 
 
-def _getter(table, column):
-    name = {"Frac_P_Leach": "get_ef_Frac_P_Leach"}.get(column, f"get_{column}")
-    return (Emissions_Factors if table == EF else Animal_Features), name
-
-
 def _herd():
     """The national 2020 herd, with some animals sold (its file has none) so that allocation has live weight."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
@@ -145,9 +140,9 @@ class ValuesReachTheCalculationTestCase(unittest.TestCase):
     """Changing the one database value changes every method that uses it: no second copy is left in the code."""
 
     def _changed(self, table, column):
-        cls, name = _getter(table, column)
-        original = getattr(cls, name)
-        return mock.patch.object(cls, name, lambda self: original(self) * 1.1)
+        cls = Emissions_Factors if table == EF else Animal_Features
+        value = cls.value
+        return mock.patch.object(cls, "value", lambda self, name: value(self, name) * (1.1 if name == column else 1))
 
     def test_per_animal_methods(self):
         herd = _herd()

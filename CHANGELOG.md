@@ -44,14 +44,14 @@
   | Protected urea (NBPT) | `ef_fracGASF_urea_and_nbpt_to_nh3_and_nox` = 0.09675 | `ef_nh3_urea_and_nbpt` = 41.925 |
   | CAN and other non-urea N | `ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox` = 0.02 | `ef_nh3_ammonium_fertilisers` = 24 |
 
-  | Where | 0.3.1 getter (works in 0.4.0 with a `DeprecationWarning`, removed in the next release) | 0.4.0 getter | Returns |
+  | Where | 0.3.1 getter (works in 0.4.0 with a `DeprecationWarning`, removed in the next release) | In 0.4.0 | Returns |
   |---|---|---|---|
   | `LCADataManager` | `get_ef_urea_to_nh3_and_nox` | `get_ef_fracGASF_urea` | kg NH3-N per kg N (0.1606) |
   | `LCADataManager` | `get_ef_urea_abated_to_nh3_and_nox` | `get_ef_fracGASF_urea_abated` | kg NH3-N per kg N (0.0345) |
   | `LCADataManager` | `get_ef_AN_fertiliser_to_nh3_and_nox` | `get_ef_fracGASF_AN_fertiliser` | kg NH3-N per kg N (0.0198) |
-  | `Emissions_Factors` | `get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox` | `get_ef_nh3_urea` | g NH3 per kg N, as printed (195) |
-  | `Emissions_Factors` | `get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox` | `get_ef_nh3_urea_and_nbpt` | as printed (41.925) |
-  | `Emissions_Factors` | `get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox` | `get_ef_nh3_ammonium_fertilisers` | as printed (24) |
+  | `Emissions_Factors` | `get_ef_fracGASF_urea_fertilisers_to_nh3_and_nox` | `value("ef_nh3_urea")` | g NH3 per kg N, as printed (195) |
+  | `Emissions_Factors` | `get_ef_fracGASF_urea_and_nbpt_to_nh3_and_nox` | `value("ef_nh3_urea_and_nbpt")` | as printed (41.925) |
+  | `Emissions_Factors` | `get_ef_fracGASF_ammonium_fertilisers_to_nh3_and_nox` | `value("ef_nh3_ammonium_fertilisers")` | as printed (24) |
 
   The old `Emissions_Factors` getters return the converted fraction, as they did in 0.3.1.
 - **P lost to water from fertiliser falls: urea and CAN are no longer counted as phosphorus** (below). `total_fertiliser_soils_P_leach`, `fertiliser_soils_P_LEACH_PO4e_cml`, `total_fertiliser_soils_PO4e_cml` (`total_fertilser_soils_EP` in 0.3.1) and the fertiliser EF 3.1 freshwater result. National 2020: 13.3 → 1.9 kt P. Same methods and arguments; no code change is needed downstream. `FertiliserInputs.urea_P_leach` and `n_fertiliser_P_leach` now return 0 with a `DeprecationWarning`, and will be removed in the next release.
@@ -101,6 +101,7 @@
 - **One figure for the grass an animal eats (bug fixed, below).** The grass behind enteric CH4 and N, and the grass `GrassFeed.dry_matter_from_grass` sends to grassland_production, were worked out by two different formulas. They are now one energy balance, the Farm LCA workbook's. National 2020 cattle: grass eaten 18.13 → 18.86 Mt DM (+4.0%, as grassland_production reads it), enteric CH4 449.9 → 443.0 kt (−1.5%), manure CH4 69.6 → 68.4 kt, N excreted 445.1 → 440.4 kt (−1.0%). No code change is needed downstream. grassland_production's 2020 grassland area hardly moves (its utilisation rate absorbs the change: dairy 0.766 → 0.816), so it is to be checked with this version. `Energy.total_gross_energy` is now concentrate plus grass from the same balance (dairy cow 279.3 → 272.6 MJ a day). `LCADataManager.get_concentrate_digestable_energy` (misspelt) still works with a `DeprecationWarning`; use `get_concentrate_digestible_energy`.
 - **The database file is renamed** `cattle_database_0.4.0.db`. It is built from `data_sources/` and records a source for every value. Only `DataManager` opens it.
 - **Removed:**
+  - the getters for single columns on `Animal_Features` and `Emissions_Factors`, such as `get_ef_mcf_pasture()`: use `value("ef_mcf_pasture")`, with the column's name in the database (*One lookup* below). The name is the getter's without `get_`, except `get_ef_Frac_P_Leach()`, which is `value("Frac_P_Leach")`. No GOBLIN package uses them (checked 2026-12-26).
   - the fixed N retention fractions: the `*_n_retention` database columns, the `Animal_Features.get_*_n_retention()` getters, and the `"N_retention"` entry of `LCADataManager.cohorts_data`. No GOBLIN package uses them (checked 2026-12-10).
   - the four `ef_methane_conversion_factor_*` database columns and their `Emissions_Factors` getters, and the `"methane_conversion_factor"` entry of `LCADataManager.cohorts_data`, replaced by the table `methane_conversion_factors`. No GOBLIN package uses them (checked 2026-12-15).
   - the four `ef_n2o_direct_storage_*` database columns and their `Emissions_Factors` getters, and the `LCADataManager.storage_N2O` dictionary, replaced by the table `manure_storage_n2o_factors`. `LCADataManager.get_storage_N2O` now takes the store and the cohort and returns the factor. No GOBLIN package uses them (checked 2026-12-16).
@@ -120,6 +121,13 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **One lookup for the emission factors and the animal features (no result changes).**
+  - Before, `models.py` had one method for each column of these two tables, and each column's name was written four times: read from the table, stored, named as a method and returned. That took about 1,150 lines. Now both classes have one method, `value(column)`: `emissions_factors.value("ef_mcf_pasture")` gives 0.0047. A new column in the database needs no new code there.
+  - A wrong column name, or a country that is not in the database, now stops with an error that gives the name. Before, a missing column or country gave an empty value (`None`), and the run stopped later or somewhere else.
+  - What each column is, with its unit and source, is in the database (`column_metadata`) and in `data_sources/column_metadata.csv`.
+  - The three old ammonia getters stay until the next release, with their `DeprecationWarning`. `get_data()` and `is_loaded()` stay. The attributes `Animal_Features.animal_features` and `Emissions_Factors.emissions_factors` are now both `values`.
+  - The getters of `LCADataManager` keep their names. No code change is needed downstream.
+  - New test `tests/one_row_tables_test.py`.
 - **The empty results table is built in one place (no result changes).**
   - Before, `create_emissions_dictionary` and `create_expanded_emissions_dictionary` each built the table themselves: five copies of the same code in three classes. Now all five call one function, `_empty_emissions`, with the names of their rows. For `AirQualityTotals` the method is one line: `return _empty_emissions(_MANURE_AND_SOILS_ROWS, keys)`.
   - The expanded tables are the basic rows plus the three upstream rows, so the basic rows are no longer listed twice. `N_direct_PRP` was in the climate list twice, with no effect; it is now there once.
@@ -1029,7 +1037,7 @@
 - **EF4 test** (`tests/ef4_test.py`): each indirect N2O method equals NH3-N × 0.014 (+ leached N × 0.011 where it includes leaching), every cohort reads 0.014, the eutrophication totals do not read EF4, and the database records one source for EF4.
 - **Database table `characterisation_factors_cml`** (method, category, flow, compartment, location, unit, value, status, source_id, reference, note): the CML eutrophication weights, 0.35, 0.42, 3.06 kg PO4e per kg NH3, N, P. Read through `DataManager.characterisation_factors_data`, `models.CharacterisationFactors`, `LCADataManager.get_characterisation_factor_cml` (and `get_eutrophication_nh3`, `get_eutrophication_n_to_water`, `get_eutrophication_p_to_water`).
 - **`GrazingStage.urine_n_share(animal)`**: the share of N excreted that is in urine (NID 2026 Annex 3.3.E).
-- **Database columns** `ef_prp_n2o_cattle_urine` (0.012), `ef_prp_n2o_cattle_dung` (0.0031), `ef_nex_dung_n_per_kg_dmi_dairy` (0.008), `ef_nex_urine_share_diet_n_slope` (0.1369), `ef_nex_urine_share_intercept` (0.262), source NID 2026, with getters on `Emissions_Factors` (`get_ef_...`) and `LCADataManager` (`get_prp_n2o_cattle_urine`, `get_prp_n2o_cattle_dung`, `get_nex_dung_n_per_kg_dmi_dairy`, `get_nex_urine_share_diet_n_slope`, `get_nex_urine_share_intercept`).
+- **Database columns** `ef_prp_n2o_cattle_urine` (0.012), `ef_prp_n2o_cattle_dung` (0.0031), `ef_nex_dung_n_per_kg_dmi_dairy` (0.008), `ef_nex_urine_share_diet_n_slope` (0.1369), `ef_nex_urine_share_intercept` (0.262), source NID 2026, read by name with `Emissions_Factors.value` and with getters on `LCADataManager` (`get_prp_n2o_cattle_urine`, `get_prp_n2o_cattle_dung`, `get_nex_dung_n_per_kg_dmi_dairy`, `get_nex_urine_share_diet_n_slope`, `get_nex_urine_share_intercept`).
 - **Grazing N2O test** (`tests/grazing_n2o_test.py`): the urine share and direct N2O of every cohort with the NID numbers written out, the dairy-cow case, a higher-protein grass raising the urine share, and the five database values with their source.
 - **EF 3.1 test** (`tests/ef31_test.py`): each EF 3.1 result equals raw emission × the EF 3.1 weight written out, the national 2020 values, and the table's values, locations and source.
 - **Database table `characterisation_factors_ef31`** and `tools/extract_ef31.py`; `LCADataManager.get_characterisation_factor_ef31`.
