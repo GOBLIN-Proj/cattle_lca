@@ -128,7 +128,7 @@ class ManureStorageN2OFactorsTestCase(unittest.TestCase):
     def test_new_stores_use_the_inventory_methane_factor(self):
         """NID 2026 p. 176: 21% for pit and deep bedding alike."""
         for store in ("pit storage", "deep bedding", NID_DEFAULT):
-            self.assertEqual(self.dm.get_storage_MCF(store)(), 0.21)
+            self.assertEqual(self.dm.get_storage_MCF(store), 0.21)
 
     def test_unknown_or_listed_only_store_stops_with_a_clear_error(self):
         for store in ["slurry lagoon", "Tank liquid", "slurry tank covered"] + sorted(LISTED_ONLY):

@@ -9,7 +9,6 @@ and management practices (e.g., feeding, manure management). This centralized ma
 impacts associated with different livestock management strategies.
 """
 import warnings
-from functools import partial
 
 from cattle_lca.resource_manager import units
 from cattle_lca.resource_manager.data_loader import Loader
@@ -99,9 +98,9 @@ class LCADataManager:
     Attributes:
         loader_class (Loader): An instance of the Loader class to load country-specific emissions factors and animal features.
         cohorts_data (dict): For each cattle cohort, the database column of each parameter: {cohort: {parameter: column}}.
-        grazing_type (dict): Emissions factors associated with different types of grazing environments.
+        grazing_type (dict): For each feeding situation, the database column of its activity coefficient.
         milk_density (float): The average density of milk, critical for various calculations in LCA.
-        storage_MCF (dict): Methane Conversion Factors (MCF) applicable to different storage scenarios.
+        storage_MCF (dict): For each manure store, the database column of its methane conversion factor (MCF).
     
     Args:
         ef_country (str): A country identifier used to load specific datasets applicable to the given region.
@@ -115,14 +114,10 @@ class LCADataManager:
             for cohort, (kind, mature_weight) in _COHORTS.items()
         }
 
-        # Each entry of the next two is a function that reads one column when it is called.
-        def factor(column):
-            return partial(self.loader_class.emissions_factors.value, column)
-
         self.grazing_type = {
-            "pasture": factor("ef_feeding_situation_pasture"),
-            "large area": factor("ef_feeding_situation_large_area"),
-            "stall": factor("ef_feeding_situation_stall"),
+            "pasture": "ef_feeding_situation_pasture",
+            "large area": "ef_feeding_situation_large_area",
+            "stall": "ef_feeding_situation_stall",
         }
 
 
@@ -130,14 +125,14 @@ class LCADataManager:
 
 
         self.storage_MCF = {
-            "tank_liquid_covered": factor("ef_mcf_liquid_tank"),
-            "tank_liquid_uncovered": factor("ef_mcf_liquid_tank"),
-            "solid": factor("ef_mcf_solid_storage"),
-            "biodigester": factor("ef_mcf_anaerobic_digestion"),
+            "tank_liquid_covered": "ef_mcf_liquid_tank",
+            "tank_liquid_uncovered": "ef_mcf_liquid_tank",
+            "solid": "ef_mcf_solid_storage",
+            "biodigester": "ef_mcf_anaerobic_digestion",
             # 21% for pit and deep bedding alike (NID 2026 p. 176)
-            "pit storage": factor("ef_mcf_liquid_tank"),
-            "deep bedding": factor("ef_mcf_liquid_tank"),
-            "cattle_nid_default": factor("ef_mcf_liquid_tank"),
+            "pit storage": "ef_mcf_liquid_tank",
+            "deep bedding": "ef_mcf_liquid_tank",
+            "cattle_nid_default": "ef_mcf_liquid_tank",
         }
 
 
@@ -191,7 +186,7 @@ class LCADataManager:
         Returns:
             float: The coefficient associated with the specified type of grazing.
         """
-        return self.grazing_type[grazing_type]
+        return self.loader_class.emissions_factors.value(self.grazing_type[grazing_type])
     
 
     def get_milk_density(self):
@@ -694,12 +689,12 @@ class LCADataManager:
             storage_type (str): The type of storage (e.g., 'tank_liquid_covered', 'solid').
 
         Returns:
-            callable: Getter of the emissions factor for the specified type of MCF storage.
+            float: The methane conversion factor of the store (fraction).
         """
         store = self._store(storage_type)
         if store not in self.storage_MCF:
             raise KeyError(f"unknown mm_storage '{storage_type}'; stores that can be used: {', '.join(self.storage_MCF)}")
-        return self.storage_MCF[store]
+        return self.loader_class.emissions_factors.value(self.storage_MCF[store])
 
     def get_storage_N2O(self, storage_type, cohort):
         """

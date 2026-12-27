@@ -118,7 +118,7 @@ class ManureStorageNH3FactorsTestCase(unittest.TestCase):
         aq = AirQualityTotals("ireland")
         for old, new in OLD_NAMES.items():
             for get in (lambda s: self.dm.get_housing_NH3(s, "dairy_cows"), lambda s: self.dm.get_storage_NH3(s, "dairy_cows"),
-                        lambda s: self.dm.get_storage_N2O(s, "dairy_cows"), lambda s: self.dm.get_storage_MCF(s)()):
+                        lambda s: self.dm.get_storage_N2O(s, "dairy_cows"), self.dm.get_storage_MCF):
                 with self.subTest(old=old):
                     with self.assertWarns(DeprecationWarning) as w:
                         value = get(old)

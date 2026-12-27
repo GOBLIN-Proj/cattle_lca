@@ -227,8 +227,8 @@ class Energy:
         Until 0.4.0 the grazing Ca was charged for all 24 hours, as in the Farm LCA workbook (Milking_cows!I4; dossier C9).
         """
         outdoors = animal.t_outdoors / units.HOURS_PER_DAY
-        ca_outdoors = self.data_manager_class.get_grazing_type(animal.grazing)()
-        ca_indoors = self.data_manager_class.get_grazing_type("stall")()
+        ca_outdoors = self.data_manager_class.get_grazing_type(animal.grazing)
+        ca_indoors = self.data_manager_class.get_grazing_type("stall")
         coefficient = ca_outdoors * outdoors + ca_indoors * (1 - outdoors)
 
         return coefficient * self.net_energy_for_maintenance(animal)
@@ -1234,7 +1234,7 @@ class StorageStage:
         ) * (
             self.data_manager_class.get_manure_b0(animal.cohort)
             * units.CH4_KG_PER_M3
-            * self.data_manager_class.get_storage_MCF(animal.mm_storage)()
+            * self.data_manager_class.get_storage_MCF(animal.mm_storage)
         )
 
     def STORAGE_N2O_direct(self, animal):

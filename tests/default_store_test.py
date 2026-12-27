@@ -61,7 +61,7 @@ class DefaultStoreTestCase(unittest.TestCase):
         table = dm.loader_class.manure_storage_n2o_factors.data_frame
         rows = table[table.mm_storage == "cattle_nid_default"].set_index("cohort")
         self.assertEqual(set(rows.index), set(CATTLE_COHORTS))
-        pit, bedding, average = (dm.get_storage_MCF(s)() for s in ("pit storage", "deep bedding", "cattle_nid_default"))
+        pit, bedding, average = (dm.get_storage_MCF(s) for s in ("pit storage", "deep bedding", "cattle_nid_default"))
         for cohort, r in rows.iterrows():
             self.assertAlmostEqual(average, r.pit_share * pit + r.deep_bedding_share * bedding, places=12, msg=cohort)
 

@@ -91,5 +91,13 @@ class ActivityEnergyTestCase(unittest.TestCase):
                 self.assertEqual(result, "current")
 
 
+class FeedingSituationTestCase(unittest.TestCase):
+    def test_lookup_gives_the_value(self):
+        dm = Energy("ireland").data_manager_class
+        self.assertEqual([dm.get_grazing_type(g) for g in ("stall", "pasture", "large area")], [CA_STALL, CA_PASTURE, CA_LARGE_AREA])
+        with self.assertRaises(KeyError):
+            dm.get_grazing_type("hill")
+
+
 if __name__ == "__main__":
     unittest.main()
