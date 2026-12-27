@@ -19,7 +19,6 @@ Key Features:
 from cattle_lca.resource_manager import units
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
 from cattle_lca.resource_manager.models import CATTLE_COHORTS
-import copy
 import math
 import warnings
 
@@ -50,6 +49,49 @@ def _herd_total(collection, per_head):
         if name in CATTLE_COHORTS and cohort.pop != 0:
             total += per_head(cohort) * cohort.pop
     return total
+
+
+# Rows of the results tables that the caller fills, one table per totals class. The upstream rows are in the
+# expanded tables only.
+_CLIMATE_CHANGE_ROWS = (
+    "enteric_ch4",
+    "manure_management_N2O",
+    "manure_management_CH4",
+    "manure_applied_N",
+    "N_direct_PRP",
+    "N_indirect_PRP",
+    "N_direct_fertiliser",
+    "N_indirect_fertiliser",
+    "soils_CO2",
+    "soil_organic_N_direct",
+    "soil_organic_N_indirect",
+    "soil_inorganic_N_direct",
+    "soil_inorganic_N_indirect",
+    "soil_histosol_N_direct",
+    "crop_residue_direct",
+    "soil_N_direct",
+    "soil_N_indirect",
+    "soils_N2O",
+)
+_MANURE_AND_SOILS_ROWS = ("manure_management", "soils")
+_UPSTREAM_ROWS = ("upstream_fuel_fert", "upstream_feed", "upstream")
+
+
+def _empty_emissions(rows, keys):
+    """
+    Builds an empty results table: one row per emission source, one cell per farm, year or scenario, all 0.
+
+    Each row is a dictionary of its own, so filling one leaves the others at 0.
+
+    Parameters:
+        rows (tuple): Names of the emission sources, in the order of the table.
+        keys (iterable): The farms, years or scenarios.
+
+    Returns:
+        dict: {source: {key: 0}}
+    """
+    zeros = dict.fromkeys(keys, 0)
+    return {row: dict(zeros) for row in rows}
 
 
 class Energy:
@@ -2047,38 +2089,7 @@ class ClimateChangeTotals:
         Returns:
             dict: A dictionary of dictionaries for organizing emissions data.
         """
-        key_list = [
-            "enteric_ch4",
-            "manure_management_N2O",
-            "manure_management_CH4",
-            "manure_applied_N",
-            "N_direct_PRP",
-            "N_direct_PRP",
-            "N_indirect_PRP",
-            "N_direct_fertiliser",
-            "N_indirect_fertiliser",
-            "soils_CO2",
-            "soil_organic_N_direct",
-            "soil_organic_N_indirect",
-            "soil_inorganic_N_direct",
-            "soil_inorganic_N_indirect",
-            "soil_histosol_N_direct",
-            "crop_residue_direct",
-            "soil_N_direct",
-            "soil_N_indirect",
-            "soils_N2O",
-        ]
-
-        keys_dict = dict.fromkeys(keys)
-
-        emissions_dict = dict.fromkeys(key_list)
-
-        for key in emissions_dict.keys():
-            emissions_dict[key] = copy.deepcopy(keys_dict)
-            for inner_k in keys_dict.keys():
-                emissions_dict[key][inner_k] = 0
-
-        return emissions_dict
+        return _empty_emissions(_CLIMATE_CHANGE_ROWS, keys)
     
 
     def create_expanded_emissions_dictionary(self, keys):
@@ -2092,41 +2103,7 @@ class ClimateChangeTotals:
         Returns:
             dict: An expanded dictionary of dictionaries for organizing detailed emissions data.
         """
-        key_list = [
-            "enteric_ch4",
-            "manure_management_N2O",
-            "manure_management_CH4",
-            "manure_applied_N",
-            "N_direct_PRP",
-            "N_direct_PRP",
-            "N_indirect_PRP",
-            "N_direct_fertiliser",
-            "N_indirect_fertiliser",
-            "soils_CO2",
-            "soil_organic_N_direct",
-            "soil_organic_N_indirect",
-            "soil_inorganic_N_direct",
-            "soil_inorganic_N_indirect",
-            "soil_histosol_N_direct",
-            "crop_residue_direct",
-            "soil_N_direct",
-            "soil_N_indirect",
-            "soils_N2O",
-            "upstream_fuel_fert",
-            "upstream_feed",
-            "upstream",
-        ]
-
-        keys_dict = dict.fromkeys(keys)
-
-        emissions_dict = dict.fromkeys(key_list)
-
-        for key in emissions_dict.keys():
-            emissions_dict[key] = copy.deepcopy(keys_dict)
-            for inner_k in keys_dict.keys():
-                emissions_dict[key][inner_k] = 0
-
-        return emissions_dict
+        return _empty_emissions(_CLIMATE_CHANGE_ROWS + _UPSTREAM_ROWS, keys)
 
     def Enteric_CH4(self, animal):
         """
@@ -2495,21 +2472,7 @@ class EutrophicationTotals:
         --------
             A dictionary with initialized values for each key and sub-key.
         """
-        key_list = [
-            "manure_management",
-            "soils",
-        ]
-
-        keys_dict = dict.fromkeys(keys)
-
-        emissions_dict = dict.fromkeys(key_list)
-
-        for key in emissions_dict.keys():
-            emissions_dict[key] = copy.deepcopy(keys_dict)
-            for inner_k in keys_dict.keys():
-                emissions_dict[key][inner_k] = 0
-
-        return emissions_dict
+        return _empty_emissions(_MANURE_AND_SOILS_ROWS, keys)
     
 
     def create_expanded_emissions_dictionary(self, keys):
@@ -2522,25 +2485,7 @@ class EutrophicationTotals:
         Returns:
             An expanded dictionary with initialized values for each category and sub-category.
         """
-        key_list = [
-            "manure_management",
-            "soils",
-            "upstream_fuel_fert",
-            "upstream_feed",
-            "upstream",
-
-        ]
-
-        keys_dict = dict.fromkeys(keys)
-
-        emissions_dict = dict.fromkeys(key_list)
-
-        for key in emissions_dict.keys():
-            emissions_dict[key] = copy.deepcopy(keys_dict)
-            for inner_k in keys_dict.keys():
-                emissions_dict[key][inner_k] = 0
-
-        return emissions_dict
+        return _empty_emissions(_MANURE_AND_SOILS_ROWS + _UPSTREAM_ROWS, keys)
     
     # Manure Management
     def total_manure_NH3_PO4e_cml(self, animal):
@@ -2906,21 +2851,7 @@ class AirQualityTotals:
         Returns:
             dict: A nested dictionary structured to hold emission values.
         """
-        key_list = [
-            "manure_management",
-            "soils",
-        ]
-
-        keys_dict = dict.fromkeys(keys)
-
-        emissions_dict = dict.fromkeys(key_list)
-
-        for key in emissions_dict.keys():
-            emissions_dict[key] = copy.deepcopy(keys_dict)
-            for inner_k in keys_dict.keys():
-                emissions_dict[key][inner_k] = 0
-
-        return emissions_dict
+        return _empty_emissions(_MANURE_AND_SOILS_ROWS, keys)
 
     # Manure Management
     def total_manure_NH3_AQ(self, animal):

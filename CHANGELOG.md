@@ -120,6 +120,11 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **The empty results table is built in one place (no result changes).**
+  - Before, `create_emissions_dictionary` and `create_expanded_emissions_dictionary` each built the table themselves: five copies of the same code in three classes. Now all five call one function, `_empty_emissions`, with the names of their rows. For `AirQualityTotals` the method is one line: `return _empty_emissions(_MANURE_AND_SOILS_ROWS, keys)`.
+  - The expanded tables are the basic rows plus the three upstream rows, so the basic rows are no longer listed twice. `N_direct_PRP` was in the climate list twice, with no effect; it is now there once.
+  - The five methods keep their names and arguments, and the tables have the same rows in the same order, all 0. No code change is needed downstream.
+  - New test `tests/empty_emissions_test.py`.
 - **Adding up over the herd is written once (no result changes).**
   - Before, 13 methods in `lca.py` each had their own copy of the same loop: go through the animals of the farm, skip sheep and cohorts with no animals, multiply the amount per head by the number of animals, and add. Now they all call one function, `_herd_total`. For enteric CH4, `CH4_enteric_ch4` is one line: `return _herd_total(animal, self.Enteric_CH4)`.
   - The cohorts are still added in the order of the input, one at a time, so every result is the same to the last digit.
