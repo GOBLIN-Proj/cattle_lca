@@ -36,11 +36,11 @@ CREATE TABLE "build_info" ("item" TEXT, "value" TEXT);
 INSERT INTO "build_info" VALUES('package_version','0.4.0');
 INSERT INTO "build_info" VALUES('schema_version','11');
 INSERT INTO "build_info" VALUES('sha256:data_sources/schema.sql','30dfb083ec3a7449188edb8a2c58714f088a4f246e0f40e9aa57b1fcaa09b359');
-INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','f77fd8f056b9e1dceae5030dad32a54141a2a13b04d83be8d901546272121029');
+INSERT INTO "build_info" VALUES('sha256:data_sources/country_values.csv','f1cd8071b18e8a43f5bada8e5b37e7754ac09476d07be4aea7114bb9f927d2be');
 INSERT INTO "build_info" VALUES('sha256:data_sources/grass.csv','b05830545306becf24e7e11e9337ea36191c194eb6e5ba04e886d50c2f855e15');
 INSERT INTO "build_info" VALUES('sha256:data_sources/concentrate.csv','cc7c625dbf64b6fe15f494bf122ce432225e663dc9753f3359293899f327fe25');
 INSERT INTO "build_info" VALUES('sha256:data_sources/upstream.csv','6d55a4fc90288fb526ab4fd0375d4d9bf225b204851ae9b7ed6a01e09191ed16');
-INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','b630618f3de6b56eb794c48f2b4775ea8f4396a3c8ae1215e8bc22dd2a1134fd');
+INSERT INTO "build_info" VALUES('sha256:data_sources/column_metadata.csv','0680ffaebe05eeaec1cd7a60322ea7d2bf242a9af81d9446c42c79237701ffbb');
 INSERT INTO "build_info" VALUES('sha256:data_sources/row_sources.csv','f32fd6c7b60d8a4ccbd2febef73b232ffabda0c8fc5399831d08073b20e8ecb3');
 INSERT INTO "build_info" VALUES('sha256:data_sources/sources.csv','990a949f11e71ada588cfbcc759caee6fafcb821741790923270fdb055aa29e8');
 INSERT INTO "build_info" VALUES('sha256:data_sources/characterisation_factors_cml.csv','9363acd889736130f2a0345400fdd8fe1518c07837a1f62ada65255261e5a4a5');
@@ -115,7 +115,7 @@ INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_direct_n2o
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_atmospheric_deposition_to_soils_and_water','kg N2O-N (kg NH3-N + NOx-N volatilised)-1','EF4','inventory','nid2026','Eq 11.9, p. 184','REFS!B37','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_indirect_n2o_from_leaching_and_runoff','kg N2O-N (kg N leached)-1','EF5','inventory','crt2026','Table3.D, 3.D.2.b IEF 0.011 (2020); IPCC 2019 Refinement Table 11.3','REFS!B39 (0.0075, IPCC 2006)','Departs from the workbook; matches the inventory and the 2019 Refinement','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_liquid_tank','fraction','MCF, slurry tank, 6 months, cool temperate moist climate','ipcc','ipcc2019_v4_ch10','Table 10.17, p. 10.69; NID 2026 p. 176','REFS!AU2 (temperature 10 C, REFS!AO2)','Was 0.17 (IPCC 2006 Table 10.17, 10 C, no crust; Farm LCA workbook). Also used for pit storage, deep bedding and cattle_nid_default: NID 2026 p. 176 gives 21% for both','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.69; NID 2026 p. 176','2026-12-15','current');
-INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_storage','fraction','MCF, solid storage','workbook','farm_lca_workbook','IPCC 2006 Table 10.17 row to check','REFS!AT2 0.1 (REFS!F21 holds 0.04)','','','','');
+INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_solid_storage','fraction','MCF, solid storage (a heap), cool climate','ipcc','ipcc2019_v4_ch10','Table 10.17 (updated), p. 10.68','REFS!AP39, AY2 (0.02 at 10 C; REFS!F21 holds 0.04)','Was 0.10 until 0.4.0, with no source; it equals the workbook''s crusted slurry tank (REFS!AT2). The inventory has no heaps for cattle (CRT 2026 Table 3.B(b), 2020). Deep bedding is a store of its own, 21%','IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.68; IPCC 2006 Table 10.17 (same value)','2026-12-27','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_mcf_anaerobic_digestion','fraction','MCF, anaerobic digestion','ipcc','ipcc2019_v4_ch10','Table 10.17 (updated), p. 10.69: high leakage, low quality technology, high quality gastight storage, 9.59%','none (the workbook uses 0.05, REFS!AP30; REFS!F22 holds 0 and is read by nothing)','No herd file uses biodigester','IPCC 2019 Vol. 4 Ch. 10 Table 10.17, p. 10.69','2026-12-24','current');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea','kg N2O-N (kg N)-1','EF1, urea','workbook','nir2019','page not traced','REFS!B30','','','','');
 INSERT INTO "column_metadata" VALUES('emissions_factors_database','ef_urea_and_nbpt','kg N2O-N (kg N)-1','EF1, urea + NBPT','workbook','nir2019','page not traced','REFS!B31','','','','');
@@ -438,7 +438,7 @@ CREATE TABLE "emissions_factors_database" (
 	"ef_allocation_live_weight_energy"	REAL,
 	"ef_allocation_milk_energy"	REAL
 );
-INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.2,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.1,0.0959,0.0025,0.004,195.0,41.925,0.1,0.014,24.0,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,3.0,0.36,12.36,2.5);
+INSERT INTO "emissions_factors_database" VALUES('ireland',0.322,0.386,0.37,0.17,0.36,0,0.8,1,1.2,0.1,0.06,0.0088,0.006,0.014,0.011,0.21,0.02,0.0959,0.0025,0.004,195.0,41.925,0.1,0.014,24.0,0.03,0.2,0.12,18.8,6.25,6.38,268.0,7.03,0.012,0.0031,0.008,0.1369,0.262,1.123,4.092,1.126,25.4,1.164,5.16,1.308,37.4,0.75,22.02,1.097,1.47,0.4,0.04,0.08,18.45,0.24,0.18,0.0047,0.6,3.0,0.36,12.36,2.5);
 CREATE TABLE "feed_nutrition" (
 	"ef_country"	TEXT,
 	"feed"	TEXT,

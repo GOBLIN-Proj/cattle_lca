@@ -15,7 +15,7 @@ emissions_factors_database,ireland,ef_direct_n2o_emissions_soils,0.006
 emissions_factors_database,ireland,ef_indirect_n2o_atmospheric_deposition_to_soils_and_water,0.014
 emissions_factors_database,ireland,ef_indirect_n2o_from_leaching_and_runoff,0.011
 emissions_factors_database,ireland,ef_mcf_liquid_tank,0.21
-emissions_factors_database,ireland,ef_mcf_solid_storage,0.1
+emissions_factors_database,ireland,ef_mcf_solid_storage,0.02
 emissions_factors_database,ireland,ef_mcf_anaerobic_digestion,0.0959
 emissions_factors_database,ireland,ef_urea,0.0025
 emissions_factors_database,ireland,ef_urea_and_nbpt,0.004

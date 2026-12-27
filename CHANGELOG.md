@@ -122,6 +122,14 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Methane from a solid manure heap: factor 0.10 → 0.02 (IPCC 2019). Changes results only for cattle on the store `solid`.**
+  - **What happens physically.** Air gets into a heap, so little methane forms, unlike in a slurry tank. The methane conversion factor (MCF) is the share of the methane the manure could give that really forms.
+  - **Source:** IPCC 2019 Refinement Vol 4 Ch 10, Table 10.17, p. 10.68, solid storage, cool climate, 2.00%; the IPCC 2006 value and the Farm LCA workbook (`REFS!AP39`) are the same. The 0.10 had no source; it equals the workbook's crusted slurry tank.
+  - **The inventory** has no heaps for cattle (CRT 2026 Table 3.B(b), 2020). Its 21% for solid manure (NID 2026 p. 176) is for deep bedding, which stays a store of its own at 21%.
+  - **Worked case: suckler cow, 2020, manure in a heap.** Manure CH4 5.17 → 1.23 kg a year, of which 0.24 at pasture. On the national average store she gives 10.59 kg, unchanged.
+  - **National 2020 cattle:** no change, manure CH4 65.14 kt (inventory 53.38). No cattle in the herd files use `solid`; the sheep that do are calculated by sheep_lca, with its own factor.
+  - No code change is needed downstream. A scenario that puts cattle on `solid` gets less manure CH4.
+  - New test `tests/solid_heap_methane_test.py`. Dossier F35.
 - **One gross energy per kg of dry matter for the whole diet, 18.8 MJ (NID 2026).**
   - **What happens physically.** Gross energy per kg turns the concentrate eaten into energy, the energy left for grass into kg of grass, and the energy eaten back into kg of feed for its protein. Three values were in use for the same diet, so a kg of concentrate was counted as 0.981 kg for its protein, and a kg of grass as 0.984 kg. Now a kg eaten is a kg counted.
   - **Values:**
@@ -154,7 +162,7 @@
   - Nothing is kept between objects: a new totals class reads the database again.
   - No code change is needed downstream.
   - New test `tests/shared_data_test.py`.
-- **The feeding situation and the store's methane factor are given as values (no result changes).** `LCADataManager.get_grazing_type("pasture")` now gives 0.17 and `get_storage_MCF("solid")` gives 0.10. Before, each gave a function that had to be called to get the value, as `get_cohort_parameter` did (below). The dictionaries `grazing_type` and `storage_MCF` now hold the names of the database columns. No GOBLIN package uses them (checked 2026-12-27); no code change is needed downstream.
+- **The feeding situation and the store's methane factor are given as values (no result changes).** `LCADataManager.get_grazing_type("pasture")` now gives 0.17 and `get_storage_MCF("solid")` gives 0.02. Before, each gave a function that had to be called to get the value, as `get_cohort_parameter` did (below). The dictionaries `grazing_type` and `storage_MCF` now hold the names of the database columns. No GOBLIN package uses them (checked 2026-12-27); no code change is needed downstream.
 - **A short table of what each cattle cohort reads (no result changes).**
   - Before, `LCADataManager` wrote out 11 parameters for each cohort, about 350 lines. The six cohorts over 2 years old were listed twice, with the same entries. Now it lists only what differs: the kind of animal (cow, bull, young male, young female) and the mature weight. For example, `"DxB_calves_f": (_YOUNG_FEMALE, "mature_weight_average")`. The five parameters that are the same for every cohort, such as EF4 (0.014), are listed once.
   - `get_cohort_parameter("bulls", "growth")` now gives the value, 1.2. Before, it gave a function that had to be called to get the value. `cohorts_data` now holds the name of the database column for each parameter.
@@ -1113,7 +1121,6 @@
 - The enteric CH4 rate of dairy cows changes in steps, as printed by the IPCC: a cow that passes 5,000 kg milk a year drops 3.1% in CH4 at once, and one that passes 8,500 kg drops 4.8%. A scenario that crosses a limit shows the jump.
 - Enteric CH4 of a dairy cow is 6% below NID 2026 (112.7 against 119.9 kg, 2020), although her feed energy is about the same (272.6 against 273.1 MJ a day). The inventory also describes the equation of Yan et al. (2000) for dairy cows, and its published figures work out at a higher rate than the 6.3% it states. With all cattle 4.1% above the inventory, cows 3% too low offset part of young cattle 15% too high. The rate implied by CRT 2026 Table 3.A (CH4 ÷ gross energy) is 6.69% for dairy cattle and 5.88% for non-dairy cattle (2020), against 6.5 or 6.3% and 6.3% here; by group, 2020 enteric CH4 is dairy cows 170.3 kt (NID 181.3), suckler cows 67.0 (69.2) and other cattle 205.7 (181.6). To be traced.
 - O'Mara's feed values are for 2003, with one concentrate mix per animal group, used for every `con_type`.
-- The MCF for `solid` manure, 0.10, has no source; no cattle herd file uses it. To be reviewed with sheep_lca.
 - No primary source found yet for: the ammoniacal share of N (0.6), P per N excreted (1.8/5) and milk density (1.033), all from the Farm LCA workbook.
 - The milk / meat allocation uses the gross energy in the products (2.5 and 12.36 MJ per kg). The International Dairy Federation standard (Bulletin 520/2022) uses the net energy the animal needs to make them: 3.1 MJ per kg of fat and protein corrected milk, and per kg live weight 15 for cows, 11 for heifers and fattened calves. On the workbook's example farm that would give milk 88.5% instead of 87.6%.
 - The concentrate's dry matter (0.85) comes from the Farm LCA workbook with no source; asked of its author (2026-12-19).
