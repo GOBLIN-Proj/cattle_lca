@@ -77,14 +77,13 @@ class ConcentrateByCohortTestCase(unittest.TestCase):
         self.assertEqual(energy._concentrate_crude_protein(_herd().dairy_cows), 18.9)
 
     def test_concentrate_table_untouched(self):
-        """Production of the concentrate, its protein row and the average of its protein stay as they were. Dry matter 85 and
-        digestibility 80 since dossier G2 (2026-12-19), gross energy 18.8 since F34 (2026-12-27)."""
+        """Production of the concentrate and its protein row stay as they were. Dry matter 85 and digestibility
+        80 since dossier G2 (2026-12-19), gross energy 18.8 since F34 (2026-12-27)."""
         with _db() as con:
             self.assertEqual(con.execute(
                 "SELECT con_dry_matter_digestibility, con_digestible_energy, con_crude_protein, "
                 "gross_energy_mje_dry_matter, con_co2_e, con_po4_e FROM concentrate_database "
                 "WHERE con_type='concentrate'").fetchone(), (85.0, 80.0, 13.8, 18.8, 0.56, 0.00708))
-        self.assertAlmostEqual(LCADataManager("ireland").get_concentrate_crude_protein("average"), 15.2708, 4)
 
 
 class NothingElseMovesTestCase(unittest.TestCase):

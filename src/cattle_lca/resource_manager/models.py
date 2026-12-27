@@ -411,8 +411,6 @@ class Concentrate(object):
                              gross energy, CO2 equivalents, and PO4 equivalents.
 
     Methods:
-        average(property): Calculates the average value of a specified property (e.g., dry matter digestibility)
-                           across all concentrates.
         get_con_dry_matter_digestibility(concentrate): Returns the dry matter digestibility for a given concentrate.
         get_con_digestible_energy(concentrate): Returns the digestible energy proportion for a given concentrate.
         get_con_crude_protein(concentrate): Returns the crude protein value for a given concentrate.
@@ -422,18 +420,6 @@ class Concentrate(object):
         get_data(): Returns the original data frame used to create the instance.
         is_loaded(): Checks whether the data frame is loaded successfully.
     """
-    def average(self, property):
-        values = [
-            row.get(property)
-            for _, row in self.data_frame.iterrows()
-            if pandas.notna(row.get(property))
-        ]
-
-        try:
-            return sum(values) / len(values)
-        except ZeroDivisionError as err:
-            pass
-
     def __init__(self, data):
         self.data_frame = data
 
@@ -457,14 +443,11 @@ class Concentrate(object):
                 "con_po4_e": con_po4_e,
             }
 
-        # Pre-compute averages
-        self.concentrates["average"] = {
-            "con_dry_matter_digestibility": self.average(
-                "con_dry_matter_digestibility"
-            ),
-            "con_digestible_energy": self.average("con_digestible_energy"),
-            "con_crude_protein": self.average("con_crude_protein"),
-        }
+    def _feed(self, concentrate):
+        """The values of one concentrate. An unknown name stops with the names that can be used."""
+        if concentrate not in self.concentrates:
+            raise ValueError(f"Unknown con_type '{concentrate}'. Use one of: {', '.join(self.concentrates)}")
+        return self.concentrates[concentrate]
 
     def get_con_dry_matter_digestibility(self, concentrate):
         """
@@ -476,7 +459,7 @@ class Concentrate(object):
         Returns:
             float: The dry matter digestibility for the specified concentrate.
         """
-        return self.concentrates.get(concentrate).get("con_dry_matter_digestibility")
+        return self._feed(concentrate).get("con_dry_matter_digestibility")
 
     def get_con_digestible_energy(self, concentrate):
         """
@@ -488,7 +471,7 @@ class Concentrate(object):
         Returns:
             float: The digestible energy proportion for the specified concentrate.
         """
-        return self.concentrates.get(concentrate).get("con_digestible_energy")
+        return self._feed(concentrate).get("con_digestible_energy")
 
     def get_con_crude_protein(self, concentrate):
         """
@@ -500,7 +483,7 @@ class Concentrate(object):
         Returns:
             float: The crude protein value for the specified concentrate.
         """
-        return self.concentrates.get(concentrate).get("con_crude_protein")
+        return self._feed(concentrate).get("con_crude_protein")
 
     def get_gross_energy_mje_dry_matter(self, concentrate):
         """
@@ -512,7 +495,7 @@ class Concentrate(object):
         Returns:
             float: The gross energy for the specified concentrate.
         """
-        return self.concentrates.get(concentrate).get("gross_energy_mje_dry_matter")
+        return self._feed(concentrate).get("gross_energy_mje_dry_matter")
 
     def get_con_co2_e(self, concentrate):
         """
@@ -524,7 +507,7 @@ class Concentrate(object):
         Returns:
             float: The CO2 equivalents for the specified concentrate.
         """
-        return self.concentrates.get(concentrate).get("con_co2_e")
+        return self._feed(concentrate).get("con_co2_e")
 
     def get_con_po4_e(self, concentrate):
         """
@@ -536,7 +519,7 @@ class Concentrate(object):
         Returns:
             float: The PO4 equivalents for the specified concentrate.
         """
-        return self.concentrates.get(concentrate).get("con_po4_e")
+        return self._feed(concentrate).get("con_po4_e")
 
     def get_data(self):
         """

@@ -123,6 +123,10 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **The `average` concentrate is removed; an unknown `con_type` stops with a clear message.**
+  - `con_type="average"` was the mean of the 12 feeds of the concentrate table, most of them from the Latin America version (soybean, banana, molasses, silage ...). It had no gross energy and no footprint, so the calculations stopped with `TypeError`.
+  - Any name that is not in the table now gives, for example: `Unknown con_type 'average'. Use one of: concentrate, Soybean, Maize, ...`. Before, a misspelt name gave `'NoneType' object has no attribute 'get'`.
+  - The 12 feeds stay. The `average` forage stays. No herd in the GOBLIN packages names the `average` concentrate, and no result changes. New test `tests/concentrate_names_test.py`.
 - **Source records completed (no result changes).** CSO Fertiliser Sales and the Teagasc Fertiliser Use Survey 2005-2015, already cited for fertiliser P and K in elemental form, are added to the list of sources. The dry matter of concentrate, 85% as fed, is recorded as expert judgement: it is the figure of the Farm LCA workbook, which gives no source. Teagasc (2023) assumes 90% and expects 87% to 91%; the national inventory gives no figure.
 - **Source, page and date recorded for the last 28 columns (no result changes).**
   - 27 columns of the emission factor and animal feature tables had no recorded check, and the ammoniacal share of N was marked "not traced". Each was looked up in its source. All the values in use match.
