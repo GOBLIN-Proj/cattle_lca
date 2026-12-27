@@ -201,7 +201,7 @@ class Energy:
         This calculation follows equation 10.3 from the IPCC 2006 guidelines (NEm).
         """
 
-        cfi = self.data_manager_class.get_cohort_parameter(animal.cohort, "coefficient")()
+        cfi = self.data_manager_class.get_cohort_parameter(animal.cohort, "coefficient")
 
         return cfi * (animal.weight ** self.data_manager_class.get_metabolic_weight_exponent())
 
@@ -251,9 +251,9 @@ class Energy:
         -----
         Utilizes equation 10.6 from the IPCC 2006 guidelines (NEg) and is parameterized to the animal's daily weight gain.
         """
-        gain = self.data_manager_class.get_cohort_parameter(animal.cohort, "weight_gain")()
-        coef = self.data_manager_class.get_cohort_parameter(animal.cohort, "growth")()
-        mature_weight = self.data_manager_class.get_cohort_parameter(animal.cohort, "mature_weight")()
+        gain = self.data_manager_class.get_cohort_parameter(animal.cohort, "weight_gain")
+        coef = self.data_manager_class.get_cohort_parameter(animal.cohort, "growth")
+        mature_weight = self.data_manager_class.get_cohort_parameter(animal.cohort, "mature_weight")
         
         neg_coefficient, gain_exponent = self.data_manager_class.get_neg_coefficients()
 
@@ -310,7 +310,7 @@ class Energy:
         if coef is None:
             nep = 0
         else:
-            nep = coef() * self.net_energy_for_maintenance(animal)
+            nep = coef * self.net_energy_for_maintenance(animal)
 
         return nep
 
@@ -561,7 +561,7 @@ class Energy:
         dm = self.data_manager_class
         milk_kg = animal.daily_milk * dm.get_milk_density()
         n_milk = milk_kg * (self._milk_protein_percent(animal) / 100) / dm.get_nex_milk_protein_to_n()
-        gain = dm.get_cohort_parameter(animal.cohort, "weight_gain")()
+        gain = dm.get_cohort_parameter(animal.cohort, "weight_gain")
         n_gain = 0.0
         if gain > 0:
             a, b = dm.get_nex_gain_protein_coefficients()
@@ -860,7 +860,7 @@ class GrazingStage:
         float
             The total ammonia emissions per year from grazing.
         """
-        TAN = self.data_manager_class.get_cohort_parameter(animal.cohort, "total_ammonia_nitrogen")()
+        TAN = self.data_manager_class.get_cohort_parameter(animal.cohort, "total_ammonia_nitrogen")
 
         return self.net_excretion_GRAZING(animal) * self.data_manager_class.get_tan_fraction_of_n() * TAN
 
@@ -980,8 +980,8 @@ class GrazingStage:
         float
             The indirect N2O emissions from PRP due to grazing.
         """
-        indirect_atmosphere = self.data_manager_class.get_cohort_parameter(animal.cohort, "atmospheric_deposition")()
-        indirect_leaching = self.data_manager_class.get_cohort_parameter(animal.cohort, "leaching")()
+        indirect_atmosphere = self.data_manager_class.get_cohort_parameter(animal.cohort, "atmospheric_deposition")
+        indirect_leaching = self.data_manager_class.get_cohort_parameter(animal.cohort, "leaching")
 
         NH3 = self.nh3_emissions_per_year_GRAZING(animal)
         NL = self.Nleach_GRAZING(animal)
@@ -1308,7 +1308,7 @@ class StorageStage:
         float
             Indirect N2O emissions resulting from manure storage.
         """
-        indirect_atmosphere = self.data_manager_class.get_cohort_parameter(animal.cohort, "atmospheric_deposition")()
+        indirect_atmosphere = self.data_manager_class.get_cohort_parameter(animal.cohort, "atmospheric_deposition")
 
         NH3 = self.nh3_emissions_per_year_STORAGE(animal)
 
@@ -1399,7 +1399,7 @@ class DailySpread:
         Returns:
             float: Direct N2O emissions from daily spreading.
         """
-        return self.net_excretion_SPREAD(animal) * self.data_manager_class.get_cohort_parameter(animal.cohort,"proportion_n2o_to_soils")()
+        return self.net_excretion_SPREAD(animal) * self.data_manager_class.get_cohort_parameter(animal.cohort,"proportion_n2o_to_soils")
 
     def nh3_emissions_per_year_SPREAD(self, animal):
         """
@@ -1454,8 +1454,8 @@ class DailySpread:
         Returns:
             float: Indirect N2O emissions from daily spreading.
         """
-        indirect_atmosphere = self.data_manager_class.get_cohort_parameter(animal.cohort, "atmospheric_deposition")()
-        indirect_leaching = self.data_manager_class.get_cohort_parameter(animal.cohort, "leaching")()
+        indirect_atmosphere = self.data_manager_class.get_cohort_parameter(animal.cohort, "atmospheric_deposition")
+        indirect_leaching = self.data_manager_class.get_cohort_parameter(animal.cohort, "leaching")
 
         NH3 = self.nh3_emissions_per_year_SPREAD(animal)
         NL = self.leach_nitrogen_SPREAD(animal)

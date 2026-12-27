@@ -14,6 +14,72 @@ from functools import partial
 from cattle_lca.resource_manager import units
 from cattle_lca.resource_manager.data_loader import Loader
 
+
+# What each cattle cohort reads from the database. The words on the left of a pair are the names used by
+# LCADataManager.get_cohort_parameter; the words on the right are database columns.
+
+# The same for every cohort.
+_EVERY_COHORT = {
+    "total_ammonia_nitrogen": "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition",
+    "direct_n2o_emissions_factors": "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o",
+    "atmospheric_deposition": "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water",
+    "leaching": "ef_indirect_n2o_from_leaching_and_runoff",
+    "proportion_n2o_to_soils": "ef_direct_n2o_emissions_soils",
+}
+
+# By kind of animal: energy for maintenance, growth and pregnancy.
+_COW = {
+    "gender": "female",
+    "coefficient": "ef_net_energy_for_maintenance_lactating_cow",
+    "growth": "ef_net_energy_for_growth_females",
+    "pregnancy": "ef_net_energy_for_pregnancy",
+}
+_YOUNG_FEMALE = {
+    "gender": "female",
+    "coefficient": "ef_net_energy_for_maintenance_non_lactating_cow",
+    "growth": "ef_net_energy_for_growth_females",
+    "pregnancy": None,
+}
+_YOUNG_MALE = {
+    "gender": "male",
+    "coefficient": "ef_net_energy_for_maintenance_non_lactating_cow",
+    "growth": "ef_net_energy_for_growth_castrates",
+    "pregnancy": None,
+}
+_BULL = {
+    "gender": "male",
+    "coefficient": "ef_net_energy_for_maintenance_bulls",
+    "growth": "ef_net_energy_for_growth_bulls",
+    "pregnancy": None,
+}
+
+# Each cohort: its kind, and the mature weight it grows towards. mature_weight_average is not a column but the mean of
+# a dairy and a suckler cow (LCADataManager.mature_weight_average). Allocation adds up in this order: keep it.
+_COHORTS = {
+    "dairy_cows": (_COW, "mature_weight_dairy_cows"),
+    "suckler_cows": (_COW, "mature_weight_suckler_cows"),
+    "bulls": (_BULL, "mature_weight_bulls"),
+    "DxD_calves_m": (_YOUNG_MALE, "mature_weight_bulls"),
+    "DxD_calves_f": (_YOUNG_FEMALE, "mature_weight_dairy_cows"),
+    "DxB_calves_m": (_YOUNG_MALE, "mature_weight_bulls"),
+    "DxB_calves_f": (_YOUNG_FEMALE, "mature_weight_average"),
+    "BxB_calves_m": (_YOUNG_MALE, "mature_weight_bulls"),
+    "BxB_calves_f": (_YOUNG_FEMALE, "mature_weight_suckler_cows"),
+    "DxD_heifers_less_2_yr": (_YOUNG_FEMALE, "mature_weight_dairy_cows"),
+    "DxD_steers_less_2_yr": (_YOUNG_MALE, "mature_weight_bulls"),
+    "DxB_heifers_less_2_yr": (_YOUNG_FEMALE, "mature_weight_average"),
+    "DxB_steers_less_2_yr": (_YOUNG_MALE, "mature_weight_bulls"),
+    "BxB_heifers_less_2_yr": (_YOUNG_FEMALE, "mature_weight_suckler_cows"),
+    "BxB_steers_less_2_yr": (_YOUNG_MALE, "mature_weight_bulls"),
+    "DxD_heifers_more_2_yr": (_YOUNG_FEMALE, "mature_weight_dairy_cows"),
+    "DxD_steers_more_2_yr": (_YOUNG_MALE, "mature_weight_bulls"),
+    "DxB_heifers_more_2_yr": (_YOUNG_FEMALE, "mature_weight_average"),
+    "DxB_steers_more_2_yr": (_YOUNG_MALE, "mature_weight_bulls"),
+    "BxB_heifers_more_2_yr": (_YOUNG_FEMALE, "mature_weight_suckler_cows"),
+    "BxB_steers_more_2_yr": (_YOUNG_MALE, "mature_weight_bulls"),
+}
+
+
 class LCADataManager:
     """
     The LCADataManager class is responsible for aggregating and managing all data relevant to the life cycle assessment (LCA) of 
@@ -32,7 +98,7 @@ class LCADataManager:
 
     Attributes:
         loader_class (Loader): An instance of the Loader class to load country-specific emissions factors and animal features.
-        cohorts_data (dict): A comprehensive dictionary containing various parameters for different cattle cohorts.
+        cohorts_data (dict): For each cattle cohort, the database column of each parameter: {cohort: {parameter: column}}.
         grazing_type (dict): Emissions factors associated with different types of grazing environments.
         milk_density (float): The average density of milk, critical for various calculations in LCA.
         storage_MCF (dict): Methane Conversion Factors (MCF) applicable to different storage scenarios.
@@ -44,371 +110,14 @@ class LCADataManager:
 
         self.loader_class = Loader(ef_country)
 
-        # Each entry below is a function that reads one column when it is called.
+        self.cohorts_data = {
+            cohort: {**_EVERY_COHORT, **kind, "mature_weight": mature_weight, "weight_gain": f"{cohort}_weight_gain"}
+            for cohort, (kind, mature_weight) in _COHORTS.items()
+        }
+
+        # Each entry of the next two is a function that reads one column when it is called.
         def factor(column):
             return partial(self.loader_class.emissions_factors.value, column)
-
-        def feature(column):
-            return partial(self.loader_class.animal_features.value, column)
-
-        self.cohorts_data = {
-            "dairy_cows": {
-                "gender": "female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_lactating_cow"),
-                "weight_gain": feature("dairy_cows_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_dairy_cows"),
-                "pregnancy": factor("ef_net_energy_for_pregnancy"),
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "suckler_cows": {
-                "gender": "female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_lactating_cow"), 
-                "weight_gain": feature("suckler_cows_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_suckler_cows"),
-                "pregnancy": factor("ef_net_energy_for_pregnancy"),
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "bulls": {
-                "gender": "male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_bulls"),
-                "weight_gain": feature("bulls_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_bulls"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-                
-            },
-            
-            "DxD_calves_m": {
-                "gender": "male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxD_calves_m_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxD_calves_f": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxD_calves_f_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_dairy_cows"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxB_calves_m": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxB_calves_m_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxB_calves_f": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxB_calves_f_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": self.mature_weight_average,
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "BxB_calves_m": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("BxB_calves_m_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "BxB_calves_f": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("BxB_calves_f_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_suckler_cows"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxD_heifers_less_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxD_heifers_less_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_dairy_cows"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxD_steers_less_2_yr": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxD_steers_less_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxB_heifers_less_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxB_heifers_less_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": self.mature_weight_average,
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxB_steers_less_2_yr": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxB_steers_less_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-
-            },
-            "BxB_heifers_less_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("BxB_heifers_less_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_suckler_cows"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "BxB_steers_less_2_yr": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("BxB_steers_less_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxD_heifers_more_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxD_heifers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_dairy_cows"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxD_steers_more_2_yr": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxD_steers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxB_heifers_more_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxB_heifers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": self.mature_weight_average,
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxB_steers_more_2_yr": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxB_steers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "BxB_heifers_more_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("BxB_heifers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_suckler_cows"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "BxB_steers_more_2_yr": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("BxB_steers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxD_heifers_more_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxD_heifers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_dairy_cows"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxD_steers_more_2_yr": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxD_steers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "DxB_heifers_more_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxB_heifers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": self.mature_weight_average,
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-
-            },
-            "DxB_steers_more_2_yr": {
-                "gender":"male",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("DxB_steers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "BxB_heifers_more_2_yr": {
-                "gender":"female",
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("BxB_heifers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_females"),
-                "mature_weight": feature("mature_weight_suckler_cows"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            },
-            "BxB_steers_more_2_yr": {
-                "gender":"male",   
-                "total_ammonia_nitrogen": factor("ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-                "direct_n2o_emissions_factors": factor("ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-                "atmospheric_deposition": factor("ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-                "leaching": factor("ef_indirect_n2o_from_leaching_and_runoff"),
-                "coefficient": factor("ef_net_energy_for_maintenance_non_lactating_cow"),
-                "weight_gain": feature("BxB_steers_more_2_yr_weight_gain"),
-                "growth": factor("ef_net_energy_for_growth_castrates"),
-                "mature_weight": feature("mature_weight_bulls"),
-                "pregnancy": None,
-                "proportion_n2o_to_soils":factor("ef_direct_n2o_emissions_soils")
-            }
-
-        }
 
         self.grazing_type = {
             "pasture": factor("ef_feeding_situation_pasture"),
@@ -454,16 +163,22 @@ class LCADataManager:
 
     def get_cohort_parameter(self, cohort, parameter):
         """
-        Retrieves a specific parameter value for a given cattle cohort.
+        Gives the value of one parameter for a cattle cohort.
 
         Args:
-            cohort (str): The name of the cattle cohort.
-            parameter (str): The parameter to retrieve from the cohort data.
-        
+            cohort (str): The name of the cattle cohort, for example "bulls".
+            parameter (str): The name of the parameter, for example "growth".
+
         Returns:
-            Various: The value of the requested parameter for the specified cohort.
+            float: The value; for "gender", the word. None for "pregnancy" of cohorts that are not cows.
         """
-        return self.cohorts_data[cohort][parameter]
+        column = self.cohorts_data[cohort][parameter]
+        if parameter == "gender" or column is None:
+            return column
+        if column == "mature_weight_average":
+            return self.mature_weight_average()
+        features, factors = self.loader_class.animal_features, self.loader_class.emissions_factors
+        return (features if parameter in ("weight_gain", "mature_weight") else factors).value(column)
     
 
     def get_grazing_type(self, grazing_type):

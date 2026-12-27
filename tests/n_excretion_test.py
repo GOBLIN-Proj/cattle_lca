@@ -55,7 +55,7 @@ def _expected(animal, milk_protein_pct):
     n_intake = (ge_c * 365 / GE_PER_KG_DM) * (cp_c / 100 / PROTEIN_TO_N) + \
                (ge_g * 365 / GE_PER_KG_DM) * (cp_g / 100 / PROTEIN_TO_N)
     n_milk = animal.daily_milk * MILK_DENSITY * milk_protein_pct / 100 / MILK_PROTEIN_TO_N
-    wg = dm.get_cohort_parameter(animal.cohort, "weight_gain")()
+    wg = dm.get_cohort_parameter(animal.cohort, "weight_gain")
     n_gain = 0.0
     if wg > 0:
         n_gain = wg * (GAIN_A - GAIN_B * e.net_energy_for_weight_gain(animal) / wg) / 1000 / PROTEIN_TO_N

@@ -1,309 +1,74 @@
+"""What each cattle cohort reads from the database, written out: LCADataManager.get_cohort_parameter.
+
+The daily weight gains are in weight_gain_test.py.
+"""
 import unittest
-from functools import partial
-from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager  # Import your actual class module
-from cattle_lca.resource_manager.data_loader import Loader
+
+from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
+
+# Cohort: gender, energy for maintenance (Cfi), growth coefficient (C), mature weight (kg), energy for pregnancy
+COW = ("female", 0.386, 0.8)
+FEMALE = ("female", 0.322, 0.8)
+MALE = ("male", 0.322, 1.0)
+COHORTS = {
+    "dairy_cows": (*COW, 538, 0.1),
+    "suckler_cows": (*COW, 600, 0.1),
+    "bulls": ("male", 0.37, 1.2, 778, None),
+    "DxD_calves_m": (*MALE, 778, None),
+    "DxD_calves_f": (*FEMALE, 538, None),
+    "DxB_calves_m": (*MALE, 778, None),
+    "DxB_calves_f": (*FEMALE, 569, None),  # halfway between a dairy and a suckler cow
+    "BxB_calves_m": (*MALE, 778, None),
+    "BxB_calves_f": (*FEMALE, 600, None),
+    "DxD_heifers_less_2_yr": (*FEMALE, 538, None),
+    "DxD_steers_less_2_yr": (*MALE, 778, None),
+    "DxB_heifers_less_2_yr": (*FEMALE, 569, None),
+    "DxB_steers_less_2_yr": (*MALE, 778, None),
+    "BxB_heifers_less_2_yr": (*FEMALE, 600, None),
+    "BxB_steers_less_2_yr": (*MALE, 778, None),
+    "DxD_heifers_more_2_yr": (*FEMALE, 538, None),
+    "DxD_steers_more_2_yr": (*MALE, 778, None),
+    "DxB_heifers_more_2_yr": (*FEMALE, 569, None),
+    "DxB_steers_more_2_yr": (*MALE, 778, None),
+    "BxB_heifers_more_2_yr": (*FEMALE, 600, None),
+    "BxB_steers_more_2_yr": (*MALE, 778, None),
+}
+SAME_FOR_ALL = {
+    "total_ammonia_nitrogen": "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition",
+    "direct_n2o_emissions_factors": "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o",
+    "atmospheric_deposition": "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water",
+    "leaching": "ef_indirect_n2o_from_leaching_and_runoff",
+    "proportion_n2o_to_soils": "ef_direct_n2o_emissions_soils",
+}
 
 
-class TestDataStructureIntegrity(unittest.TestCase):
+class CohortsTestCase(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = LCADataManager("ireland")
 
-    def setUp(self):
-        
-        # Initialize your LCADataManager which should load your new data structure
-        self.manager = LCADataManager("ireland")
+    def test_every_cohort_reads_its_own_values(self):
+        for cohort, expected in COHORTS.items():
+            with self.subTest(cohort=cohort):
+                self.assertEqual(tuple(self.data.get_cohort_parameter(cohort, name) for name in (
+                    "gender", "coefficient", "growth", "mature_weight", "pregnancy")), expected)
 
-        self.test_data = self.manager.cohorts_data
+    def test_five_factors_are_the_same_for_every_cohort(self):
+        for name, column in SAME_FOR_ALL.items():
+            value = self.data.loader_class.emissions_factors.value(column)
+            for cohort in COHORTS:
+                with self.subTest(parameter=name, cohort=cohort):
+                    self.assertEqual(self.data.get_cohort_parameter(cohort, name), value)
 
-        self.loader_class = Loader("ireland")
+    def test_order_of_the_cohorts(self):
+        # Allocation adds up live weight in this order, and the order can change the last digit of a total.
+        self.assertEqual(list(self.data.get_cohort_keys()), list(COHORTS))
 
-        self.coefficient = {
-            "dairy_cows": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_lactating_cow"),
-            "suckler_cows": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_lactating_cow"),
-            "bulls": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_bulls"),
-            "DxD_calves_m": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxD_calves_f": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "BxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "BxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxD_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxD_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "BxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "BxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxD_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxD_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "DxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "BxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            "BxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_maintenance_non_lactating_cow"),
-            }
-        
-        self.weight_gain = {
-            "dairy_cows": partial(self.loader_class.animal_features.value, "dairy_cows_weight_gain"),
-            "suckler_cows": partial(self.loader_class.animal_features.value, "suckler_cows_weight_gain"),
-            "bulls": partial(self.loader_class.animal_features.value, "bulls_weight_gain"),
-            "DxD_calves_m": partial(self.loader_class.animal_features.value, "DxD_calves_m_weight_gain"),
-            "DxD_calves_f": partial(self.loader_class.animal_features.value, "DxD_calves_f_weight_gain"),
-            "DxB_calves_m": partial(self.loader_class.animal_features.value, "DxB_calves_m_weight_gain"),
-            "DxB_calves_f": partial(self.loader_class.animal_features.value, "DxB_calves_f_weight_gain"),
-            "BxB_calves_m": partial(self.loader_class.animal_features.value, "BxB_calves_m_weight_gain"),
-            "BxB_calves_f": partial(self.loader_class.animal_features.value, "BxB_calves_f_weight_gain"),
-            "DxD_heifers_less_2_yr": partial(self.loader_class.animal_features.value, "DxD_heifers_less_2_yr_weight_gain"),
-            "DxD_steers_less_2_yr": partial(self.loader_class.animal_features.value, "DxD_steers_less_2_yr_weight_gain"),
-            "DxB_heifers_less_2_yr": partial(self.loader_class.animal_features.value, "DxB_heifers_less_2_yr_weight_gain"),
-            "DxB_steers_less_2_yr": partial(self.loader_class.animal_features.value, "DxB_steers_less_2_yr_weight_gain"),
-            "BxB_heifers_less_2_yr": partial(self.loader_class.animal_features.value, "BxB_heifers_less_2_yr_weight_gain"),
-            "BxB_steers_less_2_yr": partial(self.loader_class.animal_features.value, "BxB_steers_less_2_yr_weight_gain"),
-            "DxD_heifers_more_2_yr": partial(self.loader_class.animal_features.value, "DxD_heifers_more_2_yr_weight_gain"),
-            "DxD_steers_more_2_yr": partial(self.loader_class.animal_features.value, "DxD_steers_more_2_yr_weight_gain"),
-            "DxB_heifers_more_2_yr": partial(self.loader_class.animal_features.value, "DxB_heifers_more_2_yr_weight_gain"),
-            "DxB_steers_more_2_yr": partial(self.loader_class.animal_features.value, "DxB_steers_more_2_yr_weight_gain"),
-            "BxB_heifers_more_2_yr": partial(self.loader_class.animal_features.value, "BxB_heifers_more_2_yr_weight_gain"),
-            "BxB_steers_more_2_yr": partial(self.loader_class.animal_features.value, "BxB_steers_more_2_yr_weight_gain"),
-        }
-
-        self.growth = {
-            "dairy_cows": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "suckler_cows": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "bulls": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_bulls"),
-            "DxD_calves_m": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-            "DxD_calves_f": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "DxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-            "DxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "BxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-            "BxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "DxD_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "DxD_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-            "DxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "DxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-            "BxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "BxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-            "DxD_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "DxD_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-            "DxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "DxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-            "BxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_females"),
-            "BxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_net_energy_for_growth_castrates"),
-        }
-
-        self.total_ammonia_nitrogen = {
-            "dairy_cows": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "suckler_cows": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "bulls": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxD_calves_m": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxD_calves_f": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "BxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "BxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxD_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxD_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "BxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "BxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxD_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxD_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "DxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "BxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-            "BxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_fracGASM_total_ammonia_nitrogen_pasture_range_paddock_deposition"),
-        }
-
-        self.direct_n2o_emissions_factors = {
-            "dairy_cows": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "suckler_cows": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "bulls": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxD_calves_m": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxD_calves_f": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "BxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "BxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxD_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxD_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "BxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "BxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxD_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxD_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "DxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "BxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-            "BxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_cpp_pasture_range_paddock_for_dairy_and_non_dairy_direct_n2o"),
-        }
-
-        self.atmospheric_deposition = {
-            "dairy_cows": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "suckler_cows": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "bulls": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxD_calves_m": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxD_calves_f": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "BxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "BxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxD_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxD_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "BxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "BxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxD_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxD_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "DxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "BxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-            "BxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_atmospheric_deposition_to_soils_and_water"),
-        }
-
-        self.leaching = {
-            "dairy_cows": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "suckler_cows": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "bulls": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxD_calves_m": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxD_calves_f": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "BxB_calves_m": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "BxB_calves_f": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxD_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxD_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "BxB_heifers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "BxB_steers_less_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxD_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxD_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "DxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "BxB_heifers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-            "BxB_steers_more_2_yr": partial(self.loader_class.emissions_factors.value, "ef_indirect_n2o_from_leaching_and_runoff"),
-        }
+    def test_a_wrong_name_stops(self):
+        for cohort, name in (("cows", "growth"), ("bulls", "colour")):
+            with self.subTest(cohort=cohort, name=name), self.assertRaises(KeyError):
+                self.data.get_cohort_parameter(cohort, name)
 
 
-    def test_cohort_coefficient_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.coefficient.items():
-            with self.subTest(cohort=cohort, attribute='coefficient'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.test_data, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('coefficient', self.test_data[cohort], f"'coefficient' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['coefficient']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'coefficient' for {cohort}")
-
-
-    def test_cohort_weight_gain_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.weight_gain.items():
-            with self.subTest(cohort=cohort, attribute='weight_gain'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.test_data, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('weight_gain', self.test_data[cohort], f"'weight_gain' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['weight_gain']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'weight_gain' for {cohort}")
-
-
-    def test_cohort_growth_gain_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.growth.items():
-            with self.subTest(cohort=cohort, attribute='growth'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.test_data, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('growth', self.test_data[cohort], f"'growth' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['growth']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'growth' for {cohort}")
-
-    def test_cohort_total_ammonia_nitrogen_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.total_ammonia_nitrogen.items():
-            with self.subTest(cohort=cohort, attribute='total_ammonia_nitrogen'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.total_ammonia_nitrogen, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('total_ammonia_nitrogen', self.test_data[cohort], f"'total_ammonia_nitrogen' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['total_ammonia_nitrogen']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'total_ammonia_nitrogen' for {cohort}")
-
-    def test_cohort_direct_n2o_emissions_factors_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.direct_n2o_emissions_factors.items():
-            with self.subTest(cohort=cohort, attribute='direct_n2o_emissions_factors'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.test_data, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('direct_n2o_emissions_factors', self.test_data[cohort], f"'direct_n2o_emissions_factors' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['direct_n2o_emissions_factors']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'direct_n2o_emissions_factors' for {cohort}")
-
-    def test_cohort_atmospheric_deposition_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.atmospheric_deposition.items():
-            with self.subTest(cohort=cohort, attribute='atmospheric_deposition'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.test_data, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('atmospheric_deposition', self.test_data[cohort], f"'atmospheric_deposition' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['atmospheric_deposition']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'atmospheric_deposition' for {cohort}")
-
-    def test_cohort_leaching_data_integrity(self):
-        # Loop through each cohort in the old coefficient data structure
-        for cohort, expected_value in self.leaching.items():
-            with self.subTest(cohort=cohort, attribute='leaching'):
-                # Check if the cohort exists in the new data structure
-                self.assertIn(cohort, self.test_data, f"{cohort} is missing in new data structure")
-                
-                # Now check if 'coefficient' exists for this cohort in new data structure
-                self.assertIn('leaching', self.test_data[cohort], f"'leaching' data is missing for {cohort}")
-                
-                # Retrieve the actual value from the new data structure
-                actual_value = self.test_data[cohort]['leaching']
-
-                
-                # Now assert the actual value matches the expected value from the old structure
-                self.assertEqual(actual_value(), expected_value(), f"Mismatch in 'leaching' for {cohort}")
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

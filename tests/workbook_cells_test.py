@@ -60,7 +60,7 @@ class WorkbookCellsTestCase(unittest.TestCase):
         data = LCADataManager("ireland")
         for cohort in ("bulls", "DxD_calves_m", "DxB_calves_m", "BxB_calves_m", "DxD_steers_less_2_yr"):
             with self.subTest(cohort=cohort):
-                self.assertEqual(float(data.get_cohort_parameter(cohort, "mature_weight")()), 778.0)
+                self.assertEqual(float(data.get_cohort_parameter(cohort, "mature_weight")), 778.0)
 
 
 if __name__ == "__main__":

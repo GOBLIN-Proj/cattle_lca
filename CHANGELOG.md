@@ -121,6 +121,12 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **A short table of what each cattle cohort reads (no result changes).**
+  - Before, `LCADataManager` wrote out 11 parameters for each cohort, about 350 lines. The six cohorts over 2 years old were listed twice, with the same entries. Now it lists only what differs: the kind of animal (cow, bull, young male, young female) and the mature weight. For example, `"DxB_calves_f": (_YOUNG_FEMALE, "mature_weight_average")`. The five parameters that are the same for every cohort, such as EF4 (0.014), are listed once.
+  - `get_cohort_parameter("bulls", "growth")` now gives the value, 1.2. Before, it gave a function that had to be called to get the value. `cohorts_data` now holds the name of the database column for each parameter.
+  - The cohorts keep their order, because the milk / meat allocation adds up in that order and the order can change the last digits.
+  - No GOBLIN package uses either of them (checked 2026-12-26); no code change is needed downstream.
+  - `tests/cohorts_test.py` is rewritten with the values of every cohort written out. Before, it compared the table with a second copy of itself.
 - **One lookup for the emission factors and the animal features (no result changes).**
   - Before, `models.py` had one method for each column of these two tables, and each column's name was written four times: read from the table, stored, named as a method and returned. That took about 1,150 lines. Now both classes have one method, `value(column)`: `emissions_factors.value("ef_mcf_pasture")` gives 0.0047. A new column in the database needs no new code there.
   - A wrong column name, or a country that is not in the database, now stops with an error that gives the name. Before, a missing column or country gave an empty value (`None`), and the run stopped later or somewhere else.

@@ -31,10 +31,10 @@ class BullsGrowthTestCase(unittest.TestCase):
 
     def test_who_reads_it(self):
         data = LCADataManager("ireland")
-        self.assertEqual(data.get_cohort_parameter("bulls", "growth")(), 1.2)
+        self.assertEqual(data.get_cohort_parameter("bulls", "growth"), 1.2)
         for cohort in MALES:
             with self.subTest(cohort=cohort):
-                self.assertEqual(data.get_cohort_parameter(cohort, "growth")(), 1.0)
+                self.assertEqual(data.get_cohort_parameter(cohort, "growth"), 1.0)
 
     def test_growing_bull(self):
         # not a case in the model: shows that the coefficient reaches the calculation

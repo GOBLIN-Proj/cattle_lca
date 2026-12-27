@@ -67,7 +67,7 @@ class EF4N2OTestCase(unittest.TestCase):
         dm = self.storage.data_manager_class
         for key in dm.get_cohort_keys():
             with self.subTest(cohort=key):
-                self.assertEqual(dm.get_cohort_parameter(key, "atmospheric_deposition")(), EF4)
+                self.assertEqual(dm.get_cohort_parameter(key, "atmospheric_deposition"), EF4)
         self.assertEqual(dm.get_indirect_atmospheric_deposition(), EF4)
 
     def test_fertiliser(self):
@@ -86,8 +86,7 @@ class EutrophicationDoesNotReadEF4TestCase(unittest.TestCase):
         ep = EutrophicationTotals("ireland")
         before = ep.total_manure_NH3_PO4e_cml(herd)
         ep.data_manager_class.get_indirect_atmospheric_deposition = lambda: 1.0
-        ep.data_manager_class.get_cohort_parameter = (lambda orig: lambda c, k: (lambda: 1.0)
-                                                      if k == "atmospheric_deposition" else orig(c, k))(
+        ep.data_manager_class.get_cohort_parameter = (lambda orig: lambda c, k: 1.0 if k == "atmospheric_deposition" else orig(c, k))(
             ep.data_manager_class.get_cohort_parameter)
         self.assertEqual(ep.total_manure_NH3_PO4e_cml(herd), before)
 

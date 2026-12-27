@@ -44,7 +44,7 @@ class EF1SpreadingTestCase(unittest.TestCase):
         dm = self.spread.data_manager_class
         for key in dm.get_cohort_keys():
             with self.subTest(cohort=key):
-                self.assertEqual(dm.get_cohort_parameter(key, "proportion_n2o_to_soils")(), EF1)
+                self.assertEqual(dm.get_cohort_parameter(key, "proportion_n2o_to_soils"), EF1)
 
 
 class EF1DatabaseTestCase(unittest.TestCase):

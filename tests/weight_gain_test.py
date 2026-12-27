@@ -37,21 +37,21 @@ class WeightGainColumnTestCase(unittest.TestCase):
         dm = LCADataManager("ireland")
         for cohort in dm.get_cohort_keys():
             with self.subTest(cohort=cohort):
-                self.assertEqual(dm.get_cohort_parameter(cohort, "weight_gain")(), db[f"{cohort}_weight_gain"])
+                self.assertEqual(dm.get_cohort_parameter(cohort, "weight_gain"), db[f"{cohort}_weight_gain"])
 
     def test_gains_are_the_cohorts_models(self):
         dm = LCADataManager("ireland")
         for cohort in dm.get_cohort_keys():
             with self.subTest(cohort=cohort):
-                self.assertEqual(dm.get_cohort_parameter(cohort, "weight_gain")(), GAINS.get(cohort, 0))
+                self.assertEqual(dm.get_cohort_parameter(cohort, "weight_gain"), GAINS.get(cohort, 0))
 
     def test_same_gain_under_1_and_1_to_2(self):
         dm = LCADataManager("ireland")
         for breed in ("DxD", "DxB", "BxB"):
             for calf, older in (("calves_m", "steers_less_2_yr"), ("calves_f", "heifers_less_2_yr")):
                 with self.subTest(breed=breed, calf=calf):
-                    self.assertEqual(dm.get_cohort_parameter(f"{breed}_{calf}", "weight_gain")(),
-                                     dm.get_cohort_parameter(f"{breed}_{older}", "weight_gain")())
+                    self.assertEqual(dm.get_cohort_parameter(f"{breed}_{calf}", "weight_gain"),
+                                     dm.get_cohort_parameter(f"{breed}_{older}", "weight_gain"))
 
 
 if __name__ == "__main__":
