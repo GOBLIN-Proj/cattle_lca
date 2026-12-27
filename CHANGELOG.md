@@ -121,6 +121,13 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **The database is read once for each totals class (no result changes).**
+  - Before, every stage class (energy, grazing, housing, storage and so on) read all 16 tables for itself, and so did the stages inside it. `ClimateChangeTotals("ireland")` read the 16 tables 18 times, and `EutrophicationTotals("ireland")` 31 times. Now a class reads them once and hands them to its stages.
+  - Time to create each class: `ClimateChangeTotals` 0.30 → 0.02 s, `EutrophicationTotals` 0.52 → 0.02 s, `AirQualityTotals` 0.25 → 0.02 s. The calculations after that take as long as before.
+  - Every class in `lca.py` takes a second, optional argument, `data_manager`. Calls such as `GrassFeed("ireland")` work as before. If one is handed in, it decides the country.
+  - Nothing is kept between objects: a new totals class reads the database again.
+  - No code change is needed downstream.
+  - New test `tests/shared_data_test.py`.
 - **The feeding situation and the store's methane factor are given as values (no result changes).** `LCADataManager.get_grazing_type("pasture")` now gives 0.17 and `get_storage_MCF("solid")` gives 0.10. Before, each gave a function that had to be called to get the value, as `get_cohort_parameter` did (below). The dictionaries `grazing_type` and `storage_MCF` now hold the names of the database columns. No GOBLIN package uses them (checked 2026-12-27); no code change is needed downstream.
 - **A short table of what each cattle cohort reads (no result changes).**
   - Before, `LCADataManager` wrote out 11 parameters for each cohort, about 350 lines. The six cohorts over 2 years old were listed twice, with the same entries. Now it lists only what differs: the kind of animal (cow, bull, young male, young female) and the mature weight. For example, `"DxB_calves_f": (_YOUNG_FEMALE, "mature_weight_average")`. The five parameters that are the same for every cohort, such as EF4 (0.014), are listed once.

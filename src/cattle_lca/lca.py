@@ -29,6 +29,17 @@ def _deprecated(old, new):
     warnings.warn(f"{old} is deprecated since cattle_lca 0.4.0; use {new}", DeprecationWarning, stacklevel=3)
 
 
+def _data_manager(ef_country, data_manager):
+    """
+    Gives the data manager that was handed in, or reads the database into a new one.
+
+    Every class below takes data_manager as an optional second argument, and hands its own on to the stages it
+    builds, so the database is read once for each class the caller creates. A data manager that is handed in decides
+    the country.
+    """
+    return LCADataManager(ef_country) if data_manager is None else data_manager
+
+
 def _herd_total(collection, per_head):
     """
     Adds up a yearly amount over all the cattle of a farm: amount per head x number of animals, cohort by cohort.
@@ -123,8 +134,8 @@ class Energy:
         These calculations are based on standards provided by IPCC guidelines and other agricultural research sources.
 
     """
-    def __init__(self, ef_country):
-        self.data_manager_class = LCADataManager(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
 
     def ratio_of_net_energy_maintenance(self, animal):
         """
@@ -611,9 +622,9 @@ class GrassFeed:
         Calculates the methane emissions factor based on the feed intake and methane conversion factors.
 
     """
-    def __init__(self, ef_country):
-        self.energy_class = Energy(ef_country)
-        self.data_manager_class = LCADataManager(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
+        self.energy_class = Energy(ef_country, self.data_manager_class)
 
 
     def dry_matter_from_grass(self, animal):
@@ -765,10 +776,10 @@ class GrazingStage:
         range, and paddock due to the grazing animal.
     """
 
-    def __init__(self, ef_country):
-        self.energy_class = Energy(ef_country)
-        self.grass_feed_class = GrassFeed(ef_country)
-        self.data_manager_class = LCADataManager(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
+        self.energy_class = Energy(ef_country, self.data_manager_class)
+        self.grass_feed_class = GrassFeed(ef_country, self.data_manager_class)
 
     def percent_outdoors(self, animal):
         """
@@ -1021,9 +1032,9 @@ class HousingStage:
     HOUSING_N2O_indirect(animal):
         Calculates indirect nitrous oxide emissions from the housing stage.
     """
-    def __init__(self, ef_country):
-        self.data_manager_class = LCADataManager(ef_country)
-        self.energy_class = Energy(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
+        self.energy_class = Energy(ef_country, self.data_manager_class)
 
     def percent_indoors(self, animal):
         """
@@ -1175,9 +1186,9 @@ class StorageStage:
     STORAGE_N2O_indirect(animal):
         Calculates indirect nitrous oxide emissions from manure storage.
     """
-    def __init__(self, ef_country):
-        self.housing_class = HousingStage(ef_country)
-        self.data_manager_class = LCADataManager(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
+        self.housing_class = HousingStage(ef_country, self.data_manager_class)
 
     def net_excretion_STORAGE(self, animal):
         """
@@ -1352,9 +1363,9 @@ class DailySpread:
         SPREAD_N2O_indirect(animal):
             Calculates indirect nitrous oxide emissions associated with volatilization and leaching due to manure spreading.
     """
-    def __init__(self, ef_country):
-        self.storage_class = StorageStage(ef_country)
-        self.data_manager_class = LCADataManager(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
+        self.storage_class = StorageStage(ef_country, self.data_manager_class)
 
     def net_excretion_SPREAD(self, animal):
         """
@@ -1481,8 +1492,8 @@ class FertiliserInputs:
         ef_country (str): The environmental factor region identifier to tailor calculations to specific regional data.
 
     """
-    def __init__(self, ef_country):
-        self.data_manager_class = LCADataManager(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
 
     def urea_N2O_direct(self, *, total_urea, total_urea_abated):
         """
@@ -1752,8 +1763,8 @@ class Upstream:
         fert_upstream_CO2: Estimates CO2 emissions from the production of various fertilisers.
         fert_upstream_EP: Estimates PO4 emissions from the production of various fertilisers.
     """
-    def __init__(self, ef_country):
-        self.data_manager_class = LCADataManager(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
 
     def co2_from_concentrate_production(self, animal):
         """
@@ -1935,8 +1946,8 @@ class Allocation:
     A cohort that is not on the farm counts as nothing. The number sold (n_sold) must be given for every cohort that
     sells animals: it is 0 when left out, and all emissions then go to milk.
     """
-    def __init__(self, ef_country="ireland"):
-        self.data_manager_class = LCADataManager(ef_country)
+    def __init__(self, ef_country="ireland", data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
 
     def _live_weight(self, animal, number):
         """Live weight (kg) of the cattle cohorts on the farm, x the number in the attribute given (n_sold, n_bought)."""
@@ -2069,15 +2080,15 @@ class ClimateChangeTotals:
         fertiliser_class (FertiliserInputs): Manages fertiliser input-related calculations.
         upstream_class (Upstream): Manages upstream emissions calculations.
     """
-    def __init__(self, ef_country):
-        self.data_manager_class = LCADataManager(ef_country)
-        self.grass_feed_class = GrassFeed(ef_country)
-        self.grazing_class = GrazingStage(ef_country)
-        self.spread_class = DailySpread(ef_country)
-        self.housing_class = HousingStage(ef_country)
-        self.storage_class = StorageStage(ef_country)
-        self.fertiliser_class = FertiliserInputs(ef_country)
-        self.upstream_class = Upstream(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
+        self.grass_feed_class = GrassFeed(ef_country, self.data_manager_class)
+        self.grazing_class = GrazingStage(ef_country, self.data_manager_class)
+        self.spread_class = DailySpread(ef_country, self.data_manager_class)
+        self.housing_class = HousingStage(ef_country, self.data_manager_class)
+        self.storage_class = StorageStage(ef_country, self.data_manager_class)
+        self.fertiliser_class = FertiliserInputs(ef_country, self.data_manager_class)
+        self.upstream_class = Upstream(ef_country, self.data_manager_class)
 
     def create_emissions_dictionary(self, keys):
         """
@@ -2449,15 +2460,15 @@ class EutrophicationTotals:
         upstream_and_inputs_and_fuel_po4(diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert): Calculates total eutrophication potential from upstream activities and inputs, including fuel and electricity usage.
         po4_from_concentrate_production(animal): Calculates total phosphorus emissions from concentrate production used in animal diets.
     """
-    def __init__(self, ef_country):
-        self.data_manager_class = LCADataManager(ef_country)
-        self.grazing_class = GrazingStage(ef_country)
-        self.housing_class = HousingStage(ef_country)
-        self.storage_class = StorageStage(ef_country)
-        self.spread_class = DailySpread(ef_country)
-        self.fertiliser_class = FertiliserInputs(ef_country)
-        self.upstream_class = Upstream(ef_country)
-        self.air_quality_class = AirQualityTotals(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
+        self.grazing_class = GrazingStage(ef_country, self.data_manager_class)
+        self.housing_class = HousingStage(ef_country, self.data_manager_class)
+        self.storage_class = StorageStage(ef_country, self.data_manager_class)
+        self.spread_class = DailySpread(ef_country, self.data_manager_class)
+        self.fertiliser_class = FertiliserInputs(ef_country, self.data_manager_class)
+        self.upstream_class = Upstream(ef_country, self.data_manager_class)
+        self.air_quality_class = AirQualityTotals(ef_country, self.data_manager_class)
 
 
     def create_emissions_dictionary(self, keys):
@@ -2832,13 +2843,13 @@ class AirQualityTotals:
         spread_class (DailySpread): A class instance to calculate emissions from manure spreading practices.
         fertiliser_class (FertiliserInputs): A class instance to calculate emissions from fertiliser application.
     """
-    def __init__(self, ef_country):
-        self.data_manager_class = LCADataManager(ef_country)
-        self.grazing_class = GrazingStage(ef_country)
-        self.housing_class = HousingStage(ef_country)
-        self.storage_class = StorageStage(ef_country)
-        self.spread_class = DailySpread(ef_country)
-        self.fertiliser_class = FertiliserInputs(ef_country)
+    def __init__(self, ef_country, data_manager=None):
+        self.data_manager_class = _data_manager(ef_country, data_manager)
+        self.grazing_class = GrazingStage(ef_country, self.data_manager_class)
+        self.housing_class = HousingStage(ef_country, self.data_manager_class)
+        self.storage_class = StorageStage(ef_country, self.data_manager_class)
+        self.spread_class = DailySpread(ef_country, self.data_manager_class)
+        self.fertiliser_class = FertiliserInputs(ef_country, self.data_manager_class)
 
 
     def create_emissions_dictionary(self, keys):
