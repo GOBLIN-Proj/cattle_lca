@@ -18,6 +18,7 @@ Key Features:
 
 from cattle_lca.resource_manager import units
 from cattle_lca.resource_manager.cattle_lca_data_manager import LCADataManager
+from cattle_lca.resource_manager.models import CATTLE_COHORTS
 import copy
 import math
 import warnings
@@ -27,6 +28,28 @@ import pandas as pd
 
 def _deprecated(old, new):
     warnings.warn(f"{old} is deprecated since cattle_lca 0.4.0; use {new}", DeprecationWarning, stacklevel=3)
+
+
+def _herd_total(collection, per_head):
+    """
+    Adds up a yearly amount over all the cattle of a farm: amount per head x number of animals, cohort by cohort.
+
+    Sheep in the same collection are left out (they are for sheep_lca), and so are cohorts with no animals.
+    The cohorts are added in the order of the input, one at a time. Another order, or Python's sum(), can change
+    the last digits of a total.
+
+    Parameters:
+        collection (AnimalCollection): The animals of one farm, one attribute per cohort.
+        per_head (function): Takes one cohort and gives the amount per head.
+
+    Returns:
+        float: The total, in the unit of per_head without "per head".
+    """
+    total = 0
+    for name, cohort in vars(collection).items():
+        if name in CATTLE_COHORTS and cohort.pop != 0:
+            total += per_head(cohort) * cohort.pop
+    return total
 
 
 class Energy:
@@ -1700,21 +1723,9 @@ class Upstream:
         Returns:
             float: The total CO2e emissions from concentrate production for all animal cohorts (kg/year).
         """
-        concentrate_co2 = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                concentrate_co2 += (
-                    animal.__getattribute__(key).con_amount
-                    * self.data_manager_class.get_upstream_concentrate_co2e(
-                        animal.__getattribute__(key).con_type
-                    )
-                ) * animal.__getattribute__(key).pop
-
-        return concentrate_co2 * units.DAYS_PER_YEAR
+        return _herd_total(animal, lambda cohort: (
+            cohort.con_amount * self.data_manager_class.get_upstream_concentrate_co2e(cohort.con_type)
+        )) * units.DAYS_PER_YEAR
     
         # Imported Feeds
     def po4_from_concentrate_production(self, animal):
@@ -1727,21 +1738,9 @@ class Upstream:
         Returns:
             float: The total PO4e emissions from concentrate production for all animal cohorts (kg/year).
         """
-        concentrate_p = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                concentrate_p += (
-                    animal.__getattribute__(key).con_amount
-                    * self.data_manager_class.get_upstream_concentrate_po4e(
-                        animal.__getattribute__(key).con_type
-                    )
-                ) * animal.__getattribute__(key).pop
-
-        return concentrate_p * units.DAYS_PER_YEAR
+        return _herd_total(animal, lambda cohort: (
+            cohort.con_amount * self.data_manager_class.get_upstream_concentrate_po4e(cohort.con_type)
+        )) * units.DAYS_PER_YEAR
 
     def diesel_CO2(self, diesel_kg):
         """
@@ -2151,18 +2150,7 @@ class ClimateChangeTotals:
         Returns:
             float: Total methane emissions from enteric fermentation across all cohorts (kg CH4).
         """
-        result = 0
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                result += (
-                    self.Enteric_CH4(animal.__getattribute__(key))
-                    * animal.__getattribute__(key).pop
-                )
-
-        return result
+        return _herd_total(animal, self.Enteric_CH4)
 
     def CH4_manure_management(self, animal):
         """
@@ -2174,19 +2162,7 @@ class ClimateChangeTotals:
         Returns:
             float: Total methane emissions from manure management across all cohorts (kg CH4).
         """
-        result = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                result += (
-                    self.Total_manure_ch4(animal.__getattribute__(key))
-                    * animal.__getattribute__(key).pop
-                )
-
-        return result
+        return _herd_total(animal, self.Total_manure_ch4)
 
     def PRP_Total(self, animal):
         """
@@ -2219,21 +2195,7 @@ class ClimateChangeTotals:
         Returns:
             float: Direct N2O emissions from manure spreading for the collection, kg N2O per year.
         """
-        mole_weight = units.N2O_N_TO_N2O
-
-        direct = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                direct += (
-                    self.spread_class.SPREAD_N2O_direct(animal.__getattribute__(key))
-                    * animal.__getattribute__(key).pop
-                )
-
-        return direct * mole_weight
+        return _herd_total(animal, self.spread_class.SPREAD_N2O_direct) * units.N2O_N_TO_N2O
 
     def Total_N2O_Spreading_indirect(self, animal):
         """
@@ -2250,21 +2212,7 @@ class ClimateChangeTotals:
         Returns:
             float: Indirect N2O emissions from manure spreading for the collection, kg N2O per year.
         """
-        mole_weight = units.N2O_N_TO_N2O
-
-        indirect = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                indirect += (
-                    self.spread_class.SPREAD_N2O_indirect(animal.__getattribute__(key))
-                    * animal.__getattribute__(key).pop
-                )
-
-        return indirect * mole_weight
+        return _herd_total(animal, self.spread_class.SPREAD_N2O_indirect) * units.N2O_N_TO_N2O
 
     def Total_N2O_Spreading(self, animal):
         """
@@ -2287,33 +2235,11 @@ class ClimateChangeTotals:
         Sums over the cattle cohorts (x population), kg N2O-N per year: storage direct, storage indirect and
         housing indirect. Used by Total_storage_N2O, Total_storage_N2O_direct and Total_storage_N2O_indirect.
         """
-        n2o_direct = 0
-        n2o_indirect_storage = 0
-        n2o_indirect_housing = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                n2o_direct += (
-                    self.storage_class.STORAGE_N2O_direct(animal.__getattribute__(key))
-                    * animal.__getattribute__(key).pop
-                )
-                n2o_indirect_storage += (
-                    self.storage_class.STORAGE_N2O_indirect(
-                        animal.__getattribute__(key)
-                    )
-                    * animal.__getattribute__(key).pop
-                )
-                n2o_indirect_housing += (
-                    self.housing_class.HOUSING_N2O_indirect(
-                        animal.__getattribute__(key)
-                    )
-                    * animal.__getattribute__(key).pop
-                )
-
-        return n2o_direct, n2o_indirect_storage, n2o_indirect_housing
+        return (
+            _herd_total(animal, self.storage_class.STORAGE_N2O_direct),
+            _herd_total(animal, self.storage_class.STORAGE_N2O_indirect),
+            _herd_total(animal, self.housing_class.HOUSING_N2O_indirect),
+        )
 
     def Total_storage_N2O_direct(self, animal):
         """
@@ -2369,21 +2295,7 @@ class ClimateChangeTotals:
         Returns:
             float: Direct N2O emissions from PRP for the specified animal collection.
         """
-        mole_weight = units.N2O_N_TO_N2O
-
-        PRP_direct = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                PRP_direct += (
-                    self.grazing_class.PRP_N2O_direct(animal.__getattribute__(key))
-                    * animal.__getattribute__(key).pop
-                )
-
-        return PRP_direct * mole_weight
+        return _herd_total(animal, self.grazing_class.PRP_N2O_direct) * units.N2O_N_TO_N2O
 
     def N2O_total_PRP_N2O_indirect(self, animal):
         """
@@ -2395,21 +2307,7 @@ class ClimateChangeTotals:
         Returns:
             float: Indirect N2O emissions from PRP for the specified animal collection.
         """
-        mole_weight = units.N2O_N_TO_N2O
-
-        PRP_indirect = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                PRP_indirect += (
-                    self.grazing_class.PRP_N2O_indirect(animal.__getattribute__(key))
-                    * animal.__getattribute__(key).pop
-                )
-
-        return PRP_indirect * mole_weight
+        return _herd_total(animal, self.grazing_class.PRP_N2O_indirect) * units.N2O_N_TO_N2O
 
     def Total_manure_ch4(self, animal):
         """
@@ -2729,19 +2627,10 @@ class EutrophicationTotals:
         Returns:
             float: kg N per year.
         """
-        LEACH = 0
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                LEACH += (
-                    self.grazing_class.Nleach_GRAZING(animal.__getattribute__(key))
-                    + self.spread_class.leach_nitrogen_SPREAD(
-                        animal.__getattribute__(key)
-                    )
-                ) * animal.__getattribute__(key).pop
-        return LEACH
+        return _herd_total(animal, lambda cohort: (
+            self.grazing_class.Nleach_GRAZING(cohort)
+            + self.spread_class.leach_nitrogen_SPREAD(cohort)
+        ))
 
     def fertiliser_soils_P_LEACH_PO4e_cml(
         self, *, total_urea, total_urea_abated, total_n_fert, total_p_fert
@@ -2802,19 +2691,10 @@ class EutrophicationTotals:
         Returns:
             float: kg P per year.
         """
-        PLEACH = 0
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                PLEACH += (
-                    self.spread_class.leach_phosphorus_SPREAD(
-                        animal.__getattribute__(key)
-                    )
-                    + self.grazing_class.PLeach_GRAZING(animal.__getattribute__(key))
-                ) * animal.__getattribute__(key).pop
-        return PLEACH
+        return _herd_total(animal, lambda cohort: (
+            self.spread_class.leach_phosphorus_SPREAD(cohort)
+            + self.grazing_class.PLeach_GRAZING(cohort)
+        ))
 
     def total_fertiliser_soils_PO4e_cml(
         self,
@@ -3053,23 +2933,10 @@ class AirQualityTotals:
         Returns:
             float: Total NH3 emissions (kg) from manure management for the specified animal collection.
         """
-        NH3N = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                NH3N += (
-                    self.storage_class.nh3_emissions_per_year_STORAGE(
-                        animal.__getattribute__(key)
-                    )
-                    + self.housing_class.nh3_emissions_per_year_HOUSED(
-                        animal.__getattribute__(key)
-                    )
-                ) * animal.__getattribute__(key).pop
-
-        return NH3N
+        return _herd_total(animal, lambda cohort: (
+            self.storage_class.nh3_emissions_per_year_STORAGE(cohort)
+            + self.housing_class.nh3_emissions_per_year_HOUSED(cohort)
+        ))
 
     # SOILS
     def total_fertiliser_soils_NH3_AQ(
@@ -3102,20 +2969,7 @@ class AirQualityTotals:
         Returns:
             float: Total NH3 emissions (kg) from soils during grazing for the specified animal collection.
         """
-        NH3N = 0
-
-        for key in animal.__dict__.keys():
-            if (
-                key in self.data_manager_class.get_cohort_keys()
-                and animal.__getattribute__(key).pop != 0
-            ):
-                NH3N += (
-                    self.grazing_class.nh3_emissions_per_year_GRAZING(
-                        animal.__getattribute__(key)
-                    )
-                    + self.spread_class.nh3_emissions_per_year_SPREAD(
-                        animal.__getattribute__(key)
-                    )
-                ) * animal.__getattribute__(key).pop
-
-        return NH3N
+        return _herd_total(animal, lambda cohort: (
+            self.grazing_class.nh3_emissions_per_year_GRAZING(cohort)
+            + self.spread_class.nh3_emissions_per_year_SPREAD(cohort)
+        ))

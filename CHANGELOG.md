@@ -120,6 +120,12 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Adding up over the herd is written once (no result changes).**
+  - Before, 13 methods in `lca.py` each had their own copy of the same loop: go through the animals of the farm, skip sheep and cohorts with no animals, multiply the amount per head by the number of animals, and add. Now they all call one function, `_herd_total`. For enteric CH4, `CH4_enteric_ch4` is one line: `return _herd_total(animal, self.Enteric_CH4)`.
+  - The cohorts are still added in the order of the input, one at a time, so every result is the same to the last digit.
+  - The loop in `Allocation` stays separate, because it also counts animals sold from a cohort that has none left.
+  - No method name, argument or unit changes; no code change is needed downstream.
+  - New test `tests/herd_total_test.py`.
 - **New test: the national total against the inventory (no result changes).** `tests/national_total_test.py` adds up enteric CH4, manure CH4 and direct N2O from storage and grazing for the national 2020 cattle herd, and fails if the total is more than 5% from NID / CRT 2026. It is made with the hours indoors of the herd file (14.77 Mt CO2e) and with those of the inventory (14.67), against 14.79 (GWP 28 and 265). Spreading and indirect N2O are left out because the inventory does not give them for cattle alone.
 - **When a herd names no manure store or spreading method, cattle get the national inventory's average.**
   - Before, a missing `mm_storage` meant that all the manure went to a solid heap (`solid`), and a missing `daily_spreading` that spreading lost no ammonia (`none`). A blank cell stopped the run. Few Irish cattle are kept that way: the inventory has their manure in slatted pits and some deep bedding.
