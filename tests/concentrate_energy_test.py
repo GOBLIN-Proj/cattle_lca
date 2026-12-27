@@ -4,7 +4,7 @@ The workbook's method (Farm LCA, Milking_cows!M4 and N4): the concentrate fed gi
 gross energy (18.45 in the workbook and until dossier F34, 2026-12-27), of which its digestibility is digestible; the forage supplies the rest of the digestible energy the animal
 needs, at the forage's digestibility. The grass behind enteric CH4 and N (Energy.gross_energy_from_grass) and the grass
 sent to grassland_production (GrassFeed.dry_matter_from_grass) are then the same grass.
-- concentrate dry matter 0.85 (workbook, typed into Milking_cows!M4; primary source pending);
+- concentrate dry matter 0.85 (expert judgement; typed into the workbook, Milking_cows!M4);
 - concentrate digestibility 80% (NID 2026 p. 175; O'Mara 2006), in place of the workbook's 85 (AHDB);
 - concentrate protein by cohort re-based on 0.85: 16.1 / 0.85 = 18.9, 15.1 / 0.85 = 17.8% of dry matter.
 The numbers are written out here on purpose.

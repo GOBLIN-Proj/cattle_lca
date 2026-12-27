@@ -123,6 +123,7 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Source records completed (no result changes).** CSO Fertiliser Sales and the Teagasc Fertiliser Use Survey 2005-2015, already cited for fertiliser P and K in elemental form, are added to the list of sources. The dry matter of concentrate, 85% as fed, is recorded as expert judgement: it is the figure of the Farm LCA workbook, which gives no source. Teagasc (2023) assumes 90% and expects 87% to 91%; the national inventory gives no figure.
 - **Source, page and date recorded for the last 28 columns (no result changes).**
   - 27 columns of the emission factor and animal feature tables had no recorded check, and the ammoniacal share of N was marked "not traced". Each was looked up in its source. All the values in use match.
   - Now cited from the national inventory instead of through the Farm LCA workbook: N2O from CAN, urea and protected urea (NID 2026 Table 5.6, p. 183), ammonia at grazing, 6% of the ammoniacal N (IIR 2026 p. 116), and ammoniacal N as 60% of the N in manure (IIR 2026 p. 115). N2O from leached N is cited from the NID text (p. 185), not read off the CRT.
