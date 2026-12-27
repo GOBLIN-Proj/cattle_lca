@@ -903,6 +903,7 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Fixed
+- **The five functions that load one data table work again.** `load_grass_data`, `load_concentrate_data`, `load_upstream_data`, `load_emissions_factors_data` and `load_animal_features_data` (`resource_manager.models`) always stopped with `TypeError`. They now read the table from the database: `load_upstream_data("ireland").get_upstream_kg_co2e("diesel_direct")` gives 3.0468 kg CO2e per kg. The country can be left out (Ireland). The calculations do not use these functions, so no result changes. New test `tests/load_tables_test.py`.
 - **Milk / meat allocation: a missing cohort or a farm that produces nothing no longer stops it (bug; no change in results that worked).**
   - **What it does.** A dairy farm sells milk and animals. `Allocation` shares its emissions between them by the energy in each: milk 2.5 MJ per kg, live weight sold 12.36 MJ per kg.
   - **What was wrong.** All 21 cattle cohorts had to be on the farm, or it stopped with an `AttributeError`. A farm with no milk and no animals sold stopped it with a `ZeroDivisionError`.

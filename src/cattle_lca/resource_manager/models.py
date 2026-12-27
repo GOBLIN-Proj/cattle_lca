@@ -17,11 +17,11 @@ Classes:
     Upstream: Contains upstream data such as resources used and emissions released before reaching the farm.
 
 Functions:
-    load_grass_data(): Loads and returns grass data.
-    load_concentrate_data(): Loads and returns concentrate data.
-    load_upstream_data(): Loads and returns upstream data.
-    load_emissions_factors_data(): Loads and returns emissions factors data.
-    load_animal_features_data(): Loads and returns animal features data.
+    load_grass_data(ef_country="ireland"): Loads and returns grass data.
+    load_concentrate_data(ef_country="ireland"): Loads and returns concentrate data.
+    load_upstream_data(ef_country="ireland"): Loads and returns upstream data.
+    load_emissions_factors_data(ef_country="ireland"): Loads and returns emissions factors data.
+    load_animal_features_data(ef_country="ireland"): Loads and returns animal features data.
     load_farm_data(farm_data_frame): Takes a DataFrame and returns a dictionary of Farm objects.
     load_livestock_data(animal_data_frame): Takes a DataFrame and returns a dictionary of AnimalCollection objects mapped by farm ID.
     print_livestock_data(data): Utility function to print livestock data for debugging or logging.
@@ -33,6 +33,7 @@ import copy
 import warnings
 
 from cattle_lca.resource_manager import units
+from cattle_lca.resource_manager.database_manager import DataManager
 
 # The cattle cohorts of the model. Sheep can be in the same input; they are for sheep_lca.
 CATTLE_COHORTS = ("dairy_cows", "suckler_cows", "bulls") + tuple(
@@ -702,54 +703,69 @@ class Upstream(object):
 #############################################################################################
 
 
-def load_grass_data():
+def load_grass_data(ef_country="ireland"):
     """
-    Load the grass data.
+    Load the grass data from the database.
+
+    Args:
+        ef_country (str): Country, "ireland" by default. This table is the same for every country.
 
     Returns:
         Grass: An instance of the Grass class containing the grass data.
     """
-    return Grass()
+    return Grass(DataManager(ef_country).grass_data())
 
 
-def load_concentrate_data():
+def load_concentrate_data(ef_country="ireland"):
     """
-    Load the concentrate data.
+    Load the concentrate data from the database.
+
+    Args:
+        ef_country (str): Country, "ireland" by default. This table is the same for every country.
 
     Returns:
         Concentrate: An instance of the Concentrate class containing the concentrate data.
     """
-    return Concentrate()
+    return Concentrate(DataManager(ef_country).concentrate_data())
 
 
-def load_upstream_data():
+def load_upstream_data(ef_country="ireland"):
     """
-    Load the upstream data.
+    Load the upstream data from the database.
+
+    Args:
+        ef_country (str): Country, "ireland" by default. This table is the same for every country.
 
     Returns:
         Upstream: An instance of the Upstream class containing the upstream data.
     """
-    return Upstream()
+    return Upstream(DataManager(ef_country).upstream_data())
 
 
-def load_emissions_factors_data():
+def load_emissions_factors_data(ef_country="ireland"):
     """
-    Load the emissions factors data.
+    Load the emissions factors data of one country from the database.
+
+    Args:
+        ef_country (str): The country of the data. Defaults to "ireland".
 
     Returns:
-        EmissionsFactors: An instance of the EmissionsFactors class containing the emissions factors data.
+        Emissions_Factors: An instance of the Emissions_Factors class containing the emissions factors data.
     """
-    return Emissions_Factors()
+    return Emissions_Factors(DataManager(ef_country).emissions_factor_data())
 
 
-def load_animal_features_data():
+def load_animal_features_data(ef_country="ireland"):
     """
-    Load the animal features data.
+    Load the animal features data of one country from the database.
+
+    Args:
+        ef_country (str): The country of the data. Defaults to "ireland".
 
     Returns:
-        AnimalFeatures: An instance of the AnimalFeatures class containing the animal features data.
+        Animal_Features: An instance of the Animal_Features class containing the animal features data.
     """
-    return Animal_Features()
+    return Animal_Features(DataManager(ef_country).animal_features_data())
 
 
 def load_farm_data(farm_data_frame):
