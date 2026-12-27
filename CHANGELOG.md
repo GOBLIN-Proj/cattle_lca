@@ -123,6 +123,7 @@
   - the `costa rica` rows of the country tables (emission factors and animal features). The tropical grass genera and Latin American feed types stay in the grass and concentrate tables as types.
 
 ### Changed
+- **Footprints of bought inputs marked as ecoinvent (no result changes).** The rows of `upstream_database` (making fertiliser, lime, fuel, seed, transport and so on) were recorded as "Farm LCA workbook, source not traced". They are now recorded as ecoinvent with CML impact factors, as stated by the author of the workbook (2026-12-22). The edition is known for electricity (3.9) and concentrate (3.6) only, and nothing was checked against ecoinvent itself. No value changes. New test `tests/upstream_sources_test.py`.
 - **Milk density 1.033 → 1.0297 kg per litre (NID 2026).**
   - **What happens physically.** Milk comes in as litres, but the energy and the N in it are worked out per kg. A litre now weighs 0.3% less, so a cow needs slightly less feed for the same litres.
   - **Source:** NID 2026 Annex 3.3 Table 3.3.J (ii) gives the milk per cow in litres and in kg. The density is not printed; it is worked out from the two, and is the same in all 35 years (1.02969). The 1.033 came from the Farm LCA workbook, with no source.
