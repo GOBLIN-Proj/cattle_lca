@@ -1,25 +1,17 @@
-:py:mod:`cattle_lca`
-====================
+cattle_lca
+==========
 
 .. py:module:: cattle_lca
 
 
-Subpackages
------------
-.. toctree::
-   :titlesonly:
-   :maxdepth: 3
-
-   database/index.rst
-   resource_manager/index.rst
-
-
 Submodules
 ----------
+
 .. toctree::
-   :titlesonly:
    :maxdepth: 1
 
-   lca/index.rst
+   /autoapi/cattle_lca/database/index
+   /autoapi/cattle_lca/lca/index
+   /autoapi/cattle_lca/resource_manager/index
 
 

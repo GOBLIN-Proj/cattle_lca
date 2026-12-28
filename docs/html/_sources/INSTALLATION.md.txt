@@ -8,9 +8,9 @@ Requirements
 The software requires the following:
 
 - Python 3.9 or higher
-- pandas 2.1.4
-- numpy 1.25.0 or higher
-- sqlalchemy 1.4.0 or higher
+- pandas 2.1.4 or higher, below 4
+- numpy 1.25 or higher, below 3
+- sqlalchemy 1.4 or higher, below 3
 
 Install with pip
 ----------------

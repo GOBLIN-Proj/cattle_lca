@@ -1,5 +1,5 @@
-:py:mod:`cattle_lca.resource_manager.database_manager`
-======================================================
+cattle_lca.resource_manager.database_manager
+============================================
 
 .. py:module:: cattle_lca.resource_manager.database_manager
 
@@ -13,78 +13,79 @@
 
 
 
-Module Contents
----------------
-
 Classes
-~~~~~~~
+-------
 
 .. autoapisummary::
 
    cattle_lca.resource_manager.database_manager.DataManager
 
 
-
+Module Contents
+---------------
 
 .. py:class:: DataManager(ef_country)
-
 
    DataManager handles the retrieval of country-specific and generic data from the SQL database for use in lifecycle assessment calculations.
    It utilizes SQLAlchemy for database connection and operations.
    The data is returned as Pandas DataFrames for easy manipulation and access within the Python ecosystem.
 
-   .. attribute:: database_dir
+   :ivar database_dir: Directory where the SQL database is stored.
+   :vartype database_dir: str
+   :ivar engine: SQLAlchemy engine instance for connecting to the database.
+   :vartype engine: sqa.engine.Engine
+   :ivar ef_country: The country identifier used to retrieve country-specific data.
 
-      Directory where the SQL database is stored.
-
-      :type: str
-
-   .. attribute:: engine
-
-      SQLAlchemy engine instance for connecting to the database.
-
-      :type: sqa.engine.Engine
-
-   .. attribute:: ef_country
-
-      The country identifier used to retrieve country-specific data.
-
-      :type: str
+   :vartype ef_country: str
 
    :param ef_country: A string representing the country for which the data is to be loaded. It is used to filter the data in country-specific tables.
    :type ef_country: str
 
-   .. method:: data_engine_creater()
+   .. rubric:: Notes
 
-      Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.
+   data_engine_creator(): Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.
+   grass_data(index=None): Retrieves grass-related data from the database. Optional index parameter sets a column as DataFrame index.
+   upstream_data(index=None): Retrieves upstream (pre-farm gate inputs and processes) data. Optional index parameter for DataFrame indexing.
+   emissions_factor_data(index=None): Fetches emissions factors specific to the set country. Can set an index column if provided.
+   concentrate_data(index=None): Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.
+   animal_features_data(index=None): Collects data related to the features of various animal types, filtered by country. Indexing option available.
 
-   .. method:: grass_data(index=None)
 
-      Retrieves grass-related data from the database. Optional index parameter sets a column as DataFrame index.
+   .. py:attribute:: database_dir
 
-   .. method:: upstream_data(index=None)
 
-      Retrieves upstream (pre-farm gate inputs and processes) data. Optional index parameter for DataFrame indexing.
+   .. py:attribute:: engine
+      :value: None
 
-   .. method:: emissions_factor_data(index=None)
 
-      Fetches emissions factors specific to the set country. Can set an index column if provided.
 
-   .. method:: concentrate_data(index=None)
+   .. py:attribute:: ef_country
 
-      Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.
 
-   .. method:: animal_features_data(index=None)
-
-      Collects data related to the features of various animal types, filtered by country. Indexing option available.
-      
-
-   .. py:method:: data_engine_creater()
+   .. py:method:: data_engine_creator()
 
       Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.
 
       :returns: SQLAlchemy engine instance for connecting to the database.
       :rtype: sqa.engine.Engine
+
+
+
+   .. py:method:: _read(table, by_country=False, index=None)
+
+      Reads one table of the database. The country is passed beside the SQL text as a bound parameter. A table name
+      cannot be bound in SQL, so it always comes from this class, never from the caller's input.
+
+      :param table: The table to read.
+      :type table: str
+      :param by_country: Whether to keep only the rows of this object's country.
+      :type by_country: bool
+      :param index: The column to use as the DataFrame index.
+      :type index: str
+
+      :returns: The table.
+      :rtype: pd.DataFrame
+
 
 
    .. py:method:: grass_data(index=None)
@@ -98,6 +99,7 @@ Classes
       :rtype: pd.DataFrame
 
 
+
    .. py:method:: upstream_data(index=None)
 
       Retrieves upstream (pre-farm gate inputs and processes) data. Optional index parameter for DataFrame indexing.
@@ -107,6 +109,7 @@ Classes
 
       :returns: A DataFrame containing upstream data.
       :rtype: pd.DataFrame
+
 
 
    .. py:method:: emissions_factor_data(index=None)
@@ -120,6 +123,110 @@ Classes
       :rtype: pd.DataFrame
 
 
+
+   .. py:method:: characterisation_factors_data(method)
+
+      Retrieves a characterisation factor table: the weights that turn an emission into an impact score,
+      kept apart from the emission factors. One row per factor (category, flow, compartment, unit, value),
+      each with its status and source.
+
+      :param method: "cml" (CML, kg PO4e) or "ef31" (JRC Environmental Footprint 3.1).
+      :type method: str
+
+      :returns: The factors of that method.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: methane_conversion_factors_data()
+
+      Retrieves the shares of feed energy lost as enteric CH4 (Ym, IPCC 2019 Table 10.12), one row per animal group,
+      milk level and diet, each with its status and source.
+
+      :returns: The factors of the country.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: manure_storage_n2o_factors_data()
+
+      Retrieves the direct N2O factors of stored manure, one row per manure store and cohort, each with its status
+      and source.
+
+      :returns: The factors of the country.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: manure_storage_nh3_factors_data()
+
+      Retrieves the ammonia factors of the house and the store, one row per manure store and cohort, each with its
+      status and source.
+
+      :returns: The factors of the country.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: manure_spreading_nh3_factors_data()
+
+      Retrieves the ammonia factors of spreading, one row per spreading method and cohort, each with its status
+      and source.
+
+      :returns: The factors of the country.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: manure_store_names_data()
+
+      Retrieves the old names of manure stores and the names that replace them.
+
+      :returns: One row per old name.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: volatile_solids_feeds_data()
+
+      Retrieves the feeds used for volatile solids (O'Mara 2006): gross energy, organic matter content and
+      organic matter digestibility, one row per feed and animal group, each with its status and source.
+
+      :returns: The feeds of the country.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: feed_nutrition_data()
+
+      Retrieves the feeds used in Ireland (Teagasc): protein, energy and fibre, one row per feed, each with its
+      status and source.
+
+      :returns: The feeds of the country.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: p_excretion_by_cohort_data()
+
+      Retrieves the phosphorus excreted per head per year by cattle cohort (dairy cows by milk band), each row with
+      its status and source.
+
+      :returns: The P excretion rates of the country.
+      :rtype: pd.DataFrame
+
+
+
+   .. py:method:: concentrate_by_cohort_data()
+
+      Retrieves the concentrate each cattle cohort eats (dairy or beef) and its crude protein, one row per cohort,
+      each with its status and source.
+
+      :returns: The concentrate of each cohort of the country.
+      :rtype: pd.DataFrame
+
+
+
    .. py:method:: concentrate_data(index=None)
 
       Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.
@@ -129,6 +236,7 @@ Classes
 
       :returns: A DataFrame containing concentrate feed data.
       :rtype: pd.DataFrame
+
 
 
    .. py:method:: animal_features_data(index=None)

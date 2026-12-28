@@ -1088,6 +1088,7 @@
   - Spreading and indirect N2O are left out of the comparison: the inventory gives them for all livestock together.
   - The herd of the golden tests keeps its own hours, so no golden result changes.
   - New test `tests/example_test.py`: the README has the same code and results as `tests/example.py`, the hours and inventory figures are right, and the total is within 5% of the inventory.
+- **Docs rebuilt for 0.4.0.** A new page on the database and its sources. `docs/requirements.txt` and `.readthedocs.yaml` added, as in the other GOBLIN packages; the pages with a copy of the source code are gone.
 - **Activity energy test** (`tests/activity_energy_test.py`): the worked dairy cow; every cohort by its own hours; always outdoors and always housed, for each grazing type; stabled hours count as housed; more time outdoors means more grass eaten; the three coefficients and their source.
 - **Upstream PO4e test** (`tests/upstream_po4_test.py`): the worked case; the PO4e and CO2e totals each the sum of their own parts, with diesel and electricity; the electricity row equal to the workbook's.
 - **Fertiliser upstream unit test** (`tests/fertiliser_upstream_unit_test.py`): the worked case; the P and K conversions against the Teagasc appendix; each footprint the sum of its parts with the oxide conversion; P lost to water still read as P.

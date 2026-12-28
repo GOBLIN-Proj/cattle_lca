@@ -1,20 +1,30 @@
-:py:mod:`cattle_lca.database`
-=============================
+cattle_lca.database
+===================
 
 .. py:module:: cattle_lca.database
 
 
-Package Contents
-----------------
+Attributes
+----------
+
+.. autoapisummary::
+
+   cattle_lca.database.DATABASE_FILE
 
 
 Functions
-~~~~~~~~~
+---------
 
 .. autoapisummary::
 
    cattle_lca.database.get_local_dir
 
+
+Package Contents
+----------------
+
+.. py:data:: DATABASE_FILE
+   :value: 'cattle_database_0.4.0.db'
 
 
 .. py:function:: get_local_dir()

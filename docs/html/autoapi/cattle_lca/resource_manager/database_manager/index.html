@@ -1,25 +1,23 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cattle_lca.resource_manager.database_manager &mdash; Cattle LCA 0.3.1 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=eafc0fe6" />
+  <title>cattle_lca.resource_manager.database_manager &mdash; Cattle LCA 0.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../../../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=4621528c"></script>
-        <script src="../../../../_static/doctools.js?v=888ff710"></script>
-        <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=6c02275b"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
@@ -48,15 +46,16 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../../INSTALLATION.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../data_sources.html">The package database and its sources</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../CONTRIBUTING.html">Contributing</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../../index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca</span></code></a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#subpackages">Subpackages</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="../../database/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.database</span></code></a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.resource_manager</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">cattle_lca</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../database/index.html">cattle_lca.database</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../lca/index.html">cattle_lca.lca</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">cattle_lca.resource_manager</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../index.html#submodules">Submodules</a></li>
 </ul>
 </li>
 </ul>
@@ -78,9 +77,9 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
-          <li class="breadcrumb-item"><a href="../../index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca</span></code></a></li>
-          <li class="breadcrumb-item"><a href="../index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.resource_manager</span></code></a></li>
-      <li class="breadcrumb-item active"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.resource_manager.database_manager</span></code></li>
+          <li class="breadcrumb-item"><a href="../../index.html">cattle_lca</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">cattle_lca.resource_manager</a></li>
+      <li class="breadcrumb-item active">cattle_lca.resource_manager.database_manager</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../../_sources/autoapi/cattle_lca/resource_manager/database_manager/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -91,15 +90,11 @@
            <div itemprop="articleBody">
              
   <section id="module-cattle_lca.resource_manager.database_manager">
-<span id="cattle-lca-resource-manager-database-manager"></span><h1><a class="reference internal" href="#module-cattle_lca.resource_manager.database_manager" title="cattle_lca.resource_manager.database_manager"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.resource_manager.database_manager</span></code></a><a class="headerlink" href="#module-cattle_lca.resource_manager.database_manager" title="Link to this heading"></a></h1>
-<section id="database-manager-module">
+<span id="cattle-lca-resource-manager-database-manager"></span><h1>cattle_lca.resource_manager.database_manager<a class="headerlink" href="#module-cattle_lca.resource_manager.database_manager" title="Link to this heading"></a></h1>
 <p>This module contains the DataManager class, which is responsible for handling the retrieval of country-specific and generic data
 from the SQL database for use in lifecycle assessment calculations.</p>
-</section>
-<section id="module-contents">
-<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
 <section id="classes">
-<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.database_manager.DataManager" title="cattle_lca.resource_manager.database_manager.DataManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataManager</span></code></a></p></td>
@@ -107,89 +102,52 @@ from the SQL database for use in lifecycle assessment calculations.</p>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.database_manager.</span></span><span class="sig-name descname"><span class="pre">DataManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ef_country</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager" title="Link to this definition"></a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.database_manager.</span></span><span class="sig-name descname"><span class="pre">DataManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ef_country</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager" title="Link to this definition"></a></dt>
 <dd><p>DataManager handles the retrieval of country-specific and generic data from the SQL database for use in lifecycle assessment calculations.
 It utilizes SQLAlchemy for database connection and operations.
 The data is returned as Pandas DataFrames for easy manipulation and access within the Python ecosystem.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>database_dir</strong> (<em>str</em>) – Directory where the SQL database is stored.</p></li>
+<li><p><strong>engine</strong> (<em>sqa.engine.Engine</em>) – SQLAlchemy engine instance for connecting to the database.</p></li>
+<li><p><strong>ef_country</strong> (<em>str</em>) – The country identifier used to retrieve country-specific data.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ef_country</strong> (<em>str</em>) – A string representing the country for which the data is to be loaded. It is used to filter the data in country-specific tables.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>data_engine_creator(): Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.
+grass_data(index=None): Retrieves grass-related data from the database. Optional index parameter sets a column as DataFrame index.
+upstream_data(index=None): Retrieves upstream (pre-farm gate inputs and processes) data. Optional index parameter for DataFrame indexing.
+emissions_factor_data(index=None): Fetches emissions factors specific to the set country. Can set an index column if provided.
+concentrate_data(index=None): Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.
+animal_features_data(index=None): Collects data related to the features of various animal types, filtered by country. Indexing option available.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.database_dir">
 <span class="sig-name descname"><span class="pre">database_dir</span></span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.database_dir" title="Link to this definition"></a></dt>
-<dd><p>Directory where the SQL database is stored.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
+<dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.engine">
-<span class="sig-name descname"><span class="pre">engine</span></span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.engine" title="Link to this definition"></a></dt>
-<dd><p>SQLAlchemy engine instance for connecting to the database.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>sqa.engine.Engine</p>
-</dd>
-</dl>
-</dd></dl>
+<span class="sig-name descname"><span class="pre">engine</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.engine" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.ef_country">
 <span class="sig-name descname"><span class="pre">ef_country</span></span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.ef_country" title="Link to this definition"></a></dt>
-<dd><p>The country identifier used to retrieve country-specific data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ef_country</strong> (<em>str</em>) – A string representing the country for which the data is to be loaded. It is used to filter the data in country-specific tables.</p>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.data_engine_creater">
-<span class="sig-name descname"><span class="pre">data_engine_creater</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.data_engine_creater"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.data_engine_creater" title="Link to this definition"></a></dt>
-<dd><p>Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.</p>
-</dd></dl>
+<dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.grass_data">
-<span class="sig-name descname"><span class="pre">grass_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.grass_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.grass_data" title="Link to this definition"></a></dt>
-<dd><p>Retrieves grass-related data from the database. Optional index parameter sets a column as DataFrame index.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.upstream_data">
-<span class="sig-name descname"><span class="pre">upstream_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.upstream_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.upstream_data" title="Link to this definition"></a></dt>
-<dd><p>Retrieves upstream (pre-farm gate inputs and processes) data. Optional index parameter for DataFrame indexing.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.emissions_factor_data">
-<span class="sig-name descname"><span class="pre">emissions_factor_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.emissions_factor_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.emissions_factor_data" title="Link to this definition"></a></dt>
-<dd><p>Fetches emissions factors specific to the set country. Can set an index column if provided.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.concentrate_data">
-<span class="sig-name descname"><span class="pre">concentrate_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.concentrate_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.concentrate_data" title="Link to this definition"></a></dt>
-<dd><p>Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.animal_features_data">
-<span class="sig-name descname"><span class="pre">animal_features_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.animal_features_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.animal_features_data" title="Link to this definition"></a></dt>
-<dd><p>Collects data related to the features of various animal types, filtered by country. Indexing option available.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="id0">
-<span class="sig-name descname"><span class="pre">data_engine_creater</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.data_engine_creater"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.data_engine_creator">
+<span class="sig-name descname"><span class="pre">data_engine_creator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.data_engine_creator" title="Link to this definition"></a></dt>
 <dd><p>Initializes and returns a SQLAlchemy engine connected to the local cattle LCA database.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -202,8 +160,30 @@ The data is returned as Pandas DataFrames for easy manipulation and access withi
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id1">
-<span class="sig-name descname"><span class="pre">grass_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.grass_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager._read">
+<span class="sig-name descname"><span class="pre">_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">by_country</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager._read" title="Link to this definition"></a></dt>
+<dd><p>Reads one table of the database. The country is passed beside the SQL text as a bound parameter. A table name
+cannot be bound in SQL, so it always comes from this class, never from the caller’s input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>table</strong> (<em>str</em>) – The table to read.</p></li>
+<li><p><strong>by_country</strong> (<em>bool</em>) – Whether to keep only the rows of this object’s country.</p></li>
+<li><p><strong>index</strong> (<em>str</em>) – The column to use as the DataFrame index.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The table.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.grass_data">
+<span class="sig-name descname"><span class="pre">grass_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.grass_data" title="Link to this definition"></a></dt>
 <dd><p>Retrieves grass-related data from the database. Optional index parameter sets a column as DataFrame index.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -219,8 +199,8 @@ The data is returned as Pandas DataFrames for easy manipulation and access withi
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id2">
-<span class="sig-name descname"><span class="pre">upstream_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.upstream_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.upstream_data">
+<span class="sig-name descname"><span class="pre">upstream_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.upstream_data" title="Link to this definition"></a></dt>
 <dd><p>Retrieves upstream (pre-farm gate inputs and processes) data. Optional index parameter for DataFrame indexing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -236,8 +216,8 @@ The data is returned as Pandas DataFrames for easy manipulation and access withi
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id3">
-<span class="sig-name descname"><span class="pre">emissions_factor_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.emissions_factor_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.emissions_factor_data">
+<span class="sig-name descname"><span class="pre">emissions_factor_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.emissions_factor_data" title="Link to this definition"></a></dt>
 <dd><p>Fetches emissions factors specific to the set country. Can set an index column if provided.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -253,8 +233,161 @@ The data is returned as Pandas DataFrames for easy manipulation and access withi
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id4">
-<span class="sig-name descname"><span class="pre">concentrate_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.concentrate_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.characterisation_factors_data">
+<span class="sig-name descname"><span class="pre">characterisation_factors_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.characterisation_factors_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves a characterisation factor table: the weights that turn an emission into an impact score,
+kept apart from the emission factors. One row per factor (category, flow, compartment, unit, value),
+each with its status and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>method</strong> (<em>str</em>) – “cml” (CML, kg PO4e) or “ef31” (JRC Environmental Footprint 3.1).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The factors of that method.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.methane_conversion_factors_data">
+<span class="sig-name descname"><span class="pre">methane_conversion_factors_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.methane_conversion_factors_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the shares of feed energy lost as enteric CH4 (Ym, IPCC 2019 Table 10.12), one row per animal group,
+milk level and diet, each with its status and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The factors of the country.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.manure_storage_n2o_factors_data">
+<span class="sig-name descname"><span class="pre">manure_storage_n2o_factors_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.manure_storage_n2o_factors_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the direct N2O factors of stored manure, one row per manure store and cohort, each with its status
+and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The factors of the country.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.manure_storage_nh3_factors_data">
+<span class="sig-name descname"><span class="pre">manure_storage_nh3_factors_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.manure_storage_nh3_factors_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the ammonia factors of the house and the store, one row per manure store and cohort, each with its
+status and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The factors of the country.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.manure_spreading_nh3_factors_data">
+<span class="sig-name descname"><span class="pre">manure_spreading_nh3_factors_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.manure_spreading_nh3_factors_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the ammonia factors of spreading, one row per spreading method and cohort, each with its status
+and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The factors of the country.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.manure_store_names_data">
+<span class="sig-name descname"><span class="pre">manure_store_names_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.manure_store_names_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the old names of manure stores and the names that replace them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One row per old name.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.volatile_solids_feeds_data">
+<span class="sig-name descname"><span class="pre">volatile_solids_feeds_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.volatile_solids_feeds_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the feeds used for volatile solids (O’Mara 2006): gross energy, organic matter content and
+organic matter digestibility, one row per feed and animal group, each with its status and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The feeds of the country.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.feed_nutrition_data">
+<span class="sig-name descname"><span class="pre">feed_nutrition_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.feed_nutrition_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the feeds used in Ireland (Teagasc): protein, energy and fibre, one row per feed, each with its
+status and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The feeds of the country.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.p_excretion_by_cohort_data">
+<span class="sig-name descname"><span class="pre">p_excretion_by_cohort_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.p_excretion_by_cohort_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the phosphorus excreted per head per year by cattle cohort (dairy cows by milk band), each row with
+its status and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The P excretion rates of the country.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.concentrate_by_cohort_data">
+<span class="sig-name descname"><span class="pre">concentrate_by_cohort_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.concentrate_by_cohort_data" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the concentrate each cattle cohort eats (dairy or beef) and its crude protein, one row per cohort,
+each with its status and source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The concentrate of each cohort of the country.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.concentrate_data">
+<span class="sig-name descname"><span class="pre">concentrate_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.concentrate_data" title="Link to this definition"></a></dt>
 <dd><p>Gathers data regarding animal feed concentrates. Optional indexing with the index parameter.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -270,8 +403,8 @@ The data is returned as Pandas DataFrames for easy manipulation and access withi
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id5">
-<span class="sig-name descname"><span class="pre">animal_features_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/database_manager.html#DataManager.animal_features_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.database_manager.DataManager.animal_features_data">
+<span class="sig-name descname"><span class="pre">animal_features_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.database_manager.DataManager.animal_features_data" title="Link to this definition"></a></dt>
 <dd><p>Collects data related to the features of various animal types, filtered by country. Indexing option available.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -288,7 +421,6 @@ The data is returned as Pandas DataFrames for easy manipulation and access withi
 
 </dd></dl>
 
-</section>
 </section>
 </section>
 

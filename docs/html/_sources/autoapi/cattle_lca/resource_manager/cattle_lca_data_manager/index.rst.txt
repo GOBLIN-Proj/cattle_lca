@@ -1,5 +1,5 @@
-:py:mod:`cattle_lca.resource_manager.cattle_lca_data_manager`
-=============================================================
+cattle_lca.resource_manager.cattle_lca_data_manager
+===================================================
 
 .. py:module:: cattle_lca.resource_manager.cattle_lca_data_manager
 
@@ -16,21 +16,43 @@
 
 
 
-Module Contents
----------------
+Attributes
+----------
+
+.. autoapisummary::
+
+   cattle_lca.resource_manager.cattle_lca_data_manager._EVERY_COHORT
+   cattle_lca.resource_manager.cattle_lca_data_manager._COW
+   cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_FEMALE
+   cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_MALE
+   cattle_lca.resource_manager.cattle_lca_data_manager._BULL
+   cattle_lca.resource_manager.cattle_lca_data_manager._COHORTS
+
 
 Classes
-~~~~~~~
+-------
 
 .. autoapisummary::
 
    cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager
 
 
+Module Contents
+---------------
 
+.. py:data:: _EVERY_COHORT
+
+.. py:data:: _COW
+
+.. py:data:: _YOUNG_FEMALE
+
+.. py:data:: _YOUNG_MALE
+
+.. py:data:: _BULL
+
+.. py:data:: _COHORTS
 
 .. py:class:: LCADataManager(ef_country)
-
 
    The LCADataManager class is responsible for aggregating and managing all data relevant to the life cycle assessment (LCA) of
    cattle within a specified region (Ireland). It consolidates emissions factors, animal characteristics, and other environmental
@@ -46,62 +68,36 @@ Classes
    such as greenhouse gas emissions, energy use, and nutrient balances. This supports the development of sustainable cattle farming practices
    by providing the necessary data to assess environmental impacts and identify areas for improvement.
 
-   .. attribute:: loader_class
+   :ivar loader_class: An instance of the Loader class to load country-specific emissions factors and animal features.
+   :vartype loader_class: Loader
+   :ivar cohorts_data: For each cattle cohort, the database column of each parameter: {cohort: {parameter: column}}.
+   :vartype cohorts_data: dict
+   :ivar grazing_type: For each feeding situation, the database column of its activity coefficient.
+   :vartype grazing_type: dict
+   :ivar milk_density: The average density of milk, critical for various calculations in LCA.
+   :vartype milk_density: float
+   :ivar storage_MCF: For each manure store, the database column of its methane conversion factor (MCF).
 
-      An instance of the Loader class to load country-specific emissions factors and animal features.
-
-      :type: Loader
-
-   .. attribute:: cohorts_data
-
-      A comprehensive dictionary containing various parameters for different cattle cohorts.
-
-      :type: dict
-
-   .. attribute:: grazing_type
-
-      Emissions factors associated with different types of grazing environments.
-
-      :type: dict
-
-   .. attribute:: milk_density
-
-      The average density of milk, critical for various calculations in LCA.
-
-      :type: float
-
-   .. attribute:: fat
-
-      The average fat percentage in milk.
-
-      :type: float
-
-   .. attribute:: storage_TAN
-
-      Total Ammonia Nitrogen (TAN) factors for different manure storage types.
-
-      :type: dict
-
-   .. attribute:: storage_MCF
-
-      Methane Conversion Factors (MCF) applicable to different storage scenarios.
-
-      :type: dict
-
-   .. attribute:: storage_N2O
-
-      Nitrous Oxide (N2O) emissions factors for varying manure storage types.
-
-      :type: dict
-
-   .. attribute:: daily_spreading
-
-      Ammonia emissions factors for different manure spreading practices.
-
-      :type: dict
+   :vartype storage_MCF: dict
 
    :param ef_country: A country identifier used to load specific datasets applicable to the given region.
    :type ef_country: str
+
+
+   .. py:attribute:: loader_class
+
+
+   .. py:attribute:: cohorts_data
+
+
+   .. py:attribute:: grazing_type
+
+
+   .. py:attribute:: milk_density
+
+
+   .. py:attribute:: storage_MCF
+
 
    .. py:method:: mature_weight_average()
 
@@ -109,6 +105,7 @@ Classes
 
       :returns: The average mature weight of dairy and suckler cows.
       :rtype: float
+
 
 
    .. py:method:: get_cohort_keys()
@@ -119,17 +116,19 @@ Classes
       :rtype: list
 
 
+
    .. py:method:: get_cohort_parameter(cohort, parameter)
 
-      Retrieves a specific parameter value for a given cattle cohort.
+      Gives the value of one parameter for a cattle cohort.
 
-      :param cohort: The name of the cattle cohort.
+      :param cohort: The name of the cattle cohort, for example "bulls".
       :type cohort: str
-      :param parameter: The parameter to retrieve from the cohort data.
+      :param parameter: The name of the parameter, for example "growth".
       :type parameter: str
 
-      :returns: The value of the requested parameter for the specified cohort.
-      :rtype: Various
+      :returns: The value; for "gender", the word. None for "pregnancy" of cohorts that are not cows.
+      :rtype: float
+
 
 
    .. py:method:: get_grazing_type(grazing_type)
@@ -143,6 +142,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_milk_density()
 
       Retrieves the density of milk.
@@ -151,23 +151,305 @@ Classes
       :rtype: float
 
 
-   .. py:method:: get_fat()
 
-      Retrieves the fat content of milk.
+   .. py:method:: get_milk_protein_percent(cohort)
 
-      :returns: The fat content of milk as a percentage.
+      Retrieves the default milk protein content, used when an animal has no milk_protein input.
+
+      :param cohort: The cohort. Suckler cows have their own value; any other cohort gets the dairy value.
+      :type cohort: str
+
+      :returns: Milk protein content (% of milk). Dairy: Annex 3.3 Table 3.3.J (ii), 2020; suckler: O'Mara (2006).
       :rtype: float
 
 
-   .. py:method:: get_concentrate_digestibility(con_type)
 
-      Retrieves the dry matter digestibility of a concentrate type.
+   .. py:method:: get_milk_fat_percent(cohort)
+
+      Retrieves the default milk fat content, used when an animal has no milk_fat input.
+
+      :param cohort: The cohort. Suckler cows have their own value; any other cohort gets the dairy value.
+      :type cohort: str
+
+      :returns: Milk fat content (% of milk). Dairy: NID 2026 Annex 3.3 Table 3.3.J (ii), 2020; suckler: O'Mara (2006).
+      :rtype: float
+
+
+
+   .. py:method:: get_prp_n2o_cattle_urine()
+
+      Retrieves: EF3, direct N2O from urine N deposited by grazing cattle (kg N2O-N (kg N)-1); NID 2026 Table 5.6, p. 183 (Krol et al. 2016).
+
+      :returns: The value.
+      :rtype: float
+
+
+
+   .. py:method:: get_prp_n2o_cattle_dung()
+
+      Retrieves: EF3, direct N2O from dung N deposited by grazing cattle (kg N2O-N (kg N)-1); NID 2026 Table 5.6, p. 183 (Krol et al. 2016).
+
+      :returns: The value.
+      :rtype: float
+
+
+
+   .. py:method:: get_nex_dung_n_per_kg_dmi_dairy()
+
+      Retrieves: Dairy cows: N in dung per kg dry matter eaten (kg N (kg DM)-1); NID 2026 Annex 3.3.E, p. 366 (Burke et al. 2008).
+
+      :returns: The value.
+      :rtype: float
+
+
+
+   .. py:method:: get_nex_urine_share_diet_n_slope()
+
+      Retrieves: Other cattle: urine share of N excreted = slope x % N in diet + intercept ((% N in diet)-1); NID 2026 Annex 3.3.E, p. 366 (De Prado et al. 2006).
+
+      :returns: The value.
+      :rtype: float
+
+
+
+   .. py:method:: get_nex_urine_share_intercept()
+
+      Retrieves: Other cattle: urine share of N excreted = slope x % N in diet + intercept (dimensionless); NID 2026 Annex 3.3.E, p. 366 (De Prado et al. 2006).
+
+      :returns: The value.
+      :rtype: float
+
+
+
+   .. py:method:: get_nex_gross_energy_per_kg_dm()
+
+      Retrieves the gross energy per kg dietary dry matter used for N intake (NID 2026 Annex 3.3.E, Eq 10.32).
+
+      :returns: MJ per kg dry matter.
+      :rtype: float
+
+
+
+   .. py:method:: get_nex_protein_to_n()
+
+      Retrieves the conversion from protein to N (NID 2026 Annex 3.3.E, Eq 10.32 and 10.33).
+
+      :returns: kg protein per kg N.
+      :rtype: float
+
+
+
+   .. py:method:: get_nex_milk_protein_to_n()
+
+      Retrieves the conversion from milk protein to milk N (NID 2026 Annex 3.3.E, Eq 10.33).
+
+      :returns: kg protein per kg N.
+      :rtype: float
+
+
+
+   .. py:method:: get_nex_gain_protein_coefficients()
+
+      Retrieves the constants a and b of the weight-gain protein term (a - b x NEg/WG), in g protein per kg gain
+      (NID 2026 Annex 3.3.E, Eq 10.33; NRC 1996 Eq 3-8).
+
+      :returns: (a, b).
+      :rtype: tuple
+
+
+
+   .. py:method:: get_rem_coefficients()
+
+      Retrieves the coefficients a, b, c, d of REM = a - b x DE + c x DE^2 - d / DE (IPCC Eq 10.14), powers of ten applied.
+
+      :returns: (a, b, c, d).
+      :rtype: tuple
+
+
+
+   .. py:method:: get_reg_coefficients()
+
+      Retrieves the coefficients a, b, c, d of REG = a - b x DE + c x DE^2 - d / DE (IPCC Eq 10.15), powers of ten applied.
+
+      :returns: (a, b, c, d).
+      :rtype: tuple
+
+
+
+   .. py:method:: get_metabolic_weight_exponent()
+
+      Retrieves the exponent on live weight (IPCC Eq 10.3) and on relative weight (Eq 10.6).
+
+      :returns: dimensionless.
+      :rtype: float
+
+
+
+   .. py:method:: get_neg_coefficients()
+
+      Retrieves the coefficient and the weight-gain exponent of net energy for growth (IPCC Eq 10.6).
+
+      :returns: (coefficient, exponent).
+      :rtype: tuple
+
+
+
+   .. py:method:: get_nel_coefficients()
+
+      Retrieves the constant and the milk fat coefficient of net energy for lactation (IPCC Eq 10.8).
+
+      :returns: (constant, fat coefficient), MJ per kg milk.
+      :rtype: tuple
+
+
+
+   .. py:method:: get_vs_urinary_energy_fraction()
+
+      Retrieves UE, the share of gross energy lost in urine (IPCC Eq 10.24).
+
+      :returns: fraction of GE.
+      :rtype: float
+
+
+
+   .. py:method:: get_vs_ash_fraction()
+
+      Retrieves ASH, the ash content of manure (IPCC Eq 10.24).
+
+      :returns: fraction of dry matter intake.
+      :rtype: float
+
+
+
+   .. py:method:: get_vs_gross_energy_per_kg_dm()
+
+      Retrieves the gross energy per kg dietary dry matter used for volatile solids (IPCC Eq 10.24).
+
+      :returns: MJ per kg dry matter.
+      :rtype: float
+
+
+
+   .. py:method:: get_manure_b0(cohort)
+
+      Retrieves B0, the maximum methane from manure (IPCC Eq 10.23): one value for dairy cows, one for all other
+      cattle.
+
+      :param cohort: The cohort name.
+      :type cohort: str
+
+      :returns: m3 CH4 per kg volatile solids.
+      :rtype: float
+
+
+
+   .. py:method:: get_methane_conversion_factor(cohort, milk_kg_per_year=0, diet=None)
+
+      Retrieves Ym, the share of feed energy lost as enteric CH4 (IPCC 2019 Table 10.12).
+
+      Dairy cows: by milk yield, with one value under, within and over the limits of the table. All other cattle: good
+      quality forage, whatever their milk.
+
+      :param cohort: The cohort name.
+      :type cohort: str
+      :param milk_kg_per_year: Milk per cow (kg a year); used for dairy cows only.
+      :type milk_kg_per_year: float
+      :param diet: A diet of the table other than the default, for example "low_quality_forage" (optional).
+      :type diet: str
+
+      :returns: fraction of gross energy.
+      :rtype: float
+
+
+
+   .. py:method:: get_volatile_solids_feed(feed, cohort)
+
+      Retrieves the values used for volatile solids of a feed eaten by a cohort (O'Mara 2006).
+
+      :param feed: "silage", "concentrate" or "grass".
+      :type feed: str
+      :param cohort: The cohort name; every cohort but dairy and suckler cows reads the "other_cattle" row.
+      :type cohort: str
+
+      :returns: (gross energy in MJ per kg dry matter, organic matter content, organic matter digestibility).
+      :rtype: tuple
+
+
+
+   .. py:method:: get_mcf_pasture()
+
+      Retrieves the methane conversion factor for dung deposited at pasture.
+
+      :returns: fraction.
+      :rtype: float
+
+
+
+   .. py:method:: get_tan_fraction_of_n()
+
+      Retrieves the ammoniacal N (TAN) share of N.
+
+      :returns: kg TAN per kg N.
+      :rtype: float
+
+
+
+   .. py:method:: get_ratio_n2_to_n2o_manure_storage()
+
+      Retrieves the N2 lost from stored manure per kg of its direct N2O. IPCC 2019 Refinement method (Eq 10.34b and
+      Table 10.23, both new in 2019; the 2006 Guidelines have no such factor).
+
+      :returns: kg N2-N (kg N2O-N)-1.
+      :rtype: float
+
+
+
+   .. py:method:: get_p_per_n_excreted()
+
+      Retrieves the workbook's 1.8/5 per kg N excreted. It is kg P2O5 per kg N (S.I. 605/2017, Schedule 2 Table 7),
+      not P; not used since 0.4.0 (see get_p_excreted_per_head).
+
+      :returns: kg P2O5 per kg N.
+      :rtype: float
+
+
+
+   .. py:method:: get_allocation_live_weight_energy()
+
+      Retrieves the energy in live weight sold, for milk / meat allocation.
+
+      :returns: MJ per kg live weight.
+      :rtype: float
+
+
+
+   .. py:method:: get_allocation_milk_energy()
+
+      Retrieves the energy in milk sold, for milk / meat allocation.
+
+      :returns: MJ per kg milk.
+      :rtype: float
+
+
+
+   .. py:method:: get_concentrate_dry_matter(con_type)
+
+      Retrieves the dry matter content of a concentrate type, % as fed (database column
+      ``con_dry_matter_digestibility``, which holds dry matter content despite its name).
 
       :param con_type: The type of concentrate.
       :type con_type: str
 
-      :returns: The dry matter digestibility of the specified concentrate type.
+      :returns: The dry matter content, % as fed.
       :rtype: float
+
+
+
+   .. py:method:: get_concentrate_digestibility(con_type)
+
+      Former name of :meth:`get_concentrate_dry_matter`, kept: it returns the dry matter content (% as fed), not a
+      digestibility. For the digestibility use :meth:`get_concentrate_digestible_energy`.
+
 
 
    .. py:method:: get_con_dry_matter_gross_energy(con_type)
@@ -181,6 +463,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_forage_digestibility(forage)
 
       Retrieves the dry matter digestibile energy proportion of gross energy of a forage type.
@@ -190,6 +473,7 @@ Classes
 
       :returns: The dry matter digestibile energy proportion of gross energy of the specified forage type.
       :rtype: float
+
 
 
    .. py:method:: get_grass_dry_matter_gross_energy(forage)
@@ -203,15 +487,35 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_grass_crude_protein(forage)
 
-      Retrieves the crude protein content of a forage type.
+      Retrieves the crude protein content of a forage type as it is grazed. irish_grass is Teagasc's grazed grass
+      (table feed_nutrition); every other type has its own value in grass_database.
 
       :param forage: The type of forage.
       :type forage: str
 
-      :returns: The crude protein content of the specified forage type.
+      :returns: The crude protein content of the specified forage type, % of dry matter.
       :rtype: float
+
+
+
+   .. py:method:: get_indoor_forage_crude_protein(forage, silage=None)
+
+      Retrieves the crude protein content of the forage eaten indoors: the silage named; otherwise the default silage
+      for irish_grass, and the forage's own protein for every other type.
+
+      :param forage: The type of forage.
+      :type forage: str
+      :param silage: The silage eaten indoors (optional).
+      :type silage: str
+
+      :returns: The crude protein content of the forage eaten indoors, % of dry matter.
+      :rtype: float
+
+      :raises KeyError: if the silage named is not in the table feed_nutrition.
+
 
 
    .. py:method:: get_concentrate_crude_protein(con_type)
@@ -225,59 +529,114 @@ Classes
       :rtype: float
 
 
-   .. py:method:: get_concentrate_digestable_energy(con_type)
 
-      Retrieves the digestible energy proprotion of gross energy available of a concentrate type.
+   .. py:method:: get_concentrate_crude_protein_by_cohort(cohort)
+
+      Retrieves the crude protein of the concentrate a cattle cohort eats when its input con_type is 'concentrate':
+      dairy concentrate for dairy cows and dairy-bred heifers, beef concentrate for every other cohort (table
+      concentrate_by_cohort).
+
+      :param cohort: The cohort.
+      :type cohort: str
+
+      :returns: The crude protein, % of dry matter, or None when the table has no row for the cohort.
+      :rtype: float
+
+
+
+   .. py:method:: get_concentrate_digestible_energy(con_type)
+
+      Retrieves the digestible share of the gross energy of a concentrate type (%).
 
       :param con_type: The type of concentrate.
       :type con_type: str
 
-      :returns: The digestible energy proportion of the specified concentrate type.
+      :returns: The digestible energy, % of gross energy.
       :rtype: float
 
 
-   .. py:method:: get_storage_TAN(storage_type)
 
-      Retrieves the emissions factor for TAN storage.
+   .. py:method:: get_concentrate_digestable_energy(con_type)
 
-      :param storage_type: The type of storage (e.g., 'tank solid', 'solid').
+      Deprecated misspelling of :meth:`get_concentrate_digestible_energy`, kept for one release.
+
+
+
+   .. py:method:: _store(storage_type)
+
+      Returns the current name of a manure store; an old name gives a DeprecationWarning.
+
+
+
+   .. py:method:: get_housing_NH3(storage_type, cohort)
+
+      Retrieves the ammonia factor of the house, for the manure store it goes with (a slurry house or a house on
+      straw). Ireland Informative Inventory Report 2026, section 5.2.1.
+
+      :param storage_type: The type of storage (e.g., 'tank_liquid_covered', 'cattle_nid_default').
       :type storage_type: str
+      :param cohort: The cohort name.
+      :type cohort: str
 
-      :returns: The emissions factor for the specified type of TAN storage.
+      :returns: kg NH3-N per kg ammoniacal N excreted in the house.
       :rtype: float
+
+
+
+   .. py:method:: get_storage_NH3(storage_type, cohort)
+
+      Retrieves the ammonia factor of a manure store. Ireland Informative Inventory Report 2026, section 5.2.1.
+
+      :param storage_type: The type of storage (e.g., 'tank_liquid_covered', 'cattle_nid_default').
+      :type storage_type: str
+      :param cohort: The cohort name.
+      :type cohort: str
+
+      :returns: kg NH3-N per kg ammoniacal N entering the store.
+      :rtype: float
+
 
 
    .. py:method:: get_storage_MCF(storage_type)
 
       Retrieves the emissions factor for MCF storage.
 
-      :param storage_type: The type of storage (e.g., 'tank solid', 'solid').
+      :param storage_type: The type of storage (e.g., 'tank_liquid_covered', 'solid').
       :type storage_type: str
 
-      :returns: The emissions factor for the specified type of MCF storage.
+      :returns: The methane conversion factor of the store (fraction).
       :rtype: float
 
 
-   .. py:method:: get_storage_N2O(storage_type)
 
-      Retrieves the emissions factor for N2O storage.
+   .. py:method:: get_storage_N2O(storage_type, cohort)
 
-      :param storage_type: The type of storage (e.g., 'tank solid', 'solid').
+      Retrieves the direct N2O factor of a manure store (IPCC 2019 Table 10.21), which applies to the N excreted
+      into it. The store 'cattle_nid_default' has its own factor for each cohort.
+
+      :param storage_type: The type of storage (e.g., 'tank_liquid_covered', 'cattle_nid_default').
       :type storage_type: str
+      :param cohort: The cohort name.
+      :type cohort: str
 
-      :returns: The emissions factor for the specified type of N2O storage.
+      :returns: kg N2O-N per kg N excreted into the store.
       :rtype: float
 
 
-   .. py:method:: get_daily_spreading(spreading_type)
 
-      Retrieves the emissions factor for daily spreading.
+   .. py:method:: get_daily_spreading(spreading_type, cohort)
 
-      :param spreading_type: The type of spreading (e.g., 'none', 'manure').
+      Retrieves the ammonia factor of a spreading method. Ireland Informative Inventory Report 2026, section 5.2.1.
+      The method 'cattle_nid_default' has its own factor for each cohort.
+
+      :param spreading_type: The type of spreading (e.g., 'broadcast', 'trailing shoe', 'cattle_nid_default').
       :type spreading_type: str
+      :param cohort: The cohort name.
+      :type cohort: str
 
-      :returns: The emissions factor for the specified type of daily spreading.
+      :returns: kg NH3-N per kg ammoniacal N spread.
       :rtype: float
+
 
 
    .. py:method:: get_ef_urea()
@@ -288,6 +647,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_ef_urea_abated()
 
       Retrieves the emissions factor for abated urea.
@@ -296,28 +656,59 @@ Classes
       :rtype: float
 
 
+
+   .. py:method:: _nh3_n_per_kg_n(g_nh3_per_kg_n)
+      :staticmethod:
+
+
+      kg NH3-N per kg N from a factor printed as g NH3 per kg N (IIR 2026 Annex E Table E.8).
+
+
+
+   .. py:method:: get_ef_fracGASF_urea()
+
+      Retrieves FracGASF for urea (IPCC 2019 Eq. 11.9), the share of urea N lost as NH3: kg NH3-N per kg N
+      applied (IIR 2026 Annex E Table E.8, 195 g NH3 per kg N, converted on read). NH3 only; NOx is not counted
+      (NID 2026 p. 185).
+
+      Before 0.4.0: ``get_ef_urea_to_nh3_and_nox`` (0.45, the UK model's maximum).
+
+      :returns: kg NH3-N (kg N)-1.
+      :rtype: float
+
+
+
+   .. py:method:: get_ef_fracGASF_urea_abated()
+
+      Retrieves FracGASF for protected (stabilised) urea (IPCC 2019 Eq. 11.9), the share of its N lost as NH3:
+      kg NH3-N per kg N applied (IIR 2026 Annex E Table E.8, 41.925 g NH3 per kg N, converted on read). NH3 only.
+
+      Before 0.4.0: ``get_ef_urea_abated_to_nh3_and_nox`` (0.09675).
+
+      :returns: kg NH3-N (kg N)-1.
+      :rtype: float
+
+
+
    .. py:method:: get_ef_urea_to_nh3_and_nox()
 
-      Retrieves the emissions factor for urea to NH3 and NOx.
+      Deprecated name (0.4.0) of :meth:`get_ef_fracGASF_urea`, kept for one release. NOx is not counted.
 
-      :returns: The emissions factor for urea to NH3 and NOx.
-      :rtype: float
 
 
    .. py:method:: get_ef_urea_abated_to_nh3_and_nox()
 
-      Retrieves the emissions factor for abated urea to NH3 and NOx.
-
-      :returns: The emissions factor for abated urea to NH3 and NOx.
-      :rtype: float
+      Deprecated name (0.4.0) of :meth:`get_ef_fracGASF_urea_abated`, kept for one release. NOx is not counted.
 
 
-   .. py:method:: get_ef_fration_leach_runoff()
+
+   .. py:method:: get_ef_fraction_leach_runoff()
 
       Retrieves the fraction of leaching and runoff.
 
       :returns: The fraction of leaching and runoff.
       :rtype: float
+
 
 
    .. py:method:: get_indirect_atmospheric_deposition()
@@ -328,12 +719,61 @@ Classes
       :rtype: float
 
 
+
+   .. py:method:: get_characterisation_factor_cml(category, flow, compartment)
+
+      Retrieves a CML characterisation factor (table characterisation_factors_cml), e.g.
+      ("eutrophication", "ammonia", "air") -> kg PO4e per kg NH3.
+
+      :returns: The factor.
+      :rtype: float
+
+
+
+   .. py:method:: get_characterisation_factor_ef31(category, flow, compartment)
+
+      Retrieves a JRC Environmental Footprint 3.1 characterisation factor (table characterisation_factors_ef31), e.g.
+      ("eutrophication_marine", "ammonia", "air") -> kg N eq per kg NH3 (Irish value where EF 3.1 has one).
+
+      :returns: The factor.
+      :rtype: float
+
+
+
+   .. py:method:: get_eutrophication_nh3()
+
+      Retrieves the eutrophication weight of NH3 emitted to air (kg PO4e per kg NH3).
+
+      :returns: The weight.
+      :rtype: float
+
+
+
+   .. py:method:: get_eutrophication_n_to_water()
+
+      Retrieves the eutrophication weight of N leached to water (kg PO4e per kg N).
+
+      :returns: The weight.
+      :rtype: float
+
+
+
+   .. py:method:: get_eutrophication_p_to_water()
+
+      Retrieves the eutrophication weight of P leached to water (kg PO4e per kg P).
+
+      :returns: The weight.
+      :rtype: float
+
+
+
    .. py:method:: get_indirect_leaching()
 
       Retrieves the emissions factor for indirect N2O from leaching and runoff.
 
       :returns: The emissions factor for indirect N2O from leaching and runoff.
       :rtype: float
+
 
 
    .. py:method:: get_ef_urea_co2()
@@ -344,12 +784,29 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_ef_lime_co2()
 
       Retrieves the emissions factor for CO2 from lime.
 
       :returns: The emissions factor for CO2 from lime.
       :rtype: float
+
+
+
+   .. py:method:: get_p_excreted_per_head(cohort, milk_kg_per_year=None)
+
+      Retrieves the phosphorus excreted per head per year (kg P), from the Nitrates Regulations, Schedule 2 Table 6
+      (S.I. 42/2025; table p_excretion_by_cohort). Dairy cows by band of milk yield.
+
+      :param cohort: The cohort.
+      :type cohort: str
+      :param milk_kg_per_year: Milk yield, kg a year (dairy cows).
+      :type milk_kg_per_year: float
+
+      :returns: kg P per head per year.
+      :rtype: float
+
 
 
    .. py:method:: get_frac_p_leach()
@@ -360,6 +817,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_ef_AN_fertiliser()
 
       Retrieves the emissions factor for ammonium nitrate fertiliser.
@@ -368,12 +826,23 @@ Classes
       :rtype: float
 
 
+
+   .. py:method:: get_ef_fracGASF_AN_fertiliser()
+
+      Retrieves FracGASF for CAN and other non-urea fertiliser (IPCC 2019 Eq. 11.9), the share of their N lost as
+      NH3: kg NH3-N per kg N applied (IIR 2026 Annex E Table E.8, 24 g NH3 per kg N, converted on read). NH3 only.
+
+      Before 0.4.0: ``get_ef_AN_fertiliser_to_nh3_and_nox`` (0.02).
+
+      :returns: kg NH3-N (kg N)-1.
+      :rtype: float
+
+
+
    .. py:method:: get_ef_AN_fertiliser_to_nh3_and_nox()
 
-      Retrieves the emissions factor for ammonium nitrate fertiliser to NH3 and NOx.
+      Deprecated name (0.4.0) of :meth:`get_ef_fracGASF_AN_fertiliser`, kept for one release. NOx is not counted.
 
-      :returns: The emissions factor for ammonium nitrate fertiliser to NH3 and NOx.
-      :rtype: float
 
 
    .. py:method:: get_upstream_diesel_co2e_indirect()
@@ -384,12 +853,14 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_diesel_co2e_direct()
 
       Retrieves the upstream emissions co2e factor for diesel (direct).
 
       :returns: The upstream emissions co2e factor for diesel (direct).
       :rtype: float
+
 
 
    .. py:method:: get_upstream_diesel_po4e_indirect()
@@ -400,12 +871,14 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_diesel_po4e_direct()
 
       Retrieves the upstream emissions po4e factor for diesel (direct).
 
       :returns: The upstream emissions po4e factor for diesel (direct).
       :rtype: float
+
 
 
    .. py:method:: get_upstream_electricity_co2e()
@@ -416,12 +889,14 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_electricity_po4e()
 
       Retrieves the upstream emissions po4e factor for electricity.
 
       :returns: The upstream emissions po4e factor for electricity.
       :rtype: float
+
 
 
    .. py:method:: get_upstream_AN_fertiliser_co2e()
@@ -432,12 +907,14 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_urea_fertiliser_co2e()
 
       Retrieves the upstream emissions co2e factor for urea fertiliser.
 
       :returns: The upstream emissions co2e factor for urea fertiliser.
       :rtype: float
+
 
 
    .. py:method:: get_upstream_triple_phosphate_co2e()
@@ -448,12 +925,14 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_potassium_chloride_co2e()
 
       Retrieves the upstream emissions co2e factor for potassium chloride.
 
       :returns: The upstream emissions co2e factor for potassium chloride.
       :rtype: float
+
 
 
    .. py:method:: get_upstream_lime_co2e()
@@ -464,12 +943,14 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_AN_fertiliser_po4e()
 
       Retrieves the upstream emissions po4e factor for ammonium nitrate fertiliser.
 
       :returns: The upstream emissions po4e factor for ammonium nitrate fertiliser.
       :rtype: float
+
 
 
    .. py:method:: get_upstream_urea_fertiliser_po4e()
@@ -480,12 +961,14 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_triple_phosphate_po4e()
 
       Retrieves the upstream emissions po4e factor for triple superphosphate.
 
       :returns: The upstream emissions po4e factor for triple superphosphate.
       :rtype: float
+
 
 
    .. py:method:: get_upstream_potassium_chloride_po4e()
@@ -496,6 +979,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_lime_po4e()
 
       Retrieves the upstream emissions po4e factor for lime.
@@ -504,12 +988,14 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_upstream_concentrate_co2e(con_type)
 
       Retrieves the upstream emissions co2e factor for concentrate.
 
       :returns: The upstream emissions co2e factor for concentrate.
       :rtype: float
+
 
 
    .. py:method:: get_upstream_concentrate_po4e(con_type)

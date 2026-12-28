@@ -1,5 +1,5 @@
-:py:mod:`cattle_lca.resource_manager.animal_data`
-=================================================
+cattle_lca.resource_manager.animal_data
+=======================================
 
 .. py:module:: cattle_lca.resource_manager.animal_data
 
@@ -12,21 +12,18 @@
 
 
 
-Module Contents
----------------
-
 Classes
-~~~~~~~
+-------
 
 .. autoapisummary::
 
    cattle_lca.resource_manager.animal_data.AnimalData
 
 
-
+Module Contents
+---------------
 
 .. py:class:: AnimalData
-
 
    The AnimalData class provides static methods to access various attributes related to an animal's characteristics and management practices
    within a farming operation. This class is designed to facilitate the extraction of specific data from animal objects,
@@ -35,85 +32,32 @@ Classes
    Each method in this class is a static method, meaning it can be called without creating an instance of the class.
    These methods are intended to work with animal objects that contain attributes such as concentrate amount, forage type, cohort, and more.
 
-   .. method:: get_animal_concentrate_amount(animal)
+   .. rubric:: Notes
 
-      Returns the amount of concentrate feed consumed by the animal.
+   get_animal_concentrate_amount(animal): Returns the amount of concentrate feed consumed by the animal.
+   get_animal_concentrate_type(animal): Returns the type of concentrate feed consumed by the animal.
+   get_animal_forage(animal): Returns the type of forage consumed by the animal.
+   get_animal_cohort(animal): Returns the cohort category to which the animal belongs.
+   get_animal_population(animal): Returns the population count of the animal's group.
+   get_animal_weight(animal): Returns the weight of the animal.
+   get_animal_daily_milk(animal): Returns the daily milk yield of the animal, if applicable.
+   get_animal_year(animal): Returns the year associated with the animal data.
+   get_animal_grazing(animal): Returns the grazing management practice for the animal.
+   get_animal_t_outdoors(animal): Returns the time spent outdoors by the animal.
+   get_animal_t_indoors(animal): Returns the time spent indoors by the animal.
+   get_animal_sold(animal): Returns the number of animals sold from this group.
+   get_animal_bought(animal): Returns the number of animals bought into this group.
+   get_animal_t_stabled(animal): Returns the time the animal is stabled.
+   get_animal_mm_storage(animal): Returns the manure management storage type used for the animal.
+   get_animal_daily_spreading(animal): Returns the type of daily spreading practice used for manure management.
+   get_animal_wool(animal): Returns the amount of wool produced by the animal, if applicable.
+   get_animal_ef_country(animal): Returns the country for which environmental factor data should be used.
+   get_animal_farm_id(animal): Returns the identification number of the farm where the animal is raised.
 
-   .. method:: get_animal_concentrate_type(animal)
-
-      Returns the type of concentrate feed consumed by the animal.
-
-   .. method:: get_animal_forage(animal)
-
-      Returns the type of forage consumed by the animal.
-
-   .. method:: get_animal_cohort(animal)
-
-      Returns the cohort category to which the animal belongs.
-
-   .. method:: get_animal_population(animal)
-
-      Returns the population count of the animal's group.
-
-   .. method:: get_animal_weight(animal)
-
-      Returns the weight of the animal.
-
-   .. method:: get_animal_daily_milk(animal)
-
-      Returns the daily milk yield of the animal, if applicable.
-
-   .. method:: get_animal_year(animal)
-
-      Returns the year associated with the animal data.
-
-   .. method:: get_animal_grazing(animal)
-
-      Returns the grazing management practice for the animal.
-
-   .. method:: get_animal_t_outdoors(animal)
-
-      Returns the time spent outdoors by the animal.
-
-   .. method:: get_animal_t_indoors(animal)
-
-      Returns the time spent indoors by the animal.
-
-   .. method:: get_animal_sold(animal)
-
-      Returns the number of animals sold from this group.
-
-   .. method:: get_animal_bought(animal)
-
-      Returns the number of animals bought into this group.
-
-   .. method:: get_animal_t_stabled(animal)
-
-      Returns the time the animal is stabled.
-
-   .. method:: get_animal_mm_storage(animal)
-
-      Returns the manure management storage type used for the animal.
-
-   .. method:: get_animal_daily_spreading(animal)
-
-      Returns the type of daily spreading practice used for manure management.
-
-   .. method:: get_animal_wool(animal)
-
-      Returns the amount of wool produced by the animal, if applicable.
-
-   .. method:: get_animal_ef_country(animal)
-
-      Returns the country for which environmental factor data should be used.
-
-   .. method:: get_animal_farm_id(animal)
-
-      Returns the identification number of the farm where the animal is raised.
-      
 
    .. py:method:: get_animal_concentrate_amount(animal)
       :staticmethod:
+
 
       Returns the amount of concentrate feed consumed by the animal.
 
@@ -124,8 +68,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_concentrate_type(animal)
       :staticmethod:
+
 
       Returns the type of concentrate feed consumed by the animal.
 
@@ -136,8 +82,10 @@ Classes
       :rtype: str
 
 
+
    .. py:method:: get_animal_forage(animal)
       :staticmethod:
+
 
       Returns the type of forage consumed by the animal.
 
@@ -148,8 +96,10 @@ Classes
       :rtype: str
 
 
+
    .. py:method:: get_animal_cohort(animal)
       :staticmethod:
+
 
       Returns the cohort category to which the animal belongs.
 
@@ -160,8 +110,10 @@ Classes
       :rtype: str
 
 
+
    .. py:method:: get_animal_population(animal)
       :staticmethod:
+
 
       Returns the population count of the animal's group.
 
@@ -172,8 +124,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_weight(animal)
       :staticmethod:
+
 
       Returns the weight of the animal.
 
@@ -184,8 +138,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_daily_milk(animal)
       :staticmethod:
+
 
       Returns the daily milk yield of the animal.
 
@@ -196,8 +152,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_year(animal)
       :staticmethod:
+
 
       Returns the year associated with the animal data.
 
@@ -208,8 +166,10 @@ Classes
       :rtype: int
 
 
+
    .. py:method:: get_animal_grazing(animal)
       :staticmethod:
+
 
       Returns the grazing management practice for the animal.
 
@@ -220,8 +180,10 @@ Classes
       :rtype: str
 
 
+
    .. py:method:: get_animal_t_outdoors(animal)
       :staticmethod:
+
 
       Returns the time spent outdoors by the animal.
 
@@ -232,8 +194,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_t_indoors(animal)
       :staticmethod:
+
 
       Returns the time spent indoors by the animal.
 
@@ -244,8 +208,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_sold(animal)
       :staticmethod:
+
 
       Returns the number of animals sold from this group.
 
@@ -256,8 +222,10 @@ Classes
       :rtype: int
 
 
+
    .. py:method:: get_animal_bought(animal)
       :staticmethod:
+
 
       Returns the number of animals bought into this group.
 
@@ -268,8 +236,10 @@ Classes
       :rtype: int
 
 
+
    .. py:method:: get_animal_t_stabled(animal)
       :staticmethod:
+
 
       Returns the time the animal is stabled.
 
@@ -280,8 +250,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_mm_storage(animal)
       :staticmethod:
+
 
       Returns the manure management storage type used for the animal.
 
@@ -292,8 +264,10 @@ Classes
       :rtype: str
 
 
+
    .. py:method:: get_animal_daily_spreading(animal)
       :staticmethod:
+
 
       Returns the type of daily spreading
 
@@ -304,8 +278,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_wool(animal)
       :staticmethod:
+
 
       Returns the amount of wool produced by the animal.
 
@@ -318,8 +294,10 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: get_animal_ef_country(animal)
       :staticmethod:
+
 
       Returns the country for which environmental factor data should be used.
 
@@ -330,8 +308,10 @@ Classes
       :rtype: str
 
 
+
    .. py:method:: get_animal_farm_id(animal)
       :staticmethod:
+
 
       Returns the identification number.
 

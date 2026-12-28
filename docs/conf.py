@@ -9,7 +9,7 @@
 project = 'Cattle LCA'
 copyright = '2024, Colm Duffy'
 author = 'Colm Duffy'
-release = '0.3.1'
+release = '0.4.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -24,7 +24,7 @@ extensions = [
 ]
 
 templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+exclude_patterns = ['_build', 'html', 'index.html', 'requirements.txt', 'Thumbs.db', '.DS_Store']
 
 
 
@@ -33,3 +33,7 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 autoapi_dirs = ["../src/cattle_lca"]  # location to parse for API reference
 html_theme = "sphinx_rtd_theme"
 html_static_path = ["_static"]
+# Class docstrings list their attributes and methods; AutoAPI documents them too. Render those sections as fields and
+# notes, so each object is described once (otherwise every entry is a "duplicate object description").
+napoleon_use_ivar = True
+napoleon_custom_sections = [("Methods", "Notes")]
