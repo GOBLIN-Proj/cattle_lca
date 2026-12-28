@@ -3,7 +3,7 @@
 Input sets are in ``tests/golden/inputs`` (``<name>_animals.csv``, plus an optional ``<name>_farms.csv``;
 without one, ``EXAMPLE_FARM`` is used for each farm_id):
 
-- ``example``: the package's example herd;
+- ``example``: a small herd of 2018 (the README example until 0.4.0);
 - ``national_2020``: grassland_production's national 2020 cattle herd (its test baseline, 6.83 M head).
 
 For each set the harness records:

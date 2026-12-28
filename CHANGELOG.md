@@ -907,6 +907,7 @@
   - See `data_sources/README.md`. Commit 345eb48.
 
 ### Fixed
+- **README and function descriptions (text only, no result changes).** The README gave the protein of concentrate as 17.9% (dairy) and 16.8% (other cattle) of dry matter; the package uses 18.9% and 17.8%. It listed `N_direct_PRP` twice and called `crop_residue_direct` by another name. It now says what a blank store or spreading method means, and that amounts are passed by name. `INSTALLATION.md` gives the current dependency ranges. In `lca.py`, 114 headings such as `Parameters:` lose the colon, so that the docs show the arguments and results of every function.
 - **The five functions that load one data table work again.** `load_grass_data`, `load_concentrate_data`, `load_upstream_data`, `load_emissions_factors_data` and `load_animal_features_data` (`resource_manager.models`) always stopped with `TypeError`. They now read the table from the database: `load_upstream_data("ireland").get_upstream_kg_co2e("diesel_direct")` gives 3.0468 kg CO2e per kg. The country can be left out (Ireland). The calculations do not use these functions, so no result changes. New test `tests/load_tables_test.py`.
 - **Milk / meat allocation: a missing cohort or a farm that produces nothing no longer stops it (bug; no change in results that worked).**
   - **What it does.** A dairy farm sells milk and animals. `Allocation` shares its emissions between them by the energy in each: milk 2.5 MJ per kg, live weight sold 12.36 MJ per kg.
@@ -1070,6 +1071,23 @@
   - **Decision record:** the review dossier C5, with finding F4 (owner, 2026-12-22). This commit.
 
 ### Added
+- **The example is now the national cattle herd of 2020, compared with the inventory (no result changes).** `tests/example.py`, the README and the first page of the docs.
+  - Before, the example was a small herd of 2018, with nothing to compare the results with.
+  - Now it runs the national herd of 2020 (6.83 million cattle, the herd of `tests/national_total_test.py`) on the inventory's average store and spreading methods, with the fertiliser, urea and lime of 2020 for all farming (IIR 2026 Annex E Table E.4; CRT 2026 Table 3.G-J).
+  - **The time indoors is the inventory's**, the share of the year's manure that is stored (NID 2026 Annex 3.3 Table 3.3.D.1). A dairy cow is indoors 7.8 hours a day; the herd file has 10.4.
+
+    | 2020, kt | here | inventory | difference |
+    |---|---|---|---|
+    | enteric CH4, cattle | 424.95 | 432.13 | −1.7% |
+    | manure CH4, cattle | 58.64 | 53.38 | +9.9% |
+    | direct N2O from storage, cattle | 0.89 | 0.99 | −10.0% |
+    | direct N2O from grazing, cattle | 3.32 | 3.50 (worked out) | −5.2% |
+    | direct N2O from fertiliser | 7.24 | 7.24 | +0.1% |
+    | CO2 from lime and urea | 509.66 | 509.66 | 0.0% |
+    | total, Mt CO2e | 17.08 | 17.21 | −0.7% |
+  - Spreading and indirect N2O are left out of the comparison: the inventory gives them for all livestock together.
+  - The herd of the golden tests keeps its own hours, so no golden result changes.
+  - New test `tests/example_test.py`: the README has the same code and results as `tests/example.py`, the hours and inventory figures are right, and the total is within 5% of the inventory.
 - **Activity energy test** (`tests/activity_energy_test.py`): the worked dairy cow; every cohort by its own hours; always outdoors and always housed, for each grazing type; stabled hours count as housed; more time outdoors means more grass eaten; the three coefficients and their source.
 - **Upstream PO4e test** (`tests/upstream_po4_test.py`): the worked case; the PO4e and CO2e totals each the sum of their own parts, with diesel and electricity; the electricity row equal to the workbook's.
 - **Fertiliser upstream unit test** (`tests/fertiliser_upstream_unit_test.py`): the worked case; the P and K conversions against the Teagasc appendix; each footprint the sum of its parts with the oxide conversion; P lost to water still read as P.

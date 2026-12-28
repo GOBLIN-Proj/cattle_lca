@@ -832,7 +832,7 @@ def print_livestock_data(data):
 class CharacterisationFactors(object):
     """
     Characterisation factors of one method: the weights that turn an emission (kg) into an impact score.
-    Kept apart from the emission factors (owner, 2026-12-14). One row per factor: category, flow, compartment,
+    Kept apart from the emission factors. One row per factor: category, flow, compartment,
     location, unit, value, with its status and source.
 
     Args:

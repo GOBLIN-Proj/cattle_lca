@@ -142,17 +142,17 @@ class Energy:
         Calculates the Ratio of Net Energy Maintenance (REM) to the total digestible energy consumed by the animal.
         This ratio helps in understanding how much of the energy consumed is being used for maintenance activities.
         
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the REM is being calculated. The animal object should contain the forage type being consumed.
 
-        Returns:
+        Returns
         -------
         float
             The ratio of net energy available for maintenance compared to the total energy consumed.
         
-        Notes:
+        Notes
         -----
         The digestible energy (DE) from the forage type input into the animal and farm data is used to calculate the REM.
         """
@@ -168,17 +168,17 @@ class Energy:
         Calculates the Ratio of Net Energy Growth (REG) to the total digestible energy consumed by the animal.
         This ratio is essential for understanding how much of the energy consumed is utilized for growth purposes.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal cohort type from the animal input data.
 
-        Returns:
+        Returns
         -------
         float
             The ratio of net energy available for growth compared to the total energy consumed.
 
-        Notes:
+        Notes
         -----
         The digestible energy (DE) from the forage type input into the animal and farm data is used to calculate the REG.
         """
@@ -197,17 +197,17 @@ class Energy:
         Calculates the net energy required for maintenance based on the animal's weight.
         This involves activities that include basic physiological functions such as respiration, circulation, and maintaining body temperature.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the energy for maintenance is being calculated.
 
-        Returns:
+        Returns
         -------
         float
             The net energy required for maintenance activities, based on the animal's weight.
 
-        Notes:
+        Notes
         -----
         This calculation follows equation 10.3 from the IPCC 2006 guidelines (NEm).
         """
@@ -221,21 +221,21 @@ class Energy:
         Calculates the net energy required for activity: walking and grazing to get feed, on top of maintenance.
         It is charged for the share of the day the animal is outdoors.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the energy for activity is being calculated.
 
-        Returns:
+        Returns
         -------
         float
             The net energy required for activities, MJ per head per day.
 
-        Notes:
+        Notes
         -----
         IPCC Eq 10.4, NEa = Ca x NEm, with Ca from Table 10.5 (the same in 2006 and 2019): the animal's grazing type
         outdoors, stall (0) indoors, weighted by its hours, as the IPCC asks when feeding situations are mixed in a year.
-        Until 0.4.0 the grazing Ca was charged for all 24 hours, as in the Farm LCA workbook (Milking_cows!I4; dossier C9).
+        Until 0.4.0 the grazing Ca was charged for all 24 hours, as in the Farm LCA workbook (Milking_cows!I4).
         """
         outdoors = animal.t_outdoors / units.HOURS_PER_DAY
         ca_outdoors = self.data_manager_class.get_grazing_type(animal.grazing)
@@ -248,17 +248,17 @@ class Energy:
         """
         Calculates the net energy required for weight gain, tailored to the animal's specific weight gain rate and physiological state.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the energy for weight gain is being calculated.
 
-        Returns:
+        Returns
         -------
         float
             The net energy required for weight gain.
 
-        Notes:
+        Notes
         -----
         Utilizes equation 10.6 from the IPCC 2006 guidelines (NEg) and is parameterized to the animal's daily weight gain.
         """
@@ -279,17 +279,17 @@ class Energy:
         """
         Calculates the energy required for lactation, considering the milk volume and fat content.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The lactating animal for which the energy for lactation is being calculated.
 
-        Returns:
+        Returns
         -------
         float
             The net energy required for producing milk.
 
-        Notes:
+        Notes
         -----
         IPCC Eq 10.8: milk kg x (1.47 + 0.40 x fat %). Fat is the animal's milk_fat input, or the database default for
         its type of cow when the input is missing or blank.
@@ -303,17 +303,17 @@ class Energy:
         """
         Calculates the energy required for pregnancy.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The pregnant animal for which the energy for pregnancy is being calculated.
 
-        Returns:
+        Returns
         -------
         float
             The net energy required for supporting pregnancy.
 
-        Notes:
+        Notes
         -----
         Based on the net energy for maintenance and modified by the emissions factor for pregnancy.
         """
@@ -330,17 +330,17 @@ class Energy:
         """
         Calculates the total gross energy intake from concentrate feeds consumed by the animal.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the energy intake from concentrates is being calculated.
 
-        Returns:
+        Returns
         -------
         float
             The total gross energy intake from concentrates.
 
-        Notes:
+        Notes
         -----
         kg fed x dry matter content (% as fed) x gross energy per kg dry matter (workbook Milking_cows!M4).
         """
@@ -358,19 +358,19 @@ class Energy:
         Estimates the total gross energy intake from grasses for an animal, after accounting for energy contributions 
         from different physiological needs and adjusted for the energy concentrates.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the gross energy intake from grasses is being estimated.
 
-        Returns:
+        Returns
         -------
         float
             The total gross energy intake from grasses, adjusted for the energy already provided by concentrates.
 
-        Notes:
+        Notes
         -----
-        One energy balance (workbook Milking_cows!N4; dossier G2): the digestible energy the animal needs, less the
+        One energy balance (workbook Milking_cows!N4): the digestible energy the animal needs, less the
         digestible energy of the concentrate (its gross energy x its digestibility), divided by the forage's
         digestibility. The concentrate is fixed and the forage makes up the rest (NID 2026 p. 167).
         GrassFeed.dry_matter_from_grass gives the same grass in kg dry matter.
@@ -397,21 +397,21 @@ class Energy:
         Calculates the total gross energy intake for an animal, encompassing all sources of energy including grass and concentrates, 
         and accounting for various physiological energy demands.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the total gross energy intake is being estimated.
 
-        Returns:
+        Returns
         -------
         float
             The total gross energy intake, considering all physiological energy needs and sources.
 
-        Notes:
+        Notes
         -----
-        Concentrate plus grass from the one energy balance (Energy.gross_energy_from_grass; workbook Milking_cows!M4 + N4;
-        dossier G2). Until 0.4.0 this was the requirement divided by the forage's digestibility alone, as if the
-        concentrate were no more digestible than grass.
+        Concentrate plus grass from the one energy balance (Energy.gross_energy_from_grass; workbook Milking_cows!M4 + N4).
+        Until 0.4.0 this was the requirement divided by the forage's digestibility alone, as if the concentrate were
+        no more digestible than grass.
         """
         return self.gross_energy_from_concentrate(animal) + self.gross_energy_from_grass(animal)
 
@@ -420,17 +420,17 @@ class Energy:
         Calculates the volatile solids excreted, indoors and outdoors together (kg/head/day): the organic matter the
         animal eats and does not digest (O'Mara 2006, the method of NID 2026 pp. 174-176).
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the volatile solids are being calculated.
 
-        Returns:
+        Returns
         -------
         float
             Volatile solids (organic matter) excreted, kg per head per day.
 
-        Notes:
+        Notes
         -----
         For each feed: gross energy eaten / gross energy per kg dry matter x organic matter content
         x (1 - organic matter digestibility). Forage is silage for the share of time indoors and grass for the rest.
@@ -512,12 +512,12 @@ class Energy:
         GE x 365 / (GE per kg DM) x CP% / 100 / 6.25, for the concentrate and forage parts of the diet. The forage is
         grazed grass outdoors and silage indoors.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal (cohort) for which N intake is calculated.
 
-        Returns:
+        Returns
         -------
         float
             N intake, kg N per head per year.
@@ -539,12 +539,12 @@ class Energy:
         Dairy cows by band of milk yield: daily milk x milk density x 365. Until 0.4.0 this was N excreted x 1.8/5,
         which is P2O5 per N (S.I. 605/2017, Schedule 2 Table 7) but was used as P.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal (cohort).
 
-        Returns:
+        Returns
         -------
         float
             kg P per head per year.
@@ -559,12 +559,12 @@ class Energy:
         365 x [milk kg x milk protein% / 100 / 6.38 + WG x (268 - 7.03 x NEg / WG) / 1000 / 6.25].
         Milk kg = daily milk (l) x milk density. The weight-gain term applies only when the cohort gains weight.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal (cohort) for which N retention is calculated.
 
-        Returns:
+        Returns
         -------
         float
             N retained, kg N per head per year.
@@ -585,12 +585,12 @@ class Energy:
         Calculates annual N excretion per head (kg N/head/year), NID 2026 Annex 3.3.E, Eq 10.31:
         N intake - N retained.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal (cohort) for which N excretion is calculated.
 
-        Returns:
+        Returns
         -------
         float
             N excreted, kg N per head per year.
@@ -605,14 +605,14 @@ class GrassFeed:
     It takes into account the dry matter intake from grass, the proportion of the diet made up of concentrates, 
     and methane emissions based on the animal's diet.
 
-    Attributes:
+    Attributes
     ----------
     energy_class : Energy
         An instance of the Energy class, used to calculate various energy metrics for the animal.
     data_manager_class : LCADataManager
         An instance of the LCADataManager class, used to access data necessary for energy and emissions calculations.
 
-    Methods:
+    Methods
     -------
     dry_matter_from_grass(animal)
         Calculates the dry matter intake from grasses for an animal, adjusted for the energy intake from concentrates.
@@ -631,21 +631,21 @@ class GrassFeed:
         """
         Estimates the dry matter intake from grasses for an animal, adjusted for the energy intake from concentrates.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the dry matter intake from grass is being estimated.
 
-        Returns:
+        Returns
         -------
         float
             The grass eaten, kg dry matter per head per day.
 
-        Notes:
+        Notes
         -----
         The gross energy of the grass from the one energy balance (Energy.gross_energy_from_grass, workbook
         Milking_cows!N4) divided by the gross energy of a kg of grass dry matter, so the grass behind enteric CH4 and N
-        and the grass returned here are the same (dossier G2).
+        and the grass returned here are the same.
         """
         GE = self.data_manager_class.get_grass_dry_matter_gross_energy(animal.forage)
 
@@ -656,19 +656,19 @@ class GrassFeed:
         """
         Estimates the total energy intake from concentrates, as a percentage of the animal's total diet, adjusted for the energy intake from grass.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the energy intake from concentrates is being estimated.
         share_in_percent : float
             The percentage of the diet made up by concentrates.
 
-        Returns:
+        Returns
         -------
         float
             The energy intake from concentrates, expressed as a percentage of the total diet.
 
-        Notes:
+        Notes
         -----
         This method provides an estimate of how much energy the animal is obtaining from concentrates as opposed to grass, helping to balance the diet according to physiological energy demands.
         """
@@ -708,12 +708,12 @@ class GrassFeed:
         """
         Calculates the methane emissions factor based on the feed intake, specifically the gross energy from concentrates and grasses, and the methane conversion factor associated with the animal's cohort.
 
-        Parameters:
+        Parameters
         ----------
         animal : Animal object
             The animal for which the methane emissions factor is being estimated.
 
-        Returns:
+        Returns
         -------
         float
             The methane emissions factor per animal per year, taking into account the animal's total energy intake from all feed sources.
@@ -744,7 +744,7 @@ class GrazingStage:
     This includes the volatile solids excretion rate to pasture, net nitrogen excretion, methane emissions from grazing, ammonia emissions, 
     nitrogen and phosphorus leaching, and direct and indirect N2O emissions from pasture.
 
-    Attributes:
+    Attributes
     ----------
     energy_class : Energy
         An instance of the Energy class, used for calculations involving energy metrics of animals.
@@ -753,7 +753,7 @@ class GrazingStage:
     data_manager_class : LCADataManager
         An instance of the LCADataManager class, used to access data necessary for the calculations.
 
-    Methods:
+    Methods
     -------
     percent_outdoors(animal)
         Calculates the percentage of time an animal spends outdoors based on its time outdoors attribute.
@@ -785,12 +785,12 @@ class GrazingStage:
         """
         Calculates the percentage of the day that the animal spends outdoors.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant data such as time spent outdoors.
 
-        Returns:
+        Returns
         -------
         float
             The percentage of the day the animal spends outdoors.
@@ -803,12 +803,12 @@ class GrazingStage:
         Calculates the volatile solids excreted at pasture (kg/head/day): the whole volatile solids
         (Energy.volatile_solids_per_day, O'Mara 2006) x the share of time outdoors.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and physical information.
 
-        Returns:
+        Returns
         -------
         float
             The volatile solids excretion rate to pasture.
@@ -820,12 +820,12 @@ class GrazingStage:
         Calculates the N excreted to pasture (kg N/head/year): annual N excretion (Energy.n_excretion_per_year,
         NID 2026 Annex 3.3.E, Eq 10.31-10.33) x the share of time outdoors.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and physical information.
 
-        Returns:
+        Returns
         -------
         float
             The net nitrogen excretion rate to pasture.
@@ -837,12 +837,12 @@ class GrazingStage:
         Calculates the methane emissions for grazing based on the animal's excretion rates and time spent
         outdoors.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary, physical, and grazing information.
 
-        Returns:
+        Returns
         -------
         float
             The annual methane emissions from grazing.
@@ -861,12 +861,12 @@ class GrazingStage:
         Calculates the total ammonia emissions per year from grazing animals. Ammonia emissions contribute
         to air quality issues and can lead to nitrogen deposition in ecosystems.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and physical information.
 
-        Returns:
+        Returns
         -------
         float
             The total ammonia emissions per year from grazing.
@@ -880,12 +880,12 @@ class GrazingStage:
         """
         Calculates the proportion of nitrogen that is leached from pasture as a result of grazing.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and physical information.
 
-        Returns:
+        Returns
         -------
         float
             The amount of nitrogen leached from pasture due to grazing.
@@ -899,12 +899,12 @@ class GrazingStage:
         """
         Calculates the proportion of phosphorus that is leached from pasture as a result of grazing.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and physical information.
 
-        Returns:
+        Returns
         -------
         float
             The amount of phosphorus leached from pasture due to grazing.
@@ -925,12 +925,12 @@ class GrazingStage:
         Dry matter eaten = GE x 365 / GE per kg DM and diet N = Energy.n_intake_per_year, as in the N excretion
         method (NID Eq 10.32). The share is kept within 0-1.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal (cohort) object.
 
-        Returns:
+        Returns
         -------
         float
             Urine N as a share of N excreted.
@@ -955,14 +955,14 @@ class GrazingStage:
         Returns the direct N2O-N (kg/head/year) from dung and urine deposited at pasture, NID 2026 Table 5.6 (p. 183):
         N to pasture x [urine share x EF3 urine (0.012) + (1 - urine share) x EF3 dung (0.0031)] (Krol et al. 2016),
         with the urine share from GrazingStage.urine_n_share. Until 0.4.0 one factor, 0.0088, applied to all N at
-        pasture (Farm LCA REFS!B34); that database value is kept but no longer read (dossier D9b).
+        pasture (Farm LCA REFS!B34); that database value is kept but no longer read.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and physical information.
 
-        Returns:
+        Returns
         -------
         float
             The direct N2O-N emissions from dung and urine at pasture.
@@ -981,12 +981,12 @@ class GrazingStage:
         pasture, range, and paddock (PRP). These indirect emissions contribute to the overall greenhouse gas
         footprint of grazing practices.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and physical information.
 
-        Returns:
+        Returns
         -------
         float
             The indirect N2O emissions from PRP due to grazing.
@@ -1010,14 +1010,14 @@ class HousingStage:
     Represents the housing stage of animals, calculating various emissions and excretion rates
     associated with animals being indoors.
 
-    Attributes:
+    Attributes
     ----------
     data_manager_class : LCADataManager
         An instance of LCADataManager to access various data related to livestock and their environmental impacts.
     energy_class : Energy
         An instance of Energy class to access energy-related calculations for livestock.
 
-    Methods:
+    Methods
     -------
     percent_indoors(animal):
         Calculates the percentage of time an animal spends indoors.
@@ -1040,12 +1040,12 @@ class HousingStage:
         """
         Calculates the percentage of the day that the animal spends indoors including time stabled.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant data such as time spent indoors and stabled.
 
-        Returns:
+        Returns
         -------
         float
             The percentage of the day the animal spends indoors.
@@ -1058,12 +1058,12 @@ class HousingStage:
         Calculates the volatile solids excreted while housed (kg/head/day): the whole volatile solids
         (Energy.volatile_solids_per_day, O'Mara 2006) x the share of time indoors.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and housing information.
 
-        Returns:
+        Returns
         -------
         float
             The daily rate of volatile solids excretion for housed animals.
@@ -1075,12 +1075,12 @@ class HousingStage:
         Calculates the N excreted while housed (kg N/head/year): annual N excretion (Energy.n_excretion_per_year,
         NID 2026 Annex 3.3.E, Eq 10.31-10.33) x the share of time indoors.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant dietary and housing information.
 
-        Returns:
+        Returns
         -------
         float
             The annual amount of nitrogen excreted by housed animals.
@@ -1092,12 +1092,12 @@ class HousingStage:
         """
         Calculates the total ammonia nitrogen (TAN NH4) excreted by housed animals.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant excretion information.
 
-        Returns:
+        Returns
         -------
         float
             The total ammonia nitrogen excreted by housed animals.
@@ -1110,12 +1110,12 @@ class HousingStage:
         """
         Calculates the total ammonia (NH3) emissions per year resulting from animal housing.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant housing and manure management information.
 
-        Returns:
+        Returns
         -------
         float
             The total ammonia emissions per year from animal housing.
@@ -1133,12 +1133,12 @@ class HousingStage:
         Calculates indirect nitrous oxide (N2O) emissions associated with the housing stage of animal
         rearing, considering ammonia emissions and atmospheric deposition.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant housing and emissions information.
 
-        Returns:
+        Returns
         -------
         float
             Indirect N2O emissions resulting from animal housing.
@@ -1162,14 +1162,14 @@ class StorageStage:
     Represents the manure storage stage of farm management, calculating various emissions and excretion rates
     associated with the storage of animal waste.
 
-    Attributes:
+    Attributes
     ----------
     housing_class : HousingStage
         An instance of HousingStage to access calculations related to the housing phase of animal management.
     data_manager_class : LCADataManager
         An instance of LCADataManager to access various data related to livestock and environmental impacts.
 
-    Methods:
+    Methods
     -------
     net_excretion_STORAGE(animal):
         Calculates the net nitrogen excretion from storage.
@@ -1194,12 +1194,12 @@ class StorageStage:
         """
         Calculates the net nitrogen excretion from manure storage.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant housing information.
 
-        Returns:
+        Returns
         -------
         float
             The net nitrogen excretion from manure storage.
@@ -1212,12 +1212,12 @@ class StorageStage:
         """
         Calculates the total ammonia nitrogen (TAN NH4) excreted per year from manure storage.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant excretion information.
 
-        Returns:
+        Returns
         -------
         float
             The total ammonia nitrogen from manure storage per year.
@@ -1230,12 +1230,12 @@ class StorageStage:
         """
         Calculates methane (CH4) emissions from manure storage per year.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant waste management information.
 
-        Returns:
+        Returns
         -------
         float
             Methane emissions from manure storage per year.
@@ -1253,12 +1253,12 @@ class StorageStage:
         Calculates direct nitrous oxide (N2O) emissions from manure storage (kg N2O-N/head/year): all N excreted
         indoors, before any NH3 is lost, x the factor of the store (IPCC 2019 Eq 10.25 and Table 10.21).
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant waste management information.
 
-        Returns:
+        Returns
         -------
         float
             Direct N2O emissions from manure storage.
@@ -1273,12 +1273,12 @@ class StorageStage:
         of N2 to N2O. Method: IPCC 2019 Refinement, Eq 10.34b and Table 10.23 (new in 2019; the 2006 Guidelines have
         no N2 factor). N2 is not a greenhouse gas: it only lowers the N that reaches the field.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant waste management information.
 
-        Returns:
+        Returns
         -------
         float
             N lost as N2 from manure storage.
@@ -1289,12 +1289,12 @@ class StorageStage:
         """
         Calculates total ammonia (NH3) emissions per year resulting from manure storage.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant storage information.
 
-        Returns:
+        Returns
         -------
         float
             Total ammonia emissions per year from manure storage.
@@ -1309,12 +1309,12 @@ class StorageStage:
         Calculates indirect nitrous oxide (N2O) emissions associated with the storage stage of waste management,
         considering ammonia emissions and atmospheric deposition.
 
-        Parameters:
+        Parameters
         ----------
         animal : object
             The animal object containing relevant storage information.
 
-        Returns:
+        Returns
         -------
         float
             Indirect N2O emissions resulting from manure storage.
@@ -1337,16 +1337,16 @@ class DailySpread:
     It addresses various factors such as nitrogen and phosphorus excretion, ammonia emissions,
     and nitrous oxide emissions from spreading manure on fields.
     
-    Attributes:
+    Attributes
     ----------
         storage_class (StorageStage): An instance of the StorageStage class to access methods related to manure storage.
         data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary data and parameters.
     
-    Parameters:
+    Parameters
     ----------
         ef_country (str): Environmental factor region identifier to tailor calculations to specific regional data.
 
-    Methods:
+    Methods
     -------
         net_excretion_SPREAD(animal):
             Calculates the net nitrogen excretion from manure storage, accounting for losses.
@@ -1483,11 +1483,11 @@ class FertiliserInputs:
     """
     A class to manage and calculate emissions and other impacts associated with fertiliser application, including urea and ammonium nitrate.
 
-    Attributes:
+    Attributes
     ----------
         data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary data and parameters for emission factors and other related data.
 
-    Parameters:
+    Parameters
     ----------
         ef_country (str): The environmental factor region identifier to tailor calculations to specific regional data.
 
@@ -1524,7 +1524,7 @@ class FertiliserInputs:
 
         Notes:
             N applied x the share lost as NH3 (IIR 2026 Annex E Table E.8: urea 195, stabilised urea 41.925 g NH3 per
-            kg N, converted on read; dossier Q6). NH3 only; NOx is not counted (NID 2026 p. 185). Until 0.4.0: 0.45 and
+            kg N, converted on read). NH3 only; NOx is not counted (NID 2026 p. 185). Until 0.4.0: 0.45 and
             0.09675, the UK ammonia model's EFmax for urea (Farm LCA workbook REFS!B40-B41).
         """
         ef_urea = self.data_manager_class.get_ef_fracGASF_urea()
@@ -1606,8 +1606,8 @@ class FertiliserInputs:
         """
         Deprecated since 0.4.0: urea contains no phosphorus, so it leaches none. Returns 0.
 
-        Until 0.4.0 this returned (urea N + protected urea N) x Frac_P_Leach, counting nitrogen as phosphorus
-        (dossier Q7). P leached from fertiliser is p_fertiliser_P_leach. To be removed after 0.4.x.
+        Until 0.4.0 this returned (urea N + protected urea N) x Frac_P_Leach, counting nitrogen as phosphorus.
+        P leached from fertiliser is p_fertiliser_P_leach. To be removed after 0.4.x.
 
         Parameters:
             total_urea (float): Total amount of urea applied (kg).
@@ -1625,7 +1625,7 @@ class FertiliserInputs:
         """
         Deprecated since 0.4.0: nitrogen is not phosphorus. Returns 0.
 
-        Until 0.4.0 this returned non-urea fertiliser N x Frac_P_Leach, counting nitrogen as phosphorus (dossier Q7).
+        Until 0.4.0 this returned non-urea fertiliser N x Frac_P_Leach, counting nitrogen as phosphorus.
         CAN contains no phosphorus; the P in compound fertilisers is in total_p_fert, leached by p_fertiliser_P_leach.
         To be removed after 0.4.x.
 
@@ -2069,7 +2069,7 @@ class ClimateChangeTotals:
     impacts of fuel and feed production. It utilizes data from various other classes to 
     accumulate total emissions related to climate change.
 
-    Attributes:
+    Attributes
     ----------
         data_manager_class (LCADataManager): Manages lifecycle assessment data.
         grass_feed_class (GrassFeed): Manages grass feed-related calculations.
@@ -2436,7 +2436,7 @@ class EutrophicationTotals:
     This includes contributions from manure management, soil management, fertiliser application, and upstream processes 
     related to feed and fuel production.
 
-    Attributes:
+    Attributes
     ----------
         data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary emission factors and conversion values.
         grazing_class (GrazingStage): An instance of the GrazingStage class to access grazing-related eutrophication contributions.
@@ -2446,7 +2446,7 @@ class EutrophicationTotals:
         fertiliser_class (FertiliserInputs): An instance of the FertiliserInputs class to access fertiliser-related eutrophication contributions.
         upstream_class (Upstream): An instance of the Upstream class to access upstream-related eutrophication contributions.
 
-    Methods:
+    Methods
     --------
         create_emissions_dictionary(keys): Creates a structured dictionary for tracking eutrophication emissions.
         create_expanded_emissions_dictionary(keys): Creates a more detailed structured dictionary for tracking eutrophication emissions, including upstream processes.
@@ -2475,11 +2475,11 @@ class EutrophicationTotals:
         """
         Creates a dictionary to store eutrophication emissions data for different categories.
         
-        Parameters:
+        Parameters
         -----------
             keys: A list of keys representing different farm activities or emission sources.
         
-        Returns:
+        Returns
         --------
             A dictionary with initialized values for each key and sub-key.
         """
@@ -2611,7 +2611,7 @@ class EutrophicationTotals:
         p_fertiliser_P_leach(total_p_fert) = total_p_fert x Frac_P_Leach.
 
         Only fertiliser P leaches P. Urea and CAN contain no phosphorus, and the P in compound fertilisers is in
-        total_p_fert. Until 0.4.0 urea and non-urea N were also multiplied by Frac_P_Leach and added (dossier Q7).
+        total_p_fert. Until 0.4.0 urea and non-urea N were also multiplied by Frac_P_Leach and added.
         The N arguments are kept so that callers do not change.
 
         Parameters:
@@ -2834,7 +2834,7 @@ class AirQualityTotals:
     """
     This class calculates the total ammonia (NH3) emissions contributing to air quality impacts from various farm management practices including manure management, soil management, and fertilization strategies. The calculations are based on the lifecycle of animal cohorts and their feed, manure handling practices, as well as fertiliser application rates.
 
-    Attributes:
+    Attributes
     ----------
         data_manager_class (LCADataManager): A class instance that provides access to necessary emission factors and data specific to a given country or region.
         grazing_class (GrazingStage): A class instance to calculate emissions from grazing practices.
