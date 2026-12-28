@@ -1,5 +1,5 @@
-:py:mod:`cattle_lca.lca`
-========================
+cattle_lca.lca
+==============
 
 .. py:module:: cattle_lca.lca
 
@@ -22,11 +22,18 @@
 
 
 
-Module Contents
----------------
+Attributes
+----------
+
+.. autoapisummary::
+
+   cattle_lca.lca._CLIMATE_CHANGE_ROWS
+   cattle_lca.lca._MANURE_AND_SOILS_ROWS
+   cattle_lca.lca._UPSTREAM_ROWS
+
 
 Classes
-~~~~~~~
+-------
 
 .. autoapisummary::
 
@@ -44,87 +51,125 @@ Classes
    cattle_lca.lca.AirQualityTotals
 
 
+Functions
+---------
+
+.. autoapisummary::
+
+   cattle_lca.lca._deprecated
+   cattle_lca.lca._data_manager
+   cattle_lca.lca._herd_total
+   cattle_lca.lca._empty_emissions
 
 
-.. py:class:: Energy(ef_country)
+Module Contents
+---------------
 
+.. py:function:: _deprecated(old, new)
+
+.. py:function:: _data_manager(ef_country, data_manager)
+
+   Gives the data manager that was handed in, or reads the database into a new one.
+
+   Every class below takes data_manager as an optional second argument, and hands its own on to the stages it
+   builds, so the database is read once for each class the caller creates. A data manager that is handed in decides
+   the country.
+
+
+.. py:function:: _herd_total(collection, per_head)
+
+   Adds up a yearly amount over all the cattle of a farm: amount per head x number of animals, cohort by cohort.
+
+   Sheep in the same collection are left out (they are for sheep_lca), and so are cohorts with no animals.
+   The cohorts are added in the order of the input, one at a time. Another order, or Python's sum(), can change
+   the last digits of a total.
+
+   :param collection: The animals of one farm, one attribute per cohort.
+   :type collection: AnimalCollection
+   :param per_head: Takes one cohort and gives the amount per head.
+   :type per_head: function
+
+   :returns: The total, in the unit of per_head without "per head".
+   :rtype: float
+
+
+.. py:data:: _CLIMATE_CHANGE_ROWS
+   :value: ('enteric_ch4', 'manure_management_N2O', 'manure_management_CH4', 'manure_applied_N',...
+
+
+.. py:data:: _MANURE_AND_SOILS_ROWS
+   :value: ('manure_management', 'soils')
+
+
+.. py:data:: _UPSTREAM_ROWS
+   :value: ('upstream_fuel_fert', 'upstream_feed', 'upstream')
+
+
+.. py:function:: _empty_emissions(rows, keys)
+
+   Builds an empty results table: one row per emission source, one cell per farm, year or scenario, all 0.
+
+   Each row is a dictionary of its own, so filling one leaves the others at 0.
+
+   :param rows: Names of the emission sources, in the order of the table.
+   :type rows: tuple
+   :param keys: The farms, years or scenarios.
+   :type keys: iterable
+
+   :returns: {source: {key: 0}}
+   :rtype: dict
+
+
+.. py:class:: Energy(ef_country, data_manager=None)
 
    Represents the calculations for various energy needs and intakes for animals based on their cohort,
    diet, and physiological state. It utilizes a series of equations from the IPCC 2006 guidelines and other
    resources to estimate the energy required for maintenance, growth, lactation, and pregnancy, as well as
    the energy provided by forage and concentrates.
 
-   .. attribute:: data_manager_class
+   :ivar data_manager_class: An instance of LCADataManager initialized with a specific ef_country,
+                             used to access various parameters and energy factors needed for calculations.
 
-      An instance of LCADataManager initialized with a specific ef_country,
-      used to access various parameters and energy factors needed for calculations.
+   :vartype data_manager_class: LCADataManager
 
-      :type: LCADataManager
+   .. rubric:: Notes
 
-   .. method:: ratio_of_net_energy_maintenance(animal)
-
-      Calculates the ratio of net energy available for maintenance.
-
-   .. method:: ratio_of_net_energy_growth(animal)
-
-      Calculates the ratio of net energy available for growth.
-
-   .. method:: net_energy_for_maintenance(animal)
-
-      Calculates the net energy required for maintaining basic physiological functions.
-
-   .. method:: net_energy_for_activity(animal)
-
-      Calculates the additional net energy required for animal activities based on grazing type.
-
-   .. method:: net_energy_for_weight_gain(animal)
-
-      Calculates the net energy required for animal growth.
-
-   .. method:: net_energy_for_lactation(animal)
-
-      Calculates the net energy required for lactation.
-
-   .. method:: net_energy_for_pregnancy(animal)
-
-      Calculates the net energy required during pregnancy.
-
-   .. method:: gross_energy_from_concentrate(animal)
-
-      Calculates the total gross energy intake from concentrates.
-
-   .. method:: gross_energy_from_grass(animal)
-
-      Estimates the total gross energy intake from grasses, adjusted for energy intake from concentrates.
-
-   .. method:: total_gross_energy(animal)
-
-      Estimates the total gross energy intake from all sources.
-      
+   ratio_of_net_energy_maintenance(animal): Calculates the ratio of net energy available for maintenance.
+   ratio_of_net_energy_growth(animal): Calculates the ratio of net energy available for growth.
+   net_energy_for_maintenance(animal): Calculates the net energy required for maintaining basic physiological functions.
+   net_energy_for_activity(animal): Calculates the additional net energy for walking and grazing, for the share of the day outdoors.
+   net_energy_for_weight_gain(animal): Calculates the net energy required for animal growth.
+   net_energy_for_lactation(animal): Calculates the net energy required for lactation.
+   net_energy_for_pregnancy(animal): Calculates the net energy required during pregnancy.
+   gross_energy_from_concentrate(animal): Calculates the total gross energy intake from concentrates.
+   gross_energy_from_grass(animal): Estimates the total gross energy intake from grasses, adjusted for energy intake from concentrates.
+   total_gross_energy(animal): Estimates the total gross energy intake from all sources.
+   volatile_solids_per_day(animal): Calculates the volatile solids (organic matter) excreted, by O'Mara (2006).
 
    .. note::
 
       This class requires detailed data about the animal cohorts, their diets, and physiological states to perform accurate calculations.
       These calculations are based on standards provided by IPCC guidelines and other agricultural research sources.
 
+
+   .. py:attribute:: data_manager_class
+
+
    .. py:method:: ratio_of_net_energy_maintenance(animal)
 
       Calculates the Ratio of Net Energy Maintenance (REM) to the total digestible energy consumed by the animal.
       This ratio helps in understanding how much of the energy consumed is being used for maintenance activities.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the REM is being calculated. The animal object should contain the forage type being consumed.
+      :param animal: The animal for which the REM is being calculated. The animal object should contain the forage type being consumed.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The ratio of net energy available for maintenance compared to the total energy consumed.
+      :returns: The ratio of net energy available for maintenance compared to the total energy consumed.
+      :rtype: float
 
-      Notes:
-      -----
+      .. rubric:: Notes
+
       The digestible energy (DE) from the forage type input into the animal and farm data is used to calculate the REM.
+
 
 
    .. py:method:: ratio_of_net_energy_growth(animal)
@@ -132,19 +177,16 @@ Classes
       Calculates the Ratio of Net Energy Growth (REG) to the total digestible energy consumed by the animal.
       This ratio is essential for understanding how much of the energy consumed is utilized for growth purposes.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal cohort type from the animal input data.
+      :param animal: The animal cohort type from the animal input data.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The ratio of net energy available for growth compared to the total energy consumed.
+      :returns: The ratio of net energy available for growth compared to the total energy consumed.
+      :rtype: float
 
-      Notes:
-      -----
+      .. rubric:: Notes
+
       The digestible energy (DE) from the forage type input into the animal and farm data is used to calculate the REG.
+
 
 
    .. py:method:: net_energy_for_maintenance(animal)
@@ -152,115 +194,100 @@ Classes
       Calculates the net energy required for maintenance based on the animal's weight.
       This involves activities that include basic physiological functions such as respiration, circulation, and maintaining body temperature.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the energy for maintenance is being calculated.
+      :param animal: The animal for which the energy for maintenance is being calculated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The net energy required for maintenance activities, based on the animal's weight.
+      :returns: The net energy required for maintenance activities, based on the animal's weight.
+      :rtype: float
 
-      Notes:
-      -----
+      .. rubric:: Notes
+
       This calculation follows equation 10.3 from the IPCC 2006 guidelines (NEm).
+
 
 
    .. py:method:: net_energy_for_activity(animal)
 
-      Calculates the net energy required for activities, based on the type of feeding situation (grazing type).
-      This includes the energy required for movements and other physical activities other than those for basic maintenance.
+      Calculates the net energy required for activity: walking and grazing to get feed, on top of maintenance.
+      It is charged for the share of the day the animal is outdoors.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the energy for activity is being calculated.
+      :param animal: The animal for which the energy for activity is being calculated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The net energy required for activities.
+      :returns: The net energy required for activities, MJ per head per day.
+      :rtype: float
 
-      Notes:
-      -----
-      This uses the net energy for maintenance, multiplied by the coefficient for the animal's specific feed situation.
+      .. rubric:: Notes
+
+      IPCC Eq 10.4, NEa = Ca x NEm, with Ca from Table 10.5 (the same in 2006 and 2019): the animal's grazing type
+      outdoors, stall (0) indoors, weighted by its hours, as the IPCC asks when feeding situations are mixed in a year.
+      Until 0.4.0 the grazing Ca was charged for all 24 hours, as in the Farm LCA workbook (Milking_cows!I4).
+
 
 
    .. py:method:: net_energy_for_weight_gain(animal)
 
       Calculates the net energy required for weight gain, tailored to the animal's specific weight gain rate and physiological state.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the energy for weight gain is being calculated.
+      :param animal: The animal for which the energy for weight gain is being calculated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The net energy required for weight gain.
+      :returns: The net energy required for weight gain.
+      :rtype: float
 
-      Notes:
-      -----
+      .. rubric:: Notes
+
       Utilizes equation 10.6 from the IPCC 2006 guidelines (NEg) and is parameterized to the animal's daily weight gain.
+
 
 
    .. py:method:: net_energy_for_lactation(animal)
 
       Calculates the energy required for lactation, considering the milk volume and fat content.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The lactating animal for which the energy for lactation is being calculated.
+      :param animal: The lactating animal for which the energy for lactation is being calculated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The net energy required for producing milk.
+      :returns: The net energy required for producing milk.
+      :rtype: float
 
-      Notes:
-      -----
-      Factors in milk density and fat content to compute the required energy for milk production.
+      .. rubric:: Notes
+
+      IPCC Eq 10.8: milk kg x (1.47 + 0.40 x fat %). Fat is the animal's milk_fat input, or the database default for
+      its type of cow when the input is missing or blank.
+
 
 
    .. py:method:: net_energy_for_pregnancy(animal)
 
       Calculates the energy required for pregnancy.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The pregnant animal for which the energy for pregnancy is being calculated.
+      :param animal: The pregnant animal for which the energy for pregnancy is being calculated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The net energy required for supporting pregnancy.
+      :returns: The net energy required for supporting pregnancy.
+      :rtype: float
 
-      Notes:
-      -----
+      .. rubric:: Notes
+
       Based on the net energy for maintenance and modified by the emissions factor for pregnancy.
+
 
 
    .. py:method:: gross_energy_from_concentrate(animal)
 
       Calculates the total gross energy intake from concentrate feeds consumed by the animal.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the energy intake from concentrates is being calculated.
+      :param animal: The animal for which the energy intake from concentrates is being calculated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The total gross energy intake from concentrates.
+      :returns: The total gross energy intake from concentrates.
+      :rtype: float
 
-      Notes:
-      -----
-      Accounts for the digestibility and energy content of the concentrate feed type consumed.
+      .. rubric:: Notes
+
+      kg fed x dry matter content (% as fed) x gross energy per kg dry matter (workbook Milking_cows!M4).
+
 
 
    .. py:method:: gross_energy_from_grass(animal)
@@ -268,20 +295,19 @@ Classes
       Estimates the total gross energy intake from grasses for an animal, after accounting for energy contributions
       from different physiological needs and adjusted for the energy concentrates.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the gross energy intake from grasses is being estimated.
+      :param animal: The animal for which the gross energy intake from grasses is being estimated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The total gross energy intake from grasses, adjusted for the energy already provided by concentrates.
+      :returns: The total gross energy intake from grasses, adjusted for the energy already provided by concentrates.
+      :rtype: float
 
-      Notes:
-      -----
-      The calculation considers digestible energy from forage, energy for maintenance, activity, lactation, pregnancy,
-      weight gain, and subtracts the energy intake from concentrates.
+      .. rubric:: Notes
+
+      One energy balance (workbook Milking_cows!N4): the digestible energy the animal needs, less the
+      digestible energy of the concentrate (its gross energy x its digestibility), divided by the forage's
+      digestibility. The concentrate is fixed and the forage makes up the rest (NID 2026 p. 167).
+      GrassFeed.dry_matter_from_grass gives the same grass in kg dry matter.
+
 
 
    .. py:method:: total_gross_energy(animal)
@@ -289,39 +315,145 @@ Classes
       Calculates the total gross energy intake for an animal, encompassing all sources of energy including grass and concentrates,
       and accounting for various physiological energy demands.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the total gross energy intake is being estimated.
+      :param animal: The animal for which the total gross energy intake is being estimated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The total gross energy intake, considering all physiological energy needs and sources.
+      :returns: The total gross energy intake, considering all physiological energy needs and sources.
+      :rtype: float
 
-      Notes:
-      -----
-      This method aggregates the net energy for maintenance, activity, lactation, pregnancy, and weight gain against
-      the backdrop of the animal's diet digestibility and respective energy ratios for maintenance and growth.
+      .. rubric:: Notes
+
+      Concentrate plus grass from the one energy balance (Energy.gross_energy_from_grass; workbook Milking_cows!M4 + N4).
+      Until 0.4.0 this was the requirement divided by the forage's digestibility alone, as if the concentrate were
+      no more digestible than grass.
 
 
 
-.. py:class:: GrassFeed(ef_country)
+   .. py:method:: volatile_solids_per_day(animal)
 
+      Calculates the volatile solids excreted, indoors and outdoors together (kg/head/day): the organic matter the
+      animal eats and does not digest (O'Mara 2006, the method of NID 2026 pp. 174-176).
+
+      :param animal: The animal for which the volatile solids are being calculated.
+      :type animal: Animal object
+
+      :returns: Volatile solids (organic matter) excreted, kg per head per day.
+      :rtype: float
+
+      .. rubric:: Notes
+
+      For each feed: gross energy eaten / gross energy per kg dry matter x organic matter content
+      x (1 - organic matter digestibility). Forage is silage for the share of time indoors and grass for the rest.
+      The feed values are used for volatile solids only; intake keeps its own digestibility.
+
+
+
+   .. py:method:: _optional_input(animal, name)
+      :staticmethod:
+
+
+      An optional numeric input of an animal, or None when it is missing or blank.
+
+
+
+   .. py:method:: _milk_fat_percent(animal)
+
+      Milk fat content (% of milk) for an animal: its milk_fat input, or the database default for its type of cow
+      when the input is missing or blank.
+
+
+
+   .. py:method:: _milk_protein_percent(animal)
+
+      Milk protein content (% of milk) for an animal: its milk_protein input, or the database default for its type
+      of cow when the input is missing or blank.
+
+
+
+   .. py:method:: _forage_crude_protein(animal)
+
+      Crude protein of the forage over the year (% of dry matter): the forage as grazed for the share of time outdoors,
+      silage for the share of time indoors, the split volatile solids use. The silage is the animal's silage input; when
+      it is missing or blank, the default silage for irish_grass, and no change indoors for any other forage.
+
+
+
+   .. py:method:: _concentrate_crude_protein(animal)
+
+      Crude protein of the concentrate (% of dry matter). For con_type 'concentrate', that of the cohort's concentrate,
+      dairy or beef; for any other con_type, or a cohort without a row, its row in the concentrate table.
+
+
+
+   .. py:method:: n_intake_per_year(animal)
+
+      Calculates annual N intake per head (kg N/head/year), NID 2026 Annex 3.3.E, Eq 10.32:
+      GE x 365 / (GE per kg DM) x CP% / 100 / 6.25, for the concentrate and forage parts of the diet. The forage is
+      grazed grass outdoors and silage indoors.
+
+      :param animal: The animal (cohort) for which N intake is calculated.
+      :type animal: Animal object
+
+      :returns: N intake, kg N per head per year.
+      :rtype: float
+
+
+
+   .. py:method:: p_excretion_per_year(animal)
+
+      Phosphorus excreted per head per year (kg P), from the Nitrates Regulations, Schedule 2 Table 6 (S.I. 42/2025).
+      Dairy cows by band of milk yield: daily milk x milk density x 365. Until 0.4.0 this was N excreted x 1.8/5,
+      which is P2O5 per N (S.I. 605/2017, Schedule 2 Table 7) but was used as P.
+
+      :param animal: The animal (cohort).
+      :type animal: object
+
+      :returns: kg P per head per year.
+      :rtype: float
+
+
+
+   .. py:method:: n_retention_per_year(animal)
+
+      Calculates annual N retained per head (kg N/head/year) in milk and weight gain, NID 2026 Annex 3.3.E, Eq 10.33:
+      365 x [milk kg x milk protein% / 100 / 6.38 + WG x (268 - 7.03 x NEg / WG) / 1000 / 6.25].
+      Milk kg = daily milk (l) x milk density. The weight-gain term applies only when the cohort gains weight.
+
+      :param animal: The animal (cohort) for which N retention is calculated.
+      :type animal: Animal object
+
+      :returns: N retained, kg N per head per year.
+      :rtype: float
+
+
+
+   .. py:method:: n_excretion_per_year(animal)
+
+      Calculates annual N excretion per head (kg N/head/year), NID 2026 Annex 3.3.E, Eq 10.31:
+      N intake - N retained.
+
+      :param animal: The animal (cohort) for which N excretion is calculated.
+      :type animal: Animal object
+
+      :returns: N excreted, kg N per head per year.
+      :rtype: float
+
+
+
+.. py:class:: GrassFeed(ef_country, data_manager=None)
 
    The GrassFeed class provides methods to calculate various energy-related metrics for animals, specifically focusing on those fed primarily on grass.
    It takes into account the dry matter intake from grass, the proportion of the diet made up of concentrates,
    and methane emissions based on the animal's diet.
 
-   Attributes:
-   ----------
-   energy_class : Energy
-       An instance of the Energy class, used to calculate various energy metrics for the animal.
-   data_manager_class : LCADataManager
-       An instance of the LCADataManager class, used to access data necessary for energy and emissions calculations.
+   :ivar energy_class: An instance of the Energy class, used to calculate various energy metrics for the animal.
+   :vartype energy_class: Energy
+   :ivar data_manager_class: An instance of the LCADataManager class, used to access data necessary for energy and emissions calculations.
 
-   Methods:
-   -------
+   :vartype data_manager_class: LCADataManager
+
+   .. rubric:: Notes
+
    dry_matter_from_grass(animal)
        Calculates the dry matter intake from grasses for an animal, adjusted for the energy intake from concentrates.
    gross_amount_from_con_in_percent(animal, share_in_percent)
@@ -330,81 +462,76 @@ Classes
        Calculates the methane emissions factor based on the feed intake and methane conversion factors.
 
 
+   .. py:attribute:: data_manager_class
+
+
+   .. py:attribute:: energy_class
+
+
    .. py:method:: dry_matter_from_grass(animal)
 
       Estimates the dry matter intake from grasses for an animal, adjusted for the energy intake from concentrates.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the dry matter intake from grass is being estimated.
+      :param animal: The animal for which the dry matter intake from grass is being estimated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The total dry matter intake from grasses, after adjusting for the energy provided by concentrates and accounting for different physiological energy needs.
+      :returns: The grass eaten, kg dry matter per head per day.
+      :rtype: float
 
-      Notes:
-      -----
-      The calculation considers net energy for maintenance, activity, lactation, pregnancy, weight gain, and the digestible energy from forage. This method ensures a more accurate estimation of the actual dry matter intake from grass for the specified animal.
+      .. rubric:: Notes
+
+      The gross energy of the grass from the one energy balance (Energy.gross_energy_from_grass, workbook
+      Milking_cows!N4) divided by the gross energy of a kg of grass dry matter, so the grass behind enteric CH4 and N
+      and the grass returned here are the same.
+
 
 
    .. py:method:: gross_amount_from_con_in_percent(animal, share_in_percent)
 
       Estimates the total energy intake from concentrates, as a percentage of the animal's total diet, adjusted for the energy intake from grass.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the energy intake from concentrates is being estimated.
-      share_in_percent : float
-          The percentage of the diet made up by concentrates.
+      :param animal: The animal for which the energy intake from concentrates is being estimated.
+      :type animal: Animal object
+      :param share_in_percent: The percentage of the diet made up by concentrates.
+      :type share_in_percent: float
 
-      Returns:
-      -------
-      float
-          The energy intake from concentrates, expressed as a percentage of the total diet.
+      :returns: The energy intake from concentrates, expressed as a percentage of the total diet.
+      :rtype: float
 
-      Notes:
-      -----
+      .. rubric:: Notes
+
       This method provides an estimate of how much energy the animal is obtaining from concentrates as opposed to grass, helping to balance the diet according to physiological energy demands.
+
 
 
    .. py:method:: ch4_emissions_factor(animal)
 
       Calculates the methane emissions factor based on the feed intake, specifically the gross energy from concentrates and grasses, and the methane conversion factor associated with the animal's cohort.
 
-      Parameters:
-      ----------
-      animal : Animal object
-          The animal for which the methane emissions factor is being estimated.
+      :param animal: The animal for which the methane emissions factor is being estimated.
+      :type animal: Animal object
 
-      Returns:
-      -------
-      float
-          The methane emissions factor per animal per year, taking into account the animal's total energy intake from all feed sources.
+      :returns: The methane emissions factor per animal per year, taking into account the animal's total energy intake from all feed sources.
+      :rtype: float
 
 
 
-
-.. py:class:: GrazingStage(ef_country)
-
+.. py:class:: GrazingStage(ef_country, data_manager=None)
 
    The GrazingStage class calculates various metrics related to the environmental impact of grazing animals.
    This includes the volatile solids excretion rate to pasture, net nitrogen excretion, methane emissions from grazing, ammonia emissions,
    nitrogen and phosphorus leaching, and direct and indirect N2O emissions from pasture.
 
-   Attributes:
-   ----------
-   energy_class : Energy
-       An instance of the Energy class, used for calculations involving energy metrics of animals.
-   grass_feed_class : GrassFeed
-       An instance of the GrassFeed class, used to calculate energy intake from grasses.
-   data_manager_class : LCADataManager
-       An instance of the LCADataManager class, used to access data necessary for the calculations.
+   :ivar energy_class: An instance of the Energy class, used for calculations involving energy metrics of animals.
+   :vartype energy_class: Energy
+   :ivar grass_feed_class: An instance of the GrassFeed class, used to calculate energy intake from grasses.
+   :vartype grass_feed_class: GrassFeed
+   :ivar data_manager_class: An instance of the LCADataManager class, used to access data necessary for the calculations.
 
-   Methods:
-   -------
+   :vartype data_manager_class: LCADataManager
+
+   .. rubric:: Notes
+
    percent_outdoors(animal)
        Calculates the percentage of time an animal spends outdoors based on its time outdoors attribute.
    volatile_solids_excretion_rate_GRAZING(animal)
@@ -425,62 +552,52 @@ Classes
        Calculates the indirect nitrous oxide emissions from atmospheric deposition and leaching related to pasture,
        range, and paddock due to the grazing animal.
 
+
+   .. py:attribute:: data_manager_class
+
+
+   .. py:attribute:: energy_class
+
+
+   .. py:attribute:: grass_feed_class
+
+
    .. py:method:: percent_outdoors(animal)
 
       Calculates the percentage of the day that the animal spends outdoors.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant data such as time spent outdoors.
+      :param animal: The animal object containing relevant data such as time spent outdoors.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The percentage of the day the animal spends outdoors.
+      :returns: The percentage of the day the animal spends outdoors.
+      :rtype: float
+
 
 
    .. py:method:: volatile_solids_excretion_rate_GRAZING(animal)
 
-      Calculates the volatile solids excretion rate (kg/day) to pasture for grazing animals. This measure
-      is an indicator of the amount of waste produced by the animal that can contribute to
-      greenhouse gas emissions.
+      Calculates the volatile solids excreted at pasture (kg/head/day): the whole volatile solids
+      (Energy.volatile_solids_per_day, O'Mara 2006) x the share of time outdoors.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and physical information.
+      :param animal: The animal object containing relevant dietary and physical information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The volatile solids excretion rate to pasture.
-          This function calculates Volitile Solids Excretion Rate (kg/day -1) to pasture
+      :returns: The volatile solids excretion rate to pasture.
+      :rtype: float
 
-      Notes:
-      ------
-          GEC   = Gross Energy from Concentrates
-          GEG   = Gross Energy from grass
-          DE    = Percentage of Digestible Energy
-          UE    = Urinary Energy
-          ASH   = Ash content of manure
-          18.45 = conversion factor for dietary GE per kg of dry matter, MJ kg-1.
 
 
    .. py:method:: net_excretion_GRAZING(animal)
 
-      Calculates the net nitrogen excretion (kg/day) per kg to pasture. This is a measure of the nitrogen
-      that is excreted by grazing animals and can impact soil and water quality.
+      Calculates the N excreted to pasture (kg N/head/year): annual N excretion (Energy.n_excretion_per_year,
+      NID 2026 Annex 3.3.E, Eq 10.31-10.33) x the share of time outdoors.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and physical information.
+      :param animal: The animal object containing relevant dietary and physical information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The net nitrogen excretion rate to pasture.
+      :returns: The net nitrogen excretion rate to pasture.
+      :rtype: float
+
 
 
    .. py:method:: ch4_emissions_for_grazing(animal)
@@ -488,15 +605,12 @@ Classes
       Calculates the methane emissions for grazing based on the animal's excretion rates and time spent
       outdoors.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary, physical, and grazing information.
+      :param animal: The animal object containing relevant dietary, physical, and grazing information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The annual methane emissions from grazing.
+      :returns: The annual methane emissions from grazing.
+      :rtype: float
+
 
 
    .. py:method:: nh3_emissions_per_year_GRAZING(animal)
@@ -504,61 +618,70 @@ Classes
       Calculates the total ammonia emissions per year from grazing animals. Ammonia emissions contribute
       to air quality issues and can lead to nitrogen deposition in ecosystems.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and physical information.
+      :param animal: The animal object containing relevant dietary and physical information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The total ammonia emissions per year from grazing.
+      :returns: The total ammonia emissions per year from grazing.
+      :rtype: float
+
 
 
    .. py:method:: Nleach_GRAZING(animal)
 
       Calculates the proportion of nitrogen that is leached from pasture as a result of grazing.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and physical information.
+      :param animal: The animal object containing relevant dietary and physical information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The amount of nitrogen leached from pasture due to grazing.
+      :returns: The amount of nitrogen leached from pasture due to grazing.
+      :rtype: float
+
 
 
    .. py:method:: PLeach_GRAZING(animal)
 
       Calculates the proportion of phosphorus that is leached from pasture as a result of grazing.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and physical information.
+      :param animal: The animal object containing relevant dietary and physical information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The amount of phosphorus leached from pasture due to grazing.
+      :returns: The amount of phosphorus leached from pasture due to grazing.
+      :rtype: float
+
+
+
+   .. py:method:: urine_n_share(animal)
+
+      Returns the share of the N excreted that is in urine (the rest is in dung), NID 2026 Annex 3.3.E (p. 366).
+
+      Dairy cows: dung N = 0.008 kg N per kg dry matter eaten (Burke et al. 2008); urine N = N excreted - dung N.
+      Other cattle: urine share = 0.1369 x % N in the diet + 0.262 (De Prado et al. 2006). The NID prints this
+      regression without a unit; it is read as the urine share of N excreted (as kg N a year it would be under 1 kg).
+
+      Dry matter eaten = GE x 365 / GE per kg DM and diet N = Energy.n_intake_per_year, as in the N excretion
+      method (NID Eq 10.32). The share is kept within 0-1.
+
+      :param animal: The animal (cohort) object.
+      :type animal: object
+
+      :returns: Urine N as a share of N excreted.
+      :rtype: float
+
 
 
    .. py:method:: PRP_N2O_direct(animal)
 
-      Returns the direct nitrous oxide (N2O) emissions from pasture, range, and paddock (PRP) as a result
-      of animal grazing.
+      Returns the direct N2O-N (kg/head/year) from dung and urine deposited at pasture, NID 2026 Table 5.6 (p. 183):
+      N to pasture x [urine share x EF3 urine (0.012) + (1 - urine share) x EF3 dung (0.0031)] (Krol et al. 2016),
+      with the urine share from GrazingStage.urine_n_share. Until 0.4.0 one factor, 0.0088, applied to all N at
+      pasture (Farm LCA REFS!B34); that database value is kept but no longer read.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and physical information.
+      :param animal: The animal object containing relevant dietary and physical information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The direct N2O emissions from PRP due to grazing.
+      :returns: The direct N2O-N emissions from dung and urine at pasture.
+      :rtype: float
+
 
 
    .. py:method:: PRP_N2O_indirect(animal)
@@ -567,33 +690,27 @@ Classes
       pasture, range, and paddock (PRP). These indirect emissions contribute to the overall greenhouse gas
       footprint of grazing practices.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and physical information.
+      :param animal: The animal object containing relevant dietary and physical information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The indirect N2O emissions from PRP due to grazing.
+      :returns: The indirect N2O emissions from PRP due to grazing.
+      :rtype: float
 
 
 
-.. py:class:: HousingStage(ef_country)
-
+.. py:class:: HousingStage(ef_country, data_manager=None)
 
    Represents the housing stage of animals, calculating various emissions and excretion rates
    associated with animals being indoors.
 
-   Attributes:
-   ----------
-   data_manager_class : LCADataManager
-       An instance of LCADataManager to access various data related to livestock and their environmental impacts.
-   energy_class : Energy
-       An instance of Energy class to access energy-related calculations for livestock.
+   :ivar data_manager_class: An instance of LCADataManager to access various data related to livestock and their environmental impacts.
+   :vartype data_manager_class: LCADataManager
+   :ivar energy_class: An instance of Energy class to access energy-related calculations for livestock.
 
-   Methods:
-   -------
+   :vartype energy_class: Energy
+
+   .. rubric:: Notes
+
    percent_indoors(animal):
        Calculates the percentage of time an animal spends indoors.
    volatile_solids_excretion_rate_HOUSED(animal):
@@ -607,91 +724,73 @@ Classes
    HOUSING_N2O_indirect(animal):
        Calculates indirect nitrous oxide emissions from the housing stage.
 
+
+   .. py:attribute:: data_manager_class
+
+
+   .. py:attribute:: energy_class
+
+
    .. py:method:: percent_indoors(animal)
 
       Calculates the percentage of the day that the animal spends indoors including time stabled.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant data such as time spent indoors and stabled.
+      :param animal: The animal object containing relevant data such as time spent indoors and stabled.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The percentage of the day the animal spends indoors.
+      :returns: The percentage of the day the animal spends indoors.
+      :rtype: float
+
 
 
    .. py:method:: volatile_solids_excretion_rate_HOUSED(animal)
 
-      Calculates the rate of volatile solids excreted by housed animals per day, considering the energy
-      content of their diet and time spent indoors.
+      Calculates the volatile solids excreted while housed (kg/head/day): the whole volatile solids
+      (Energy.volatile_solids_per_day, O'Mara 2006) x the share of time indoors.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and housing information.
+      :param animal: The animal object containing relevant dietary and housing information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The daily rate of volatile solids excretion for housed animals.
+      :returns: The daily rate of volatile solids excretion for housed animals.
+      :rtype: float
 
-      Notes:
-      ------
-          Volitile Solids Excretion Rate (kg/day -1)
-          GEcon = Gross Energy from Concentrates
-          GEgrass = Gross Energy from grass
-          DE= Percentage of Digestible Energy
-          UE = Urinary Energy
-          ASH = Ash content of manure
-          18.45 = conversion factor for dietary GE per kg of dry matter, MJ kg-1.
 
 
    .. py:method:: net_excretion_HOUSED(animal)
 
-      Calculates the amount of nitrogen excreted per year by animals while they are housed, factoring in
-      the protein content of their diet and the time they spend indoors.
+      Calculates the N excreted while housed (kg N/head/year): annual N excretion (Energy.n_excretion_per_year,
+      NID 2026 Annex 3.3.E, Eq 10.31-10.33) x the share of time indoors.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant dietary and housing information.
+      :param animal: The animal object containing relevant dietary and housing information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The annual amount of nitrogen excreted by housed animals.
+      :returns: The annual amount of nitrogen excreted by housed animals.
+      :rtype: float
+
 
 
    .. py:method:: total_ammonia_nitrogen_nh4_HOUSED(animal)
 
       Calculates the total ammonia nitrogen (TAN NH4) excreted by housed animals.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant excretion information.
+      :param animal: The animal object containing relevant excretion information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The total ammonia nitrogen excreted by housed animals.
+      :returns: The total ammonia nitrogen excreted by housed animals.
+      :rtype: float
+
 
 
    .. py:method:: nh3_emissions_per_year_HOUSED(animal)
 
       Calculates the total ammonia (NH3) emissions per year resulting from animal housing.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant housing and manure management information.
+      :param animal: The animal object containing relevant housing and manure management information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The total ammonia emissions per year from animal housing.
+      :returns: The total ammonia emissions per year from animal housing.
+      :rtype: float
+
 
 
    .. py:method:: HOUSING_N2O_indirect(animal)
@@ -699,33 +798,27 @@ Classes
       Calculates indirect nitrous oxide (N2O) emissions associated with the housing stage of animal
       rearing, considering ammonia emissions and atmospheric deposition.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant housing and emissions information.
+      :param animal: The animal object containing relevant housing and emissions information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          Indirect N2O emissions resulting from animal housing.
+      :returns: Indirect N2O emissions resulting from animal housing.
+      :rtype: float
 
 
 
-.. py:class:: StorageStage(ef_country)
-
+.. py:class:: StorageStage(ef_country, data_manager=None)
 
    Represents the manure storage stage of farm management, calculating various emissions and excretion rates
    associated with the storage of animal waste.
 
-   Attributes:
-   ----------
-   housing_class : HousingStage
-       An instance of HousingStage to access calculations related to the housing phase of animal management.
-   data_manager_class : LCADataManager
-       An instance of LCADataManager to access various data related to livestock and environmental impacts.
+   :ivar housing_class: An instance of HousingStage to access calculations related to the housing phase of animal management.
+   :vartype housing_class: HousingStage
+   :ivar data_manager_class: An instance of LCADataManager to access various data related to livestock and environmental impacts.
 
-   Methods:
-   -------
+   :vartype data_manager_class: LCADataManager
+
+   .. rubric:: Notes
+
    net_excretion_STORAGE(animal):
        Calculates the net nitrogen excretion from storage.
    total_ammonia_nitrogen_nh4_STORAGE(animal):
@@ -734,84 +827,93 @@ Classes
        Calculates the methane emissions from manure storage per year.
    STORAGE_N2O_direct(animal):
        Calculates direct nitrous oxide emissions from manure storage.
+   STORAGE_N2(animal):
+       Calculates the nitrogen lost from manure storage as N2 (IPCC 2019 Refinement).
    nh3_emissions_per_year_STORAGE(animal):
        Calculates the total ammonia emissions per year from manure storage.
    STORAGE_N2O_indirect(animal):
        Calculates indirect nitrous oxide emissions from manure storage.
 
+
+   .. py:attribute:: data_manager_class
+
+
+   .. py:attribute:: housing_class
+
+
    .. py:method:: net_excretion_STORAGE(animal)
 
       Calculates the net nitrogen excretion from manure storage.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant housing information.
+      :param animal: The animal object containing relevant housing information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The net nitrogen excretion from manure storage.
+      :returns: The net nitrogen excretion from manure storage.
+      :rtype: float
+
 
 
    .. py:method:: total_ammonia_nitrogen_nh4_STORAGE(animal)
 
       Calculates the total ammonia nitrogen (TAN NH4) excreted per year from manure storage.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant excretion information.
+      :param animal: The animal object containing relevant excretion information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          The total ammonia nitrogen from manure storage per year.
+      :returns: The total ammonia nitrogen from manure storage per year.
+      :rtype: float
+
 
 
    .. py:method:: CH4_STORAGE(animal)
 
       Calculates methane (CH4) emissions from manure storage per year.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant waste management information.
+      :param animal: The animal object containing relevant waste management information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          Methane emissions from manure storage per year.
+      :returns: Methane emissions from manure storage per year.
+      :rtype: float
+
 
 
    .. py:method:: STORAGE_N2O_direct(animal)
 
-      Calculates direct nitrous oxide (N2O) emissions from manure storage.
+      Calculates direct nitrous oxide (N2O) emissions from manure storage (kg N2O-N/head/year): all N excreted
+      indoors, before any NH3 is lost, x the factor of the store (IPCC 2019 Eq 10.25 and Table 10.21).
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant waste management information.
+      :param animal: The animal object containing relevant waste management information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          Direct N2O emissions from manure storage.
+      :returns: Direct N2O emissions from manure storage.
+      :rtype: float
+
+
+
+   .. py:method:: STORAGE_N2(animal)
+
+      Calculates the nitrogen lost from manure storage as N2 (kg N/head/year): the direct N2O of the store x the ratio
+      of N2 to N2O. Method: IPCC 2019 Refinement, Eq 10.34b and Table 10.23 (new in 2019; the 2006 Guidelines have
+      no N2 factor). N2 is not a greenhouse gas: it only lowers the N that reaches the field.
+
+      :param animal: The animal object containing relevant waste management information.
+      :type animal: object
+
+      :returns: N lost as N2 from manure storage.
+      :rtype: float
+
 
 
    .. py:method:: nh3_emissions_per_year_STORAGE(animal)
 
       Calculates total ammonia (NH3) emissions per year resulting from manure storage.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant storage information.
+      :param animal: The animal object containing relevant storage information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          Total ammonia emissions per year from manure storage.
+      :returns: Total ammonia emissions per year from manure storage.
+      :rtype: float
+
 
 
    .. py:method:: STORAGE_N2O_indirect(animal)
@@ -819,60 +921,64 @@ Classes
       Calculates indirect nitrous oxide (N2O) emissions associated with the storage stage of waste management,
       considering ammonia emissions and atmospheric deposition.
 
-      Parameters:
-      ----------
-      animal : object
-          The animal object containing relevant storage information.
+      :param animal: The animal object containing relevant storage information.
+      :type animal: object
 
-      Returns:
-      -------
-      float
-          Indirect N2O emissions resulting from manure storage.
+      :returns: Indirect N2O emissions resulting from manure storage.
+      :rtype: float
 
 
 
-.. py:class:: DailySpread(ef_country)
-
+.. py:class:: DailySpread(ef_country, data_manager=None)
 
    A class to calculate the environmental impacts associated with daily manure spreading.
    It addresses various factors such as nitrogen and phosphorus excretion, ammonia emissions,
    and nitrous oxide emissions from spreading manure on fields.
 
-   Attributes:
-   ----------
-       storage_class (StorageStage): An instance of the StorageStage class to access methods related to manure storage.
-       data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary data and parameters.
+   :ivar storage_class (StorageStage):
+   :vartype storage_class (StorageStage): An instance of the StorageStage class to access methods related to manure storage.
+   :ivar data_manager_class (LCADataManager):
+   :vartype data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary data and parameters.
 
-   Parameters:
-   ----------
-       ef_country (str): Environmental factor region identifier to tailor calculations to specific regional data.
+   :param ef_country (str):
+   :type ef_country (str): Environmental factor region identifier to tailor calculations to specific regional data.
 
-   Methods:
-   -------
-       net_excretion_SPREAD(animal):
-           Calculates the net nitrogen excretion from manure storage, accounting for losses.
-       total_ammonia_nitrogen_nh4_SPREAD(animal):
-           Calculates the total ammonia nitrogen released from daily manure spreading.
-       SPREAD_N2O_direct(animal):
-           Calculates direct nitrous oxide emissions associated with nitrogen applied to fields through manure spreading.
-       nh3_emissions_per_year_SPREAD(animal):
-           Calculates ammonia emissions per year resulting from daily manure spreading.
-       leach_nitrogen_SPREAD(animal):
-           Estimates the proportion of nitrogen that is leached into the environment as a result of manure spreading.
-       leach_phospherous_SPREAD(animal):
-           Estimates the proportion of phosphorus that is leached into the environment as a result of manure spreading.
-       SPREAD_N2O_indirect(animal):
-           Calculates indirect nitrous oxide emissions associated with volatilization and leaching due to manure spreading.
+   .. rubric:: Notes
+
+   net_excretion_SPREAD(animal):
+       Calculates the net nitrogen excretion from manure storage, accounting for losses.
+   total_ammonia_nitrogen_nh4_SPREAD(animal):
+       Calculates the total ammonia nitrogen released from daily manure spreading.
+   SPREAD_N2O_direct(animal):
+       Calculates direct nitrous oxide emissions associated with nitrogen applied to fields through manure spreading.
+   nh3_emissions_per_year_SPREAD(animal):
+       Calculates ammonia emissions per year resulting from daily manure spreading.
+   leach_nitrogen_SPREAD(animal):
+       Estimates the proportion of nitrogen that is leached into the environment as a result of manure spreading.
+   leach_phosphorus_SPREAD(animal):
+       Estimates the proportion of phosphorus that is leached into the environment as a result of manure spreading.
+   SPREAD_N2O_indirect(animal):
+       Calculates indirect nitrous oxide emissions associated with volatilization and leaching due to manure spreading.
+
+
+   .. py:attribute:: data_manager_class
+
+
+   .. py:attribute:: storage_class
+
 
    .. py:method:: net_excretion_SPREAD(animal)
 
-      Calculates the net nitrogen excretion (Nex) from manure storage, accounting for losses.
+      Calculates the nitrogen that reaches the field with spread manure (kg N/head/year): the N put into the
+      store, less the direct N2O, the N2 and the NH3 lost from it. Method: IPCC 2019 Refinement, Eq 10.34a and
+      10.34b. The indirect N2O is not taken off: it forms from that NH3 after it has left the store.
 
       :param animal: An instance of the Animal class containing relevant data for the animal.
       :type animal: Animal
 
       :returns: Net nitrogen excretion from storage, used in daily spread.
       :rtype: float
+
 
 
    .. py:method:: total_ammonia_nitrogen_nh4_SPREAD(animal)
@@ -886,6 +992,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: SPREAD_N2O_direct(animal)
 
       Calculates direct nitrous oxide (N2O) emissions associated with nitrogen applied to fields through manure spreading.
@@ -895,6 +1002,7 @@ Classes
 
       :returns: Direct N2O emissions from daily spreading.
       :rtype: float
+
 
 
    .. py:method:: nh3_emissions_per_year_SPREAD(animal)
@@ -908,6 +1016,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: leach_nitrogen_SPREAD(animal)
 
       Estimates the proportion of nitrogen that is leached into the environment as a result of manure spreading.
@@ -919,7 +1028,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: leach_phospherous_SPREAD(animal)
+
+   .. py:method:: leach_phosphorus_SPREAD(animal)
 
       Estimates the proportion of phosphorus that is leached into the environment as a result of manure spreading.
 
@@ -928,6 +1038,7 @@ Classes
 
       :returns: Amount of phosphorus leached per year from daily spreading.
       :rtype: float
+
 
 
    .. py:method:: SPREAD_N2O_indirect(animal)
@@ -942,21 +1053,21 @@ Classes
 
 
 
-.. py:class:: FertiliserInputs(ef_country)
-
+.. py:class:: FertiliserInputs(ef_country, data_manager=None)
 
    A class to manage and calculate emissions and other impacts associated with fertiliser application, including urea and ammonium nitrate.
 
-   Attributes:
-   ----------
-       data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary data and parameters for emission factors and other related data.
+   :ivar data_manager_class (LCADataManager):
+   :vartype data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary data and parameters for emission factors and other related data.
 
-   Parameters:
-   ----------
-       ef_country (str): The environmental factor region identifier to tailor calculations to specific regional data.
+   :param ef_country (str):
+   :type ef_country (str): The environmental factor region identifier to tailor calculations to specific regional data.
 
 
-   .. py:method:: urea_N2O_direct(total_urea, total_urea_abated)
+   .. py:attribute:: data_manager_class
+
+
+   .. py:method:: urea_N2O_direct(*, total_urea, total_urea_abated)
 
       Calculates direct N2O emissions from both standard and abated urea applied to soils.
 
@@ -969,20 +1080,28 @@ Classes
       :rtype: float
 
 
-   .. py:method:: urea_NH3(total_urea, total_urea_abated)
 
-      Estimates the amount of NH3 volatilized from both standard and abated urea applications.
+   .. py:method:: urea_NH3(*, total_urea, total_urea_abated)
 
-      :param total_urea: Total amount of urea applied (kg).
+      Estimates the N lost as NH3 from urea and protected (abated) urea.
+
+      :param total_urea: Urea N applied (kg N).
       :type total_urea: float
-      :param total_urea_abated: Total amount of abated urea applied (kg).
+      :param total_urea_abated: Protected urea N applied (kg N).
       :type total_urea_abated: float
 
-      :returns: Total NH3 emissions (kg).
+      :returns: NH3-N (kg).
       :rtype: float
 
+      .. rubric:: Notes
 
-   .. py:method:: urea_nleach(total_urea, total_urea_abated)
+      N applied x the share lost as NH3 (IIR 2026 Annex E Table E.8: urea 195, stabilised urea 41.925 g NH3 per
+      kg N, converted on read). NH3 only; NOx is not counted (NID 2026 p. 185). Until 0.4.0: 0.45 and
+      0.09675, the UK ammonia model's EFmax for urea (Farm LCA workbook REFS!B40-B41).
+
+
+
+   .. py:method:: urea_nleach(*, total_urea, total_urea_abated)
 
       Calculates the amount of urea and abated urea leached from soils after application.
 
@@ -995,7 +1114,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: urea_N2O_indirect(total_urea, total_urea_abated)
+
+   .. py:method:: urea_N2O_indirect(*, total_urea, total_urea_abated)
 
       Calculates indirect emissions from urea and abated urea application, considering atmospheric deposition and leaching.
 
@@ -1006,6 +1126,7 @@ Classes
 
       :returns: Total indirect N2O emissions (kg).
       :rtype: float
+
 
 
    .. py:method:: urea_co2(total_urea)
@@ -1019,6 +1140,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: lime_co2(total_lime)
 
       Calculates total CO2 emissions from the application of lime.
@@ -1030,28 +1152,38 @@ Classes
       :rtype: float
 
 
-   .. py:method:: urea_P_leach(total_urea, total_urea_abated)
 
-      Calculates the amount of phosphorus leached from urea and abated urea application.
+   .. py:method:: urea_P_leach(*, total_urea, total_urea_abated)
+
+      Deprecated since 0.4.0: urea contains no phosphorus, so it leaches none. Returns 0.
+
+      Until 0.4.0 this returned (urea N + protected urea N) x Frac_P_Leach, counting nitrogen as phosphorus.
+      P leached from fertiliser is p_fertiliser_P_leach. To be removed after 0.4.x.
 
       :param total_urea: Total amount of urea applied (kg).
       :type total_urea: float
       :param total_urea_abated: Total amount of abated urea applied (kg).
       :type total_urea_abated: float
 
-      :returns: Total phosphorus leached (kg).
+      :returns: 0.0 (kg P).
       :rtype: float
+
 
 
    .. py:method:: n_fertiliser_P_leach(total_n_fert)
 
-      Calculates the amount of phosphorus leached due to the application of nitrogen fertilisers.
+      Deprecated since 0.4.0: nitrogen is not phosphorus. Returns 0.
+
+      Until 0.4.0 this returned non-urea fertiliser N x Frac_P_Leach, counting nitrogen as phosphorus.
+      CAN contains no phosphorus; the P in compound fertilisers is in total_p_fert, leached by p_fertiliser_P_leach.
+      To be removed after 0.4.x.
 
       :param total_n_fert: Total amount of nitrogen fertiliser applied (kg).
       :type total_n_fert: float
 
-      :returns: Total phosphorus leached due to nitrogen fertiliser application (kg).
+      :returns: 0.0 (kg P).
       :rtype: float
+
 
 
    .. py:method:: n_fertiliser_direct(total_n_fert)
@@ -1065,6 +1197,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: n_fertiliser_NH3(total_n_fert)
 
       Calculates total NH3 emissions resulting from the application of nitrogen fertilisers at field level.
@@ -1074,6 +1207,7 @@ Classes
 
       :returns: Total NH3 emissions from nitrogen fertiliser application (kg).
       :rtype: float
+
 
 
    .. py:method:: n_fertiliser_nleach(total_n_fert)
@@ -1087,6 +1221,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: n_fertiliser_indirect(total_n_fert)
 
       Calculates the indirect N2O emissions from the use of nitrogen fertilisers, accounting for atmospheric deposition and leaching.
@@ -1098,7 +1233,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: total_fertiliser_N20(total_urea, total_urea_abated, total_n_fert)
+
+   .. py:method:: total_fertiliser_N20(*, total_urea, total_urea_abated, total_n_fert)
 
       Returns the total N2O emissions, both direct and indirect, from the application of both urea and ammonium nitrate fertilisers.
 
@@ -1113,11 +1249,12 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: p_fertiliser_P_leach(total_p_fert)
 
       Calculates the amount of phosphorus leached due to the application of phosphorus fertilisers.
 
-      :param total_p_fert: Total amount of phosphorus fertiliser applied (kg).
+      :param total_p_fert: Phosphorus fertiliser applied, kg of elemental P (not P2O5).
       :type total_p_fert: float
 
       :returns: Total phosphorus leached from phosphorus fertiliser application (kg).
@@ -1125,51 +1262,30 @@ Classes
 
 
 
-.. py:class:: Upstream(ef_country)
-
+.. py:class:: Upstream(ef_country, data_manager=None)
 
    Handles the calculation of upstream emissions related to concentrate production, diesel usage, and electricity consumption
    for the environmental impact assessment of sheep farming operations. It focuses on CO2 and PO4 emissions from various
    sources including fertiliser production, diesel fuel, and electricity used in farm operations.
 
-   .. attribute:: data_manager_class
+   :ivar data_manager_class: Provides access to necessary data for calculations.
 
-      Provides access to necessary data for calculations.
+   :vartype data_manager_class: LCADataManager
 
-      :type: LCADataManager
+   .. rubric:: Notes
 
-   .. method:: co2_from_concentrate_production
+   co2_from_concentrate_production: Calculates CO2 emissions from concentrate production for sheep.
+   po4_from_concentrate_production: Calculates PO4 emissions from concentrate production for sheep.
+   diesel_CO2: Estimates CO2 emissions from diesel fuel usage.
+   diesel_PO4: Estimates PO4 emissions from diesel fuel usage.
+   elec_CO2: Calculates CO2 emissions from electricity consumption.
+   elec_PO4: Calculates PO4 emissions from electricity consumption.
+   fert_upstream_CO2: Estimates CO2 emissions from the production of various fertilisers.
+   fert_upstream_EP: Estimates PO4 emissions from the production of various fertilisers.
 
-      Calculates CO2 emissions from concentrate production for sheep.
 
-   .. method:: po4_from_concentrate_production
+   .. py:attribute:: data_manager_class
 
-      Calculates PO4 emissions from concentrate production for sheep.
-
-   .. method:: diesel_CO2
-
-      Estimates CO2 emissions from diesel fuel usage.
-
-   .. method:: diesel_PO4
-
-      Estimates PO4 emissions from diesel fuel usage.
-
-   .. method:: elec_CO2
-
-      Calculates CO2 emissions from electricity consumption.
-
-   .. method:: elec_PO4
-
-      Calculates PO4 emissions from electricity consumption.
-
-   .. method:: fert_upstream_CO2
-
-      Estimates CO2 emissions from the production of various fertilisers.
-
-   .. method:: fert_upstream_EP
-
-      Estimates PO4 emissions from the production of various fertilisers.
-      
 
    .. py:method:: co2_from_concentrate_production(animal)
 
@@ -1180,6 +1296,7 @@ Classes
 
       :returns: The total CO2e emissions from concentrate production for all animal cohorts (kg/year).
       :rtype: float
+
 
 
    .. py:method:: po4_from_concentrate_production(animal)
@@ -1193,6 +1310,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: diesel_CO2(diesel_kg)
 
       Calculates CO2e emissions from diesel consumption, including both direct and indirect upstream emissions.
@@ -1202,6 +1320,7 @@ Classes
 
       :returns: The total CO2e emissions from diesel consumption (kg).
       :rtype: float
+
 
 
    .. py:method:: diesel_PO4(diesel_kg)
@@ -1215,6 +1334,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: elec_CO2(elec_kwh)
 
       Calculates CO2e emissions from electricity consumption.
@@ -1224,6 +1344,7 @@ Classes
 
       :returns: The total CO2e emissions from electricity consumption (kg).
       :rtype: float
+
 
 
    .. py:method:: elec_PO4(elec_kwh)
@@ -1237,7 +1358,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: fert_upstream_CO2(total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert)
+
+   .. py:method:: fert_upstream_CO2(*, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert)
 
       Calculates the total upstream CO2e emissions from the production of various fertilizers.
 
@@ -1247,9 +1369,11 @@ Classes
       :type total_urea: float
       :param total_urea_abated: Total abated urea applied (kg).
       :type total_urea_abated: float
-      :param total_p_fert: Total phosphorus fertilizer applied (kg).
+      :param total_p_fert: Phosphorus fertiliser applied, kg of elemental P (not P2O5); converted to P2O5
+                           (units.P_TO_P2O5) for the triple superphosphate factor, which is per kg P2O5.
       :type total_p_fert: float
-      :param total_k_fert: Total potassium fertilizer applied (kg).
+      :param total_k_fert: Potassium fertiliser applied, kg of elemental K (not K2O); converted to K2O
+                           (units.K_TO_K2O) for the potassium chloride factor, which is per kg K2O.
       :type total_k_fert: float
       :param total_lime_fert: Total lime fertilizer applied (kg).
       :type total_lime_fert: float
@@ -1258,7 +1382,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: fert_upstream_EP(total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert)
+
+   .. py:method:: fert_upstream_EP(*, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert)
 
       Calculates the total upstream emissions (PO4e) from the production of various fertilizers.
 
@@ -1268,9 +1393,11 @@ Classes
       :type total_urea: float
       :param total_urea_abated: Total abated urea applied (kg).
       :type total_urea_abated: float
-      :param total_p_fert: Total phosphorus fertilizer applied (kg).
+      :param total_p_fert: Phosphorus fertiliser applied, kg of elemental P (not P2O5); converted to P2O5
+                           (units.P_TO_P2O5) for the triple superphosphate factor, which is per kg P2O5.
       :type total_p_fert: float
-      :param total_k_fert: Total potassium fertilizer applied (kg).
+      :param total_k_fert: Potassium fertiliser applied, kg of elemental K (not K2O); converted to K2O
+                           (units.K_TO_K2O) for the potassium chloride factor, which is per kg K2O.
       :type total_k_fert: float
       :param total_lime_fert: Total lime fertilizer applied (kg).
       :type total_lime_fert: float
@@ -1280,8 +1407,7 @@ Classes
 
 
 
-.. py:class:: Allocation
-
+.. py:class:: Allocation(ef_country='ireland', data_manager=None)
 
    This class is responsible for calculating the allocations of live weight and milk production
    for various animal cohorts within a farm system. It provides methods to calculate total live
@@ -1292,6 +1418,22 @@ Classes
    and milk, as well as the conversion of these outputs to energy equivalents for allocation
    purposes.
 
+   Method: energy allocation, Farm LCA workbook, sheet Products. The energy values are read from the database.
+   ef_country is optional, so Allocation() works as before 0.4.0.
+
+   A cohort that is not on the farm counts as nothing. The number sold (n_sold) must be given for every cohort that
+   sells animals: it is 0 when left out, and all emissions then go to milk.
+
+
+   .. py:attribute:: data_manager_class
+
+
+   .. py:method:: _live_weight(animal, number)
+
+      Live weight (kg) of the cattle cohorts on the farm, x the number in the attribute given (n_sold, n_bought).
+
+
+
    .. py:method:: live_weight_output(animal)
 
       Calculates the total live weight output from all animal cohorts.
@@ -1301,6 +1443,7 @@ Classes
 
       :returns: The total live weight output for all animal cohorts (kg).
       :rtype: float
+
 
 
    .. py:method:: live_weight_bought(animal)
@@ -1314,6 +1457,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: live_weight_to_mje(animal)
 
       Converts the total live weight output to Megajoules of energy (MJe).
@@ -1325,6 +1469,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: milk_to_kg_output(animal)
 
       Calculates the total milk output in kilograms for dairy cows.
@@ -1332,8 +1477,9 @@ Classes
       :param animal: An object containing data about the dairy cow cohort.
       :type animal: object
 
-      :returns: The total milk output for dairy cows (kg/year).
+      :returns: The total milk output for dairy cows (kg/year); 0 on a farm without dairy cows.
       :rtype: float
+
 
 
    .. py:method:: milk_to_mje(animal)
@@ -1347,6 +1493,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: milk_allocation_factor(animal)
 
       Calculates the allocation factor for milk based on its energy content compared to the total energy content of milk and meat.
@@ -1354,8 +1501,10 @@ Classes
       :param animal: An object containing data about the dairy cow cohort and other animal cohorts contributing to meat production.
       :type animal: object
 
-      :returns: The allocation factor for milk.
+      :returns: The allocation factor for milk. Not a number (NaN), with a RuntimeWarning, when the farm gives no
+                milk and sells no animals: there is no product to give its emissions to.
       :rtype: float
+
 
 
    .. py:method:: meat_allocation_factor(animal)
@@ -1365,29 +1514,59 @@ Classes
       :param animal: An object containing data about the dairy cow cohort and other animal cohorts contributing to meat production.
       :type animal: object
 
-      :returns: The allocation factor for meat.
+      :returns: The allocation factor for meat (NaN, with a RuntimeWarning, when nothing is produced).
       :rtype: float
 
 
 
-.. py:class:: ClimateChangeTotals(ef_country)
-
+.. py:class:: ClimateChangeTotals(ef_country, data_manager=None)
 
    This class calculates total greenhouse gas emissions associated with various farm activities
    including enteric fermentation, manure management, soil management, and the upstream
    impacts of fuel and feed production. It utilizes data from various other classes to
    accumulate total emissions related to climate change.
 
-   Attributes:
-   ----------
-       data_manager_class (LCADataManager): Manages lifecycle assessment data.
-       grass_feed_class (GrassFeed): Manages grass feed-related calculations.
-       grazing_class (GrazingStage): Manages grazing-related calculations.
-       spread_class (DailySpread): Manages nutrient spreading-related calculations.
-       housing_class (HousingStage): Manages housing-related calculations.
-       storage_class (StorageStage): Manages manure storage-related calculations.
-       fertiliser_class (FertiliserInputs): Manages fertiliser input-related calculations.
-       upstream_class (Upstream): Manages upstream emissions calculations.
+   :ivar data_manager_class (LCADataManager):
+   :vartype data_manager_class (LCADataManager): Manages lifecycle assessment data.
+   :ivar grass_feed_class (GrassFeed):
+   :vartype grass_feed_class (GrassFeed): Manages grass feed-related calculations.
+   :ivar grazing_class (GrazingStage):
+   :vartype grazing_class (GrazingStage): Manages grazing-related calculations.
+   :ivar spread_class (DailySpread):
+   :vartype spread_class (DailySpread): Manages nutrient spreading-related calculations.
+   :ivar housing_class (HousingStage):
+   :vartype housing_class (HousingStage): Manages housing-related calculations.
+   :ivar storage_class (StorageStage):
+   :vartype storage_class (StorageStage): Manages manure storage-related calculations.
+   :ivar fertiliser_class (FertiliserInputs):
+   :vartype fertiliser_class (FertiliserInputs): Manages fertiliser input-related calculations.
+   :ivar upstream_class (Upstream):
+   :vartype upstream_class (Upstream): Manages upstream emissions calculations.
+
+
+   .. py:attribute:: data_manager_class
+
+
+   .. py:attribute:: grass_feed_class
+
+
+   .. py:attribute:: grazing_class
+
+
+   .. py:attribute:: spread_class
+
+
+   .. py:attribute:: housing_class
+
+
+   .. py:attribute:: storage_class
+
+
+   .. py:attribute:: fertiliser_class
+
+
+   .. py:attribute:: upstream_class
+
 
    .. py:method:: create_emissions_dictionary(keys)
 
@@ -1398,6 +1577,7 @@ Classes
 
       :returns: A dictionary of dictionaries for organizing emissions data.
       :rtype: dict
+
 
 
    .. py:method:: create_expanded_emissions_dictionary(keys)
@@ -1412,6 +1592,7 @@ Classes
       :rtype: dict
 
 
+
    .. py:method:: Enteric_CH4(animal)
 
       Calculates methane emissions from enteric fermentation for a given animal.
@@ -1421,6 +1602,7 @@ Classes
 
       :returns: Total methane emissions from enteric fermentation for the specified animal (kg CH4).
       :rtype: float
+
 
 
    .. py:method:: CH4_enteric_ch4(animal)
@@ -1434,6 +1616,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: CH4_manure_management(animal)
 
       Calculates methane emissions from manure management for animal cohorts.
@@ -1443,6 +1626,7 @@ Classes
 
       :returns: Total methane emissions from manure management across all cohorts (kg CH4).
       :rtype: float
+
 
 
    .. py:method:: PRP_Total(animal)
@@ -1456,26 +1640,101 @@ Classes
       :rtype: float
 
 
+
+   .. py:method:: Total_N2O_Spreading_direct(animal)
+
+      Calculates the direct N2O emissions from manure spread on land, for a given animal collection.
+
+      For each cattle cohort: N to spreading x EF1 (DailySpread.SPREAD_N2O_direct, kg N2O-N per head per year)
+      x population. The sum is converted from N2O-N to N2O (44/28). Direct N2O from manure applied to soils
+      is NID 2026 Eq 11.1 (F_ON x EF1); the N basis is the N left after housing and storage losses.
+
+      :param animal: The animal collection for which emissions are being calculated.
+      :type animal: AnimalCategory
+
+      :returns: Direct N2O emissions from manure spreading for the collection, kg N2O per year.
+      :rtype: float
+
+
+
+   .. py:method:: Total_N2O_Spreading_indirect(animal)
+
+      Calculates the indirect N2O emissions from manure spread on land, for a given animal collection.
+
+      For each cattle cohort: (NH3-N lost at spreading x EF4 + N leached x EF5)
+      (DailySpread.SPREAD_N2O_indirect, kg N2O-N per head per year) x population. The sum is converted from
+      N2O-N to N2O (44/28). Indirect N2O is NID 2026 Eq 11.9 (atmospheric deposition) and Eq 11.10
+      (leaching and run-off).
+
+      :param animal: The animal collection for which emissions are being calculated.
+      :type animal: AnimalCategory
+
+      :returns: Indirect N2O emissions from manure spreading for the collection, kg N2O per year.
+      :rtype: float
+
+
+
    .. py:method:: Total_N2O_Spreading(animal)
 
       Calculates the total N2O emissions related to the spreading of manure for a given animal collection.
 
+      The sum of Total_N2O_Spreading_direct and Total_N2O_Spreading_indirect: both parts are counted for every
+      animal in each cohort. Before 0.4.0 the direct part was added once per cohort rather than once per head
+      (see CHANGELOG, 0.4.0).
+
       :param animal: The animal collection for which emissions are being calculated.
       :type animal: AnimalCategory
 
-      :returns: Total N2O emissions from manure spreading for the specified animal collection.
+      :returns: Total N2O emissions from manure spreading for the specified animal collection, kg N2O per year.
       :rtype: float
+
+
+
+   .. py:method:: _storage_n2o_n_parts(animal)
+
+      Sums over the cattle cohorts (x population), kg N2O-N per year: storage direct, storage indirect and
+      housing indirect. Used by Total_storage_N2O, Total_storage_N2O_direct and Total_storage_N2O_indirect.
+
+
+
+   .. py:method:: Total_storage_N2O_direct(animal)
+
+      Calculates the direct N2O emissions from stored manure for a given animal collection (inventory 3.B.1):
+      StorageStage.STORAGE_N2O_direct x population, summed over cattle cohorts, x 44/28.
+
+      :param animal: The animal collection for which emissions are being calculated.
+      :type animal: AnimalCategory
+
+      :returns: Direct N2O emissions from manure storage, kg N2O per year.
+      :rtype: float
+
+
+
+   .. py:method:: Total_storage_N2O_indirect(animal)
+
+      Calculates the indirect N2O emissions from manure management for a given animal collection (inventory
+      3.B.5): N2O from the NH3-N lost in the house and the store, re-deposited elsewhere (EF4)
+      (HousingStage.HOUSING_N2O_indirect + StorageStage.STORAGE_N2O_indirect) x population, x 44/28.
+
+      :param animal: The animal collection for which emissions are being calculated.
+      :type animal: AnimalCategory
+
+      :returns: Indirect N2O emissions from housing and storage, kg N2O per year.
+      :rtype: float
+
 
 
    .. py:method:: Total_storage_N2O(animal)
 
-      Calculates the total N2O emissions related to the storage of manure for a given animal collection.
+      Calculates the total N2O emissions from manure management (house and store) for a given animal collection:
+      Total_storage_N2O_direct + Total_storage_N2O_indirect.
 
       :param animal: The animal collection for which emissions are being calculated.
       :type animal: AnimalCategory
 
-      :returns: Total N2O emissions from manure storage for the specified animal collection.
+      :returns: Total N2O emissions from manure storage for the specified animal collection, kg N2O per year.
       :rtype: float
+
 
 
    .. py:method:: N2O_total_PRP_N2O_direct(animal)
@@ -1489,6 +1748,7 @@ Classes
       :rtype: float
 
 
+
    .. py:method:: N2O_total_PRP_N2O_indirect(animal)
 
       Calculates the indirect N2O emissions from pasture, range, and paddock for a given animal collection.
@@ -1498,6 +1758,7 @@ Classes
 
       :returns: Indirect N2O emissions from PRP for the specified animal collection.
       :rtype: float
+
 
 
    .. py:method:: Total_manure_ch4(animal)
@@ -1511,7 +1772,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: CO2_soils_GWP(total_urea, total_lime)
+
+   .. py:method:: CO2_soils_GWP(*, total_urea, total_lime)
 
       Calculates the global warming potential from CO2 emissions related to soil management through urea and lime application.
 
@@ -1524,7 +1786,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: N2O_direct_fertiliser(total_urea, total_urea_abated, total_n_fert)
+
+   .. py:method:: N2O_direct_fertiliser(*, total_urea, total_urea_abated, total_n_fert)
 
       Calculates the total direct N2O emissions from urea and ammonium fertilizers.
 
@@ -1539,7 +1802,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: N2O_fertiliser_indirect(total_urea, total_urea_abated, total_n_fert)
+
+   .. py:method:: N2O_fertiliser_indirect(*, total_urea, total_urea_abated, total_n_fert)
 
       Calculates the total indirect N2O emissions from urea and ammonium fertilizers.
 
@@ -1554,7 +1818,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: upstream_and_inputs_and_fuel_co2(diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert)
+
+   .. py:method:: upstream_and_inputs_and_fuel_co2(*, diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert)
 
       Calculates the total CO2 emissions from various upstream activities and inputs.
       This includes emissions from the use of diesel, electricity, and different types of fertilizers.
@@ -1565,12 +1830,13 @@ Classes
       - total_n_fert: The total amount of nitrogen fertilizer used, in kilograms.
       - total_urea: The total amount of urea used, in kilograms.
       - total_urea_abated: The total amount of abated urea (urea treated to reduce emissions) used, in kilograms.
-      - total_p_fert: The total amount of phosphorus fertilizer used, in kilograms.
-      - total_k_fert: The total amount of potassium fertilizer used, in kilograms.
+      - total_p_fert: Phosphorus fertiliser used, kg of elemental P (not P2O5).
+      - total_k_fert: Potassium fertiliser used, kg of elemental K (not K2O).
       - total_lime_fert: The total amount of lime fertilizer used, in kilograms.
 
       Returns:
       Total CO2 emissions from all specified sources, measured in equivalent kilograms of CO2.
+
 
 
    .. py:method:: co2_from_concentrate_production(animal)
@@ -1588,48 +1854,75 @@ Classes
 
 
 
-.. py:class:: EutrophicationTotals(ef_country)
-
+.. py:class:: EutrophicationTotals(ef_country, data_manager=None)
 
    A class responsible for calculating the total eutrophication potential associated with a given farming operation.
    This includes contributions from manure management, soil management, fertiliser application, and upstream processes
    related to feed and fuel production.
 
-   Attributes:
-   ----------
-       data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary emission factors and conversion values.
-       grazing_class (GrazingStage): An instance of the GrazingStage class to access grazing-related eutrophication contributions.
-       housing_class (HousingStage): An instance of the HousingStage class to access housing-related eutrophication contributions.
-       storage_class (StorageStage): An instance of the StorageStage class to access storage-related eutrophication contributions.
-       spread_class (DailySpread): An instance of the DailySpread class to access spreading-related eutrophication contributions.
-       fertiliser_class (FertiliserInputs): An instance of the FertiliserInputs class to access fertiliser-related eutrophication contributions.
-       upstream_class (Upstream): An instance of the Upstream class to access upstream-related eutrophication contributions.
+   :ivar data_manager_class (LCADataManager):
+   :vartype data_manager_class (LCADataManager): An instance of the LCADataManager class to access necessary emission factors and conversion values.
+   :ivar grazing_class (GrazingStage):
+   :vartype grazing_class (GrazingStage): An instance of the GrazingStage class to access grazing-related eutrophication contributions.
+   :ivar housing_class (HousingStage):
+   :vartype housing_class (HousingStage): An instance of the HousingStage class to access housing-related eutrophication contributions.
+   :ivar storage_class (StorageStage):
+   :vartype storage_class (StorageStage): An instance of the StorageStage class to access storage-related eutrophication contributions.
+   :ivar spread_class (DailySpread):
+   :vartype spread_class (DailySpread): An instance of the DailySpread class to access spreading-related eutrophication contributions.
+   :ivar fertiliser_class (FertiliserInputs):
+   :vartype fertiliser_class (FertiliserInputs): An instance of the FertiliserInputs class to access fertiliser-related eutrophication contributions.
+   :ivar upstream_class (Upstream):
+   :vartype upstream_class (Upstream): An instance of the Upstream class to access upstream-related eutrophication contributions.
 
-   Methods:
-   --------
-       create_emissions_dictionary(keys): Creates a structured dictionary for tracking eutrophication emissions.
-       create_expanded_emissions_dictionary(keys): Creates a more detailed structured dictionary for tracking eutrophication emissions, including upstream processes.
-       total_manure_NH3_EP(animal): Calculates the total ammonia emissions from manure management, converted to phosphate equivalents.
-       total_fertiliser_soils_NH3_and_LEACH_EP(total_urea, total_urea_abated, total_n_fert): Calculates total ammonia and leaching from fertiliser application to soils, converted to phosphate equivalents.
-       total_grazing_soils_NH3_and_LEACH_EP(animal): Calculates total ammonia and leaching from grazing management to soils, converted to phosphate equivalents.
-       fertiliser_soils_P_LEACH_EP(total_urea, total_urea_abated, total_n_fert, total_p_fert): Calculates total phosphorus leaching from fertiliser application, contributing to eutrophication.
-       grazing_soils_P_LEACH_EP(animal): Calculates total phosphorus leaching from grazing, contributing to eutrophication.
-       total_fertilser_soils_EP(total_urea, total_urea_abated, total_n_fert, total_p_fert): Aggregates total eutrophication potential from fertiliser applications to soils.
-       total_grazing_soils_EP(animal): Aggregates total eutrophication potential from grazing management.
-       upstream_and_inputs_and_fuel_po4(diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert): Calculates total eutrophication potential from upstream activities and inputs, including fuel and electricity usage.
-       po4_from_concentrate_production(animal): Calculates total phosphorus emissions from concentrate production used in animal diets.
+   .. rubric:: Notes
+
+   create_emissions_dictionary(keys): Creates a structured dictionary for tracking eutrophication emissions.
+   create_expanded_emissions_dictionary(keys): Creates a more detailed structured dictionary for tracking eutrophication emissions, including upstream processes.
+   total_manure_NH3_PO4e_cml(animal): Calculates the total ammonia emissions from manure management, converted to phosphate equivalents.
+   total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(total_urea, total_urea_abated, total_n_fert): Calculates total ammonia and leaching from fertiliser application to soils, converted to phosphate equivalents.
+   total_grazing_soils_NH3_and_LEACH_PO4e_cml(animal): Calculates total ammonia and leaching from grazing management to soils, converted to phosphate equivalents.
+   fertiliser_soils_P_LEACH_PO4e_cml(total_urea, total_urea_abated, total_n_fert, total_p_fert): Calculates total phosphorus leaching from fertiliser application, contributing to eutrophication.
+   grazing_soils_P_LEACH_PO4e_cml(animal): Calculates total phosphorus leaching from grazing, contributing to eutrophication.
+   total_fertiliser_soils_PO4e_cml(total_urea, total_urea_abated, total_n_fert, total_p_fert): Aggregates total eutrophication potential from fertiliser applications to soils.
+   total_grazing_soils_PO4e_cml(animal): Aggregates total eutrophication potential from grazing management.
+   upstream_and_inputs_and_fuel_po4(diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert): Calculates total eutrophication potential from upstream activities and inputs, including fuel and electricity usage.
+   po4_from_concentrate_production(animal): Calculates total phosphorus emissions from concentrate production used in animal diets.
+
+
+   .. py:attribute:: data_manager_class
+
+
+   .. py:attribute:: grazing_class
+
+
+   .. py:attribute:: housing_class
+
+
+   .. py:attribute:: storage_class
+
+
+   .. py:attribute:: spread_class
+
+
+   .. py:attribute:: fertiliser_class
+
+
+   .. py:attribute:: upstream_class
+
+
+   .. py:attribute:: air_quality_class
+
 
    .. py:method:: create_emissions_dictionary(keys)
 
       Creates a dictionary to store eutrophication emissions data for different categories.
 
-      Parameters:
-      -----------
-          keys: A list of keys representing different farm activities or emission sources.
+      :param keys:
+      :type keys: A list of keys representing different farm activities or emission sources.
 
-      Returns:
-      --------
-          A dictionary with initialized values for each key and sub-key.
+      :rtype: A dictionary with initialized values for each key and sub-key.
+
 
 
    .. py:method:: create_expanded_emissions_dictionary(keys)
@@ -1641,69 +1934,142 @@ Classes
       :returns: An expanded dictionary with initialized values for each category and sub-category.
 
 
-   .. py:method:: total_manure_NH3_EP(animal)
 
-      Calculates total ammonia emissions from manure, converted to equivalent phosphorus, contributing to eutrophication potential.
+   .. py:method:: total_manure_NH3_PO4e_cml(animal)
 
-      :param animal: Animal data object containing manure emission details.
+      Eutrophication from the NH3 lost in the house and the store, kg PO4e per year (CML weight):
+      NH3-N (AirQualityTotals.total_manure_NH3_AQ, kg) x 17/14 (N to NH3) x 0.35 kg PO4e per kg NH3.
 
-      :returns: Total ammonia emissions from manure management converted to phosphorus equivalent.
+      :param animal: Animal collection.
+
+      :returns: kg PO4e per year.
+      :rtype: float
 
 
-   .. py:method:: total_fertiliser_soils_NH3_and_LEACH_EP(total_urea, total_urea_abated, total_n_fert)
 
-      Calculates total ammonia and leaching emissions from fertilizer application, converted to phosphorus equivalent.
+   .. py:method:: total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(*, total_urea, total_urea_abated, total_n_fert)
+
+      Eutrophication from fertiliser NH3 and N leached, kg PO4e per year (CML weights):
+      NH3-N (AirQualityTotals.total_fertiliser_soils_NH3_AQ) x 17/14 x 0.35 + N leached
+      (total_fertiliser_soils_N_leach) x 0.42.
+
+      :param total_urea: Total amount of urea applied.
+      :param total_urea_abated: Total amount of urea with abatement measures applied.
+      :param total_n_fert: Total amount of nitrogen fertilizers applied.
+
+      :returns: kg PO4e per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_fertiliser_soils_N_leach(*, total_urea, total_urea_abated, total_n_fert)
+
+      N leached from fertiliser N, kg N per year (raw emission, no weight): urea_nleach + n_fertiliser_nleach.
 
       :param total_urea: Total amount of urea applied.
       :param total_urea_abated: Total amount of urea with abatement measures applied.
       :param total_n_fert: Total amount of nitrogen fertilizers applied.
 
-      :returns: Total ammonia and leaching emissions from fertilizers, converted to phosphorus equivalent.
+      :returns: kg N per year.
+      :rtype: float
 
 
-   .. py:method:: total_grazing_soils_NH3_and_LEACH_EP(animal)
 
-      Calculates total ammonia and leaching emissions from grazing soils, converted to phosphorus equivalent.
+   .. py:method:: total_grazing_soils_NH3_and_LEACH_PO4e_cml(animal)
 
-      :param animal: Animal data object containing grazing information.
+      Eutrophication from NH3 lost at grazing and spreading and N leached, kg PO4e per year (CML weights):
+      NH3-N (AirQualityTotals.total_grazing_soils_NH3_AQ) x 17/14 x 0.35 + N leached
+      (total_grazing_soils_N_leach) x 0.42.
 
-      :returns: Total ammonia and leaching emissions from grazing, converted to phosphorus equivalent.
+      :param animal: Animal collection.
 
-
-   .. py:method:: fertiliser_soils_P_LEACH_EP(total_urea, total_urea_abated, total_n_fert, total_p_fert)
-
-      Calculates phosphorus leaching from fertilizer application on soils.
-
-      :param total_urea: Total amount of urea applied.
-      :param total_urea_abated: Total amount of urea with abatement measures applied.
-      :param total_n_fert: Total amount of nitrogen fertilizers applied.
-      :param total_p_fert: Total amount of phosphorus fertilizers applied.
-
-      :returns: Total phosphorus leaching from fertilizers application.
+      :returns: kg PO4e per year.
+      :rtype: float
 
 
-   .. py:method:: grazing_soils_P_LEACH_EP(animal)
 
-      Calculates phosphorus leaching from grazing soils.
+   .. py:method:: total_grazing_soils_N_leach(animal)
 
-      :param animal: Animal data object containing grazing information.
+      N leached from dung and urine at grass and from spread manure, kg N per year (raw emission, no weight):
+      (GrazingStage.Nleach_GRAZING + DailySpread.leach_nitrogen_SPREAD) x population, over cattle cohorts.
 
-      :returns: Total phosphorus leaching from grazing activities.
+      :param animal: Animal collection.
+
+      :returns: kg N per year.
+      :rtype: float
 
 
-   .. py:method:: total_fertilser_soils_EP(total_urea, total_urea_abated, total_n_fert, total_p_fert)
+
+   .. py:method:: fertiliser_soils_P_LEACH_PO4e_cml(*, total_urea, total_urea_abated, total_n_fert, total_p_fert)
+
+      Eutrophication from P leached after fertiliser, kg PO4e per year (CML weight):
+      P leached (total_fertiliser_soils_P_leach) x 3.06.
+
+      :param total_urea: kg N applied; total_p_fert: kg elemental P applied.
+      :param total_urea_abated: kg N applied; total_p_fert: kg elemental P applied.
+      :param total_n_fert: kg N applied; total_p_fert: kg elemental P applied.
+
+      :returns: kg PO4e per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_fertiliser_soils_P_leach(*, total_urea, total_urea_abated, total_n_fert, total_p_fert)
+
+      P leached after fertiliser application, kg P per year (raw emission, no weight):
+      p_fertiliser_P_leach(total_p_fert) = total_p_fert x Frac_P_Leach.
+
+      Only fertiliser P leaches P. Urea and CAN contain no phosphorus, and the P in compound fertilisers is in
+      total_p_fert. Until 0.4.0 urea and non-urea N were also multiplied by Frac_P_Leach and added.
+      The N arguments are kept so that callers do not change.
+
+      :param total_urea: kg N applied (not used here).
+      :param total_urea_abated: kg N applied (not used here).
+      :param total_n_fert: kg N applied (not used here).
+      :param total_p_fert: kg of elemental P (not P2O5) applied as fertiliser.
+
+      :returns: kg P per year.
+      :rtype: float
+
+
+
+   .. py:method:: grazing_soils_P_LEACH_PO4e_cml(animal)
+
+      Eutrophication from P leached at grass and after spreading, kg PO4e per year (CML weight):
+      P leached (total_grazing_soils_P_leach) x 3.06.
+
+      :param animal: Animal collection.
+
+      :returns: kg PO4e per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_grazing_soils_P_leach(animal)
+
+      P leached at grass and after manure spreading, kg P per year (raw emission, no weight):
+      (DailySpread.leach_phosphorus_SPREAD + GrazingStage.PLeach_GRAZING) x population, over cattle cohorts.
+
+      :param animal: Animal collection.
+
+      :returns: kg P per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_fertiliser_soils_PO4e_cml(*, total_urea, total_urea_abated, total_n_fert, total_p_fert)
 
       Calculates total eutrophication potential from fertilizer application on soils.
 
-      :param total_urea: Amounts of different fertilizers applied.
-      :param total_urea_abated: Amounts of different fertilizers applied.
-      :param total_n_fert: Amounts of different fertilizers applied.
-      :param total_p_fert: Amounts of different fertilizers applied.
+      :param total_urea: kg N applied; total_p_fert: kg elemental P applied.
+      :param total_urea_abated: kg N applied; total_p_fert: kg elemental P applied.
+      :param total_n_fert: kg N applied; total_p_fert: kg elemental P applied.
 
       :returns: Total eutrophication potential from fertilizer application.
 
 
-   .. py:method:: total_grazing_soils_EP(animal)
+
+   .. py:method:: total_grazing_soils_PO4e_cml(animal)
 
       Calculates total eutrophication potential from grazing soils.
 
@@ -1712,20 +2078,23 @@ Classes
       :returns: Total eutrophication potential from grazing activities.
 
 
-   .. py:method:: upstream_and_inputs_and_fuel_po4(diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert)
 
-      Calculates total phosphorus emissions from upstream activities, inputs, and fuel related to livestock production.
+   .. py:method:: upstream_and_inputs_and_fuel_po4(*, diesel_kg, elec_kwh, total_n_fert, total_urea, total_urea_abated, total_p_fert, total_k_fert, total_lime_fert)
 
-      :param diesel_kg: Quantities of inputs used.
-      :param elec_kwh: Quantities of inputs used.
-      :param total_n_fert: Quantities of inputs used.
-      :param total_urea: Quantities of inputs used.
-      :param total_urea_abated: Quantities of inputs used.
-      :param total_p_fert: Quantities of inputs used.
-      :param total_k_fert: Quantities of inputs used.
-      :param total_lime_fert: Quantities of inputs used.
+      Calculates the eutrophication potential (kg PO4e, CML) of the diesel and electricity used and of making the
+      fertiliser: diesel_PO4 + elec_PO4 + fert_upstream_EP.
 
-      :returns: Total phosphorus emissions from upstream activities.
+      :param diesel_kg: Quantities of inputs used (P and K as kg elemental P and K).
+      :param elec_kwh: Quantities of inputs used (P and K as kg elemental P and K).
+      :param total_n_fert: Quantities of inputs used (P and K as kg elemental P and K).
+      :param total_urea: Quantities of inputs used (P and K as kg elemental P and K).
+      :param total_urea_abated: Quantities of inputs used (P and K as kg elemental P and K).
+      :param total_p_fert: Quantities of inputs used (P and K as kg elemental P and K).
+      :param total_k_fert: Quantities of inputs used (P and K as kg elemental P and K).
+      :param total_lime_fert: Quantities of inputs used (P and K as kg elemental P and K).
+
+      :returns: Total eutrophication potential from upstream activities (kg PO4e).
+
 
 
    .. py:method:: po4_from_concentrate_production(animal)
@@ -1739,19 +2108,116 @@ Classes
 
 
 
-.. py:class:: AirQualityTotals(ef_country)
+   .. py:method:: _ef31(category, flow, compartment)
 
+
+   .. py:method:: total_manure_eutrophication_marine_ef31(animal)
+
+      Marine eutrophication from the NH3 lost in the house and the store (EF 3.1): NH3-N x 17/14 x 0.092 (Ireland).
+
+      :returns: kg N eq per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_manure_eutrophication_terrestrial_ef31(animal)
+
+      Terrestrial eutrophication from the NH3 lost in the house and the store (EF 3.1): NH3-N x 17/14 x 1.085 (Ireland).
+
+      :returns: mol N eq per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_grazing_soils_eutrophication_freshwater_ef31(animal)
+
+      Freshwater eutrophication from P leached at grass and after spreading (EF 3.1): P leached x 1.0.
+
+      :returns: kg P eq per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_grazing_soils_eutrophication_marine_ef31(animal)
+
+      Marine eutrophication from grazing and spreading (EF 3.1): NH3-N x 17/14 x 0.092 (Ireland) + N leached x 1.0.
+
+      :returns: kg N eq per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_grazing_soils_eutrophication_terrestrial_ef31(animal)
+
+      Terrestrial eutrophication from the NH3 lost at grazing and spreading (EF 3.1): NH3-N x 17/14 x 1.085 (Ireland).
+
+      :returns: mol N eq per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_fertiliser_soils_eutrophication_freshwater_ef31(*, total_urea, total_urea_abated, total_n_fert, total_p_fert)
+
+      Freshwater eutrophication from P leached after fertiliser (EF 3.1): P leached x 1.0.
+
+      :returns: kg P eq per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_fertiliser_soils_eutrophication_marine_ef31(*, total_urea, total_urea_abated, total_n_fert)
+
+      Marine eutrophication from fertiliser (EF 3.1): NH3-N x 17/14 x 0.092 (Ireland) + N leached x 1.0.
+
+      :returns: kg N eq per year.
+      :rtype: float
+
+
+
+   .. py:method:: total_fertiliser_soils_eutrophication_terrestrial_ef31(*, total_urea, total_urea_abated, total_n_fert)
+
+      Terrestrial eutrophication from fertiliser NH3 (EF 3.1): NH3-N x 17/14 x 1.085 (Ireland).
+
+      :returns: mol N eq per year.
+      :rtype: float
+
+
+
+.. py:class:: AirQualityTotals(ef_country, data_manager=None)
 
    This class calculates the total ammonia (NH3) emissions contributing to air quality impacts from various farm management practices including manure management, soil management, and fertilization strategies. The calculations are based on the lifecycle of animal cohorts and their feed, manure handling practices, as well as fertiliser application rates.
 
-   Attributes:
-   ----------
-       data_manager_class (LCADataManager): A class instance that provides access to necessary emission factors and data specific to a given country or region.
-       grazing_class (GrazingStage): A class instance to calculate emissions from grazing practices.
-       housing_class (HousingStage): A class instance to calculate emissions from animal housing practices.
-       storage_class (StorageStage): A class instance to calculate emissions from manure storage practices.
-       spread_class (DailySpread): A class instance to calculate emissions from manure spreading practices.
-       fertiliser_class (FertiliserInputs): A class instance to calculate emissions from fertiliser application.
+   :ivar data_manager_class (LCADataManager):
+   :vartype data_manager_class (LCADataManager): A class instance that provides access to necessary emission factors and data specific to a given country or region.
+   :ivar grazing_class (GrazingStage):
+   :vartype grazing_class (GrazingStage): A class instance to calculate emissions from grazing practices.
+   :ivar housing_class (HousingStage):
+   :vartype housing_class (HousingStage): A class instance to calculate emissions from animal housing practices.
+   :ivar storage_class (StorageStage):
+   :vartype storage_class (StorageStage): A class instance to calculate emissions from manure storage practices.
+   :ivar spread_class (DailySpread):
+   :vartype spread_class (DailySpread): A class instance to calculate emissions from manure spreading practices.
+   :ivar fertiliser_class (FertiliserInputs):
+   :vartype fertiliser_class (FertiliserInputs): A class instance to calculate emissions from fertiliser application.
+
+
+   .. py:attribute:: data_manager_class
+
+
+   .. py:attribute:: grazing_class
+
+
+   .. py:attribute:: housing_class
+
+
+   .. py:attribute:: storage_class
+
+
+   .. py:attribute:: spread_class
+
+
+   .. py:attribute:: fertiliser_class
+
 
    .. py:method:: create_emissions_dictionary(keys)
 
@@ -1762,6 +2228,7 @@ Classes
 
       :returns: A nested dictionary structured to hold emission values.
       :rtype: dict
+
 
 
    .. py:method:: total_manure_NH3_AQ(animal)
@@ -1775,7 +2242,8 @@ Classes
       :rtype: float
 
 
-   .. py:method:: total_fertiliser_soils_NH3_AQ(total_urea, total_urea_abated, total_n_fert)
+
+   .. py:method:: total_fertiliser_soils_NH3_AQ(*, total_urea, total_urea_abated, total_n_fert)
 
       Calculates total NH3 emissions from fertiliser application to soils.
 
@@ -1788,6 +2256,7 @@ Classes
 
       :returns: Total NH3 emissions (kg) from fertiliser application to soils.
       :rtype: float
+
 
 
    .. py:method:: total_grazing_soils_NH3_AQ(animal)

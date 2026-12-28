@@ -1,0 +1,124 @@
+"""Eutrophication (kg PO4e) by the Farm LCA workbook factors (TOTAL!P4, Q4).
+
+Every kg of NH3-N lost (house, store, spreading, grazing, fertiliser) is converted to NH3 (x 17/14) and weighted 0.35
+kg PO4e per kg NH3; N leached 0.42 kg PO4e per kg N; P leached 3.06 kg PO4e per kg P:
+    total_manure_NH3_PO4e_cml                     = (housing + storage NH3-N) x 17/14 x 0.35
+    total_grazing_soils_NH3_and_LEACH_PO4e_cml    = (grazing + spreading NH3-N) x 17/14 x 0.35 + N leached x 0.42
+    total_fertiliser_soils_NH3_and_LEACH_PO4e_cml = fertiliser NH3-N x 17/14 x 0.35 + N leached x 0.42
+    *_P_LEACH_PO4e_cml                      = P leached x 3.06
+Grazing NH3 is counted once, under soils (the workbook also adds it to its manure total, a double count).
+Until 0.4.0 the package multiplied NH3-N by 0.01 (EF4, an N2O factor) and, for manure, by 0.42 as well.
+
+The three weights are the workbook's, status `workbook` until their primary source is traced (they match the CML
+factors). The weights are in their own table, characterisation_factors_cml (decided 2026-12-14); the method names say
+which method and unit they give (_PO4e_cml). Values are written out on purpose, so a change to the database fails this test and has to be made knowingly.
+"""
+import math
+import os
+import sqlite3
+import unittest
+
+
+from cattle_lca.database import DATABASE_FILE, get_local_dir
+from cattle_lca.lca import DailySpread, EutrophicationTotals, FertiliserInputs, GrazingStage, HousingStage, StorageStage
+from cattle_lca.resource_manager.models import load_livestock_data
+from golden.harness import read_inputs
+
+INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "inputs", "national_2020_animals.csv")
+NH3_N_TO_NH3 = 17 / 14
+EP_NH3 = 0.35   # kg PO4e (kg NH3)-1, Farm LCA TOTAL!P4, Q4
+EP_N = 0.42     # kg PO4e (kg N)-1
+EP_P = 3.06     # kg PO4e (kg P)-1
+UREA, UREA_ABATED, N_FERT, P_FERT = 1000.0, 400.0, 2500.0, 300.0   # kg, an arbitrary fertiliser case
+
+
+class EutrophicationTestCase(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        df = read_inputs(INPUTS)
+        cls.herd = list(load_livestock_data(df).values())[0]["animals"]
+        cls.ep = EutrophicationTotals("ireland")
+        cls.grazing, cls.housing = GrazingStage("ireland"), HousingStage("ireland")
+        cls.storage, cls.spread = StorageStage("ireland"), DailySpread("ireland")
+        cls.fert = FertiliserInputs("ireland")
+        keys = cls.ep.data_manager_class.get_cohort_keys()
+        cls.cattle = [a for k, a in cls.herd.__dict__.items() if k in keys and a.pop != 0]
+
+    def assertClose(self, a, b):
+        self.assertTrue(math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-9), f"{a} != {b}")
+
+    def test_manure_nh3(self):
+        nh3_n = sum((self.housing.nh3_emissions_per_year_HOUSED(a) + self.storage.nh3_emissions_per_year_STORAGE(a))
+                    * a.pop for a in self.cattle)
+        self.assertClose(self.ep.total_manure_NH3_PO4e_cml(self.herd), nh3_n * NH3_N_TO_NH3 * EP_NH3)
+
+    def test_grazing_soils_nh3_and_leach(self):
+        nh3_n = sum((self.grazing.nh3_emissions_per_year_GRAZING(a) + self.spread.nh3_emissions_per_year_SPREAD(a))
+                    * a.pop for a in self.cattle)
+        leach = sum((self.grazing.Nleach_GRAZING(a) + self.spread.leach_nitrogen_SPREAD(a)) * a.pop
+                    for a in self.cattle)
+        self.assertClose(self.ep.total_grazing_soils_NH3_and_LEACH_PO4e_cml(self.herd),
+                         nh3_n * NH3_N_TO_NH3 * EP_NH3 + leach * EP_N)
+
+    def test_grazing_soils_p(self):
+        p = sum((self.spread.leach_phosphorus_SPREAD(a) + self.grazing.PLeach_GRAZING(a)) * a.pop
+                for a in self.cattle)
+        self.assertClose(self.ep.grazing_soils_P_LEACH_PO4e_cml(self.herd), p * EP_P)
+
+    def test_fertiliser(self):
+        f = self.fert
+        nh3_n = f.urea_NH3(total_urea=UREA, total_urea_abated=UREA_ABATED) + f.n_fertiliser_NH3(N_FERT)
+        leach = f.urea_nleach(total_urea=UREA, total_urea_abated=UREA_ABATED) + f.n_fertiliser_nleach(N_FERT)
+        p = f.p_fertiliser_P_leach(P_FERT)   # fertiliser P only; urea and AN contain no P
+        self.assertClose(self.ep.total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT),
+                         nh3_n * NH3_N_TO_NH3 * EP_NH3 + leach * EP_N)
+        self.assertClose(self.ep.fertiliser_soils_P_LEACH_PO4e_cml(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT, total_p_fert=P_FERT), p * EP_P)
+
+    def test_one_kg_nh3_n_is_0_425_kg_po4e(self):
+        self.assertAlmostEqual(NH3_N_TO_NH3 * EP_NH3, 0.425, places=12)
+
+
+class CMLTableTestCase(unittest.TestCase):
+    """The CML weights sit in their own table, apart from the emission factors (decided 2026-12-14)."""
+
+    def test_values_and_source(self):
+        con = sqlite3.connect(os.path.join(get_local_dir(), DATABASE_FILE))
+        try:
+            rows = {(flow, comp): (value, unit, status, source) for flow, comp, value, unit, status, source in
+                    con.execute("SELECT flow, compartment, value, unit, status, source_id "
+                                "FROM characterisation_factors_cml WHERE category='eutrophication'")}
+            efdb = [r[1] for r in con.execute("PRAGMA table_info(emissions_factors_database)")]
+        finally:
+            con.close()
+        self.assertEqual(rows[("ammonia", "air")][:2], (EP_NH3, "kg PO4e (kg NH3)-1"))
+        self.assertEqual(rows[("nitrogen", "water")][:2], (EP_N, "kg PO4e (kg N)-1"))
+        self.assertEqual(rows[("phosphorus", "water")][:2], (EP_P, "kg PO4e (kg P)-1"))
+        for key, (_, _, status, source) in rows.items():
+            with self.subTest(flow=key):
+                self.assertEqual((status, source), ("workbook", "cml"))
+        self.assertFalse([c for c in efdb if "eutrophication" in c])
+
+
+class OldNamesRemovedTestCase(unittest.TestCase):
+    """The 0.3.1 names are gone; each has a new name that says the unit and the method (kg PO4e, CML)."""
+
+    OLD_NEW = {"total_manure_NH3_EP": "total_manure_NH3_PO4e_cml",
+               "total_grazing_soils_EP": "total_grazing_soils_PO4e_cml",
+               "total_fertilser_soils_EP": "total_fertiliser_soils_PO4e_cml",
+               "total_grazing_soils_NH3_and_LEACH_EP": "total_grazing_soils_NH3_and_LEACH_PO4e_cml",
+               "total_fertiliser_soils_NH3_and_LEACH_EP": "total_fertiliser_soils_NH3_and_LEACH_PO4e_cml",
+               "grazing_soils_P_LEACH_EP": "grazing_soils_P_LEACH_PO4e_cml",
+               "fertiliser_soils_P_LEACH_EP": "fertiliser_soils_P_LEACH_PO4e_cml"}
+
+    def test_names(self):
+        for old, new in self.OLD_NEW.items():
+            with self.subTest(old=old):
+                self.assertFalse(hasattr(EutrophicationTotals, old))
+                self.assertTrue(callable(getattr(EutrophicationTotals, new)))
+
+    def test_no_old_name_left(self):
+        self.assertEqual([name for name in dir(EutrophicationTotals) if name.endswith("_EP")], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

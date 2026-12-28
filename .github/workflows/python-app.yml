@@ -1,46 +1,63 @@
-# This workflow will install Python dependencies, run tests and lint with a single version of Python
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
-
 name: ci-cd
 
 on:
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
-  build:
-
+  tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # oldest supported set: what goblin_lite pins today
+          - name: oldest
+            python-version: "3.10"
+            pins: "pandas==2.1.4 numpy==1.26.4 sqlalchemy==1.4.54"
+          # newest releases (pandas 3, numpy 2, SQLAlchemy 2)
+          - name: latest
+            python-version: "3.12"
+            pins: ""
+    name: tests (${{ matrix.name }})
 
     steps:
-    - uses: actions/checkout@v3
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v3
+    - name: Check-out repository
+      uses: actions/checkout@v7
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v7
       with:
-        python-version: "3.10"
+        python-version: ${{ matrix.python-version }}
+
+    # matplotlib is only for the three tests that draw a chart; the package does not need it.
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install flake8 pytest
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-        pip install .
-        
-    - name: Lint with flake8
-      run: |
-        # stop the build if there are Python syntax errors or undefined names
-        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+        python -m pip install ${{ matrix.pins }} "matplotlib>=3.7"
+        python -m pip install .
 
-    - name: Print current directory
-      run: |
-        pwd
-        ls -la
+    - name: Show versions
+      run: python -m pip list | grep -iE "^(pandas|numpy|sqlalchemy|matplotlib|cattle.lca) "
 
-    - name: Test with pytest
+    # Warnings are errors, with no ignore filter.
+    - name: Run tests
+      env:
+        MPLBACKEND: Agg
       run: |
-        cd tests/
-        pytest assert_result_generated.py
+        python -W error -m unittest discover -s tests -p "*_test.py" -v
+        python -W error -m unittest discover -s tests -p "assert_result_generated.py" -v
+
+  # The check that branch protection requires ("ci"). It passes only if every job passed, so the required check stays
+  # the same whatever the matrix holds.
+  ci:
+    needs: [tests]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+    - name: All jobs passed
+      run: test "${{ needs.tests.result }}" = "success"

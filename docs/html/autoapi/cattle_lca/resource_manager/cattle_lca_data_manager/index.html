@@ -1,25 +1,23 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cattle_lca.resource_manager.cattle_lca_data_manager &mdash; Cattle LCA 0.3.1 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=19f00094" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=eafc0fe6" />
+  <title>cattle_lca.resource_manager.cattle_lca_data_manager &mdash; Cattle LCA 0.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../../../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../../../_static/documentation_options.js?v=4621528c"></script>
-        <script src="../../../../_static/doctools.js?v=888ff710"></script>
-        <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=6c02275b"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
@@ -48,15 +46,16 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../../INSTALLATION.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../data_sources.html">The package database and its sources</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../CONTRIBUTING.html">Contributing</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../../index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca</span></code></a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#subpackages">Subpackages</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="../../database/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.database</span></code></a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.resource_manager</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">cattle_lca</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../database/index.html">cattle_lca.database</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../lca/index.html">cattle_lca.lca</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">cattle_lca.resource_manager</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../index.html#submodules">Submodules</a></li>
 </ul>
 </li>
 </ul>
@@ -78,9 +77,9 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
-          <li class="breadcrumb-item"><a href="../../index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca</span></code></a></li>
-          <li class="breadcrumb-item"><a href="../index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.resource_manager</span></code></a></li>
-      <li class="breadcrumb-item active"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager</span></code></li>
+          <li class="breadcrumb-item"><a href="../../index.html">cattle_lca</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">cattle_lca.resource_manager</a></li>
+      <li class="breadcrumb-item active">cattle_lca.resource_manager.cattle_lca_data_manager</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../../../_sources/autoapi/cattle_lca/resource_manager/cattle_lca_data_manager/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -91,18 +90,39 @@
            <div itemprop="articleBody">
              
   <section id="module-cattle_lca.resource_manager.cattle_lca_data_manager">
-<span id="cattle-lca-resource-manager-cattle-lca-data-manager"></span><h1><a class="reference internal" href="#module-cattle_lca.resource_manager.cattle_lca_data_manager" title="cattle_lca.resource_manager.cattle_lca_data_manager"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager</span></code></a><a class="headerlink" href="#module-cattle_lca.resource_manager.cattle_lca_data_manager" title="Link to this heading"></a></h1>
-<section id="cattle-lca-data-manager">
+<span id="cattle-lca-resource-manager-cattle-lca-data-manager"></span><h1>cattle_lca.resource_manager.cattle_lca_data_manager<a class="headerlink" href="#module-cattle_lca.resource_manager.cattle_lca_data_manager" title="Link to this heading"></a></h1>
 <p>This module contains the LCADataManager class, which is responsible for aggregating and managing all data relevant
 to the life cycle assessment (LCA) of cattle within a specified region (Ireland). It consolidates emissions factors,
 animal characteristics, and other environmental impact parameters specific to various cattle cohorts (e.g., dairy cows, bulls, calves)
 and management practices (e.g., feeding, manure management). This centralized management supports the calculation and analysis of environmental
 impacts associated with different livestock management strategies.</p>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager._EVERY_COHORT" title="cattle_lca.resource_manager.cattle_lca_data_manager._EVERY_COHORT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_EVERY_COHORT</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager._COW" title="cattle_lca.resource_manager.cattle_lca_data_manager._COW"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_COW</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_FEMALE" title="cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_FEMALE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_YOUNG_FEMALE</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_MALE" title="cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_MALE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_YOUNG_MALE</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager._BULL" title="cattle_lca.resource_manager.cattle_lca_data_manager._BULL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_BULL</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager._COHORTS" title="cattle_lca.resource_manager.cattle_lca_data_manager._COHORTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_COHORTS</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="module-contents">
-<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
 <section id="classes">
-<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager" title="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LCADataManager</span></code></a></p></td>
@@ -110,9 +130,42 @@ impacts associated with different livestock management strategies.</p>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager._EVERY_COHORT">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager.</span></span><span class="sig-name descname"><span class="pre">_EVERY_COHORT</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager._EVERY_COHORT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager._COW">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager.</span></span><span class="sig-name descname"><span class="pre">_COW</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager._COW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_FEMALE">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager.</span></span><span class="sig-name descname"><span class="pre">_YOUNG_FEMALE</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_FEMALE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_MALE">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager.</span></span><span class="sig-name descname"><span class="pre">_YOUNG_MALE</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager._YOUNG_MALE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager._BULL">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager.</span></span><span class="sig-name descname"><span class="pre">_BULL</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager._BULL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager._COHORTS">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager.</span></span><span class="sig-name descname"><span class="pre">_COHORTS</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager._COHORTS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager.</span></span><span class="sig-name descname"><span class="pre">LCADataManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ef_country</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager" title="Link to this definition"></a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.cattle_lca_data_manager.</span></span><span class="sig-name descname"><span class="pre">LCADataManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ef_country</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager" title="Link to this definition"></a></dt>
 <dd><p>The LCADataManager class is responsible for aggregating and managing all data relevant to the life cycle assessment (LCA) of
 cattle within a specified region (Ireland). It consolidates emissions factors, animal characteristics, and other environmental
 impact parameters specific to various cattle cohorts (e.g., dairy cows, bulls, calves) and management practices (e.g., feeding, manure management).
@@ -124,113 +177,48 @@ allowing for detailed and nuanced environmental impact assessments.</p>
 <p>Through its methods, the LCADataManager offers an interface to retrieve specific data points necessary for LCA calculations,
 such as greenhouse gas emissions, energy use, and nutrient balances. This supports the development of sustainable cattle farming practices
 by providing the necessary data to assess environmental impacts and identify areas for improvement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>loader_class</strong> (<a class="reference internal" href="../data_loader/index.html#cattle_lca.resource_manager.data_loader.Loader" title="cattle_lca.resource_manager.data_loader.Loader"><em>Loader</em></a>) – An instance of the Loader class to load country-specific emissions factors and animal features.</p></li>
+<li><p><strong>cohorts_data</strong> (<em>dict</em>) – For each cattle cohort, the database column of each parameter: {cohort: {parameter: column}}.</p></li>
+<li><p><strong>grazing_type</strong> (<em>dict</em>) – For each feeding situation, the database column of its activity coefficient.</p></li>
+<li><p><strong>milk_density</strong> (<em>float</em>) – The average density of milk, critical for various calculations in LCA.</p></li>
+<li><p><strong>storage_MCF</strong> (<em>dict</em>) – For each manure store, the database column of its methane conversion factor (MCF).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ef_country</strong> (<em>str</em>) – A country identifier used to load specific datasets applicable to the given region.</p>
+</dd>
+</dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.loader_class">
 <span class="sig-name descname"><span class="pre">loader_class</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.loader_class" title="Link to this definition"></a></dt>
-<dd><p>An instance of the Loader class to load country-specific emissions factors and animal features.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../data_loader/index.html#cattle_lca.resource_manager.data_loader.Loader" title="cattle_lca.resource_manager.data_loader.Loader">Loader</a></p>
-</dd>
-</dl>
-</dd></dl>
+<dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.cohorts_data">
 <span class="sig-name descname"><span class="pre">cohorts_data</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.cohorts_data" title="Link to this definition"></a></dt>
-<dd><p>A comprehensive dictionary containing various parameters for different cattle cohorts.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
+<dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.grazing_type">
 <span class="sig-name descname"><span class="pre">grazing_type</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.grazing_type" title="Link to this definition"></a></dt>
-<dd><p>Emissions factors associated with different types of grazing environments.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
+<dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.milk_density">
 <span class="sig-name descname"><span class="pre">milk_density</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.milk_density" title="Link to this definition"></a></dt>
-<dd><p>The average density of milk, critical for various calculations in LCA.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.fat">
-<span class="sig-name descname"><span class="pre">fat</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.fat" title="Link to this definition"></a></dt>
-<dd><p>The average fat percentage in milk.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.storage_TAN">
-<span class="sig-name descname"><span class="pre">storage_TAN</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.storage_TAN" title="Link to this definition"></a></dt>
-<dd><p>Total Ammonia Nitrogen (TAN) factors for different manure storage types.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
+<dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.storage_MCF">
 <span class="sig-name descname"><span class="pre">storage_MCF</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.storage_MCF" title="Link to this definition"></a></dt>
-<dd><p>Methane Conversion Factors (MCF) applicable to different storage scenarios.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
+<dd></dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.storage_N2O">
-<span class="sig-name descname"><span class="pre">storage_N2O</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.storage_N2O" title="Link to this definition"></a></dt>
-<dd><p>Nitrous Oxide (N2O) emissions factors for varying manure storage types.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.daily_spreading">
-<span class="sig-name descname"><span class="pre">daily_spreading</span></span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.daily_spreading" title="Link to this definition"></a></dt>
-<dd><p>Ammonia emissions factors for different manure spreading practices.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ef_country</strong> (<em>str</em>) – A country identifier used to load specific datasets applicable to the given region.</p>
-</dd>
-</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.mature_weight_average">
-<span class="sig-name descname"><span class="pre">mature_weight_average</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.mature_weight_average"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.mature_weight_average" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">mature_weight_average</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.mature_weight_average" title="Link to this definition"></a></dt>
 <dd><p>Calculates the average mature weight of dairy and suckler cows. This is used for cohorts where specific mature weight data is not available.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -244,7 +232,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_cohort_keys">
-<span class="sig-name descname"><span class="pre">get_cohort_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_cohort_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_cohort_keys" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_cohort_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_cohort_keys" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the keys (names) of all cattle cohorts available in the data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -258,27 +246,27 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_cohort_parameter">
-<span class="sig-name descname"><span class="pre">get_cohort_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_cohort_parameter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_cohort_parameter" title="Link to this definition"></a></dt>
-<dd><p>Retrieves a specific parameter value for a given cattle cohort.</p>
+<span class="sig-name descname"><span class="pre">get_cohort_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_cohort_parameter" title="Link to this definition"></a></dt>
+<dd><p>Gives the value of one parameter for a cattle cohort.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cohort</strong> (<em>str</em>) – The name of the cattle cohort.</p></li>
-<li><p><strong>parameter</strong> (<em>str</em>) – The parameter to retrieve from the cohort data.</p></li>
+<li><p><strong>cohort</strong> (<em>str</em>) – The name of the cattle cohort, for example “bulls”.</p></li>
+<li><p><strong>parameter</strong> (<em>str</em>) – The name of the parameter, for example “growth”.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The value of the requested parameter for the specified cohort.</p>
+<dd class="field-even"><p>The value; for “gender”, the word. None for “pregnancy” of cohorts that are not cows.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Various</p>
+<dd class="field-odd"><p>float</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grazing_type">
-<span class="sig-name descname"><span class="pre">get_grazing_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grazing_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_grazing_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grazing_type" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_grazing_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grazing_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grazing_type" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the coefficient for a specific type of grazing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -295,7 +283,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_milk_density">
-<span class="sig-name descname"><span class="pre">get_milk_density</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_milk_density"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_milk_density" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_milk_density</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_milk_density" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the density of milk.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -308,29 +296,15 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_fat">
-<span class="sig-name descname"><span class="pre">get_fat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_fat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_fat" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the fat content of milk.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The fat content of milk as a percentage.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestibility">
-<span class="sig-name descname"><span class="pre">get_concentrate_digestibility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_concentrate_digestibility"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestibility" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the dry matter digestibility of a concentrate type.</p>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_milk_protein_percent">
+<span class="sig-name descname"><span class="pre">get_milk_protein_percent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_milk_protein_percent" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the default milk protein content, used when an animal has no milk_protein input.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>con_type</strong> (<em>str</em>) – The type of concentrate.</p>
+<dd class="field-odd"><p><strong>cohort</strong> (<em>str</em>) – The cohort. Suckler cows have their own value; any other cohort gets the dairy value.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The dry matter digestibility of the specified concentrate type.</p>
+<dd class="field-even"><p>Milk protein content (% of milk). Dairy: Annex 3.3 Table 3.3.J (ii), 2020; suckler: O’Mara (2006).</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -339,8 +313,436 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_milk_fat_percent">
+<span class="sig-name descname"><span class="pre">get_milk_fat_percent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_milk_fat_percent" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the default milk fat content, used when an animal has no milk_fat input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cohort</strong> (<em>str</em>) – The cohort. Suckler cows have their own value; any other cohort gets the dairy value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Milk fat content (% of milk). Dairy: NID 2026 Annex 3.3 Table 3.3.J (ii), 2020; suckler: O’Mara (2006).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_prp_n2o_cattle_urine">
+<span class="sig-name descname"><span class="pre">get_prp_n2o_cattle_urine</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_prp_n2o_cattle_urine" title="Link to this definition"></a></dt>
+<dd><p>Retrieves: EF3, direct N2O from urine N deposited by grazing cattle (kg N2O-N (kg N)-1); NID 2026 Table 5.6, p. 183 (Krol et al. 2016).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_prp_n2o_cattle_dung">
+<span class="sig-name descname"><span class="pre">get_prp_n2o_cattle_dung</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_prp_n2o_cattle_dung" title="Link to this definition"></a></dt>
+<dd><p>Retrieves: EF3, direct N2O from dung N deposited by grazing cattle (kg N2O-N (kg N)-1); NID 2026 Table 5.6, p. 183 (Krol et al. 2016).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_dung_n_per_kg_dmi_dairy">
+<span class="sig-name descname"><span class="pre">get_nex_dung_n_per_kg_dmi_dairy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_dung_n_per_kg_dmi_dairy" title="Link to this definition"></a></dt>
+<dd><p>Retrieves: Dairy cows: N in dung per kg dry matter eaten (kg N (kg DM)-1); NID 2026 Annex 3.3.E, p. 366 (Burke et al. 2008).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_urine_share_diet_n_slope">
+<span class="sig-name descname"><span class="pre">get_nex_urine_share_diet_n_slope</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_urine_share_diet_n_slope" title="Link to this definition"></a></dt>
+<dd><p>Retrieves: Other cattle: urine share of N excreted = slope x % N in diet + intercept ((% N in diet)-1); NID 2026 Annex 3.3.E, p. 366 (De Prado et al. 2006).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_urine_share_intercept">
+<span class="sig-name descname"><span class="pre">get_nex_urine_share_intercept</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_urine_share_intercept" title="Link to this definition"></a></dt>
+<dd><p>Retrieves: Other cattle: urine share of N excreted = slope x % N in diet + intercept (dimensionless); NID 2026 Annex 3.3.E, p. 366 (De Prado et al. 2006).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_gross_energy_per_kg_dm">
+<span class="sig-name descname"><span class="pre">get_nex_gross_energy_per_kg_dm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_gross_energy_per_kg_dm" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the gross energy per kg dietary dry matter used for N intake (NID 2026 Annex 3.3.E, Eq 10.32).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>MJ per kg dry matter.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_protein_to_n">
+<span class="sig-name descname"><span class="pre">get_nex_protein_to_n</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_protein_to_n" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the conversion from protein to N (NID 2026 Annex 3.3.E, Eq 10.32 and 10.33).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>kg protein per kg N.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_milk_protein_to_n">
+<span class="sig-name descname"><span class="pre">get_nex_milk_protein_to_n</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_milk_protein_to_n" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the conversion from milk protein to milk N (NID 2026 Annex 3.3.E, Eq 10.33).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>kg protein per kg N.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_gain_protein_coefficients">
+<span class="sig-name descname"><span class="pre">get_nex_gain_protein_coefficients</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nex_gain_protein_coefficients" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the constants a and b of the weight-gain protein term (a - b x NEg/WG), in g protein per kg gain
+(NID 2026 Annex 3.3.E, Eq 10.33; NRC 1996 Eq 3-8).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(a, b).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_rem_coefficients">
+<span class="sig-name descname"><span class="pre">get_rem_coefficients</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_rem_coefficients" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the coefficients a, b, c, d of REM = a - b x DE + c x DE^2 - d / DE (IPCC Eq 10.14), powers of ten applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(a, b, c, d).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_reg_coefficients">
+<span class="sig-name descname"><span class="pre">get_reg_coefficients</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_reg_coefficients" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the coefficients a, b, c, d of REG = a - b x DE + c x DE^2 - d / DE (IPCC Eq 10.15), powers of ten applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(a, b, c, d).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_metabolic_weight_exponent">
+<span class="sig-name descname"><span class="pre">get_metabolic_weight_exponent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_metabolic_weight_exponent" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the exponent on live weight (IPCC Eq 10.3) and on relative weight (Eq 10.6).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dimensionless.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_neg_coefficients">
+<span class="sig-name descname"><span class="pre">get_neg_coefficients</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_neg_coefficients" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the coefficient and the weight-gain exponent of net energy for growth (IPCC Eq 10.6).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(coefficient, exponent).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nel_coefficients">
+<span class="sig-name descname"><span class="pre">get_nel_coefficients</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_nel_coefficients" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the constant and the milk fat coefficient of net energy for lactation (IPCC Eq 10.8).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(constant, fat coefficient), MJ per kg milk.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_vs_urinary_energy_fraction">
+<span class="sig-name descname"><span class="pre">get_vs_urinary_energy_fraction</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_vs_urinary_energy_fraction" title="Link to this definition"></a></dt>
+<dd><p>Retrieves UE, the share of gross energy lost in urine (IPCC Eq 10.24).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>fraction of GE.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_vs_ash_fraction">
+<span class="sig-name descname"><span class="pre">get_vs_ash_fraction</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_vs_ash_fraction" title="Link to this definition"></a></dt>
+<dd><p>Retrieves ASH, the ash content of manure (IPCC Eq 10.24).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>fraction of dry matter intake.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_vs_gross_energy_per_kg_dm">
+<span class="sig-name descname"><span class="pre">get_vs_gross_energy_per_kg_dm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_vs_gross_energy_per_kg_dm" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the gross energy per kg dietary dry matter used for volatile solids (IPCC Eq 10.24).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>MJ per kg dry matter.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_manure_b0">
+<span class="sig-name descname"><span class="pre">get_manure_b0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_manure_b0" title="Link to this definition"></a></dt>
+<dd><p>Retrieves B0, the maximum methane from manure (IPCC Eq 10.23): one value for dairy cows, one for all other
+cattle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cohort</strong> (<em>str</em>) – The cohort name.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>m3 CH4 per kg volatile solids.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_methane_conversion_factor">
+<span class="sig-name descname"><span class="pre">get_methane_conversion_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">milk_kg_per_year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_methane_conversion_factor" title="Link to this definition"></a></dt>
+<dd><p>Retrieves Ym, the share of feed energy lost as enteric CH4 (IPCC 2019 Table 10.12).</p>
+<p>Dairy cows: by milk yield, with one value under, within and over the limits of the table. All other cattle: good
+quality forage, whatever their milk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cohort</strong> (<em>str</em>) – The cohort name.</p></li>
+<li><p><strong>milk_kg_per_year</strong> (<em>float</em>) – Milk per cow (kg a year); used for dairy cows only.</p></li>
+<li><p><strong>diet</strong> (<em>str</em>) – A diet of the table other than the default, for example “low_quality_forage” (optional).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>fraction of gross energy.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_volatile_solids_feed">
+<span class="sig-name descname"><span class="pre">get_volatile_solids_feed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_volatile_solids_feed" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the values used for volatile solids of a feed eaten by a cohort (O’Mara 2006).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feed</strong> (<em>str</em>) – “silage”, “concentrate” or “grass”.</p></li>
+<li><p><strong>cohort</strong> (<em>str</em>) – The cohort name; every cohort but dairy and suckler cows reads the “other_cattle” row.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>(gross energy in MJ per kg dry matter, organic matter content, organic matter digestibility).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_mcf_pasture">
+<span class="sig-name descname"><span class="pre">get_mcf_pasture</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_mcf_pasture" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the methane conversion factor for dung deposited at pasture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>fraction.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_tan_fraction_of_n">
+<span class="sig-name descname"><span class="pre">get_tan_fraction_of_n</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_tan_fraction_of_n" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the ammoniacal N (TAN) share of N.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>kg TAN per kg N.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ratio_n2_to_n2o_manure_storage">
+<span class="sig-name descname"><span class="pre">get_ratio_n2_to_n2o_manure_storage</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ratio_n2_to_n2o_manure_storage" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the N2 lost from stored manure per kg of its direct N2O. IPCC 2019 Refinement method (Eq 10.34b and
+Table 10.23, both new in 2019; the 2006 Guidelines have no such factor).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>kg N2-N (kg N2O-N)-1.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_p_per_n_excreted">
+<span class="sig-name descname"><span class="pre">get_p_per_n_excreted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_p_per_n_excreted" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the workbook’s 1.8/5 per kg N excreted. It is kg P2O5 per kg N (S.I. 605/2017, Schedule 2 Table 7),
+not P; not used since 0.4.0 (see get_p_excreted_per_head).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>kg P2O5 per kg N.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_allocation_live_weight_energy">
+<span class="sig-name descname"><span class="pre">get_allocation_live_weight_energy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_allocation_live_weight_energy" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the energy in live weight sold, for milk / meat allocation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>MJ per kg live weight.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_allocation_milk_energy">
+<span class="sig-name descname"><span class="pre">get_allocation_milk_energy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_allocation_milk_energy" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the energy in milk sold, for milk / meat allocation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>MJ per kg milk.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_dry_matter">
+<span class="sig-name descname"><span class="pre">get_concentrate_dry_matter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_dry_matter" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the dry matter content of a concentrate type, % as fed (database column
+<code class="docutils literal notranslate"><span class="pre">con_dry_matter_digestibility</span></code>, which holds dry matter content despite its name).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>con_type</strong> (<em>str</em>) – The type of concentrate.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The dry matter content, % as fed.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestibility">
+<span class="sig-name descname"><span class="pre">get_concentrate_digestibility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestibility" title="Link to this definition"></a></dt>
+<dd><p>Former name of <a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_dry_matter" title="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_dry_matter"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_concentrate_dry_matter()</span></code></a>, kept: it returns the dry matter content (% as fed), not a
+digestibility. For the digestibility use <a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestible_energy" title="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestible_energy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_concentrate_digestible_energy()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_con_dry_matter_gross_energy">
-<span class="sig-name descname"><span class="pre">get_con_dry_matter_gross_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_con_dry_matter_gross_energy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_con_dry_matter_gross_energy" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_con_dry_matter_gross_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_con_dry_matter_gross_energy" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the gross energy of a concentrate type.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -357,7 +759,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_forage_digestibility">
-<span class="sig-name descname"><span class="pre">get_forage_digestibility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_forage_digestibility"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_forage_digestibility" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_forage_digestibility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_forage_digestibility" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the dry matter digestibile energy proportion of gross energy of a forage type.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -374,7 +776,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grass_dry_matter_gross_energy">
-<span class="sig-name descname"><span class="pre">get_grass_dry_matter_gross_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_grass_dry_matter_gross_energy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grass_dry_matter_gross_energy" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_grass_dry_matter_gross_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grass_dry_matter_gross_energy" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the gross energy of a forage type.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -391,14 +793,15 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grass_crude_protein">
-<span class="sig-name descname"><span class="pre">get_grass_crude_protein</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_grass_crude_protein"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grass_crude_protein" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the crude protein content of a forage type.</p>
+<span class="sig-name descname"><span class="pre">get_grass_crude_protein</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_grass_crude_protein" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the crude protein content of a forage type as it is grazed. irish_grass is Teagasc’s grazed grass
+(table feed_nutrition); every other type has its own value in grass_database.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>forage</strong> (<em>str</em>) – The type of forage.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The crude protein content of the specified forage type.</p>
+<dd class="field-even"><p>The crude protein content of the specified forage type, % of dry matter.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -407,8 +810,32 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_indoor_forage_crude_protein">
+<span class="sig-name descname"><span class="pre">get_indoor_forage_crude_protein</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_indoor_forage_crude_protein" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the crude protein content of the forage eaten indoors: the silage named; otherwise the default silage
+for irish_grass, and the forage’s own protein for every other type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>forage</strong> (<em>str</em>) – The type of forage.</p></li>
+<li><p><strong>silage</strong> (<em>str</em>) – The silage eaten indoors (optional).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The crude protein content of the forage eaten indoors, % of dry matter.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>KeyError</strong> – if the silage named is not in the table feed_nutrition.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_crude_protein">
-<span class="sig-name descname"><span class="pre">get_concentrate_crude_protein</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_concentrate_crude_protein"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_crude_protein" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_concentrate_crude_protein</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_crude_protein" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the crude protein content of a concentrate type.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -424,15 +851,17 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestable_energy">
-<span class="sig-name descname"><span class="pre">get_concentrate_digestable_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_concentrate_digestable_energy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestable_energy" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the digestible energy proprotion of gross energy available of a concentrate type.</p>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_crude_protein_by_cohort">
+<span class="sig-name descname"><span class="pre">get_concentrate_crude_protein_by_cohort</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_crude_protein_by_cohort" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the crude protein of the concentrate a cattle cohort eats when its input con_type is ‘concentrate’:
+dairy concentrate for dairy cows and dairy-bred heifers, beef concentrate for every other cohort (table
+concentrate_by_cohort).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>con_type</strong> (<em>str</em>) – The type of concentrate.</p>
+<dd class="field-odd"><p><strong>cohort</strong> (<em>str</em>) – The cohort.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The digestible energy proportion of the specified concentrate type.</p>
+<dd class="field-even"><p>The crude protein, % of dry matter, or None when the table has no row for the cohort.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -441,15 +870,68 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_TAN">
-<span class="sig-name descname"><span class="pre">get_storage_TAN</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_storage_TAN"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_TAN" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the emissions factor for TAN storage.</p>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestible_energy">
+<span class="sig-name descname"><span class="pre">get_concentrate_digestible_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestible_energy" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the digestible share of the gross energy of a concentrate type (%).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>storage_type</strong> (<em>str</em>) – The type of storage (e.g., ‘tank solid’, ‘solid’).</p>
+<dd class="field-odd"><p><strong>con_type</strong> (<em>str</em>) – The type of concentrate.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The emissions factor for the specified type of TAN storage.</p>
+<dd class="field-even"><p>The digestible energy, % of gross energy.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestable_energy">
+<span class="sig-name descname"><span class="pre">get_concentrate_digestable_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestable_energy" title="Link to this definition"></a></dt>
+<dd><p>Deprecated misspelling of <a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestible_energy" title="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_concentrate_digestible_energy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_concentrate_digestible_energy()</span></code></a>, kept for one release.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager._store">
+<span class="sig-name descname"><span class="pre">_store</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager._store" title="Link to this definition"></a></dt>
+<dd><p>Returns the current name of a manure store; an old name gives a DeprecationWarning.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_housing_NH3">
+<span class="sig-name descname"><span class="pre">get_housing_NH3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_housing_NH3" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the ammonia factor of the house, for the manure store it goes with (a slurry house or a house on
+straw). Ireland Informative Inventory Report 2026, section 5.2.1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>storage_type</strong> (<em>str</em>) – The type of storage (e.g., ‘tank_liquid_covered’, ‘cattle_nid_default’).</p></li>
+<li><p><strong>cohort</strong> (<em>str</em>) – The cohort name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>kg NH3-N per kg ammoniacal N excreted in the house.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_NH3">
+<span class="sig-name descname"><span class="pre">get_storage_NH3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_NH3" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the ammonia factor of a manure store. Ireland Informative Inventory Report 2026, section 5.2.1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>storage_type</strong> (<em>str</em>) – The type of storage (e.g., ‘tank_liquid_covered’, ‘cattle_nid_default’).</p></li>
+<li><p><strong>cohort</strong> (<em>str</em>) – The cohort name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>kg NH3-N per kg ammoniacal N entering the store.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -459,14 +941,14 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_MCF">
-<span class="sig-name descname"><span class="pre">get_storage_MCF</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_storage_MCF"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_MCF" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_storage_MCF</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_MCF" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the emissions factor for MCF storage.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>storage_type</strong> (<em>str</em>) – The type of storage (e.g., ‘tank solid’, ‘solid’).</p>
+<dd class="field-odd"><p><strong>storage_type</strong> (<em>str</em>) – The type of storage (e.g., ‘tank_liquid_covered’, ‘solid’).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The emissions factor for the specified type of MCF storage.</p>
+<dd class="field-even"><p>The methane conversion factor of the store (fraction).</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -476,14 +958,18 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_N2O">
-<span class="sig-name descname"><span class="pre">get_storage_N2O</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_storage_N2O"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_N2O" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the emissions factor for N2O storage.</p>
+<span class="sig-name descname"><span class="pre">get_storage_N2O</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_storage_N2O" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the direct N2O factor of a manure store (IPCC 2019 Table 10.21), which applies to the N excreted
+into it. The store ‘cattle_nid_default’ has its own factor for each cohort.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>storage_type</strong> (<em>str</em>) – The type of storage (e.g., ‘tank solid’, ‘solid’).</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>storage_type</strong> (<em>str</em>) – The type of storage (e.g., ‘tank_liquid_covered’, ‘cattle_nid_default’).</p></li>
+<li><p><strong>cohort</strong> (<em>str</em>) – The cohort name.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The emissions factor for the specified type of N2O storage.</p>
+<dd class="field-even"><p>kg N2O-N per kg N excreted into the store.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -493,14 +979,18 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_daily_spreading">
-<span class="sig-name descname"><span class="pre">get_daily_spreading</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spreading_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_daily_spreading"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_daily_spreading" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the emissions factor for daily spreading.</p>
+<span class="sig-name descname"><span class="pre">get_daily_spreading</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spreading_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_daily_spreading" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the ammonia factor of a spreading method. Ireland Informative Inventory Report 2026, section 5.2.1.
+The method ‘cattle_nid_default’ has its own factor for each cohort.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>spreading_type</strong> (<em>str</em>) – The type of spreading (e.g., ‘none’, ‘manure’).</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spreading_type</strong> (<em>str</em>) – The type of spreading (e.g., ‘broadcast’, ‘trailing shoe’, ‘cattle_nid_default’).</p></li>
+<li><p><strong>cohort</strong> (<em>str</em>) – The cohort name.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The emissions factor for the specified type of daily spreading.</p>
+<dd class="field-even"><p>kg NH3-N per kg ammoniacal N spread.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -510,7 +1000,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea">
-<span class="sig-name descname"><span class="pre">get_ef_urea</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_urea"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_ef_urea</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the emissions factor for urea.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -524,7 +1014,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_abated">
-<span class="sig-name descname"><span class="pre">get_ef_urea_abated</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_urea_abated"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_abated" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_ef_urea_abated</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_abated" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the emissions factor for abated urea.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -537,36 +1027,59 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_to_nh3_and_nox">
-<span class="sig-name descname"><span class="pre">get_ef_urea_to_nh3_and_nox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_urea_to_nh3_and_nox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_to_nh3_and_nox" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the emissions factor for urea to NH3 and NOx.</p>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager._nh3_n_per_kg_n">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">_nh3_n_per_kg_n</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g_nh3_per_kg_n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager._nh3_n_per_kg_n" title="Link to this definition"></a></dt>
+<dd><p>kg NH3-N per kg N from a factor printed as g NH3 per kg N (IIR 2026 Annex E Table E.8).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_urea">
+<span class="sig-name descname"><span class="pre">get_ef_fracGASF_urea</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_urea" title="Link to this definition"></a></dt>
+<dd><p>Retrieves FracGASF for urea (IPCC 2019 Eq. 11.9), the share of urea N lost as NH3: kg NH3-N per kg N
+applied (IIR 2026 Annex E Table E.8, 195 g NH3 per kg N, converted on read). NH3 only; NOx is not counted
+(NID 2026 p. 185).</p>
+<p>Before 0.4.0: <code class="docutils literal notranslate"><span class="pre">get_ef_urea_to_nh3_and_nox</span></code> (0.45, the UK model’s maximum).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The emissions factor for urea to NH3 and NOx.</p>
+<dd class="field-odd"><p>kg NH3-N (kg N)-1.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>float</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_urea_abated">
+<span class="sig-name descname"><span class="pre">get_ef_fracGASF_urea_abated</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_urea_abated" title="Link to this definition"></a></dt>
+<dd><p>Retrieves FracGASF for protected (stabilised) urea (IPCC 2019 Eq. 11.9), the share of its N lost as NH3:
+kg NH3-N per kg N applied (IIR 2026 Annex E Table E.8, 41.925 g NH3 per kg N, converted on read). NH3 only.</p>
+<p>Before 0.4.0: <code class="docutils literal notranslate"><span class="pre">get_ef_urea_abated_to_nh3_and_nox</span></code> (0.09675).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>kg NH3-N (kg N)-1.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_to_nh3_and_nox">
+<span class="sig-name descname"><span class="pre">get_ef_urea_to_nh3_and_nox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_to_nh3_and_nox" title="Link to this definition"></a></dt>
+<dd><p>Deprecated name (0.4.0) of <a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_urea" title="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_urea"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_ef_fracGASF_urea()</span></code></a>, kept for one release. NOx is not counted.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_abated_to_nh3_and_nox">
-<span class="sig-name descname"><span class="pre">get_ef_urea_abated_to_nh3_and_nox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_urea_abated_to_nh3_and_nox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_abated_to_nh3_and_nox" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the emissions factor for abated urea to NH3 and NOx.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The emissions factor for abated urea to NH3 and NOx.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>float</p>
-</dd>
-</dl>
+<span class="sig-name descname"><span class="pre">get_ef_urea_abated_to_nh3_and_nox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_abated_to_nh3_and_nox" title="Link to this definition"></a></dt>
+<dd><p>Deprecated name (0.4.0) of <a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_urea_abated" title="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_urea_abated"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_ef_fracGASF_urea_abated()</span></code></a>, kept for one release. NOx is not counted.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fration_leach_runoff">
-<span class="sig-name descname"><span class="pre">get_ef_fration_leach_runoff</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_fration_leach_runoff"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fration_leach_runoff" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fraction_leach_runoff">
+<span class="sig-name descname"><span class="pre">get_ef_fraction_leach_runoff</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fraction_leach_runoff" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the fraction of leaching and runoff.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -580,7 +1093,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_indirect_atmospheric_deposition">
-<span class="sig-name descname"><span class="pre">get_indirect_atmospheric_deposition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_indirect_atmospheric_deposition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_indirect_atmospheric_deposition" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_indirect_atmospheric_deposition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_indirect_atmospheric_deposition" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the emissions factor for indirect N2O from atmospheric deposition to soils and water.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -593,8 +1106,80 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_characterisation_factor_cml">
+<span class="sig-name descname"><span class="pre">get_characterisation_factor_cml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">category</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flow</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compartment</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_characterisation_factor_cml" title="Link to this definition"></a></dt>
+<dd><p>Retrieves a CML characterisation factor (table characterisation_factors_cml), e.g.
+(“eutrophication”, “ammonia”, “air”) -&gt; kg PO4e per kg NH3.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The factor.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_characterisation_factor_ef31">
+<span class="sig-name descname"><span class="pre">get_characterisation_factor_ef31</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">category</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flow</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compartment</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_characterisation_factor_ef31" title="Link to this definition"></a></dt>
+<dd><p>Retrieves a JRC Environmental Footprint 3.1 characterisation factor (table characterisation_factors_ef31), e.g.
+(“eutrophication_marine”, “ammonia”, “air”) -&gt; kg N eq per kg NH3 (Irish value where EF 3.1 has one).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The factor.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_eutrophication_nh3">
+<span class="sig-name descname"><span class="pre">get_eutrophication_nh3</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_eutrophication_nh3" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the eutrophication weight of NH3 emitted to air (kg PO4e per kg NH3).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The weight.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_eutrophication_n_to_water">
+<span class="sig-name descname"><span class="pre">get_eutrophication_n_to_water</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_eutrophication_n_to_water" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the eutrophication weight of N leached to water (kg PO4e per kg N).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The weight.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_eutrophication_p_to_water">
+<span class="sig-name descname"><span class="pre">get_eutrophication_p_to_water</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_eutrophication_p_to_water" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the eutrophication weight of P leached to water (kg PO4e per kg P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The weight.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_indirect_leaching">
-<span class="sig-name descname"><span class="pre">get_indirect_leaching</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_indirect_leaching"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_indirect_leaching" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_indirect_leaching</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_indirect_leaching" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the emissions factor for indirect N2O from leaching and runoff.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -608,7 +1193,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_co2">
-<span class="sig-name descname"><span class="pre">get_ef_urea_co2</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_urea_co2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_co2" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_ef_urea_co2</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_urea_co2" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the emissions factor for CO2 from urea.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -622,7 +1207,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_lime_co2">
-<span class="sig-name descname"><span class="pre">get_ef_lime_co2</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_lime_co2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_lime_co2" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_ef_lime_co2</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_lime_co2" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the emissions factor for CO2 from lime.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -635,8 +1220,29 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_p_excreted_per_head">
+<span class="sig-name descname"><span class="pre">get_p_excreted_per_head</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cohort</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">milk_kg_per_year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_p_excreted_per_head" title="Link to this definition"></a></dt>
+<dd><p>Retrieves the phosphorus excreted per head per year (kg P), from the Nitrates Regulations, Schedule 2 Table 6
+(S.I. 42/2025; table p_excretion_by_cohort). Dairy cows by band of milk yield.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cohort</strong> (<em>str</em>) – The cohort.</p></li>
+<li><p><strong>milk_kg_per_year</strong> (<em>float</em>) – Milk yield, kg a year (dairy cows).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>kg P per head per year.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_frac_p_leach">
-<span class="sig-name descname"><span class="pre">get_frac_p_leach</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_frac_p_leach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_frac_p_leach" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_frac_p_leach</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_frac_p_leach" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the fraction of P leaching.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -650,7 +1256,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_AN_fertiliser">
-<span class="sig-name descname"><span class="pre">get_ef_AN_fertiliser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_AN_fertiliser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_AN_fertiliser" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_ef_AN_fertiliser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_AN_fertiliser" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the emissions factor for ammonium nitrate fertiliser.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -663,12 +1269,14 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_AN_fertiliser_to_nh3_and_nox">
-<span class="sig-name descname"><span class="pre">get_ef_AN_fertiliser_to_nh3_and_nox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_ef_AN_fertiliser_to_nh3_and_nox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_AN_fertiliser_to_nh3_and_nox" title="Link to this definition"></a></dt>
-<dd><p>Retrieves the emissions factor for ammonium nitrate fertiliser to NH3 and NOx.</p>
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_AN_fertiliser">
+<span class="sig-name descname"><span class="pre">get_ef_fracGASF_AN_fertiliser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_AN_fertiliser" title="Link to this definition"></a></dt>
+<dd><p>Retrieves FracGASF for CAN and other non-urea fertiliser (IPCC 2019 Eq. 11.9), the share of their N lost as
+NH3: kg NH3-N per kg N applied (IIR 2026 Annex E Table E.8, 24 g NH3 per kg N, converted on read). NH3 only.</p>
+<p>Before 0.4.0: <code class="docutils literal notranslate"><span class="pre">get_ef_AN_fertiliser_to_nh3_and_nox</span></code> (0.02).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The emissions factor for ammonium nitrate fertiliser to NH3 and NOx.</p>
+<dd class="field-odd"><p>kg NH3-N (kg N)-1.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>float</p>
@@ -677,8 +1285,14 @@ by providing the necessary data to assess environmental impacts and identify are
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_AN_fertiliser_to_nh3_and_nox">
+<span class="sig-name descname"><span class="pre">get_ef_AN_fertiliser_to_nh3_and_nox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_AN_fertiliser_to_nh3_and_nox" title="Link to this definition"></a></dt>
+<dd><p>Deprecated name (0.4.0) of <a class="reference internal" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_AN_fertiliser" title="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_ef_fracGASF_AN_fertiliser"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_ef_fracGASF_AN_fertiliser()</span></code></a>, kept for one release. NOx is not counted.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_co2e_indirect">
-<span class="sig-name descname"><span class="pre">get_upstream_diesel_co2e_indirect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_diesel_co2e_indirect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_co2e_indirect" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_diesel_co2e_indirect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_co2e_indirect" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for diesel (indirect).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -692,7 +1306,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_co2e_direct">
-<span class="sig-name descname"><span class="pre">get_upstream_diesel_co2e_direct</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_diesel_co2e_direct"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_co2e_direct" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_diesel_co2e_direct</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_co2e_direct" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for diesel (direct).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -706,7 +1320,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_po4e_indirect">
-<span class="sig-name descname"><span class="pre">get_upstream_diesel_po4e_indirect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_diesel_po4e_indirect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_po4e_indirect" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_diesel_po4e_indirect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_po4e_indirect" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for diesel (indirect).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -720,7 +1334,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_po4e_direct">
-<span class="sig-name descname"><span class="pre">get_upstream_diesel_po4e_direct</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_diesel_po4e_direct"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_po4e_direct" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_diesel_po4e_direct</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_diesel_po4e_direct" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for diesel (direct).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -734,7 +1348,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_electricity_co2e">
-<span class="sig-name descname"><span class="pre">get_upstream_electricity_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_electricity_co2e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_electricity_co2e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_electricity_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_electricity_co2e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for electricity.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -748,7 +1362,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_electricity_po4e">
-<span class="sig-name descname"><span class="pre">get_upstream_electricity_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_electricity_po4e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_electricity_po4e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_electricity_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_electricity_po4e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for electricity.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -762,7 +1376,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_AN_fertiliser_co2e">
-<span class="sig-name descname"><span class="pre">get_upstream_AN_fertiliser_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_AN_fertiliser_co2e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_AN_fertiliser_co2e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_AN_fertiliser_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_AN_fertiliser_co2e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for ammonium nitrate fertiliser.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -776,7 +1390,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_urea_fertiliser_co2e">
-<span class="sig-name descname"><span class="pre">get_upstream_urea_fertiliser_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_urea_fertiliser_co2e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_urea_fertiliser_co2e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_urea_fertiliser_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_urea_fertiliser_co2e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for urea fertiliser.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -790,7 +1404,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_triple_phosphate_co2e">
-<span class="sig-name descname"><span class="pre">get_upstream_triple_phosphate_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_triple_phosphate_co2e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_triple_phosphate_co2e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_triple_phosphate_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_triple_phosphate_co2e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for triple superphosphate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -804,7 +1418,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_potassium_chloride_co2e">
-<span class="sig-name descname"><span class="pre">get_upstream_potassium_chloride_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_potassium_chloride_co2e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_potassium_chloride_co2e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_potassium_chloride_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_potassium_chloride_co2e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for potassium chloride.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -818,7 +1432,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_lime_co2e">
-<span class="sig-name descname"><span class="pre">get_upstream_lime_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_lime_co2e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_lime_co2e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_lime_co2e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_lime_co2e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for lime.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -832,7 +1446,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_AN_fertiliser_po4e">
-<span class="sig-name descname"><span class="pre">get_upstream_AN_fertiliser_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_AN_fertiliser_po4e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_AN_fertiliser_po4e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_AN_fertiliser_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_AN_fertiliser_po4e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for ammonium nitrate fertiliser.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -846,7 +1460,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_urea_fertiliser_po4e">
-<span class="sig-name descname"><span class="pre">get_upstream_urea_fertiliser_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_urea_fertiliser_po4e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_urea_fertiliser_po4e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_urea_fertiliser_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_urea_fertiliser_po4e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for urea fertiliser.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -860,7 +1474,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_triple_phosphate_po4e">
-<span class="sig-name descname"><span class="pre">get_upstream_triple_phosphate_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_triple_phosphate_po4e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_triple_phosphate_po4e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_triple_phosphate_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_triple_phosphate_po4e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for triple superphosphate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -874,7 +1488,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_potassium_chloride_po4e">
-<span class="sig-name descname"><span class="pre">get_upstream_potassium_chloride_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_potassium_chloride_po4e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_potassium_chloride_po4e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_potassium_chloride_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_potassium_chloride_po4e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for potassium chloride.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -888,7 +1502,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_lime_po4e">
-<span class="sig-name descname"><span class="pre">get_upstream_lime_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_lime_po4e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_lime_po4e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_lime_po4e</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_lime_po4e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for lime.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -902,7 +1516,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_concentrate_co2e">
-<span class="sig-name descname"><span class="pre">get_upstream_concentrate_co2e</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_concentrate_co2e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_concentrate_co2e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_concentrate_co2e</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_concentrate_co2e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions co2e factor for concentrate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -916,7 +1530,7 @@ by providing the necessary data to assess environmental impacts and identify are
 
 <dl class="py method">
 <dt class="sig sig-object py" id="cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_concentrate_po4e">
-<span class="sig-name descname"><span class="pre">get_upstream_concentrate_po4e</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/cattle_lca/resource_manager/cattle_lca_data_manager.html#LCADataManager.get_upstream_concentrate_po4e"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_concentrate_po4e" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_upstream_concentrate_po4e</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">con_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.cattle_lca_data_manager.LCADataManager.get_upstream_concentrate_po4e" title="Link to this definition"></a></dt>
 <dd><p>Retrieves the upstream emissions po4e factor for concentrate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -930,7 +1544,6 @@ by providing the necessary data to assess environmental impacts and identify are
 
 </dd></dl>
 
-</section>
 </section>
 </section>
 

@@ -1,0 +1,283 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cattle_lca.resource_manager.units &mdash; Cattle LCA 0.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=6c02275b"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="prev" title="cattle_lca.resource_manager.models" href="../models/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Cattle LCA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../INSTALLATION.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../data_sources.html">The package database and its sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CONTRIBUTING.html">Contributing</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">cattle_lca</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../database/index.html">cattle_lca.database</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../lca/index.html">cattle_lca.lca</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">cattle_lca.resource_manager</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Cattle LCA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">cattle_lca</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">cattle_lca.resource_manager</a></li>
+      <li class="breadcrumb-item active">cattle_lca.resource_manager.units</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/autoapi/cattle_lca/resource_manager/units/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-cattle_lca.resource_manager.units">
+<span id="cattle-lca-resource-manager-units"></span><h1>cattle_lca.resource_manager.units<a class="headerlink" href="#module-cattle_lca.resource_manager.units" title="Link to this heading"></a></h1>
+<p>Unit conversions for cattle_lca, kept in one place (the same pattern as landcover_lca and landcover_assignment).</p>
+<p>This module holds conversions only: numbers that turn one unit into another and do not depend on the country, the year
+or the animal. Every other value (emission factors, equation coefficients, feed and animal data) is in the package
+database, with its source in the <code class="docutils literal notranslate"><span class="pre">column_metadata</span></code> table.</p>
+<p>Each constant has an entry in <code class="docutils literal notranslate"><span class="pre">SOURCES</span></code>: its unit, its source, when it was last checked against that source, and the
+result. The results are the ones used in <code class="docutils literal notranslate"><span class="pre">column_metadata</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">current</span></code>: equals the latest edition of its source;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">superseded</span></code>: a newer edition gives another value;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">differs</span> <span class="pre">from</span> <span class="pre">inventory</span></code>: Ireland’s inventory uses another value;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">traced</span></code>: no primary source found yet.</p></li>
+</ul>
+<p>To add a constant, add it here with its entry; <code class="docutils literal notranslate"><span class="pre">tests/constants_test.py</span></code> checks that none is missing.</p>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.C_TO_CO2" title="cattle_lca.resource_manager.units.C_TO_CO2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">C_TO_CO2</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.N2O_N_TO_N2O" title="cattle_lca.resource_manager.units.N2O_N_TO_N2O"><code class="xref py py-obj docutils literal notranslate"><span class="pre">N2O_N_TO_N2O</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.NH3_N_TO_NH3" title="cattle_lca.resource_manager.units.NH3_N_TO_NH3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NH3_N_TO_NH3</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.P_TO_P2O5" title="cattle_lca.resource_manager.units.P_TO_P2O5"><code class="xref py py-obj docutils literal notranslate"><span class="pre">P_TO_P2O5</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.K_TO_K2O" title="cattle_lca.resource_manager.units.K_TO_K2O"><code class="xref py py-obj docutils literal notranslate"><span class="pre">K_TO_K2O</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.CH4_KG_PER_M3" title="cattle_lca.resource_manager.units.CH4_KG_PER_M3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CH4_KG_PER_M3</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.CH4_ENERGY_MJ_PER_KG" title="cattle_lca.resource_manager.units.CH4_ENERGY_MJ_PER_KG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CH4_ENERGY_MJ_PER_KG</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.MILK_KG_PER_LITRE" title="cattle_lca.resource_manager.units.MILK_KG_PER_LITRE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MILK_KG_PER_LITRE</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.DAYS_PER_YEAR" title="cattle_lca.resource_manager.units.DAYS_PER_YEAR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DAYS_PER_YEAR</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.HOURS_PER_DAY" title="cattle_lca.resource_manager.units.HOURS_PER_DAY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HOURS_PER_DAY</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.G_PER_KG" title="cattle_lca.resource_manager.units.G_PER_KG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">G_PER_KG</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.PER_THOUSAND" title="cattle_lca.resource_manager.units.PER_THOUSAND"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PER_THOUSAND</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.PER_HUNDRED_THOUSAND" title="cattle_lca.resource_manager.units.PER_HUNDRED_THOUSAND"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PER_HUNDRED_THOUSAND</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units._CHECKED" title="cattle_lca.resource_manager.units._CHECKED"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_CHECKED</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units.SOURCES" title="cattle_lca.resource_manager.units.SOURCES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SOURCES</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cattle_lca.resource_manager.units._source" title="cattle_lca.resource_manager.units._source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_source</span></code></a>(unit, source[, check_result, checked_on])</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.C_TO_CO2">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">C_TO_CO2</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3.6666666666666665</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.C_TO_CO2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.N2O_N_TO_N2O">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">N2O_N_TO_N2O</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.5714285714285714</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.N2O_N_TO_N2O" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.NH3_N_TO_NH3">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">NH3_N_TO_NH3</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.2142857142857142</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.NH3_N_TO_NH3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.P_TO_P2O5">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">P_TO_P2O5</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2.29133490468481</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.P_TO_P2O5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.K_TO_K2O">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">K_TO_K2O</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.204599688477504</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.K_TO_K2O" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.CH4_KG_PER_M3">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">CH4_KG_PER_M3</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.67</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.CH4_KG_PER_M3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.CH4_ENERGY_MJ_PER_KG">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">CH4_ENERGY_MJ_PER_KG</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">55.65</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.CH4_ENERGY_MJ_PER_KG" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.MILK_KG_PER_LITRE">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">MILK_KG_PER_LITRE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0297</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.MILK_KG_PER_LITRE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.DAYS_PER_YEAR">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">DAYS_PER_YEAR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">365</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.DAYS_PER_YEAR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.HOURS_PER_DAY">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">HOURS_PER_DAY</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">24</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.HOURS_PER_DAY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.G_PER_KG">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">G_PER_KG</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1000</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.G_PER_KG" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.PER_THOUSAND">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">PER_THOUSAND</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.001</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.PER_THOUSAND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.PER_HUNDRED_THOUSAND">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">PER_HUNDRED_THOUSAND</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1e-05</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units.PER_HUNDRED_THOUSAND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units._CHECKED">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">_CHECKED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'2026-12-15'</span></em><a class="headerlink" href="#cattle_lca.resource_manager.units._CHECKED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units._source">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">unit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_result</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'current'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checked_on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_CHECKED</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cattle_lca.resource_manager.units._source" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cattle_lca.resource_manager.units.SOURCES">
+<span class="sig-prename descclassname"><span class="pre">cattle_lca.resource_manager.units.</span></span><span class="sig-name descname"><span class="pre">SOURCES</span></span><a class="headerlink" href="#cattle_lca.resource_manager.units.SOURCES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../models/index.html" class="btn btn-neutral float-left" title="cattle_lca.resource_manager.models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Colm Duffy.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

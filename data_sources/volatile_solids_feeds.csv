@@ -1,0 +1,10 @@
+ef_country,feed,animal_group,gross_energy,organic_matter,organic_matter_digestibility,status,source_id,reference,note
+ireland,silage,dairy_cows,18.8,0.906,0.7,literature,omara2006,"PDF p. 12; Table A2.1, p. 56 (2003)",
+ireland,silage,suckler_cows,18.4,0.91,0.63,literature,omara2006,"Table A2.3, PDF p. 57 (2003, spring calvers)",Autumn calvers 0.66
+ireland,silage,other_cattle,18.4,0.91,0.66,literature,omara2006,"Table A2.4, PDF p. 58 (2003, growing cattle)",Finishing cattle 18.8 MJ and 0.69
+ireland,concentrate,dairy_cows,18.8,0.942,0.782,literature,omara2006,"PDF p. 12; Table A2.1, p. 56",One mix of the raw materials used in Ireland; used for every con_type
+ireland,concentrate,suckler_cows,18.8,0.942,0.782,literature,omara2006,"Table A2.3, PDF p. 57 (0.94 and 0.78; three decimals on p. 12)",Same mix as dairy cows
+ireland,concentrate,other_cattle,18.4,0.93,0.79,literature,omara2006,"Table A2.4, PDF p. 58",Used for every con_type
+ireland,grass,dairy_cows,18.8,0.92,0.774,literature,omara2006,"PDF p. 12; Table A2.1, p. 56","0.80 to May, 0.78 June-August, 0.74 September on, weighted by the grass eaten by his worked cow (PDF p. 60); plain average 0.773"
+ireland,grass,suckler_cows,18.8,0.92,0.774,literature,omara2006,"Table A2.3, PDF p. 57",As dairy cows (same seasonal values)
+ireland,grass,other_cattle,18.8,0.92,0.774,literature,omara2006,"Table A2.4, PDF p. 58",As dairy cows (same seasonal values)

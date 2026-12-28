@@ -13,6 +13,16 @@ from cattle_lca.resource_manager.models import (
     Concentrate,
     Upstream,
     Emissions_Factors,
+    CharacterisationFactors,
+    FeedNutrition,
+    ConcentrateByCohort,
+    PExcretionByCohort,
+    VolatileSolidsFeeds,
+    MethaneConversionFactors,
+    ManureStorageN2OFactors,
+    ManureStorageNH3Factors,
+    ManureSpreadingNH3Factors,
+    ManureStoreNames,
 )
 
 
@@ -50,6 +60,21 @@ class Loader:
         self.concentrates = self.get_concentrates()
         self.emissions_factors = self.get_emissions_factors()
         self.upstream = self.get_upstream()
+        self.characterisation_factors_cml = CharacterisationFactors(
+            self.dataframes.characterisation_factors_data("cml")
+        )
+        self.characterisation_factors_ef31 = CharacterisationFactors(
+            self.dataframes.characterisation_factors_data("ef31")
+        )
+        self.volatile_solids_feeds = VolatileSolidsFeeds(self.dataframes.volatile_solids_feeds_data())
+        self.feed_nutrition = FeedNutrition(self.dataframes.feed_nutrition_data())
+        self.concentrate_by_cohort = ConcentrateByCohort(self.dataframes.concentrate_by_cohort_data())
+        self.p_excretion_by_cohort = PExcretionByCohort(self.dataframes.p_excretion_by_cohort_data())
+        self.methane_conversion_factors = MethaneConversionFactors(self.dataframes.methane_conversion_factors_data())
+        self.manure_storage_n2o_factors = ManureStorageN2OFactors(self.dataframes.manure_storage_n2o_factors_data())
+        self.manure_storage_nh3_factors = ManureStorageNH3Factors(self.dataframes.manure_storage_nh3_factors_data())
+        self.manure_spreading_nh3_factors = ManureSpreadingNH3Factors(self.dataframes.manure_spreading_nh3_factors_data())
+        self.manure_store_names = ManureStoreNames(self.dataframes.manure_store_names_data())
 
 
     def get_grass(self):

@@ -6,6 +6,7 @@
 :hidden:
 
 INSTALLATION.md
+data_sources.md
 CONTRIBUTING.md
 autoapi/index
 ```

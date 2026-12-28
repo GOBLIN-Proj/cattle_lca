@@ -1,0 +1,118 @@
+cattle_lca.resource_manager.units
+=================================
+
+.. py:module:: cattle_lca.resource_manager.units
+
+.. autoapi-nested-parse::
+
+   Unit conversions for cattle_lca, kept in one place (the same pattern as landcover_lca and landcover_assignment).
+
+   This module holds conversions only: numbers that turn one unit into another and do not depend on the country, the year
+   or the animal. Every other value (emission factors, equation coefficients, feed and animal data) is in the package
+   database, with its source in the ``column_metadata`` table.
+
+   Each constant has an entry in ``SOURCES``: its unit, its source, when it was last checked against that source, and the
+   result. The results are the ones used in ``column_metadata``:
+
+   - ``current``: equals the latest edition of its source;
+   - ``superseded``: a newer edition gives another value;
+   - ``differs from inventory``: Ireland's inventory uses another value;
+   - ``not traced``: no primary source found yet.
+
+   To add a constant, add it here with its entry; ``tests/constants_test.py`` checks that none is missing.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   cattle_lca.resource_manager.units.C_TO_CO2
+   cattle_lca.resource_manager.units.N2O_N_TO_N2O
+   cattle_lca.resource_manager.units.NH3_N_TO_NH3
+   cattle_lca.resource_manager.units.P_TO_P2O5
+   cattle_lca.resource_manager.units.K_TO_K2O
+   cattle_lca.resource_manager.units.CH4_KG_PER_M3
+   cattle_lca.resource_manager.units.CH4_ENERGY_MJ_PER_KG
+   cattle_lca.resource_manager.units.MILK_KG_PER_LITRE
+   cattle_lca.resource_manager.units.DAYS_PER_YEAR
+   cattle_lca.resource_manager.units.HOURS_PER_DAY
+   cattle_lca.resource_manager.units.G_PER_KG
+   cattle_lca.resource_manager.units.PER_THOUSAND
+   cattle_lca.resource_manager.units.PER_HUNDRED_THOUSAND
+   cattle_lca.resource_manager.units._CHECKED
+   cattle_lca.resource_manager.units.SOURCES
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   cattle_lca.resource_manager.units._source
+
+
+Module Contents
+---------------
+
+.. py:data:: C_TO_CO2
+   :value: 3.6666666666666665
+
+
+.. py:data:: N2O_N_TO_N2O
+   :value: 1.5714285714285714
+
+
+.. py:data:: NH3_N_TO_NH3
+   :value: 1.2142857142857142
+
+
+.. py:data:: P_TO_P2O5
+   :value: 2.29133490468481
+
+
+.. py:data:: K_TO_K2O
+   :value: 1.204599688477504
+
+
+.. py:data:: CH4_KG_PER_M3
+   :value: 0.67
+
+
+.. py:data:: CH4_ENERGY_MJ_PER_KG
+   :value: 55.65
+
+
+.. py:data:: MILK_KG_PER_LITRE
+   :value: 1.0297
+
+
+.. py:data:: DAYS_PER_YEAR
+   :value: 365
+
+
+.. py:data:: HOURS_PER_DAY
+   :value: 24
+
+
+.. py:data:: G_PER_KG
+   :value: 1000
+
+
+.. py:data:: PER_THOUSAND
+   :value: 0.001
+
+
+.. py:data:: PER_HUNDRED_THOUSAND
+   :value: 1e-05
+
+
+.. py:data:: _CHECKED
+   :value: '2026-12-15'
+
+
+.. py:function:: _source(unit, source, check_result='current', checked_on=_CHECKED)
+
+.. py:data:: SOURCES
+

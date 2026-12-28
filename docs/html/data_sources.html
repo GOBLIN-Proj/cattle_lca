@@ -1,0 +1,190 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The package database and its sources &mdash; Cattle LCA 0.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6c02275b"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Contributing" href="CONTRIBUTING.html" />
+    <link rel="prev" title="Installation" href="INSTALLATION.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Cattle LCA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="INSTALLATION.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">The package database and its sources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-is-built">How it is built</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-the-status-of-a-value-means">What the status of a value means</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main-sources">Main sources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Cattle LCA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">The package database and its sources</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/data_sources.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-package-database-and-its-sources">
+<h1>The package database and its sources<a class="headerlink" href="#the-package-database-and-its-sources" title="Link to this heading"></a></h1>
+<p>The emission factors, feed values and animal features come from a SQLite database shipped with the package,
+<code class="docutils literal notranslate"><span class="pre">src/cattle_lca/database/cattle_database_0.4.0.db</span></code>. The version in the name is the package version that built it.</p>
+<section id="how-it-is-built">
+<h2>How it is built<a class="headerlink" href="#how-it-is-built" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tools/build_database.py</span></code> builds the database from the CSV files in <code class="docutils literal notranslate"><span class="pre">data_sources/</span></code>; two builds give the same file.
+Never edit the database by hand: change a file in <code class="docutils literal notranslate"><span class="pre">data_sources/</span></code> and build again. <code class="docutils literal notranslate"><span class="pre">data_sources/README.md</span></code> says what
+each file holds.</p>
+<p>The database records where its values come from:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">column_metadata</span></code>: for every column, its unit, description, status, source, reference and last check;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">row_sources</span></code>: the source of each grass, concentrate and bought input. The newer tables have their source in each row;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sources</span></code>: the documents behind the source names;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_info</span></code>: the package version and the SHA-256 of every input file.</p></li>
+</ul>
+</section>
+<section id="what-the-status-of-a-value-means">
+<h2>What the status of a value means<a class="headerlink" href="#what-the-status-of-a-value-means" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>status</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inventory</span></code></p></td>
+<td><p>Ireland’s national inventory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ipcc</span></code></p></td>
+<td><p>the IPCC Guidelines</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">literature</span></code></p></td>
+<td><p>a published paper, report or regulation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expert_judgement</span></code></p></td>
+<td><p>a value taken on judgement; no published source is known</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">workbook</span></code></p></td>
+<td><p>from the Farm LCA workbook; first source not yet traced</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">not_traced</span></code></p></td>
+<td><p>no source found yet</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">key</span></code></p></td>
+<td><p>a name, such as the country or the cohort, not a value</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">row</span></code></p></td>
+<td><p>the source is given for each row</p></td>
+</tr>
+</tbody>
+</table>
+<p>The Farm LCA workbook is the origin of this package. Where the inventory and the workbook differ, the inventory is followed. The <code class="docutils literal notranslate"><span class="pre">check_result</span></code> column says how a value
+compares with the latest edition of its source: <code class="docutils literal notranslate"><span class="pre">current</span></code>, <code class="docutils literal notranslate"><span class="pre">superseded</span></code>, <code class="docutils literal notranslate"><span class="pre">differs</span> <span class="pre">from</span> <span class="pre">inventory</span></code> or <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">traced</span></code>.</p>
+</section>
+<section id="main-sources">
+<h2>Main sources<a class="headerlink" href="#main-sources" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>EPA (2026) <a class="reference external" href="https://www.epa.ie/publications/monitoring--assessment/climate-change/air-emissions/irelands-national-inventory-submissions-2026.php">Ireland’s National Inventory Document and Common Reporting Tables 2026</a>: N excretion, N2O from grazing and fertiliser, leaching, milk, protein of dairy concentrate, comparison of results.</p></li>
+<li><p>EPA (2026) <a class="reference external" href="https://www.epa.ie/publications/monitoring--assessment/climate-change/air-emissions/IIR-2026-Ireland_final.pdf">Ireland’s Informative Inventory Report 2026</a>: ammonia from housing, storage, spreading and fertiliser.</p></li>
+<li><p>IPCC <a class="reference external" href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html">2006 Guidelines, Vol. 4</a> and <a class="reference external" href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html">2019 Refinement, Vol. 4</a>: energy needs, enteric CH4, manure CH4, N2O from stored and spread manure, CO2 from lime and urea.</p></li>
+<li><p>O’Mara (2006) <a class="reference external" href="https://www.epa.ie/publications/research/reports/climate-change-development-of-emission-factors-for-the-irish-cattle-herd.php">Development of Emission Factors for the Irish Cattle Herd</a>: volatile solids, mature weight of cows, milk of suckler cows.</p></li>
+<li><p>Henn et al. (2023) <a class="reference external" href="https://doi.org/10.1016/j.agsy.2023.103772">Improved representation of cattle herd dynamics</a>: weight gains, birth weight, mature weight of bulls.</p></li>
+<li><p>Brook et al. (2022) <a class="reference external" href="https://doi.org/10.1007/s13593-022-00834-z">Silvopastoral systems for offsetting livestock emissions in the tropics</a>: energy of milk and live weight, to share emissions between milk and meat.</p></li>
+<li><p>Teagasc (2026) <a class="reference external" href="https://teagasc.ie/wp-content/uploads/Nutritional-Characteristics-of-Feed-Ingredients-for-Ruminants.pdf">Nutritional Characteristics of Feed Ingredients for Ruminants</a>: protein of grass and silage.</p></li>
+<li><p>Irish Grain and Feed Association, <a class="reference external" href="https://igfa.ie/sustainability/">Sustainability</a>: protein of beef concentrate.</p></li>
+<li><p><a class="reference external" href="https://www.irishstatutebook.ie/eli/2025/si/42/made/en/pdf">S.I. No. 42 of 2025</a>, Schedule 2 Table 6: phosphorus excreted.</p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1111/gcbb.12189">doi:10.1111/gcbb.12189</a>: share of phosphorus that leaches.</p></li>
+<li><p>European Commission, Joint Research Centre, <a class="reference external" href="https://knowledge-for-policy.ec.europa.eu/european-platform-life-cycle-assessment-eplca/life-cycle-data-network-lcdn/reference-package_en">Environmental Footprint 3.1</a>: eutrophication weights, EF 3.1.</p></li>
+<li><p>CML-IA, Leiden University: eutrophication weights, CML.</p></li>
+<li><p>ecoinvent: footprints of bought inputs; nine of them are expert judgement.</p></li>
+</ul>
+<p>The full list, with editions, is the <code class="docutils literal notranslate"><span class="pre">sources</span></code> table of the database.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="INSTALLATION.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="CONTRIBUTING.html" class="btn btn-neutral float-right" title="Contributing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Colm Duffy.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
