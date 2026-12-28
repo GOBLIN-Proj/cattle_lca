@@ -2510,7 +2510,7 @@ class EutrophicationTotals:
         Returns:
             float: kg PO4e per year.
         """
-        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
+        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3.
         nh3_n_to_po4e = units.NH3_N_TO_NH3 * self.data_manager_class.get_eutrophication_nh3()
         return self.air_quality_class.total_manure_NH3_AQ(animal) * nh3_n_to_po4e
 
@@ -2530,7 +2530,7 @@ class EutrophicationTotals:
         Returns:
             float: kg PO4e per year.
         """
-        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
+        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3.
         nh3_n_to_po4e = units.NH3_N_TO_NH3 * self.data_manager_class.get_eutrophication_nh3()
         n_to_po4e = self.data_manager_class.get_eutrophication_n_to_water()
         NH3N = self.air_quality_class.total_fertiliser_soils_NH3_AQ(total_urea=total_urea, total_urea_abated=total_urea_abated, total_n_fert=total_n_fert)
@@ -2565,7 +2565,7 @@ class EutrophicationTotals:
         Returns:
             float: kg PO4e per year.
         """
-        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3 (dossier C4).
+        # Farm LCA TOTAL!P4, Q4: NH3-N x 17/14 (to NH3) x kg PO4e per kg NH3.
         nh3_n_to_po4e = units.NH3_N_TO_NH3 * self.data_manager_class.get_eutrophication_nh3()
         n_to_po4e = self.data_manager_class.get_eutrophication_n_to_water()
         NH3N = self.air_quality_class.total_grazing_soils_NH3_AQ(animal)
@@ -2742,7 +2742,7 @@ class EutrophicationTotals:
 # Air Quality Ammonia
 ###############################################################################
 
-    # JRC Environmental Footprint 3.1 (EF 3.1), alongside CML (owner, 2026-12-14). Three categories, each in its own
+    # JRC Environmental Footprint 3.1 (EF 3.1), alongside CML. Three categories, each in its own
     # unit, never added together: freshwater (kg P eq), marine (kg N eq), terrestrial (mol N eq). Same raw emissions
     # as the CML results; weights from table characterisation_factors_ef31 (Irish value where EF 3.1 has one).
     def _ef31(self, category, flow, compartment):

@@ -3,7 +3,7 @@ ireland,dairy_cows,,4500,12,literature,si_42_2025,"Article 10, Schedule 2 Table 
 ireland,dairy_cows,4500,6500,13.6,literature,si_42_2025,"Article 10, Schedule 2 Table 6: Dairy cow band 2 (4,500 - 6,500 kg milk yield per annum)","Applies at exactly 4,500 and 6,500 kg, as in the statute"
 ireland,dairy_cows,6500,,15.8,literature,si_42_2025,"Article 10, Schedule 2 Table 6: Dairy cow band 3 (>6,500 kg milk yield per annum)",
 ireland,suckler_cows,,,10,literature,si_42_2025,"Article 10, Schedule 2 Table 6: Suckler cow",
-ireland,bulls,,,10,literature,si_42_2025,"Article 10, Schedule 2 Table 6: Cattle > 2 years (no line for bulls; owner, 2026-12-18)",
+ireland,bulls,,,10,literature,si_42_2025,"Article 10, Schedule 2 Table 6: Cattle > 2 years (no line for bulls; decided 2026-12-18)",
 ireland,DxD_calves_m,,,2.9,literature,si_42_2025,"Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8",
 ireland,DxD_calves_f,,,2.9,literature,si_42_2025,"Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8",
 ireland,DxB_calves_m,,,2.9,literature,si_42_2025,"Article 10, Schedule 2 Table 6: Calf (0 to 90 days of age) 0.1 + cattle (aged 91 days and older for the remainder of the first year of life) 2.8",

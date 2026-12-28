@@ -1,5 +1,5 @@
 ef_country,mm_storage,cohort,ef_nh3_housing,ef_nh3_storage,slurry_share,deep_bedding_share,status,source_id,reference,note
-ireland,tank_liquid_covered,all,0.277,0.05,,,inventory,iir2026,"Section 5.2.1, p. 115; Annex E Table E.7",Slurry house; covered slurry store. The store used the house value 0.277 before (C6). Farm LCA workbook REFS!F24 and AR34
+ireland,tank_liquid_covered,all,0.277,0.05,,,inventory,iir2026,"Section 5.2.1, p. 115; Annex E Table E.7",Slurry house; covered slurry store. The store used the house value 0.277 before. Farm LCA workbook REFS!F24 and AR34
 ireland,tank_liquid_uncovered,all,0.277,0.1,,,inventory,iir2026,"Section 5.2.1, p. 115; Annex E Table E.7",Slurry house; uncovered slurry store. Farm LCA workbook REFS!F24 and AR35
 ireland,pit storage,all,0.277,0.05,,,inventory,iir2026,"Section 5.2.1, p. 115; Annex E Table E.7",Slurry house; covered slurry store: the inventory assumes a crust forms under the slats. Farm LCA workbook REFS!AR38
 ireland,deep bedding,all,0.168,0.263,,,inventory,iir2026,"Section 5.2.1, p. 115; Annex E Table E.7",House on straw; the straw manure counts as a solid store

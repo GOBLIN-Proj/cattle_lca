@@ -2,7 +2,7 @@ ef_country,feed,feed_group,crude_protein,ufl,ufv,pdi,neutral_detergent_fibre,is_
 ireland,grazed_grass,forage,18.0,1.03,1.01,103.0,35.0,0,0,irish_grass,literature,teagasc_feeds,"p. 1, Grazed grass (good quality)","Read for the forage irish_grass, time outdoors"
 ireland,grass_white_clover,forage,19.0,1.05,,105.0,32.0,0,0,,literature,teagasc_feeds,"p. 1, Grass-white clover",No UFV given
 ireland,good_grass_silage,forage,14.0,0.86,0.83,77.0,45.0,1,0,,literature,teagasc_feeds,"p. 1, Good Grass Silage (74 DMD+)",
-ireland,average_grass_silage,forage,12.0,0.76,0.71,66.0,50.0,1,1,,literature,teagasc_feeds,"p. 1, Average Grass Silage (66-68 DMD)","Default silage, time indoors (owner, 2026-12-17). Check: 12.4% is the mean of Irish silages ensiled in 2011, at 70.3% DMD"
+ireland,average_grass_silage,forage,12.0,0.76,0.71,66.0,50.0,1,1,,literature,teagasc_feeds,"p. 1, Average Grass Silage (66-68 DMD)","Default silage, time indoors (decided 2026-12-17). Check: 12.4% is the mean of Irish silages ensiled in 2011, at 70.3% DMD"
 ireland,maize_silage,forage,8.0,0.88,0.82,70.0,41.0,1,0,,literature,teagasc_feeds,"p. 1, Maize Silage",
 ireland,red_clover_silage,forage,15.0,0.85,0.81,82.0,40.0,1,0,,literature,teagasc_feeds,"p. 1, Red Clover Silage",
 ireland,whole_crop_wheat_silage,forage,9.0,0.8,0.75,76.0,55.0,1,0,,literature,teagasc_feeds,"p. 1, Fermented Whole Crop Wheat Silage",
