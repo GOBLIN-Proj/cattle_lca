@@ -1,4 +1,4 @@
-"""Energy for activity: walking and grazing are charged for the share of the day outdoors (dossier C9).
+"""Energy for activity: walking and grazing are charged for the share of the day outdoors.
 
 IPCC Eq 10.4: NEa = Ca x NEm. Ca by feeding situation, Table 10.5: stall 0, pasture 0.17, grazing large areas 0.36 (the
 same in the 2006 Guidelines, pp. 10.16-10.17, and the 2019 Refinement, pp. 10.24-10.25). "If a mixture of these feeding

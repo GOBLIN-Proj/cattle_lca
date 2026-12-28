@@ -1,7 +1,7 @@
-"""One energy balance for grass and concentrate (dossier G2, owner 2026-12-19).
+"""One energy balance for grass and concentrate (2026-12-19).
 
 The workbook's method (Farm LCA, Milking_cows!M4 and N4): the concentrate fed gives kg fed x dry matter x 18.8 MJ of
-gross energy (18.45 in the workbook and until dossier F34, 2026-12-27), of which its digestibility is digestible; the forage supplies the rest of the digestible energy the animal
+gross energy (18.45 in the workbook and until d3be531, 2026-12-27), of which its digestibility is digestible; the forage supplies the rest of the digestible energy the animal
 needs, at the forage's digestibility. The grass behind enteric CH4 and N (Energy.gross_energy_from_grass) and the grass
 sent to grassland_production (GrassFeed.dry_matter_from_grass) are then the same grass.
 - concentrate dry matter 0.85 (expert judgement; typed into the workbook, Milking_cows!M4);
@@ -97,7 +97,7 @@ class OneBalanceTestCase(unittest.TestCase):
 
     def test_worked_dairy_cow_2020(self):
         """2.99 kg fed x 0.85 x 18.8 = 47.8 MJ; x 0.80 = 38.3 MJ DE; grass (189.2 - 38.3) / 0.70 = 215.7 MJ,
-        / 18.8 = 11.47 kg (46.9, 217.1 and 11.74 before dossier F34)."""
+        / 18.8 = 11.47 kg (46.9, 217.1 and 11.74 before d3be531)."""
         cow = self.herd.dairy_cows
         self.assertAlmostEqual(self.energy.gross_energy_from_concentrate(cow), 47.83, 2)
         self.assertAlmostEqual(_de_required(self.energy, cow), 189.24, 2)

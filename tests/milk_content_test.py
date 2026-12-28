@@ -1,4 +1,4 @@
-"""Milk fat and milk protein: an optional input each, with a default per type of cow (dossier D3, owner 2026-12-17).
+"""Milk fat and milk protein: an optional input each, with a default per type of cow (2026-12-17).
 
 Fat sets the energy the cow needs for her milk (IPCC Eq 10.8: 1.47 + 0.40 x fat %), so how much she eats. Protein sets
 the N that leaves in the milk (NID 2026 Eq 10.33). The numbers are written out here on purpose.

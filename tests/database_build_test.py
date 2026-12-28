@@ -1,6 +1,6 @@
 """The bundled database is built from data_sources/ by tools/build_database.py, and every value has provenance.
 
-Run from a scratch copy of tests/ (see CLAUDE.md), set CATTLE_LCA_REPO to the repository root so the builder and
+Run from a scratch copy of tests/ and set CATTLE_LCA_REPO to the repository root so the builder and
 data_sources/ can be found. Nothing is written into the repository: test builds go to a temporary directory.
 """
 import os

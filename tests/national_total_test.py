@@ -1,6 +1,6 @@
 """National cattle emissions, 2020: enteric CH4, manure CH4 and direct N2O from storage and grazing against NID / CRT 2026.
 
-The test is on the national total, not on single types of animal (owner, 2026-12-26). It is made with the hours indoors of
+The test is on the national total, not on single types of animal (decided 2026-12-26). It is made with the hours indoors of
 the herd file and with those of the inventory. The other N2O (spreading, indirect) is left out: the inventory
 does not give it for cattle alone.
 """

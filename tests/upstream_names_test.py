@@ -1,4 +1,4 @@
-"""Each row of the upstream table has its own name (dossier F5).
+"""Each row of the upstream table has its own name.
 
 Two natural gas rows shared the name of the large boiler, misspelt, so the small boiler's figures could not be read.
 """

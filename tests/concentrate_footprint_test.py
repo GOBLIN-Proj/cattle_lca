@@ -1,4 +1,4 @@
-"""CO2e of producing concentrate: 0.56 kg per kg as fed, ecoinvent 3.6; was 0.577, with no source (dossier F3)."""
+"""CO2e of producing concentrate: 0.56 kg per kg as fed, ecoinvent 3.6; was 0.577, with no source."""
 import os
 import sqlite3
 import unittest

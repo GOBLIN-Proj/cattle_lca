@@ -5,14 +5,14 @@ Every value the code reads comes from a file in ``data_sources/``, and the datab
 Data tables (the code reads these; names, columns and column types are unchanged from cattle_lca 0.3.1):
 - ``emissions_factors_database``, ``animal_features_database``: one row per country, built from the long file
   ``data_sources/country_values.csv`` (table, ef_country, column, value). Ireland only: the 0.3.1 ``costa rica``
-  rows were removed (owner, 2026-12-10).
+  rows were removed (decided 2026-12-10).
 - ``grass_database``, ``concentrate_database``, ``upstream_database``: one row per type, from
   ``data_sources/grass.csv``, ``concentrate.csv`` and ``upstream.csv``. The tropical grass genera and the Latin
-  American feed types are kept as types (owner, 2026-12-10).
+  American feed types are kept as types (decided 2026-12-10).
 - Table definitions: ``data_sources/schema.sql`` (the 0.3.1 tables, plus the columns and tables added since).
 
 Characterisation factor tables (weights that turn an emission into an impact score; kept apart from the emission
-factors, owner 2026-12-14), one row per factor, each row with its own status and source:
+factors, decided 2026-12-14), one row per factor, each row with its own status and source:
 - ``characterisation_factors_cml``: from ``data_sources/characterisation_factors_cml.csv``;
 - ``characterisation_factors_ef31``: from ``data_sources/characterisation_factors_ef31.csv``, written by
   ``tools/extract_ef31.py`` from the JRC EF 3.1 package.

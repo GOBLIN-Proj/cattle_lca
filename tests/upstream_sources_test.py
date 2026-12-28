@@ -1,10 +1,10 @@
 """Source of the footprints of making and transporting what a farm buys (`upstream_database`): ecoinvent, with CML factors.
 
-As stated by the author of the Farm LCA workbook, 2026-12-22, and accepted by the owner, 2026-12-27. The edition is known
+As stated by the author of the Farm LCA workbook, 2026-12-22, and accepted 2026-12-27. The edition is known
 for electricity (3.9) and concentrate (3.6) only. No row was checked against ecoinvent itself. No value changes.
 
 Nine rows do not look like ecoinvent entries. They are recorded as expert judgement until the author of the workbook says
-where they come from (owner, 2026-12-27). The calculation reads none of them.
+where they come from (decided 2026-12-27). The calculation reads none of them.
 """
 import os
 import sqlite3

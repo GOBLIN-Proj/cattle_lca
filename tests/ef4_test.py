@@ -1,10 +1,10 @@
-"""EF4, N2O from atmospheric deposition of volatilised N, is 0.014 (NID 2026 Eq 11.9, p. 184; dossier D8).
+"""EF4, N2O from atmospheric deposition of volatilised N, is 0.014 (NID 2026 Eq 11.9, p. 184).
 
 EF4 is the share of the NH3-N lost (from the house, the store, spreading, grazing and fertiliser) that is re-emitted
 as N2O where it lands. Each indirect N2O method is checked against NH3-N x EF4 (+ leached N x EF5 where the method
 includes leaching), built here from the per-head NH3 and leaching methods.
 
-The eutrophication totals used to multiply NH3-N by EF4 too, which the Farm LCA workbook does not do (finding C4).
+The eutrophication totals used to multiply NH3-N by EF4 too, which the Farm LCA workbook does not do.
 They now use the workbook's eutrophication factors (tests/eutrophication_test.py); this file checks EF4 does not
 move them.
 
@@ -79,7 +79,7 @@ class EF4N2OTestCase(unittest.TestCase):
 
 
 class EutrophicationDoesNotReadEF4TestCase(unittest.TestCase):
-    """EF4 is an N2O factor; the eutrophication totals do not read it (dossiers D8, C4)."""
+    """EF4 is an N2O factor; the eutrophication totals do not read it."""
 
     def test_manure_nh3_ignores_ef4(self):
         herd = _herd()

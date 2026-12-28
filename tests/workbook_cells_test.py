@@ -1,7 +1,7 @@
-"""Seven values whose source was "to check" or "not traced", or whose workbook cell was given as "none" (dossier W1).
+"""Seven values whose source was "to check" or "not traced", or whose workbook cell was given as "none".
 
 These tests write the values out, and check what the database says about where each comes from. The bulls' mature
-weight was 773 kg, with no source, until 0.4.0 (dossier W2); the other six values are those of 0.3.1.
+weight was 773 kg, with no source, until 0.4.0; the other six values are those of 0.3.1.
 """
 import os
 import sqlite3

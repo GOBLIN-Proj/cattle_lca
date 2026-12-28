@@ -1,4 +1,4 @@
-"""Volatile solids (VS) are the organic matter an animal eats and does not digest, feed by feed (O'Mara 2006; dossier D7).
+"""Volatile solids (VS) are the organic matter an animal eats and does not digest, feed by feed (O'Mara 2006).
 
 This is the method of Ireland's national inventory (NID 2026 pp. 174-176). Per head per day, for each feed:
     VS = GE eaten / GE per kg dry matter x organic matter content x (1 - organic matter digestibility)
@@ -84,7 +84,7 @@ class VolatileSolidsTestCase(unittest.TestCase):
 
     def test_dairy_cow_by_hand(self):
         """46.9 MJ concentrate and 217.1 MJ forage a day, 43.4% indoors: 3.23 kg (inventory 3.26; 3.34 before
-        dossier C9, 3.42 before G2)."""
+        7e6b1ad, 3.42 before 1f4aa77)."""
         a = self.herd.dairy_cows
         vs = self.grazing.volatile_solids_excretion_rate_GRAZING(a) + self.housing.volatile_solids_excretion_rate_HOUSED(a)
         self.assertAlmostEqual(vs, 3.23, delta=0.01)

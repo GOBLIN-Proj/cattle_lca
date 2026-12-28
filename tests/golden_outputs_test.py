@@ -1,6 +1,6 @@
 """Golden test: every public output on the fixed input sets equals the recorded values exactly.
 
-A change that alters results must come with an approved dossier, and its commit regenerates
+A change that alters results must be approved, and its commit regenerates
 ``tests/golden/expected`` (see ``tests/golden/harness.py``).
 """
 import os

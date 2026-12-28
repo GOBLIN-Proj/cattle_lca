@@ -141,7 +141,7 @@
   - **National 2020 cattle:** enteric CH4 423.98 → 423.71 kt (inventory 432.13), manure CH4 65.14 → 65.10 kt (53.38), N excreted 419.08 → 418.92 kt (449.86). CH4 and N2O together fall by 0.06%.
   - `Allocation.milk_to_kg_output` falls by 0.3%, so a footprint per kg of milk rises by about 0.3%.
   - No code change is needed downstream. `daily_milk` stays in litres.
-  - New test `tests/milk_density_test.py`. Dossier F36.
+  - New test `tests/milk_density_test.py`.
 - **Methane from a solid manure heap: factor 0.10 → 0.02 (IPCC 2019). Changes results only for cattle on the store `solid`.**
   - **What happens physically.** Air gets into a heap, so little methane forms, unlike in a slurry tank. The methane conversion factor (MCF) is the share of the methane the manure could give that really forms.
   - **Source:** IPCC 2019 Refinement Vol 4 Ch 10, Table 10.17, p. 10.68, solid storage, cool climate, 2.00%; the IPCC 2006 value and the Farm LCA workbook (`REFS!AP39`) are the same. The 0.10 had no source; it equals the workbook's crusted slurry tank.
@@ -149,7 +149,7 @@
   - **Worked case: suckler cow, 2020, manure in a heap.** Manure CH4 5.17 → 1.23 kg a year, of which 0.24 at pasture. On the national average store she gives 10.59 kg, unchanged.
   - **National 2020 cattle:** no change, manure CH4 65.14 kt (inventory 53.38). No cattle in the herd files use `solid`; the sheep that do are calculated by sheep_lca, with its own factor.
   - No code change is needed downstream. A scenario that puts cattle on `solid` gets less manure CH4.
-  - New test `tests/solid_heap_methane_test.py`. Dossier F35.
+  - New test `tests/solid_heap_methane_test.py`.
 - **One gross energy per kg of dry matter for the whole diet, 18.8 MJ (NID 2026).**
   - **What happens physically.** Gross energy per kg turns the concentrate eaten into energy, the energy left for grass into kg of grass, and the energy eaten back into kg of feed for its protein. Three values were in use for the same diet, so a kg of concentrate was counted as 0.981 kg for its protein, and a kg of grass as 0.984 kg. Now a kg eaten is a kg counted.
   - **Values:**
@@ -174,7 +174,7 @@
     CH4 and N2O together fall by 0.03%. National grass moves closer to the inventory; the grass of a dairy cow moves further from it (4,284 → 4,196 kg a year, inventory 4,339).
   - The `average` forage moves from 18.17 to 18.19, because `irish_grass` is one of its values. Other feeds and grasses keep their own.
   - No code change is needed downstream. grassland_production reads 1.9% less grass eaten by cattle.
-  - New test `tests/gross_energy_test.py`. Dossier F34.
+  - New test `tests/gross_energy_test.py`.
 - **The database is read once for each totals class (no result changes).**
   - Before, every stage class (energy, grazing, housing, storage and so on) read all 16 tables for itself, and so did the stages inside it. `ClimateChangeTotals("ireland")` read the 16 tables 18 times, and `EutrophicationTotals("ireland")` 31 times. Now a class reads them once and hands them to its stages.
   - Time to create each class: `ClimateChangeTotals` 0.30 → 0.02 s, `EutrophicationTotals` 0.52 → 0.02 s, `AirQualityTotals` 0.25 → 0.02 s. The calculations after that take as long as before.
@@ -266,14 +266,12 @@
   - **Old name.** Removed: code that used it must now use one of the two new names.
   - **Worked case.** 1,000 kWh of heat from a small boiler: 240 kg CO2e before (the large boiler's figure), 257 now.
   - No calculation in the package reads either row. The database build now stops if two rows of a table share a name.
-  - Dossier F5.
 - **CO2e of producing concentrate: 0.56 kg per kg, was 0.577 (changes one result).**
   - **What it is.** Growing, processing and transporting concentrate gives off CO2e before it reaches the farm. The kg fed (as fed) are multiplied by this number.
   - **Before.** 0.577, with no source.
   - **Now.** 0.56, ecoinvent 3.6 (CML 2001). The edition is as given by the author of the Farm LCA workbook, which holds the same value (REFS!L20); not checked against ecoinvent itself. PO4e (0.00708) has the same source and does not change.
   - **Worked case: a dairy cow, national 2020.** 1,092 kg concentrate a year: 630 kg CO2e before, 612 now.
   - **National 2020:** `co2_from_concentrate_production` 1.561 → 1.515 Mt CO2e (−2.9%). Nothing else changes.
-  - Dossier F3.
 - **Growth coefficient of bulls: 1.2, was 1.0 (no result changes).**
   - **What it does.** The coefficient C in the energy for weight gain, 22.02 × (weight ÷ (C × mature weight))^0.75 × gain^1.097 (IPCC Eq 10.6). A higher C means less energy per kg gained.
   - **Before.** 1.0, the IPCC value for castrates.
@@ -281,7 +279,6 @@
   - **Who it touches.** The `bulls` cohort only. Male calves and steers keep the castrate value, 1.0.
   - **Worked case.** A 773 kg breeding bull gains no weight, so his energy for growth is 0 before and now. If he gained 1 kg a day it would be 21.91 MJ a day before and 19.11 now.
   - **National 2020:** no output changes (enteric CH4 424.11 kt before and now). The value matters only if bulls are given a weight gain later.
-  - Dossier F1.
 - **Mature weight of bulls: 778 kg, was 773 (changes results slightly).**
   - **What it does.** The energy an animal needs to grow depends on how close it is to its mature weight (IPCC Eq 10.6). Male calves and steers are measured against the mature weight of a bull. A higher mature weight means they are less mature at the same weight, so each kg of gain takes a little less energy, and they eat a little less.
   - **Before.** 773 kg, with no source.
@@ -304,7 +301,6 @@
     | N excreted, kt | 419.21 | 418.98 | −0.05% |
 
     `dry_matter_from_grass` and `net_excretion_SPREAD`, which grassland_production reads, both fall by 0.04%.
-  - Dossier W2.
 - **Energy for walking and grazing: charged only for the time outdoors. Method: IPCC Eq 10.4 (changes results).**
   - **What happens physically.** A grazing animal burns extra energy walking and biting grass. In the shed she stands or lies near her feed and burns little or none of it. She was charged for grazing all 24 hours.
   - **Before.** Activity energy = 0.17 × maintenance energy, for the whole day, whatever the hours housed.
@@ -339,7 +335,7 @@
   - **How it compares with the inventory: mixed, and not the reason for the change.** CH4 moves closer and total N excreted moves away. Per head, cattle other than dairy cows go from 53.2 to 50.4 kg N (inventory 50.0); the dairy cow, already low, falls to 100.0 (inventory 108.5). The rest of the gap in the total is fewer animals here (standing animals over a year against the June count). Feed energy of bulls and of steers over 1 year also moves away.
   - **The 70% forage digestibility is kept** (its own entry, below). It was calibrated with activity charged all day, so the check was repeated: with the inventory's milk, fat, protein and concentrate for each year 1990-2024, the dairy cow's gross energy is now −2.5% to +0.4% of the inventory's (mean −0.9%), against +0.6% to +4.2% (mean +2.5%) before. It fits better than it did. Changing it was tested together with this change: 69.5% would be the exact fit (enteric CH4 428.4 kt); 68% would cancel most of the change (441.3 kt) and has no source; the sourced values, O'Mara (2006) 78% grass and 67% silage or NID p. 175 80% and 70%, would give 402.1 and 385.3 kt, further from the inventory.
   - **Tests:** `tests/activity_energy_test.py`. The worked dairy cow and national figures written out in 15 older tests moved with it.
-  - **Decision record:** the review dossier C9 (owner, 2026-12-23). This commit.
+  - **Decided:** 2026-12-23.
 - **N2 lost from the manure store is taken off before spreading. Method: IPCC 2019 Refinement (changes results).**
   - **What happens physically.** Bacteria in stored manure turn part of its N into N2O and, one step further, into N2. N2 is harmless, but that N has left the tank and cannot reach the field.
   - **Before.** N to the field = N put into the store − NH3 − direct N2O. The N2 was counted as if it were still in the slurry.
@@ -361,14 +357,13 @@
 
     N leached and the EF 3.1 marine and terrestrial results for grazing soils fall by 0.7 to 1.5%. Storage N2O, CH4, N excreted, feed and P do not change. The inventory gives manure N applied for all animals together (176.3 kt, CRT 2026 Table 3.D, 2020), not for cattle alone.
   - **Tests:** `tests/spreading_n_balance_test.py` (every cohort and store: the N reaching the field plus the losses, N2 included, equals the N excreted indoors) and `tests/constants_test.py`.
-  - **Decision record:** the review dossier F28 (owner, 2026-12-23). This commit.
+  - **Decided:** 2026-12-23.
 - **Ammonia from fertiliser: the inventory's factors for urea, protected urea and CAN (changes results).**
   - **What happens.** Urea spread on grass is turned into ammonium by the urease enzyme; in warm, dry weather part of that N leaves as ammonia before rain washes it in. Protected urea carries a urease inhibitor (NBPT) and loses less. The ammonia counts three times: as air pollution, as indirect N2O when it lands again (× EF4 0.014), and as eutrophication.
   - **Before.** Urea lost 45% of its N as ammonia, protected urea 9.675% (45% × 0.215), CAN and other N 2% (Farm LCA workbook `REFS!B40`-`B42`, "UK NIR NH3"). The 45% is the *maximum* of the UK ammonia model (Misselbrook et al., Inventory of Ammonia Emissions from UK Agriculture 2015, Defra 2016, Table A11; model of Misselbrook, Sutton and Scholefield 2004): the UK scales it down by the rate of each dressing, the chance of rain within five days and the temperature of the month, and reaches 45% only for a dressing of 150 kg N/ha or more with no rain for five days in a month 5 °C above the annual mean. The UK's own result is 0.026-0.043 of all fertiliser N (UK NID 2026, p. 387). The workbook applied the maximum to every dressing.
   - **After.** Ireland's ammonia inventory, the one NID 2026 p. 185 names for fertiliser volatilisation: IIR 2026 Annex E Table E.8, urea 195, stabilised urea 41.925 (= 195 × 0.215, the same Forrestal et al. 2016 ratio), CAN, ammonium nitrate and NPK 24 g NH3 per kg N. The database holds them as printed; the code converts on read (÷ 1000 × 14/17, `units.py`): 16.06%, 3.45% and 1.98% of N as NH3-N.
   - **Worked case.** 100 kg of N spread as urea: 45 kg NH3-N before, 16.1 after; indirect N2O-N 0.63 → 0.22 kg. As protected urea: 9.7 → 3.5 kg NH3-N. As CAN: 2.0 → 1.98.
   - **National 2020, on the inventory's own fertiliser N** (IIR 2026 Annex E Table E.4, 379,509 t N): ammonia N 28,034 → 13,989 t; inventory 14,145 t (-1.1%: ammonium sulphate and other straight N, about 1% of the N, have 84 g in the inventory and cannot be separated here). Share of fertiliser N lost as ammonia 0.074 → 0.037 (CRT 2026: 0.0373). Indirect N2O from it -309 t N2O. No animal result moves.
-  - Dossier Q6.
 - **Forage digestibility, 70%: kept, and recorded as a calibrated value (no change in results).**
   - **What it is.** One digestibility for all forage, all year: 70% of gross energy (`grass_database`, `irish_grass`; Farm LCA workbook `Fields!C10`, `E10`, typed in with no source). It stands for grazed grass and silage together over the season. It is used with the IPCC equations for the share of digestible energy available for maintenance and growth (REM, REG; IPCC 2006 Eq 10.14, 10.15), which stay as printed. The row's status is now `workbook`, with this note (was `not_traced`).
   - **Why a calibration.** The inventory works out feed by INRA's energy system (NID 2026 p. 168), which gets less net energy from each MJ of digestible energy than the IPCC equations: about 0.51 against 0.54 for a dairy cow in 2020. At the inventory's own diet digestibility (75.4%) our cow would eat 6% less than the inventory's. The lower 70% makes up for it.
@@ -379,7 +374,7 @@
 - **Concentrate protein: dairy and beef concentrate, by type of animal (changes results).**
   - **What happens.** Richer concentrate brings in more N. The animal keeps the same N in milk and growth, so all of the extra is excreted. It eats the same amount of feed.
   - **Before.** 13.8% for every animal, from the Farm LCA workbook (`REFS!C50`, "12% protein comp, AHDB Beef Ration Calc"): a low-protein beef ration.
-  - **Now.** Each cohort eats dairy or beef concentrate (new table `concentrate_by_cohort`, owner 2026-12-18):
+  - **Now.** Each cohort eats dairy or beef concentrate (new table `concentrate_by_cohort`, decided 2026-12-18):
 
     | concentrate | eaten by | protein as fed | of dry matter | source |
     |---|---|---|---|---|
@@ -408,7 +403,7 @@
     | CO2e of producing the concentrate, kt | 1,561 | 1,561 | |
 
   - **N excreted is now 1.1% below the inventory**, but not for every animal: dairy cows are 3.6 kt below it. Other cattle excrete 7% more N per animal (53.5 against 50.0 kg), offset by 7% fewer animals.
-  - **Decision record:** the review dossier A2 (owner, 2026-12-17 and 2026-12-18). This commit.
+  - **Decided:** 2026-12-17 and 2026-12-18.
 - **Forage protein: grazed grass outdoors and silage indoors, from Teagasc's feed guide (changes results).**
   - **What happens.** Silage holds less protein than grazed grass, because it is cut later and more mature. An animal eating silage in the house takes in less N, so it excretes less. It eats the same amount of feed as before.
   - **Before.** All forage had 18.5% crude protein all year, with no source, as if the animal grazed every day of the year.
@@ -467,7 +462,7 @@
     - The default silage (12%) was chosen from its sources, not to close this gap. `good_grass_silage` would give 457.8 kt, 2% above the inventory.
   - **Direct N2O at pasture falls more (−22.7%)**, because the urine share of the N falls with the protein of the diet (dairy cow 0.644 → 0.565), and urine gives off more N2O than dung.
   - **P falls with N**, because the package takes P excreted as a fixed share of N excreted (1.8/5). In the animal, less protein need not mean less P. That share has no source and is to be reviewed on its own (*Known issues*).
-  - **Decision record:** the review dossier A2 (owner, 2026-12-17). This commit.
+  - **Decided:** 2026-12-17.
 - **Milk fat is an optional input, with a default for each type of cow; suckler cows get their own milk protein (changes results).**
   - **What happens.** Richer milk costs the cow more energy, so she eats more grass. She then gives off more methane and excretes more N, because the N in her milk depends on its protein, not its fat.
   - **Before.** Milk fat was 3.5% for every cow (Farm LCA workbook `Milking_cows!K4`, no source), and no input could change it. Milk protein was an optional input, with the dairy default (3.55%) for suckler cows too.
@@ -503,7 +498,7 @@
     | N to the field, kt | 187.1 | 190.8 (+2.0%) | |
 
     The dairy cow's enteric CH4 comes closer to the inventory; her N excreted, and the national totals, move away from it. Her N intake was already too high with the present feed quality (*Known issues*, next to be reviewed).
-  - **Decision record:** the review dossier D3 (owner, 2026-12-17). This commit.
+  - **Decided:** 2026-12-17.
 - **Ammonia from spreading: the national ammonia inventory's factors, with trailing shoe and a national default (changes results).**
   - **What it is.** When manure is spread, part of its ammoniacal N escapes before it enters the soil. A splashplate throws slurry over the grass and loses most; a trailing shoe or an injector puts it at or in the soil and loses less.
   - **Before.** Factors of the Farm LCA workbook. Splashplate was 0.342 here and 0.324 in the workbook, while trailing hose and injection followed the workbook's 0.324.
@@ -618,7 +613,7 @@
     The rest of the gap to the inventory is more N indoors here (232.9 against 191.0 kt): the hours indoors and the N excreted (*Known issues*).
   - **Small knock-on:** slightly less N is left to spread, so spreading N2O falls by 0.12% and N and P leached by 0.04%. Methane, feed intake and indirect storage N2O do not change.
   - **An unknown store name** now stops with an error that lists the names that can be used.
-  - Decision record: the review dossier F04 (owner, 2026-12-16). This commit.
+  - Decided: 2026-12-16.
 - **Enteric CH4 rate (Ym): IPCC 2019 values, by milk yield for dairy cows (changes results).**
   - **What it is.** Part of the energy in the feed is lost as methane when the animal digests it. Ym is that part. The better the feed and the higher the yield, the smaller it is.
   - **Before.** 6.5% for every animal (Farm LCA workbook, the IPCC 2006 value), whatever the milk yield.
@@ -635,7 +630,7 @@
   - **One dairy cow, 2020:** 14.953 litres a day = 5,638 kg a year, so 6.3%. 267.7 MJ of feed a day × 365 × 0.063 / 55.65 = 110.6 kg CH4 a year (114.1 before; NID 2026 119.9).
   - **When efficiency changes** (same cow, 0.2 kg concentrate per litre): at 4,500 kg milk, 103.8 kg CH4 a year, 23.1 g per kg milk; at 7,500 kg, 126.9 kg and 16.9 g; at 9,500 kg, 137.6 kg and 14.5 g.
   - **National 2020 cattle:** enteric CH4 456.6 → 442.5 kt (−3.1%; NID 2026 432.1). Nothing else changes: not feed intake, manure, N excretion or grass demand.
-  - Decision record: the review dossier D2 (owner, 2026-12-15). This commit.
+  - Decided: 2026-12-15.
 - **Weight gains of young cattle: one set in both packages (changes results).**
   - **What it is.** The feed an animal needs to grow depends on its weight gain (kg a day). `livestock_generation` supplies the animals' weights, built from its own gains; cattle_lca worked out the feed for growth from a different, older set.
   - **Before.** 18 gains with no recorded source. For DxD male calves the weight assumed 0.72 kg a day, while the feed assumed 0.56.
@@ -654,7 +649,7 @@
   - **National 2020 cattle:** enteric CH4 455.4 → 456.6 kt (+0.3%; NID 2026 432.1); manure CH4 68.06 → 68.33 kt; N excretion 515.4 → 516.2 kt (+0.2%); grass eaten +0.3%.
   - **Source:** Henn et al. 2023, https://doi.org/10.1016/j.agsy.2023.103772, sections 2.2 and 2.3 for the method. The paper prints no table of gains; its author confirmed the values and supplied the yearly gains of 2006 to 2020 (2026-12-15). The values are the means of 2012 to 2020, rounded to two decimals.
   - **Over 2 years** the gain is spread over a full year, although most animals are slaughtered part way through it (*Known issues*).
-  - Decision record: the review dossier Q5 (owner, 2026-12-15). This commit.
+  - Decided: 2026-12-15.
 - **Manure CH4 by the national inventory method: volatile solids, B0 and MCF (changes results).**
   - **What it is.** Part of what an animal eats is not digested and ends up in the dung (volatile solids). B0 is the most CH4 a kg of it can give; MCF is the share of that which really forms, high in a slurry tank and very low on grass.
   - **Before.** Volatile solids by IPCC Eq 10.24 as in the Farm LCA workbook (one digestibility, 70%, for all forage, plus 4% of energy for urine). B0 0.10 for all cattle, typed in the workbook with no source (it is the IPCC value for buffalo). MCF 17% in a slurry tank, 2% at pasture.
@@ -676,14 +671,14 @@
 
     Cattle over 1 year are compared as national totals, not per head: the inventory divides by the June count, which includes animals slaughtered during the year, while the herd numbers used here are standing animals over the whole year (Henn et al. 2023, doi 10.1016/j.agsy.2023.103772). With the inventory stored share they give 22.0 kt CH4; NID 2026 15.7 kt, NIR 2024 13.3 kt (*Known issues*).
   - National 2020 cattle: 36.95 → 68.06 kt CH4 with the current hours (inventory 53.38).
-  - Decision record: the review dossier D7 (owner, 2026-12-15). This commit.
+  - Decided: 2026-12-15.
 - **Every number typed into the calculations now has one home and a source (no change in results).** About 35 numbers were written straight into `lca.py` and the data manager with no source, some of them in several places.
   - **What changes physically:** nothing. Every value and every output is the same to the last digit (golden test, both dependency sets).
   - **Conversions** go to the new module `resource_manager/units.py`: 44/12, 44/28, 17/14, 365 days, 24 hours, 1000 g/kg, 0.67 kg CH4 per m3, 55.65 MJ per kg CH4, 1.033 kg per litre of milk. Same place and pattern as landcover_lca and landcover_assignment.
   - **Every other value** goes to the database (23 new columns): the coefficients of IPCC Eq 10.3, 10.6, 10.8, 10.14 and 10.15; urinary energy 0.04, ash 0.08 and 18.45 MJ/kg DM for volatile solids; B0 0.10; pasture MCF 0.02; ammoniacal share of N 0.6; P per N 1.8/5; milk fat 3.5%; the milk / meat allocation energies 12.36 and 2.5 MJ/kg.
   - **One value, read everywhere.** The fractions of N (0.1) and P (0.03) leached were already in the database, but only fertiliser read them; grazing and spreading used their own typed copies. Worked case: doubling the N fraction in the database used to raise fertiliser N leached from 2,146 to 4,291 t (national 2020 herd, example farm inputs) and leave the 44,311 t from grazing and spreading unchanged. Now all three move together.
   - **Each value was checked against the latest edition of its source** (2026-12-15), and the result is recorded with it: `current`, `superseded`, `differs from inventory` or `not traced`. Values that are out of date are marked, not changed, here: see *Known issues*. Each will be changed on its own, with its effect measured.
-  - Decision record: owner, 2026-12-15 (dossier D-Const). This commit.
+  - Decided: 2026-12-15.
 - **Eutrophication by the JRC Environmental Footprint 3.1 method, alongside CML (new results; CML unchanged).**
   - **What happens physically.** The same emissions as for CML: ammonia lost to air, N and P leached to water. EF 3.1 scores where each one does harm, in three separate categories with their own units, never added together:
     - freshwater, kg P eq: P leached × 1.0 (rivers and lakes are short of P);
@@ -691,12 +686,12 @@
     - terrestrial, mol N eq: NH3 × 1.085 (Ireland) (ammonia settling on land habitats).
 
     NH3 = NH3-N × 17/14. CML instead adds all three emissions into one phosphate total.
-  - **Weights.** A new table, `characterisation_factors_ef31`, one row per factor with its source: the JRC EF 3.1 reference package (ILCD format, EPLCA platform), suggested by the Farm LCA workbook author (2026-12-14). Irish values where EF 3.1 gives one (ammonia), otherwise its default (N and P to water). `tools/extract_ef31.py` reads them from the package (held in `.goblin-context`, not in this repository) and writes `data_sources/characterisation_factors_ef31.csv`.
+  - **Weights.** A new table, `characterisation_factors_ef31`, one row per factor with its source: the JRC EF 3.1 reference package (ILCD format, EPLCA platform), suggested by the Farm LCA workbook author (2026-12-14). Irish values where EF 3.1 gives one (ammonia), otherwise its default (N and P to water). `tools/extract_ef31.py` reads them from the package (not in this repository) and writes `data_sources/characterisation_factors_ef31.csv`.
   - **New methods** (`EutrophicationTotals`): `total_manure_eutrophication_marine_ef31`, `total_manure_eutrophication_terrestrial_ef31`; `total_grazing_soils_eutrophication_freshwater_ef31`, `_marine_ef31`, `_terrestrial_ef31`; `total_fertiliser_soils_eutrophication_freshwater_ef31`, `_marine_ef31`, `_terrestrial_ef31`.
   - **Worked case: dairy cow**, 2020 national herd, per year. Ammonia-N 24.6 kg (house and store 15.2, spreading and grazing 9.4), N leached 10.0 kg, P leached 1.08 kg. CML: 17.9 kg PO4e. EF 3.1: freshwater 1.08 kg P eq; marine 24.6 × 17/14 × 0.092 + 10.0 = 12.7 kg N eq; terrestrial 24.6 × 17/14 × 1.085 = 32.5 mol N eq.
   - **National 2020 cattle herd:** CML 81.6 kt PO4e. EF 3.1: freshwater 4.79 kt P eq; marine 57.0 kt N eq (manure 7.9, grazing soils 49.1); terrestrial 150.0 million mol N eq (manure 93.3, grazing soils 56.7).
-  - Decision record: owner, 2026-12-14 (keep CML and EF 3.1 side by side; retire CML later). This commit.
-- **CML weights in their own table; eutrophication methods renamed (no change in results).** The three eutrophication weights (NH3 0.35, N 0.42, P 3.06 kg PO4e) move out of `emissions_factors_database` into a new table, `characterisation_factors_cml`, one row per factor with its unit, status and source: weights that turn an emission into an impact score are kept apart from the emission factors (owner, 2026-12-14). Source: CML, confirmed by the Farm LCA workbook author (2026-12-14); the version is not known, so the status stays `workbook`. The methods are renamed to say what they return, kg PO4e by CML (table above); the old names still work for this release.
+  - Decided: 2026-12-14 (keep CML and EF 3.1 side by side; retire CML later).
+- **CML weights in their own table; eutrophication methods renamed (no change in results).** The three eutrophication weights (NH3 0.35, N 0.42, P 3.06 kg PO4e) move out of `emissions_factors_database` into a new table, `characterisation_factors_cml`, one row per factor with its unit, status and source: weights that turn an emission into an impact score are kept apart from the emission factors (decided 2026-12-14). Source: CML, confirmed by the Farm LCA workbook author (2026-12-14); the version is not known, so the status stays `workbook`. The methods are renamed to say what they return, kg PO4e by CML (table above); the old names still work for this release.
 - **Eutrophication results built as raw emission × weight (no change in results).** Each kg PO4e result is now visibly an emission (kg NH3-N from `AirQualityTotals`; kg N or kg P leached from the new raw methods) times its weight, instead of a loop that applied the weight inline. National 2020 herd raw emissions: N leached at grass and from spread manure 44.3 kt N; P leached 4.79 kt P. As advised by the Farm LCA workbook author (2026-12-14): keep raw emissions apart from the characterisation factors.
 - **Manure management N2O split into direct and indirect (no change in results).** `Total_storage_N2O` added N2O from the stored manure and N2O from the NH3 lost in the house and the store into one number. Two new methods give the parts: `Total_storage_N2O_direct` (storage direct; inventory 3.B.1) and `Total_storage_N2O_indirect` (housing + storage indirect, EF4; inventory 3.B.5). National 2020 herd: 1.522 + 1.558 = 3.080 kt N2O (CRT 2026: 3.B.1 cattle direct 0.994 kt; 3.B.5 all animals 1.048 kt). As advised by the Farm LCA workbook author (2026-12-14): count indirect N2O separately.
 - **The example (`README.md`, `tests/example.py`) files indirect spreading N2O as indirect (no change in results).** It put `Total_N2O_Spreading` (direct + indirect) into `manure_applied_N`, and so into `soil_organic_N_direct`. It now puts `Total_N2O_Spreading_direct` into `manure_applied_N` and adds `Total_N2O_Spreading_indirect` to `soil_organic_N_indirect`. On the example herd 87.8 t N2O moves from direct to indirect; `soils_N2O` is unchanged. goblin_lite and geo_goblin_py follow the old pattern and should change the same way when they move to 0.4.0.
@@ -711,7 +706,7 @@
     Dry matter eaten and diet N are those of the package's N excretion method (GE × 365 / 18.8; NID Eq 10.32). Five new database values, source NID 2026. The 0.0088 value stays in the database, labelled as no longer read.
   - **Worked case: dairy cow**, 2020 national herd, per head per year. Dry matter 5,197 kg, so dung N 41.6 kg of 115.2 kg excreted: urine share 0.639. N at pasture 65.21 kg: urine 41.68 kg × 0.012 + dung 23.54 kg × 0.0031 = 0.573 kg N2O-N (before 65.21 × 0.0088 = 0.574). A suckler cow (diet 2.90% N): urine share 0.659, 0.428 kg N2O-N (before 0.420).
   - **Effect on the national 2020 herd:** urine share 0.63-0.67 by cohort. Direct N2O from grazing **3.913 → 3.968 kt N2O (+1.4%)**; the combined factor comes out at 0.00892 (NID 2026: 0.0086 for cattle; the package's diet N is higher, see Known issues). Cattle N2O +0.05 kt. Nothing else changes.
-  - Decision record: the review dossier D9b (owner, 2026-12-14). This commit.
+  - Decided: 2026-12-14.
 - **Eutrophication from ammonia by the Farm LCA workbook factors (changes results).**
   - **What happens physically.** Ammonia lost from the house, the store, spreading, grazing and fertiliser settles on land and water and adds N to it; N and P leached reach rivers directly. Eutrophication potential weights each by how much it fertilises water compared with 1 kg of phosphate (kg PO4e). It is not in the national inventory or the IPCC guidelines, which cover greenhouse gases only.
   - **Before.** NH3-N × 0.01 (EF4, an N2O factor), then × 0.42 again for housing and storage: 0.0042 kg PO4e per kg NH3-N from manure and 0.01 from spreading, grazing and fertiliser. In effect only 1% of the ammonia was counted. No source.
@@ -727,21 +722,21 @@
     | **cattle eutrophication** (manure + grazing soils) | **33.98** | **81.65** (×2.4) |
 
     Ammonia's share rises from 2% to 59% of the total. On the package's fertiliser test case, `total_fertiliser_soils_NH3_and_LEACH_EP` rises 119%. No inventory comparison exists. The package's NH3 was then above the inventory; its factors have since been corrected (the house and store ammonia entry), and this total moved with them.
-  - Decision record: the review dossier C4 (owner, 2026-12-14). This commit.
+  - Decided: 2026-12-14.
 - **DxB male calves read their own weight gain (bug fix; changes results).**
   - **What happens physically.** A growing calf needs energy for its gain in weight, so it eats more, belches more CH4 and excretes more N.
   - **Before.** `Animal_Features` read the DxB male calves' daily gain from the DxB female calves' database column: 0.53 kg/day.
   - **Now.** Their own column, `DxB_calves_m_weight_gain` = 0.54 kg/day. The value itself is unchanged and still to be traced (status `not_traced`). The other 20 cohorts already read their own column (checked by the new test).
   - **Worked case: DxB male calf**, 2020 national herd: grass intake 2.281 → 2.299 kg DM/day; enteric CH4 27.69 → 27.83 kg/yr; N excreted 28.10 → 28.16 kg/yr.
   - **Effect on the national 2020 herd** (320,162 DxB male calves): enteric CH4 455.33 → 455.38 kt (+0.01%); manure CH4 and every N output rise by 0.02% or less. Nothing for other cohorts.
-  - Decision record: the review dossier F6 (owner, 2026-12-14). This commit.
+  - Decided: 2026-12-14.
 - **Grazing volatile solids: the share of time outdoors applies to the whole amount (bug fix; changes results).**
   - **What happens physically.** Volatile solids (VS) are the organic matter in dung that can turn into methane. An animal outdoors for part of the day drops that share of its VS at pasture and the rest in the house; the two parts add up to what it excretes.
   - **Before.** `GrazingStage.volatile_solids_excretion_rate_GRAZING` = grass VS + concentrate VS × share outdoors: a misplaced bracket scaled only the concentrate part, so all the grass VS went to pasture, whatever the time outdoors, while the housed method also counted the indoor share of it. An animal housed all year still had VS at pasture.
   - **Now.** (grass VS + concentrate VS) × share outdoors, as the housed method ((grass VS + concentrate VS) × share indoors) and the Farm LCA workbook (`Milking_cows!P4`: whole VS × (1 − housed share)). No factor changes: B0 0.10, 0.67 and MCF pasture 0.02 as before.
   - **Worked case: dairy cow**, 2020 national herd, outdoors 57% of the day. Whole VS 4.17 kg/day. Before: pasture 3.96 + house 1.81 = 5.77 kg/day (38% more than excreted). Now: pasture 2.36 + house 1.81 = 4.17. Pasture CH4 1.94 → 1.15 kg CH4 per cow per year; manure CH4 per cow 9.45 → 8.67 kg.
   - **Effect on the national 2020 herd:** manure management CH4 **40.46 → 36.95 kt CH4 (−8.7%)**; CRT 2026 (2020), cattle: 53.38 kt. The package was already below the inventory and moves further below it; the larger gap is in B0 (0.10 here; the CRT implies 0.24 dairy, 0.18 other cattle) and MCF, which are still to be reviewed (Known issues). Nothing else changes: VS feeds only manure CH4.
-  - Decision record: the review dossier C2 (owner, 2026-12-14). This commit.
+  - Decided: 2026-12-14.
 - **EF1 0.01 → 0.006: direct N2O from manure spread on land (changes results).**
   - **What happens physically.** Slurry and farmyard manure spread on land carry N (from urine and dung, after the losses in the house and the store). Soil microbes turn a share of that N into N2O on the spot. EF1 is that share. It does not change how much N is spread or lost as NH3.
   - **Before.** EF1 = 0.01 kg N2O-N per kg N: **the Farm LCA workbook value** (REFS!B32, the IPCC 2006 aggregate default for all N applied).
@@ -758,7 +753,7 @@
     | cattle CO2e, Mt (AR5, N2O 265) | | −0.27 | |
 
     Nothing else changes: EF1 is not subtracted from any N flow.
-  - Decision record: the review dossier D9a (owner, 2026-12-14). This commit.
+  - Decided: 2026-12-14.
 - **EF4 0.01 → 0.014: N2O from the ammonia lost from manure and fertiliser (changes results).**
   - **What happens physically.** NH3 leaves the manure in the house, in the store, when it is spread and from dung and urine at grass; fertiliser loses NH3 too. That N lands on soil or water elsewhere, and a share of it is emitted there as N2O. EF4 is that share. It does not change how much NH3 is lost.
   - **Before.** EF4 = 0.01 kg N2O-N per kg NH3-N + NOx-N volatilised: **the Farm LCA workbook value** (REFS!B37, noted there as IPCC 2006; the workbook's "2020 update" row below it is blank).
@@ -780,7 +775,7 @@
     Fertiliser indirect N2O rises 21% wherever fertiliser is given (the national herd input has none). The factor now matches the inventory, but the NH3 it applies to does not yet: cattle housing and storage lose 70.8 kt NH3-N against 47.7 kt for all animals in 3.B.5. That gap was in the NH3 factors, since corrected (the house and store ammonia entry).
 
     Small knock-ons: spreading direct N2O −0.08%, grazing eutrophication −0.03%, grazing air-quality NH3 −0.06%. The N sent to spreading subtracts the storage indirect N2O, so a higher EF4 leaves slightly less N in the slurry (since corrected, see *Fixed*). Nothing else changes: CH4, N excretion and the other NH3 outputs are unchanged.
-  - Decision record: the review dossier D8 (owner, 2026-12-12; Farm LCA workbook author consulted 2026-12-11). This commit.
+  - Decided: 2026-12-12; Farm LCA workbook author consulted 2026-12-11.
 - **Spreading N2O counted for the whole herd (changes results).**
   - **What happens physically.** Slurry and dung from the house are stored and then spread on the land. Once spread, part of the N leaves as N2O straight from the soil (direct). More N2O comes later from the NH3 that volatilises and lands elsewhere, and from the N that leaches (indirect). Every animal's manure contributes to both.
   - **Before (0.3.1 and earlier in 0.4.0).** `Total_N2O_Spreading` added, for each cohort, `direct + indirect × population`. Python multiplies before it adds, so the direct N2O of one animal per cohort was added to the indirect N2O of the whole herd. The bracket had been like this since the method was written (2023-05).
@@ -824,7 +819,7 @@
     - On the DECC December 2023 goblin_lite run (25 national scenarios for 2050), agriculture CO2e rises by 0.55-0.79 Mt per scenario (2020 baseline +3.7%), measured with the 0.3.1 code that made the run.
     - Scenario N2O reductions move by up to 1.8 points, and CO2e reductions by up to 0.16 points. No scenario changes rank.
     - goblin_lite files the whole of `Total_N2O_Spreading` (indirect part included) under `soil_organic_N_direct`; the new direct and indirect methods allow it to split them.
-  - Decision record: the review dossier C1 (owner, 2026-12-11). This commit.
+  - Decided: 2026-12-11.
 - **N excretion by the NID mass balance (changes results).**
   - **What happens physically.** An animal eats N in grass and concentrate. Some of it leaves in milk or is built into new body tissue (retained); the rest is excreted in dung and urine. Excreted N is the starting point for every N2O, NH3 and leaching output.
   - **Before (0.3.1).** N excreted = concentrate N × (1 − r) + grass N × (1 − 0.02):
@@ -876,7 +871,7 @@
     Pasture N2O, storage N2O, spreading N2O, NH3, leaching and the eutrophication totals each fall by 12.8-13.8%. Cattle over 2 years stay well above the inventory under any retention method; the cause is their intake and weight-gain data, which is still to be traced.
   - **New public methods:** `Energy.n_intake_per_year`, `Energy.n_retention_per_year` and `Energy.n_excretion_per_year` (kg N/head/year), so each step can be checked. `GrazingStage.net_excretion_GRAZING` and `HousingStage.net_excretion_HOUSED` now return `n_excretion_per_year` × the share of time outdoors or indoors.
   - **Why:** alignment with the inventory, and production sensitivity. Retention now responds to milk yield, milk protein and growth rate, which is the point of a Tier 2 model. An inventory compiler independently recommended the same production-based mass balance.
-  - Decision record: the review dossier D-Nex (owner, 2026-12-10). Commit ab0bd81.
+  - Decided: 2026-12-10. Commit ab0bd81.
 - **Database rebuilt from source files, with a source for every value (no change in results).**
   - `tools/build_database.py` builds `src/cattle_lca/database/cattle_database_0.4.0.db` from the files in `data_sources/`, and two builds give the same file. The file name comes from `cattle_lca.database.DATABASE_FILE`.
   - The tables the code reads keep their names and columns.
@@ -909,7 +904,7 @@
 
 ### Fixed
 - **README and function descriptions (text only, no result changes).** The README gave the protein of concentrate as 17.9% (dairy) and 16.8% (other cattle) of dry matter; the package uses 18.9% and 17.8%. It listed `N_direct_PRP` twice and called `crop_residue_direct` by another name. It now says what a blank store or spreading method means, and that amounts are passed by name. `INSTALLATION.md` gives the current dependency ranges. In `lca.py`, 114 headings such as `Parameters:` lose the colon, so that the docs show the arguments and results of every function.
-- **Notes in the database (text only, no result changes).** References to the review's working papers, which readers cannot open, are taken out of 70 notes and references: `(dossier C9)` goes, `(owner, 2026-12-17)` is now `(decided 2026-12-17)`. Every value, unit and source is unchanged.
+- **Notes in the database (text only, no result changes).** References to working papers that readers cannot open are taken out of 70 notes and references, and out of this file and the tests. Every value, unit and source is unchanged.
 - **The five functions that load one data table work again.** `load_grass_data`, `load_concentrate_data`, `load_upstream_data`, `load_emissions_factors_data` and `load_animal_features_data` (`resource_manager.models`) always stopped with `TypeError`. They now read the table from the database: `load_upstream_data("ireland").get_upstream_kg_co2e("diesel_direct")` gives 3.0468 kg CO2e per kg. The country can be left out (Ireland). The calculations do not use these functions, so no result changes. New test `tests/load_tables_test.py`.
 - **Milk / meat allocation: a missing cohort or a farm that produces nothing no longer stops it (bug; no change in results that worked).**
   - **What it does.** A dairy farm sells milk and animals. `Allocation` shares its emissions between them by the energy in each: milk 2.5 MJ per kg, live weight sold 12.36 MJ per kg.
@@ -926,7 +921,7 @@
 
   - **Source of the energy values found.** They were recorded as "not in the Farm LCA workbook"; they are, on its hidden sheet `Products` (`O4`, `O6`). Published as gross energy contents of 2.5 MJ per kg of fat and protein corrected milk and 12.4 MJ per kg live weight in Brook et al. (2022), doi:10.1007/s13593-022-00834-z, section "Life cycle assessment goal and scope". It cites Soteriades et al. (2018), doi:10.1016/j.jclepro.2018.08.206, which allocates by the same method (gross energy of milk and of the animals sold, p. 1243) but does not print the two values in its text. The values do not change.
   - **Test:** `tests/allocation_test.py`. No national result changes.
-  - **Decision record:** the review dossier C8 (owner, 2026-12-23). This commit.
+  - **Decided:** 2026-12-23.
 - **N reaching the field with spread manure: indirect N2O from the store is no longer subtracted (bug; changes results slightly).**
   - **What happens physically.** Slurry in a store loses some N as ammonia (NH3) and a little as N2O. The rest is spread on the field. The ammonia lands elsewhere, and a small part of it then turns into N2O: the indirect N2O.
   - **What was wrong.** `DailySpread.net_excretion_SPREAD` subtracted the NH3, the direct N2O and also the indirect N2O. The indirect N2O is made from N that had already left as NH3, so that N was taken off twice.
@@ -945,7 +940,7 @@
     N leached and the EF 3.1 marine and terrestrial results for grazing soils rise by 0.02 to 0.03%. Storage N2O, CH4, N excreted, feed and P do not change.
   - **Not included here:** N2 lost from the store, which the IPCC equation also takes off. It is its own change (*Changed*, "N2 lost from the manure store").
   - **Test:** `tests/spreading_n_balance_test.py`: for every cohort and store, the N reaching the field plus the losses equals the N excreted indoors.
-  - **Decision record:** the review dossier C7 (owner, 2026-12-23). This commit.
+  - **Decided:** 2026-12-23.
 - **One energy balance for grass and concentrate (bug; changes results).**
   - **What was wrong.** The package worked out the grass an animal eats twice, by two formulas that disagreed.
     - Behind enteric CH4, N and volatile solids (`Energy.gross_energy_from_grass`): grass GE = digestible energy required ÷ forage digestibility (70%) − concentrate GE. This takes away the concentrate's *gross* energy, as if the concentrate were no more digestible than grass.
@@ -981,7 +976,7 @@
 
     Every N2O, NH3 and N eutrophication total falls by 0.8 to 1.2%. The CO2e and PO4e of producing the concentrate are per kg fed and do not change.
   - **grassland_production** (its own national example, 2020 herd; run in a scratch environment, read only): grassland area 2020 3,926,655 → 3,925,066 ha (3,910,393 with cattle_lca 0.3.1). Its utilisation rate is grass required ÷ grass grown by the farm-survey herd in the calibration year, so more grass per head raises the rate, not the area: dairy 0.766 → 0.816 (0.731 with 0.3.1), beef 0.604 → 0.619. In its 2050 scenarios the rate is held, so area follows the grass eaten.
-  - **Decision record:** the review dossier G2 (owner, 2026-12-19). This commit.
+  - **Decided:** 2026-12-19.
 - **Phosphorus excreted: P2O5 was counted as P (bug; changes results).**
   - **What was wrong.** P excreted was N excreted × 1.8/5 (= 0.36), from the Farm LCA workbook (`Milking_cows!W4`, `BE4`, no source note). 1.8 kg per 5 kg N is the **P2O5** content of cattle slurry: S.I. 605/2017, Schedule 2 Table 7, gives 5.0 kg N and 0.8 kg P per m³, and 0.8 kg P = 1.83 kg P2O5. But the workbook and the package both treated the result as **elemental P**. The workbook heads it "kg P leach", sums it as P (`Goblin!I4`) and multiplies it by 3.06, the P → PO4 factor (`TOTAL!Q4`). The package documents it as kg P, multiplies it by 3.06 for CML kg PO4e and by 1.0 for EF 3.1 kg P eq. So P was about 2.3 times too high for that reason alone.
   - **A second, smaller error.** P reaching the field was worked out from the N left after storage losses. P is not lost to air in the house or store, so all P excreted indoors reaches the field.
@@ -991,13 +986,13 @@
     |---|---|---|
     | dairy cows, by milk yield: under 4,500 / 4,500-6,500 / over 6,500 kg a year | 12 / 13.6 / 15.8 | Dairy cow band 1 / 2 / 3 |
     | suckler cows | 10 | Suckler cow |
-    | bulls | 10 | Cattle > 2 years (the table has no line for bulls; owner, 2026-12-18) |
+    | bulls | 10 | Cattle > 2 years (the table has no line for bulls; decided 2026-12-18) |
     | calves (all six) | 2.9 | Calf 0-90 days 0.1 + cattle 91 days to 1 year 2.8 |
     | heifers under 2 years | 8 | Cattle (female 1-2 years old) |
     | steers under 2 years | 9 | Cattle (male 1-2 years old) |
     | heifers and steers over 2 years | 10 | Cattle > 2 years |
 
-    The dairy cow's band comes from her milk input (daily milk × milk density × 365). At exactly 4,500 or 6,500 kg the middle band applies, as in the statute. The bands are steps, as in the law (owner, 2026-12-18). P goes to pasture for the share of time outdoors and to the field for the share indoors. The 3% that leaches (`Frac_P_Leach`) is unchanged (*Known issues*).
+    The dairy cow's band comes from her milk input (daily milk × milk density × 365). At exactly 4,500 or 6,500 kg the middle band applies, as in the statute. The bands are steps, as in the law (decided 2026-12-18). P goes to pasture for the share of time outdoors and to the field for the share indoors. The 3% that leaches (`Frac_P_Leach`) is unchanged (*Known issues*).
   - **P no longer moves with the feed.** Before, P followed N, so raising the protein of the feed raised P. The statutory rate depends on the type of animal (and the milk of a dairy cow) only.
   - **Worked case: dairy cow**, 2020, 5,638 kg milk (band 2), outdoors 56.6% of the time. P excreted 106.1 kg N × 0.36 = **38.2 → 13.6 kg P**. P leached: pasture 0.65 → 0.23 kg, spreading 0.40 → 0.18 kg, together **1.05 → 0.41 kg P**.
   - **National 2020 cattle** (no inventory figure: the NID covers greenhouse gases, not P):
@@ -1011,9 +1006,9 @@
     | freshwater eutrophication, EF 3.1, kt P eq | 4.39 | 1.69 |
     | manure ammonia, kt PO4e; N leached; NH3; N2O; CH4 | | unchanged |
 
-  - **Downstream** (read only; no code change needed beyond the new method names, above). goblin_lite and geo_goblin_py (`impact_categories/eutrophication.py`) report "Eutrophication, PO4e kt" split into manure management and soils. Only *soils* changes. In the test herds of goblin_lite and grassland_production (`.artifacts/baseline`), the same 6 totals change and nothing else.
+  - **Downstream** (read only; no code change needed beyond the new method names, above). goblin_lite and geo_goblin_py (`impact_categories/eutrophication.py`) report "Eutrophication, PO4e kt" split into manure management and soils. Only *soils* changes. In the test herds of goblin_lite and grassland_production, the same 6 totals change and nothing else.
   - **The old ratio** stays in the database (`ef_p_per_n_excreted`, now labelled kg P2O5 per kg N, check result *superseded*) and is no longer read.
-  - **Decision record:** the review dossier A2, *Phosphorus* (owner, 2026-12-18). This commit.
+  - **Decided:** 2026-12-18.
 
 - **P lost to water from fertiliser: nitrogen was counted as phosphorus (bug; changes results).**
   - **What happens physically.** Phosphorus reaches rivers and lakes from fertiliser P (superphosphate, and the P in compound NPK and PK products) washed off or drained from the field. Urea and CAN contain no phosphorus. The P in compound fertilisers is in `total_p_fert`; their N is in the non-urea N.
@@ -1031,7 +1026,7 @@
     The national inventory covers greenhouse gases only and gives no P figure. For scale, P leached from cattle on pasture and in spread manure is 1.69 kt.
   - **Golden tests** (the README example's fertiliser, used by both input sets): P leached 692.1 → 48.5 t P; fertiliser soils eutrophication 3,432 → 1,462 t PO4e (−57%).
   - **Downstream** (read only; no code change needed beyond the new method names, above). goblin_lite and geo_goblin_py: their soils eutrophication from fertiliser falls. No consumer calls `urea_P_leach` or `n_fertiliser_P_leach`. sheep_lca and crop_lca have the same error in their own code (noted for their reviews).
-  - **Decision record:** the review dossier Q7 (owner, 2026-12-22). This commit.
+  - **Decided:** 2026-12-22.
 
 - **Fertiliser P and K: one input was read in two units (bug; changes results).**
   - **What happens physically.** Making phosphate fertiliser (triple superphosphate) and potash (potassium chloride) emits CO2 and eutrophying substances at the mine and factory. The database gives those footprints per kg of the nutrient written as its oxide: 2.02 kg CO2e and 0.0453 kg PO4e per kg P2O5; 0.495 kg CO2e and 0.000766 kg PO4e per kg K2O (`upstream.csv`, from the Farm LCA workbook, `REFS!K6`, `K7`). 1 kg of P is 2.29 kg of P2O5, and 1 kg of K is 1.20 kg of K2O.
@@ -1050,8 +1045,8 @@
 
     The national inventory covers neither P nor K, nor the footprint of making fertiliser.
   - **Golden tests** (the README example's fertiliser): `fert_upstream_CO2` 84,754 → 89,364 t CO2e (+5.4%); `fert_upstream_EP` 166.1 → 261.2 t PO4e (+57%). Nothing else changes.
-  - **Downstream** (read only; no code change needed). No consumer calls `fert_upstream_*` or `upstream_and_inputs_and_fuel_*`. grassland_production's 2020 figure of 62,440 t P has no recorded source and is above the national 44,259 t; noted for its review. sheep_lca has the same upstream methods and is to copy this change (owner, 2026-12-22).
-  - **Decision record:** the review dossier Q7b (owner, 2026-12-22). This commit.
+  - **Downstream** (read only; no code change needed). No consumer calls `fert_upstream_*` or `upstream_and_inputs_and_fuel_*`. grassland_production's 2020 figure of 62,440 t P has no recorded source and is above the national 44,259 t; noted for its review. sheep_lca has the same upstream methods and is to copy this change (decided 2026-12-22).
+  - **Decided:** 2026-12-22.
 - **Upstream eutrophication: CO2e was added into a PO4e total; electricity takes the European market average (bug; changes results).**
   - **What happens physically.** Making fertiliser, generating electricity and refining diesel each release greenhouse gases (counted in kg CO2e) and substances that over-fertilise water (counted in kg PO4e). They are two separate footprints and cannot be added together.
   - **What was wrong.** `EutrophicationTotals.upstream_and_inputs_and_fuel_po4` was `diesel_PO4 + elec_CO2 + fert_upstream_CO2`: PO4e for diesel, CO2e for electricity and fertiliser.
@@ -1070,7 +1065,7 @@
   - **National 2020**, making the fertiliser (N 379,519 t, lime 907,916 t; CSO P 44,259 t, K 118,016 t): 7.44 kt PO4e. The method returned 2,592 kt, nearly all of it CO2e. The CO2e total does not change, as national runs pass no electricity. The national inventory does not cover these footprints.
   - **Golden tests** (the README example's fertiliser, no electricity): `upstream_and_inputs_and_fuel_po4` 89,364 → 261.2 t PO4e. Nothing else changes.
   - **Downstream** (read only; no code change needed). goblin_lite, geo_goblin_py and grassland_production do not call the upstream totals. sheep_lca has the same error and the same electricity value and is to copy this change; crop_lca has the electricity value only.
-  - **Decision record:** the review dossier C5, with finding F4 (owner, 2026-12-22). This commit.
+  - **Decided:** 2026-12-22.
 
 ### Added
 - **The example is now the national cattle herd of 2020, compared with the inventory (no result changes).** `tests/example.py`, the README and the first page of the docs.
@@ -1146,7 +1141,7 @@
 - `biodigester`: ammonia 0.1 for both house and store (Farm LCA workbook). The house value should be that of a slurry house (0.277). Its methane factor, 0.0959, is that of a leaky, low-quality digester with a gastight digestate store (IPCC 2019 Table 10.17, p. 10.69); a good plant is 0.01. Digestion is to be reviewed as a whole; no herd file uses it.
 - Fertiliser other than urea is one figure (`total_n_fert`) at the CAN factor, 24 g NH3 per kg N. The inventory gives ammonium sulphate and other straight N 84 g; about 1% of fertiliser N in 2020, so national fertiliser ammonia is 1.1% below the inventory.
 - `cattle_nid_default` uses the 2020 shares of pit, deep bedding and covered slurry for every year, and the 2020 spreading methods. By 2024 only 30% of cattle slurry was spread by splashplate and 50% by trailing shoe; on that mix spreading would lose 27.6 kt NH3-N instead of 30.8. Scenarios can name the method themselves.
-- **Hours indoors (livestock_generation) are to be reviewed** (owner, 2026-12-17). A dairy cow is indoors 43.4% of the time here and 32.6% in the inventory (2020, share of manure stored), so she gets too much silage and too little grazed grass: with the inventory's hours she would excrete about 5.4 kg N a year more. Young males of 1-2 years go the other way (23.1 against 51.9%). The hours also set the energy for walking and grazing, so how much each animal eats (above). National N excreted indoors is 3% below the inventory (185.8 against 191.0 kt).
+- **Hours indoors (livestock_generation) are to be reviewed** (decided 2026-12-17). A dairy cow is indoors 43.4% of the time here and 32.6% in the inventory (2020, share of manure stored), so she gets too much silage and too little grazed grass: with the inventory's hours she would excrete about 5.4 kg N a year more. Young males of 1-2 years go the other way (23.1 against 51.9%). The hours also set the energy for walking and grazing, so how much each animal eats (above). National N excreted indoors is 3% below the inventory (185.8 against 191.0 kt).
 - National N excreted is 6.9% below the inventory (2020; 418.9 against 449.9 kt). Per animal, the dairy cow is 7.9% low (100.0 against 108.5 kg) and other cattle are within 1% (50.3 against 50.0 kg), but there are 7% fewer of them here (standing animals over a year against the June count). Judge it per animal, not on the total.
 - Concentrate protein is the figure of 2020 (dairy) or 2023-24 (beef) for every year; as fed, dairy was 16.6% in 2015 and 16.1% in 2024. The NID does not say whether it converts its figure to dry matter in its own calculation.
 - The CO2e and PO4e of producing the concentrate (0.56 and 0.00708 kg per kg) are the same for dairy and beef concentrate. A feed with more protein can have another footprint.

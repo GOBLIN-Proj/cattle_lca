@@ -3,7 +3,7 @@
 Source: the European Commission (JRC) Environmental Footprint reference package 3.1, ILCD format, as downloaded from
 the EPLCA platform. The package is not copied into this repository; pass the path of its ``ILCD`` folder:
 
-    .venv/bin/python tools/extract_ef31.py "<.goblin-context>/data/JRC/EF-v3.1 (4)/ILCD"
+    .venv/bin/python tools/extract_ef31.py "<folder of the EF 3.1 package>/ILCD"
 
 For each factor below, the Irish value is taken where EF 3.1 gives one (``<location>IE</location>``); otherwise the
 method's default (no location). The emissions cattle_lca reports:

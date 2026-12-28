@@ -1,4 +1,4 @@
-"""Nitrogen reaching the field with spread manure (dossiers C7 and F28): each loss before spreading is taken off once.
+"""Nitrogen reaching the field with spread manure: each loss before spreading is taken off once.
 
 IPCC 2019 Refinement, Vol 4 Ch 10, Eq 10.34a (p. 10.95): the N lost before spreading is NH3 and NOx, leaching, N2 and
 direct N2O. There is no term for indirect N2O: it forms from the NH3, after that NH3 has left the store.
@@ -53,7 +53,7 @@ class SpreadingNBalanceTestCase(unittest.TestCase):
 
     def test_dairy_cow(self):
         """43.357 kg N indoors - 7.206 NH3 house - 1.085 NH3 store - 0.217 direct N2O - 0.650 N2 = 34.200 (34.234 before
-        F36, 34.222 before F34, 35.627 before C9, 36.305 before F28, 36.289 before C7)."""
+        825367a, 34.222 before d3be531, 35.627 before 7e6b1ad, 36.305 before 68b7bdc, 36.289 before d27e113)."""
         cow = self._cattle(self._collection("tank_liquid_covered"))["dairy_cows"]
         self.assertAlmostEqual(self.store.STORAGE_N2(cow), 0.650, places=3)
         self.assertAlmostEqual(self.spread.net_excretion_SPREAD(cow), 34.200, places=3)

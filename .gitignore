@@ -160,7 +160,7 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-# AI support files (GOBLIN review; see .goblin-context/RULES.md)
+# AI support files
 /.artifacts
 CLAUDE.md
 .claude/

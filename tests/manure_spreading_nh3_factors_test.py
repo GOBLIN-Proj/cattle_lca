@@ -1,4 +1,4 @@
-"""Ammonia from spreading manure: the factor follows the method named in the input file (dossier A2, part 2).
+"""Ammonia from spreading manure: the factor follows the method named in the input file.
 
 - Splashplate factors by season and solid manure: Ireland's Informative Inventory Report 2026, section 5.2.1, p. 116,
   and its Annex E, Table E.7; season of spreading and share of each method, 2020: Annex E, Table E.5.

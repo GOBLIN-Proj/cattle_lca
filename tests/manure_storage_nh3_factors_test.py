@@ -1,4 +1,4 @@
-"""Ammonia from the house and the store: a factor each, by the store named in the input file (dossier A2, part 1).
+"""Ammonia from the house and the store: a factor each, by the store named in the input file.
 
 - Factors, as a share of the ammoniacal N (TAN): Ireland's Informative Inventory Report 2026, section 5.2.1,
   pp. 115-116, and its Annex E, Table E.7.

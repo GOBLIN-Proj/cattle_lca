@@ -1,4 +1,4 @@
-"""Litres of milk to kg: 1.0297 (dossier F36, owner 2026-12-27).
+"""Litres of milk to kg: 1.0297 (2026-12-27).
 
 NID 2026 Annex 3.3 Table 3.3.J (ii) gives the milk of a dairy cow in litres and in kg, 1990-2024; their ratio is the same
 every year. It was 1.033 (Farm LCA workbook, no source). The numbers are written out here on purpose.

@@ -1,4 +1,4 @@
-"""Fertiliser P and K are kg of elemental P and K; the upstream footprint converts them to P2O5 and K2O (dossier Q7b).
+"""Fertiliser P and K are kg of elemental P and K; the upstream footprint converts them to P2O5 and K2O.
 
 Making phosphate fertiliser (triple superphosphate) and potash (potassium chloride) has a footprint that the database
 gives per kg P2O5 and per kg K2O (upstream.csv, Farm LCA REFS!K6, K7). Irish fertiliser statistics (CSO, from DAFM),

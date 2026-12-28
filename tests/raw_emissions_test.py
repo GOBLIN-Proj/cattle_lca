@@ -5,7 +5,7 @@ Herd level (sum over cattle cohorts x population):
     total_grazing_soils_P_leach = DailySpread.leach_phosphorus_SPREAD + GrazingStage.PLeach_GRAZING    (kg P)
 Fertiliser:
     total_fertiliser_soils_N_leach = urea_nleach + n_fertiliser_nleach                                  (kg N)
-    total_fertiliser_soils_P_leach = p_fertiliser_P_leach (fertiliser P only, dossier Q7)               (kg P)
+    total_fertiliser_soils_P_leach = p_fertiliser_P_leach (fertiliser P only)               (kg P)
 NH3-N is in AirQualityTotals (total_manure_NH3_AQ, total_grazing_soils_NH3_AQ, total_fertiliser_soils_NH3_AQ).
 Each weighted eutrophication result is raw emission x weight; the weights are tested in eutrophication_test.py.
 """

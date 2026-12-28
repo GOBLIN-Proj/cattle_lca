@@ -1,8 +1,8 @@
-"""Protein of the concentrate by type of animal (dossier A2, owner 2026-12-18).
+"""Protein of the concentrate by type of animal (2026-12-18).
 
 Dairy cows, dairy-bred heifers and dairy-bred heifer calves eat dairy concentrate; every other animal, dairy-bred bull
 calves included ("they all go to beef"), eats beef concentrate. Both figures are given as fed and turned into dry matter
-with the 85% the code uses to turn kg fed into dry matter (workbook Milking_cows!M4; 90% until dossier G2, 2026-12-19):
+with the 85% the code uses to turn kg fed into dry matter (workbook Milking_cows!M4; 90% until 1f4aa77, 2026-12-19):
 - dairy: 16.1% as fed, the inventory's figure for 2020 (NID 2026 Annex 3.3 Table 3.3.J (i)), 18.9% of dry matter;
 - beef: 15.1% as fed (IGFA, beef rations, 2023 and 2024), 17.8% of dry matter.
 Applies when con_type is "concentrate", the name every consumer sends; any other name keeps its own row. The numbers are
@@ -78,7 +78,7 @@ class ConcentrateByCohortTestCase(unittest.TestCase):
 
     def test_concentrate_table_untouched(self):
         """Production of the concentrate and its protein row stay as they were. Dry matter 85 and digestibility
-        80 since dossier G2 (2026-12-19), gross energy 18.8 since F34 (2026-12-27)."""
+        80 since 1f4aa77 (2026-12-19), gross energy 18.8 since d3be531 (2026-12-27)."""
         with _db() as con:
             self.assertEqual(con.execute(
                 "SELECT con_dry_matter_digestibility, con_digestible_energy, con_crude_protein, "

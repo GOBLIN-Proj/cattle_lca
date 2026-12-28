@@ -1,4 +1,4 @@
-"""No number is typed into the calculations without a source (dossier D-Const, owner 2026-12-15).
+"""No number is typed into the calculations without a source (2026-12-15).
 
 - Unit conversions live in ``resource_manager/units.py``, each with an entry in ``units.SOURCES``.
 - Every other value lives in the database, with its source in ``column_metadata`` and, for the values moved out of
@@ -44,7 +44,7 @@ MOVED = {
     (EF, "ef_neg_gain_exponent"): (1.097, NEG),
     (EF, "ef_nel_constant"): (1.47, NEL),
     (EF, "ef_nel_fat_slope"): (0.40, NEL),
-    # IPCC Eq 10.24, kept for reference: not used since volatile solids follow O'Mara (2006) (dossier D7)
+    # IPCC Eq 10.24, kept for reference: not used since volatile solids follow O'Mara (2006)
     (EF, "ef_vs_urinary_energy_fraction"): (0.04, []),
     (EF, "ef_vs_ash_fraction"): (0.08, []),
     (EF, "ef_vs_gross_energy_per_kg_dm"): (18.45, []),
@@ -54,7 +54,7 @@ MOVED = {
     (EF, "ef_tan_fraction_of_n"): (0.6, [
         ("GrazingStage", "nh3_emissions_per_year_GRAZING"), ("HousingStage", "total_ammonia_nitrogen_nh4_HOUSED"),
         ("StorageStage", "total_ammonia_nitrogen_nh4_STORAGE"), ("DailySpread", "total_ammonia_nitrogen_nh4_SPREAD")]),
-    # N2 lost from the store, IPCC 2019 Table 10.23 (dossier F28)
+    # N2 lost from the store, IPCC 2019 Table 10.23
     (EF, "ratio_n2_to_n2o_manure_storage"): (3, [
         ("StorageStage", "STORAGE_N2"), ("DailySpread", "net_excretion_SPREAD")]),
     (EF, "ef_p_per_n_excreted"): (1.8 / 5, []),  # P2O5 per N, not used since 0.4.0 (phosphorus_excretion_test)

@@ -1,4 +1,4 @@
-"""Direct N2O from dung and urine at grass: urine N and dung N have their own factors (dossier D9b).
+"""Direct N2O from dung and urine at grass: urine N and dung N have their own factors.
 
 NID 2026 method (Table 5.6, p. 183; Annex 3.3.E, p. 366):
     N to pasture is split into urine N and dung N:

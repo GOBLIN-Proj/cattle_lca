@@ -1,4 +1,4 @@
-"""EF1 for manure spread on land is 0.006 (IPCC 2019 Refinement Vol 4 Ch 11 Table 11.1 (Updated); dossier D9a).
+"""EF1 for manure spread on land is 0.006 (IPCC 2019 Refinement Vol 4 Ch 11 Table 11.1 (Updated)).
 
 EF1 is the share of the N in slurry and farmyard manure spread on land that is emitted directly as N2O-N. The IPCC
 2019 Refinement disaggregates EF1 in wet climates: 0.016 for synthetic fertiliser and 0.006 for "other N inputs",

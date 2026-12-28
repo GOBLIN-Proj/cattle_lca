@@ -1,4 +1,4 @@
-"""One gross energy per kg of dry matter for the whole diet, 18.8 MJ (dossier F34, owner 2026-12-27).
+"""One gross energy per kg of dry matter for the whole diet, 18.8 MJ (2026-12-27).
 
 NID 2026 Annex 3.3.E, Eq 10.32, p. 365: "18.8 = conversion factor for dietary GE per kg of dry matter" (O'Mara, 2006).
 It turns the concentrate eaten into energy, the energy left for grass into grass eaten, and the energy eaten back into

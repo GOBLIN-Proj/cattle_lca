@@ -1,4 +1,4 @@
-"""Manure management N2O is reported as direct and indirect apart (Dave, 2026-12-14; plan step 1).
+"""Manure management N2O is reported as direct and indirect apart (2026-12-14).
 
 Per head (kg N2O-N/yr):
     direct   = StorageStage.STORAGE_N2O_direct    (N2O from the stored manure; inventory 3.B.1)

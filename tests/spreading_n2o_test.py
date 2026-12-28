@@ -1,4 +1,4 @@
-"""Spreading N2O is summed over the whole herd: (direct + indirect) x population, per cohort (dossier C1).
+"""Spreading N2O is summed over the whole herd: (direct + indirect) x population, per cohort.
 
 Per head (DailySpread):
     direct   = N to spreading x EF1
@@ -11,8 +11,8 @@ Herd (ClimateChangeTotals), kg N2O/yr:
 
 The expected values are built here from the per-head methods, not from the herd methods under test. The factors are
 written out on purpose, so a change to them in the database fails this test and has to be made knowingly:
-EF1 0.006 is IPCC 2019 Refinement Table 11.1, other N inputs, wet climate (dossier D9a; workbook REFS!B32 had 0.01).
-EF4 0.014 is NID 2026 Eq 11.9 (dossier D8). FracLEACH 0.1 and EF5 0.011 equal NID 2026 Eq 11.10.
+EF1 0.006 is IPCC 2019 Refinement Table 11.1, other N inputs, wet climate (workbook REFS!B32 had 0.01).
+EF4 0.014 is NID 2026 Eq 11.9. FracLEACH 0.1 and EF5 0.011 equal NID 2026 Eq 11.10.
 """
 import math
 import os

@@ -1,4 +1,4 @@
-"""Ammonia from fertiliser N: urea, protected urea and CAN (IIR 2026 Annex E Table E.8; dossier Q6).
+"""Ammonia from fertiliser N: urea, protected urea and CAN (IIR 2026 Annex E Table E.8).
 
 Urea spread on grass is turned into ammonium by the urease enzyme; part of that N leaves as NH3 before rain washes it
 in. Protected (stabilised) urea carries a urease inhibitor (NBPT) and loses less. The database holds the factors as

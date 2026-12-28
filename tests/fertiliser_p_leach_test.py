@@ -1,4 +1,4 @@
-"""Phosphorus lost to water from fertiliser: fertiliser P only (dossier Q7).
+"""Phosphorus lost to water from fertiliser: fertiliser P only.
 
 Phosphorus reaches water from fertiliser P (superphosphate, the P in compound NPK and PK products) washed off or
 drained from the field: kg P leached = total_p_fert x Frac_P_Leach (0.03 of all P amendments,
@@ -63,7 +63,7 @@ class FertiliserPLeachTestCase(unittest.TestCase):
 
 
 class SourceTestCase(unittest.TestCase):
-    """The 3% has a published source, not only the workbook it was copied from (dossier Q7c, owner 2026-12-23)."""
+    """The 3% has a published source, not only the workbook it was copied from (2026-12-23)."""
 
     @classmethod
     def setUpClass(cls):

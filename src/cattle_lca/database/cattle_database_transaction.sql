@@ -54,7 +54,7 @@ INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_n2o_factors.
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_storage_nh3_factors.csv','6efd0b10502fe40ec91dd77d5b57b4d3349f4de3e57d07882823eb0311fd44d2');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_spreading_nh3_factors.csv','8bca3d6b1b92f8179f565bc6f7be814dc1e27726460387c7be443339f33ab4d0');
 INSERT INTO "build_info" VALUES('sha256:data_sources/manure_store_names.csv','b5b75a8957c1e2453da2810a178a4d5c4073d0ce0605896cf304556ab8898fe9');
-INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','ecd1381d4484adb41e01be45bb386a73980c90474ea507c295c869c01e71a75e');
+INSERT INTO "build_info" VALUES('sha256:tools/build_database.py','600d21a7ab916037aa4867e7dbecb975ccd2a46986a247eff114bffe17364d6e');
 CREATE TABLE "characterisation_factors_cml" (
 	"method"	TEXT,
 	"category"	TEXT,

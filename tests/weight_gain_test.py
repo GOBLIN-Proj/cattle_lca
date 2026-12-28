@@ -1,10 +1,10 @@
-"""Each cohort's liveweight gain is read from its own database column (dossier F6).
+"""Each cohort's liveweight gain is read from its own database column.
 
 Until 0.4.0 the DxB male calves read the DxB female calves' column (0.53 kg/day in place of 0.54). This test checks
 every cohort, so a crossed column anywhere fails it.
 
 The gains are those of the COHORTS herd model (Henn et al. 2023), the set livestock_generation builds the weights from
-(dossier Q5): one steady gain from birth to slaughter, so the same under 1 year and from 1 to 2 years.
+(2026-12-15): one steady gain from birth to slaughter, so the same under 1 year and from 1 to 2 years.
 """
 import os
 import sqlite3

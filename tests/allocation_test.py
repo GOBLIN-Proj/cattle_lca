@@ -1,4 +1,4 @@
-"""Milk / meat allocation by the energy in what the farm sells (dossier C8).
+"""Milk / meat allocation by the energy in what the farm sells.
 
 milk share = milk energy / (milk energy + energy of the live weight sold); meat share = 1 - milk share.
 Method and energy values: Farm LCA workbook, sheet Products (O4, O6-O14, O18, O19).
@@ -52,7 +52,7 @@ class AllocationTestCase(unittest.TestCase):
         self.assertAlmostEqual(self.allocation.live_weight_to_mje(farm) / meat, 1, places=12)
         self.assertAlmostEqual(self.allocation.milk_allocation_factor(farm), 0.875264045664, places=12)
         self.assertAlmostEqual(self.allocation.meat_allocation_factor(farm), 0.124735954336, places=12)
-        # the workbook's own shares, with its milk density (1.033 kg per litre; 1.0297 here since dossier F36)
+        # the workbook's own shares, with its milk density (1.033 kg per litre; 1.0297 here since 825367a)
         with mock.patch.object(units, "MILK_KG_PER_LITRE", 1.033):
             self.assertAlmostEqual(self.allocation.milk_allocation_factor(farm), 0.875612958906611, places=12)
             self.assertAlmostEqual(self.allocation.meat_allocation_factor(farm), 0.124387041093390, places=12)

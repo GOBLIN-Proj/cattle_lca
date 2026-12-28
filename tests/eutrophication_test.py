@@ -1,4 +1,4 @@
-"""Eutrophication (kg PO4e) by the Farm LCA workbook factors (TOTAL!P4, Q4; dossier C4).
+"""Eutrophication (kg PO4e) by the Farm LCA workbook factors (TOTAL!P4, Q4).
 
 Every kg of NH3-N lost (house, store, spreading, grazing, fertiliser) is converted to NH3 (x 17/14) and weighted 0.35
 kg PO4e per kg NH3; N leached 0.42 kg PO4e per kg N; P leached 3.06 kg PO4e per kg P:
@@ -10,7 +10,7 @@ Grazing NH3 is counted once, under soils (the workbook also adds it to its manur
 Until 0.4.0 the package multiplied NH3-N by 0.01 (EF4, an N2O factor) and, for manure, by 0.42 as well.
 
 The three weights are the workbook's, status `workbook` until their primary source is traced (they match the CML
-factors). The weights are in their own table, characterisation_factors_cml (owner, 2026-12-14); the method names say
+factors). The weights are in their own table, characterisation_factors_cml (decided 2026-12-14); the method names say
 which method and unit they give (_PO4e_cml). Values are written out on purpose, so a change to the database fails this test and has to be made knowingly.
 """
 import math
@@ -69,7 +69,7 @@ class EutrophicationTestCase(unittest.TestCase):
         f = self.fert
         nh3_n = f.urea_NH3(total_urea=UREA, total_urea_abated=UREA_ABATED) + f.n_fertiliser_NH3(N_FERT)
         leach = f.urea_nleach(total_urea=UREA, total_urea_abated=UREA_ABATED) + f.n_fertiliser_nleach(N_FERT)
-        p = f.p_fertiliser_P_leach(P_FERT)   # fertiliser P only; urea and AN contain no P (dossier Q7)
+        p = f.p_fertiliser_P_leach(P_FERT)   # fertiliser P only; urea and AN contain no P
         self.assertClose(self.ep.total_fertiliser_soils_NH3_and_LEACH_PO4e_cml(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT),
                          nh3_n * NH3_N_TO_NH3 * EP_NH3 + leach * EP_N)
         self.assertClose(self.ep.fertiliser_soils_P_LEACH_PO4e_cml(total_urea=UREA, total_urea_abated=UREA_ABATED, total_n_fert=N_FERT, total_p_fert=P_FERT), p * EP_P)
@@ -79,7 +79,7 @@ class EutrophicationTestCase(unittest.TestCase):
 
 
 class CMLTableTestCase(unittest.TestCase):
-    """The CML weights sit in their own table, apart from the emission factors (owner, 2026-12-14)."""
+    """The CML weights sit in their own table, apart from the emission factors (decided 2026-12-14)."""
 
     def test_values_and_source(self):
         con = sqlite3.connect(os.path.join(get_local_dir(), DATABASE_FILE))

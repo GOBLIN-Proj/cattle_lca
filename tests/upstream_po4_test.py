@@ -1,4 +1,4 @@
-"""The upstream eutrophication total adds PO4e only, and electricity has the European market footprint (dossier C5).
+"""The upstream eutrophication total adds PO4e only, and electricity has the European market footprint.
 
 Until 0.4.0 EutrophicationTotals.upstream_and_inputs_and_fuel_po4 added the CO2e of electricity and of making
 fertiliser to the PO4e of diesel. The Farm LCA workbook adds three PO4e figures (TOTAL!S4 = Farm!AL4 + AA4 + V4).

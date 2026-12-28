@@ -1,4 +1,4 @@
-"""Methane conversion factor of the store `solid`, a heap: 0.02 (dossier F35, owner 2026-12-27).
+"""Methane conversion factor of the store `solid`, a heap: 0.02 (2026-12-27).
 
 IPCC 2019 Refinement Vol 4 Ch 10 Table 10.17, p. 10.68, solid storage, cool climate: 2.00% (IPCC 2006 and the Farm LCA
 workbook, REFS!AP39, the same). It was 0.10, with no source. The inventory has no heaps for cattle (CRT 2026 Table

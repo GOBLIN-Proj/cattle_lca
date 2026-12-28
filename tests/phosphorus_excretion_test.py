@@ -1,4 +1,4 @@
-"""Phosphorus excreted: the statutory rate per animal, not N x 1.8/5 (dossier A2, owner 2026-12-18).
+"""Phosphorus excreted: the statutory rate per animal, not N x 1.8/5 (2026-12-18).
 
 The bug: P was N excreted x 1.8/5 = 0.36, and every output then treated it as elemental P (kg P, x 3.06 to PO4e, x 1.0
 to EF 3.1 P eq). But 1.8 kg per 5 kg N is P2O5: cattle slurry holds 5.0 kg N and 0.8 kg P per m3 (S.I. 605/2017,
@@ -124,7 +124,7 @@ class NationalTestCase(unittest.TestCase):
     def test_p_leached_and_po4e(self):
         """P leached 4.11 -> 1.69 kt; as PO4e (CML) 12.57 -> 5.16 kt; animal soils 45.22 -> 37.81 kt PO4e. The old rule moved
         with N, so its figures are those of the herd on the national average store
-        (4.10, 12.55, 45.05 on a covered tank at dossier W2; 4.39, 13.42, 48.38 when cbce1d2 was committed)."""
+        (4.10, 12.55, 45.05 on a covered tank at 99e2aec; 4.39, 13.42, 48.38 when cbce1d2 was committed)."""
         for name, before, now in (("total_grazing_soils_P_leach", 4.109, 1.685),
                                   ("grazing_soils_P_LEACH_PO4e_cml", 12.573, 5.157),
                                   ("total_grazing_soils_PO4e_cml", 45.222, 37.806)):

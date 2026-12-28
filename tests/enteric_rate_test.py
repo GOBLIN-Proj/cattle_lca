@@ -1,4 +1,4 @@
-"""The share of feed energy lost as enteric CH4 (Ym) follows IPCC 2019 Table 10.12 (dossier D2).
+"""The share of feed energy lost as enteric CH4 (Ym) follows IPCC 2019 Table 10.12.
 
 - Dairy cows: by the cow's own milk yield, 6.5% under 5,000 kg a year, 6.3% from 5,000 to 8,500, 6.0% over 8,500.
 - All other cattle: 6.3%, good quality forage, whatever their milk. The low quality forage value (7.0%) and the feedlot
@@ -70,7 +70,7 @@ class EntericRateTestCase(unittest.TestCase):
 
     def test_dairy_cow_2020(self):
         """14.953 litres a day = 5,620 kg a year: 263.5 MJ a day x 365 x 0.063 / 55.65 = 108.9 kg CH4
-        (112.7 before dossier C9, 115.4 before G2)."""
+        (112.7 before 7e6b1ad, 115.4 before 1f4aa77)."""
         self.assertAlmostEqual(self.totals.Enteric_CH4(self._herd()["dairy_cows"]), 108.88, delta=0.05)
 
     def test_other_diets_are_read_only_when_asked_for(self):

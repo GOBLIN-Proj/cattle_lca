@@ -1,4 +1,4 @@
-"""Direct N2O from stored manure: the factor follows the store named in the input file (dossier F04).
+"""Direct N2O from stored manure: the factor follows the store named in the input file.
 
 - Factors by store: IPCC 2019 Refinement Vol 4 Ch 10 Table 10.21, pp. 10.91-10.93.
 - cattle_nid_default: the inventory's mix of slatted pit (0.002) and deep bedding (0.01), by cohort, derived from

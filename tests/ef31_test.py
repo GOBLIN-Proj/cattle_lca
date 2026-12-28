@@ -1,4 +1,4 @@
-"""Eutrophication by the JRC Environmental Footprint 3.1 method, alongside CML (owner, 2026-12-14).
+"""Eutrophication by the JRC Environmental Footprint 3.1 method, alongside CML (decided 2026-12-14).
 
 EF 3.1 does not give one phosphate total. It scores three separate questions, in their own units (never added):
     freshwater (kg P eq):   P leached x 1.0                                   (rivers and lakes are short of P)
@@ -62,10 +62,10 @@ class EF31TestCase(unittest.TestCase):
                          nh3 * TERRESTRIAL_NH3)
 
     def test_national_2020_cattle(self):
-        """Freshwater 1.69 kt P eq, marine 46.5 kt N eq, terrestrial 99.2 million mol N eq (46.48 and 99.26 before dossier F36; 46.47 and 99.24 before F34; 46.29 and 98.11
-        on a covered tank, before the herd took the national average store; 46.32 and 98.16 before dossier W2; 48.7 and 103.5 before dossier C9; 49.0 and 104.3 before F28; 49.6 and 105.5 before G2). Freshwater was 4.39 with P as
+        """Freshwater 1.69 kt P eq, marine 46.5 kt N eq, terrestrial 99.2 million mol N eq (46.48 and 99.26 before 825367a; 46.47 and 99.24 before d3be531; 46.29 and 98.11
+        on a covered tank, before the herd took the national average store; 46.32 and 98.16 before 99e2aec; 48.7 and 103.5 before 7e6b1ad; 49.0 and 104.3 before 68b7bdc; 49.6 and 105.5 before 1f4aa77). Freshwater was 4.39 with P as
         N x 1.8/5 (P2O5 used as P); marine and terrestrial were 47.96 and 101.85 with concentrate protein at 13.8% for all
-        cattle (dossier A2)."""
+        cattle."""
         h = self.herd
         self.assertAlmostEqual(self.ep.total_grazing_soils_eutrophication_freshwater_ef31(h) / 1e6, 1.685, places=3)
         marine = self.ep.total_manure_eutrophication_marine_ef31(h) + self.ep.total_grazing_soils_eutrophication_marine_ef31(h)

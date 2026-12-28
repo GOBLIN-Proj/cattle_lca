@@ -1,7 +1,7 @@
 """An unknown concentrate name (`con_type`) stops with a message that lists the names in the table.
 
 Until 0.4.0 there was also an `average` of all 12 feeds of the table (soybean, banana, silage ...). It had no gross energy
-and no footprint, so the calculations stopped with TypeError. It is removed (owner, 2026-12-27).
+and no footprint, so the calculations stopped with TypeError. It is removed (decided 2026-12-27).
 """
 import os
 import unittest

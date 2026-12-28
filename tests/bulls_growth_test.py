@@ -1,4 +1,4 @@
-"""Growth coefficient C of bulls: 1.2, the IPCC value (Eq 10.6), was 1.0 (dossier F1).
+"""Growth coefficient C of bulls: 1.2, the IPCC value (Eq 10.6), was 1.0.
 
 No result changes, because bulls gain no weight in the database. Male calves and steers keep the castrate value, 1.0.
 """
